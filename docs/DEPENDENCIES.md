@@ -10,26 +10,19 @@
 | flutter_riverpod | 3.5.0 | إدارة الحالة وحقن الاعتماديات |
 | go_router | 18.2.1 | التنقل وروابط الويب وDeep Links |
 | shared_preferences | 2.5.6 | التفضيلات غير الحساسة مثل الثيم |
-| intl | 0.20.3 | يتطلبها كود الترجمة المولّد، ولتنسيق التواريخ والعملة لاحقًا |
+| intl | 0.20.3 | يتطلبها كود الترجمة المولّد، ولتنسيق التواريخ والعملة |
 | melos | 8.11.1 | تشغيل السكربتات على كل الحزم |
 | flutter_lints | 6.0.0 | قواعد التحليل |
+| supabase_flutter | 2.18.6 | المصادقة وقاعدة البيانات والتخزين |
+| flutter_secure_storage | 11.2.0 | حفظ الجلسة مشفّرة على الجهاز |
+| freezed / json_serializable / build_runner | 4.0.3 / 6.15.2 / 2.17.2 | نماذج غير قابلة للتغيير وتحويل JSON |
+| cached_network_image | 4.1.2 | تخزين الصور بحجم العرض |
+| image_picker | 1.2.4 | اختيار الصور وتصغيرها وضغطها قبل الرفع |
+| flutter_map / latlong2 | 8.4.0 / 0.10.1 | تحديد موقع التوصيل على OpenStreetMap |
+| geolocator | راجع `pubspec.lock` | موقع الجهاز عند طلبه |
+| url_launcher / share_plus | راجع `pubspec.lock` | فتح واتساب والخرائط، ومشاركة الدعوات والتقارير |
+| pdf / printing / barcode | راجع `pubspec.lock` | الفاتورة، ورمز QR للتحقق الثنائي |
+| http / uuid / crypto | راجع `pubspec.lock` | طلبات الشبكة وأرقام منع التكرار |
+| onesignal_flutter | 5.9.1 | الإشعارات على Android وiOS. الويب يستخدم سكربت OneSignal عبر `package:web` |
 
-## مقررة للمراحل القادمة
-
-حُلّت هذه الإصدارات معًا في مشروع مؤقت مع مكتبات الجدول السابق (عدا melos)، ولا يوجد تعارض بينها. هذا فحص للتوافق في `pub get` فقط، وليس اختبار تشغيل. تُضاف كل مكتبة عند أول استخدام لها.
-
-| المكتبة | الإصدار | السبب | المرحلة |
-| --- | --- | --- | --- |
-| supabase_flutter | 2.18.6 | المصادقة وقاعدة البيانات والتخزين | 3 |
-| flutter_secure_storage | 11.2.0 | حفظ الجلسة مشفّرة على الجهاز | 3 |
-| freezed / freezed_annotation | 4.0.3 / 3.1.0 | نماذج غير قابلة للتغيير | 3 |
-| json_serializable / json_annotation | 6.15.2 / 4.12.0 | تحويل JSON | 3 |
-| build_runner | 2.17.2 | توليد الكود | 3 |
-| cached_network_image | 4.1.2 | تخزين الصور | 4 |
-| image_picker | 1.2.4 | اختيار صور السيارات والمنتجات | 4 |
-| flutter_image_compress | 2.5.1 | ضغط الصور قبل الرفع | 4 |
-| flutter_map / latlong2 | 8.4.0 / 0.10.1 | تحديد موقع التوصيل على OpenStreetMap | 4 |
-| onesignal_flutter | 5.9.1 | الإشعارات | 6 |
-| drift / drift_flutter / drift_dev | 2.36.0 / 0.3.1 / 2.36.0 | التخزين المحلي وطابور المزامنة | 7 |
-
-اختير Drift بدل Isar لأن طابور المزامنة يحتاج إلى معاملات SQL وقيود تمنع التكرار.
+لم تُستخدم `flutter_image_compress` لأن `image_picker` يضغط الصور، ولا `drift` لأن طابور المخزون قائمة صغيرة تكفيها `shared_preferences`، ومنع التكرار يتم في الخادم.

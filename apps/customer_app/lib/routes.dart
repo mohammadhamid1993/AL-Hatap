@@ -18,6 +18,7 @@ abstract final class Routes {
 
   static const account = '/account';
   static const settings = '$account/settings';
+  static const privacy = '$account/privacy';
   static const profile = '$account/profile';
   static const vehicles = '$account/vehicles';
   static const newVehicle = '$vehicles/new';

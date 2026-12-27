@@ -1,0 +1,49 @@
+name: Check
+
+on:
+  push:
+    branches: [main, "claude/**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  code:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/flutter
+      - run: dart run melos run check
+
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/flutter
+      - name: Install the Supabase CLI
+        run: |
+          npm install --prefix "$RUNNER_TEMP/cli" supabase@3.8.0
+          echo "$RUNNER_TEMP/cli/node_modules/.bin" >> "$GITHUB_PATH"
+      - run: supabase start -x studio,imgproxy,mailpit,postgres-meta,logflare,vector,realtime,supavisor
+      - run: bash tool/test_backend.sh
+
+  # Compiles only: signing needs the centre's Apple account.
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [customer, admin]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/flutter
+      - run: flutter build ios --release --no-codesign
+        working-directory: apps/${{ matrix.app }}_app

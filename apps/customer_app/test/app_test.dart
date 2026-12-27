@@ -82,6 +82,7 @@ void main() {
     '/bookings/view/booking',
     '/account',
     '/account/settings',
+    '/account/privacy',
     '/account/profile',
     '/account/vehicles',
     '/account/vehicles/new',

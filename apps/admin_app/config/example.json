@@ -1,6 +1,5 @@
 {
   "APP_ENV": "development",
   "SUPABASE_URL": "",
-  "SUPABASE_PUBLISHABLE_KEY": "",
-  "ONESIGNAL_APP_ID": ""
+  "SUPABASE_PUBLISHABLE_KEY": ""
 }

@@ -976,6 +976,96 @@ abstract class CustomerL10n {
   /// In ar, this message translates to:
   /// **'إيقافها'**
   String get pushDisable;
+
+  /// No description provided for @privacy.
+  ///
+  /// In ar, this message translates to:
+  /// **'سياسة الخصوصية'**
+  String get privacy;
+
+  /// No description provided for @privacyIntro.
+  ///
+  /// In ar, this message translates to:
+  /// **'يوضح هذا النص ما يحفظه تطبيق مركز الحطاب عنك، ولماذا، وكيف تحذفه.'**
+  String get privacyIntro;
+
+  /// No description provided for @privacyDataTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما نحفظه'**
+  String get privacyDataTitle;
+
+  /// No description provided for @privacyData.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسمك ورقم هاتفك، وسياراتك وصورها إن أضفتها، وحجوزاتك وطلباتك وسجل الأعمال المنجزة لسياراتك وحالة الولاء. كلمة المرور تُحفظ مشفّرة ولا يستطيع أحد في المركز قراءتها.'**
+  String get privacyData;
+
+  /// No description provided for @privacyDeliveryTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'عنوان التوصيل والموقع'**
+  String get privacyDeliveryTitle;
+
+  /// No description provided for @privacyDelivery.
+  ///
+  /// In ar, this message translates to:
+  /// **'نطلب موقع جهازك فقط عندما تضغط زر تحديد الموقع لطلب توصيل. نحفظ العنوان والموقع مع الطلب، ثم نحذفهما تلقائياً بعد انتهائه بمدة. لا نتتبع موقعك.'**
+  String get privacyDelivery;
+
+  /// No description provided for @privacyUseTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'كيف نستخدمها'**
+  String get privacyUseTitle;
+
+  /// No description provided for @privacyUse.
+  ///
+  /// In ar, this message translates to:
+  /// **'لتنفيذ حجوزاتك وطلباتك، ومتابعة صيانة سياراتك، وإخبارك بالتحديثات. لا نرسل العروض إلا إذا وافقت. لا نبيع بياناتك، ولا نعرض إعلانات.'**
+  String get privacyUse;
+
+  /// No description provided for @privacySharingTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'من يعالجها معنا'**
+  String get privacySharingTitle;
+
+  /// No description provided for @privacySharing.
+  ///
+  /// In ar, this message translates to:
+  /// **'تُحفظ البيانات لدى Supabase، ويُنشر موقعنا عبر Cloudflare. عند تفعيل الإشعارات يستلم OneSignal وخدمات Google وApple والمتصفح نص الإشعار ومعرّفاً لجهازك. عند فتح الخريطة تُطلب صورها من مزوّد خرائط. وإذا فتحت واتساب تنطبق سياسته.'**
+  String get privacySharing;
+
+  /// No description provided for @privacyDeleteTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف حسابك'**
+  String get privacyDeleteTitle;
+
+  /// No description provided for @privacyDelete.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح حسابي ثم الملف الشخصي ثم حذف الحساب، من التطبيق أو الموقع. نحذف الاسم والهاتف والعناوين والصور وأرقام اللوحات فوراً. تبقى المبالغ والتواريخ دون ارتباط بك لأن حسابات المركز تعتمد عليها.'**
+  String get privacyDelete;
+
+  /// No description provided for @privacyContactTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'للسؤال عن بياناتك'**
+  String get privacyContactTitle;
+
+  /// No description provided for @privacyContact.
+  ///
+  /// In ar, this message translates to:
+  /// **'تواصل مع المركز عبر واتساب أو زره في موقعه.'**
+  String get privacyContact;
+
+  /// No description provided for @signUpPrivacy.
+  ///
+  /// In ar, this message translates to:
+  /// **'بإنشاء الحساب أنت موافق على سياسة الخصوصية.'**
+  String get signUpPrivacy;
 }
 
 class _CustomerL10nDelegate extends LocalizationsDelegate<CustomerL10n> {

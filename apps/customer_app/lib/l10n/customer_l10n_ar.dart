@@ -509,4 +509,55 @@ class CustomerL10nAr extends CustomerL10n {
 
   @override
   String get pushDisable => 'إيقافها';
+
+  @override
+  String get privacy => 'سياسة الخصوصية';
+
+  @override
+  String get privacyIntro =>
+      'يوضح هذا النص ما يحفظه تطبيق مركز الحطاب عنك، ولماذا، وكيف تحذفه.';
+
+  @override
+  String get privacyDataTitle => 'ما نحفظه';
+
+  @override
+  String get privacyData =>
+      'اسمك ورقم هاتفك، وسياراتك وصورها إن أضفتها، وحجوزاتك وطلباتك وسجل الأعمال المنجزة لسياراتك وحالة الولاء. كلمة المرور تُحفظ مشفّرة ولا يستطيع أحد في المركز قراءتها.';
+
+  @override
+  String get privacyDeliveryTitle => 'عنوان التوصيل والموقع';
+
+  @override
+  String get privacyDelivery =>
+      'نطلب موقع جهازك فقط عندما تضغط زر تحديد الموقع لطلب توصيل. نحفظ العنوان والموقع مع الطلب، ثم نحذفهما تلقائياً بعد انتهائه بمدة. لا نتتبع موقعك.';
+
+  @override
+  String get privacyUseTitle => 'كيف نستخدمها';
+
+  @override
+  String get privacyUse =>
+      'لتنفيذ حجوزاتك وطلباتك، ومتابعة صيانة سياراتك، وإخبارك بالتحديثات. لا نرسل العروض إلا إذا وافقت. لا نبيع بياناتك، ولا نعرض إعلانات.';
+
+  @override
+  String get privacySharingTitle => 'من يعالجها معنا';
+
+  @override
+  String get privacySharing =>
+      'تُحفظ البيانات لدى Supabase، ويُنشر موقعنا عبر Cloudflare. عند تفعيل الإشعارات يستلم OneSignal وخدمات Google وApple والمتصفح نص الإشعار ومعرّفاً لجهازك. عند فتح الخريطة تُطلب صورها من مزوّد خرائط. وإذا فتحت واتساب تنطبق سياسته.';
+
+  @override
+  String get privacyDeleteTitle => 'حذف حسابك';
+
+  @override
+  String get privacyDelete =>
+      'افتح حسابي ثم الملف الشخصي ثم حذف الحساب، من التطبيق أو الموقع. نحذف الاسم والهاتف والعناوين والصور وأرقام اللوحات فوراً. تبقى المبالغ والتواريخ دون ارتباط بك لأن حسابات المركز تعتمد عليها.';
+
+  @override
+  String get privacyContactTitle => 'للسؤال عن بياناتك';
+
+  @override
+  String get privacyContact => 'تواصل مع المركز عبر واتساب أو زره في موقعه.';
+
+  @override
+  String get signUpPrivacy => 'بإنشاء الحساب أنت موافق على سياسة الخصوصية.';
 }

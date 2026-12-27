@@ -107,6 +107,10 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
         PasswordField(controller: _password, isNew: true),
         ActionButton(label: l10n.signUp, onPressed: _submit),
         TextButton(
+          onPressed: () => context.go(Routes.privacy),
+          child: Text(l10n.signUpPrivacy, textAlign: TextAlign.center),
+        ),
+        TextButton(
           onPressed: () => context.go(Routes.signIn(widget.from)),
           child: Text(l10n.haveAccount),
         ),

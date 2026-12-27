@@ -1,0 +1,11 @@
+name: Flutter
+description: Installs the project's Flutter version and its packages.
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        git clone --quiet --depth 1 --branch 3.50.4 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+        echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+    - shell: bash
+      run: flutter pub get

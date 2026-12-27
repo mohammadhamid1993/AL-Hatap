@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:shared/shared.dart';
 
 import 'features/account/account_screen.dart';
+import 'features/account/privacy_screen.dart';
 import 'features/account/profile_screen.dart';
 import 'features/account/settings_screen.dart';
 import 'features/auth/auth_screens.dart';
@@ -52,6 +53,7 @@ GoRouter createRouter({String? initialLocation}) => GoRouter(
         ]),
         _branch(Routes.account, const AccountScreen(), [
           _page('settings', (_) => const SettingsScreen()),
+          _page('privacy', (_) => const PrivacyScreen()),
           _page('profile', (_) => const ProfileScreen()),
           _page('vehicles', (_) => const VehiclesScreen(), [
             _page('new', (_) => const NewVehicleScreen()),

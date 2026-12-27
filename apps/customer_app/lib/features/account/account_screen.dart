@@ -72,7 +72,10 @@ class AccountScreen extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: Spacing.md),
-        links([(Icons.tune, shared.settings, Routes.settings)]),
+        links([
+          (Icons.tune, shared.settings, Routes.settings),
+          (Icons.privacy_tip_outlined, l10n.privacy, Routes.privacy),
+        ]),
         if (signedIn) ...[
           const SizedBox(height: Spacing.md),
           ActionButton(

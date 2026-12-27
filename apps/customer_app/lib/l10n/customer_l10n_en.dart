@@ -513,4 +513,56 @@ class CustomerL10nEn extends CustomerL10n {
 
   @override
   String get pushDisable => 'Turn off';
+
+  @override
+  String get privacy => 'Privacy policy';
+
+  @override
+  String get privacyIntro =>
+      'This explains what the Al-Hatap Center app keeps about you, why, and how to delete it.';
+
+  @override
+  String get privacyDataTitle => 'What we keep';
+
+  @override
+  String get privacyData =>
+      'Your name and phone number, your cars and their photos if you add them, your bookings, orders, the work done on your cars and your loyalty status. Your password is stored encrypted, and nobody at the center can read it.';
+
+  @override
+  String get privacyDeliveryTitle => 'Delivery address and location';
+
+  @override
+  String get privacyDelivery =>
+      'We ask for your device\'s location only when you press the locate button for a delivery order. The address and location are kept with the order and deleted automatically some time after it ends. We never track you.';
+
+  @override
+  String get privacyUseTitle => 'How we use it';
+
+  @override
+  String get privacyUse =>
+      'To carry out your bookings and orders, follow the upkeep of your cars and tell you about updates. We send offers only if you agree. We do not sell your data or show ads.';
+
+  @override
+  String get privacySharingTitle => 'Who processes it for us';
+
+  @override
+  String get privacySharing =>
+      'Data is stored with Supabase, and our website is served by Cloudflare. If you turn on notifications, OneSignal and the services of Google, Apple and your browser receive their text and an identifier for your device. Opening the map requests its images from a map provider. If you open WhatsApp, its own policy applies.';
+
+  @override
+  String get privacyDeleteTitle => 'Deleting your account';
+
+  @override
+  String get privacyDelete =>
+      'Open My account, then Profile, then Delete account, in the app or on the website. Your name, phone, addresses, photos and plate numbers are deleted at once. Amounts and dates stay, tied to nobody, because the center\'s accounts depend on them.';
+
+  @override
+  String get privacyContactTitle => 'Questions about your data';
+
+  @override
+  String get privacyContact => 'Contact the center on WhatsApp or visit it.';
+
+  @override
+  String get signUpPrivacy =>
+      'By creating an account you agree to the privacy policy.';
 }

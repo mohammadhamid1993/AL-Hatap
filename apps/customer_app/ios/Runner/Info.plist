@@ -28,6 +28,9 @@
 	<string>لتحديد مكان توصيل طلبك على الخريطة.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>لإضافة صورة سيارتك.</string>
+	<!-- Only HTTPS and the system's own encryption. -->
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>UIApplicationSceneManifest</key>

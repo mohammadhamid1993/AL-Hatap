@@ -207,7 +207,7 @@ erDiagram
 
 **`notifications`** — `profile_id`، و`type`، والعنوان والنص، و`entity_type`، و`entity_id`، و`read_at`. تظهر في التطبيق حتى لو فشل الـ Push.
 
-**`notification_logs`** — صف لكل محاولة إرسال: `notification_id`، و`attempt`، و`onesignal_id`، و`status` ‏(`queued`, `accepted`, `delivered`, `failed`)، و`error_code`.
+**`notification_logs`** — صف لكل محاولة إرسال: `notification_id`، و`attempt`، و`onesignal_id`، و`status` ‏(`queued`, `accepted`, `delivered`, `failed`)، و`error_code`، و`tries`، و`due_at` موعد المحاولة أو المتابعة التالية.
 
 ### النظام
 

@@ -1,6 +1,6 @@
 # خطة ربط الخدمات الخارجية
 
-لم يُنشأ أي حساب أو مشروع خارجي بعد عدا مستودع GitHub. كل خدمة تُنشأ عند بداية مرحلتها.
+أُنشئ مستودع GitHub ومشروع Supabase باسم `AL-HATAP`. لم يُطبَّق شيء على مشروع Supabase بعد. خطوات النشر كاملة في [DEPLOYMENT.md](DEPLOYMENT.md).
 
 القيم **العامة** توضع في `apps/*/config/`. القيم **السرية** تُدخل في لوحة الخدمة نفسها، ولا تُرسل في محادثة أو تُرفع إلى Git.
 
@@ -34,16 +34,57 @@
 
 تتوفر النسخ الاحتياطية بحسب الخطة المدفوعة، ويجب مراجعة ذلك قبل الإطلاق التجاري.
 
-## 2. OneSignal — المرحلة 6
+## 2. OneSignal
 
-الرابط: <https://dashboard.onesignal.com>
+الرابط: <https://dashboard.onesignal.com>. الكود جاهز ومختبر مع خادم بديل محلي، ولم يُجرَّب مع OneSignal الحقيقي.
 
-1. إنشاء تطبيق باسم `AL-Hatap`.
-2. Android: مشروع Firebase، ثم رفع Service Account JSON إلى OneSignal.
-3. iOS: حساب Apple Developer مدفوع، ومفتاح APNs، ثم تفعيل Push Notifications وApp Groups.
-4. Web: نطاق HTTPS النهائي، لأن تغييره لاحقًا يفقد اشتراكات المتصفحات. يلزم أيضًا دمج Service Worker الخاص بـ OneSignal مع الخاص بالـ PWA.
-5. ربط المستخدم بمعرّف Supabase مع التحقق من الهوية، حتى لا يستقبل شخص إشعارات غيره.
-6. الإرسال من Edge Function فقط، وتسجيل حالة كل إشعار: طُلب، قُبل، سُلّم، فشل.
+### المنصات
+
+1. أنشئ تطبيقًا باسم `AL-Hatap`، وضع App ID في إعدادات تطبيق الزبائن.
+2. **Android:** أنشئ مشروعًا في <https://console.firebase.google.com>، ومن Project settings ← Service accounts أنشئ ملف JSON وارفعه إلى OneSignal. لا يحتاج التطبيق إلى `google-services.json`.
+3. **iOS:** في <https://developer.apple.com/account> فعّل Push Notifications للمعرّف `com.alhatap.customer`، وأنشئ مفتاح APNs ‏(`.p8`)، وارفعه إلى OneSignal مع Key ID وTeam ID.
+4. **الويب:** اختر Custom Code وضع نطاق HTTPS **النهائي**، لأن تغييره لاحقًا يفقد اشتراكات المتصفحات. ملف العامل موجود في `web/push/onesignal/`، ونطاقه منفصل عن `sw.js`. على iPhone تعمل إشعارات الويب فقط بعد إضافة الموقع إلى الشاشة الرئيسية.
+
+### الخادم
+
+1. أسرار الدوال، من Edge Functions ← Secrets في لوحة Supabase:
+
+| السر | القيمة |
+| --- | --- |
+| `ONESIGNAL_APP_ID` | من OneSignal |
+| `ONESIGNAL_REST_API_KEY` | من OneSignal ← Keys & IDs |
+| `PUSH_SECRET` | نص عشوائي طويل تختاره |
+| `ONESIGNAL_WEBHOOK_SECRET` | نص عشوائي آخر |
+| `CUSTOMER_APP_URL` | رابط موقع الزبائن |
+
+2. في SQL Editor، بنفس قيمة `PUSH_SECRET`:
+
+```sql
+select vault.create_secret('https://<PROJECT_REF>.supabase.co/functions/v1/push', 'push_url');
+select vault.create_secret('<PUSH_SECRET>', 'push_secret');
+```
+
+3. اختياري، بحسب خطة OneSignal: أضف Event Stream للأحداث `message.push.received` و`message.push.failed` إلى `https://<PROJECT_REF>.supabase.co/functions/v1/push/events`، مع ترويسة `X-Webhook-Secret`، وهذا النص:
+
+```json
+{
+  "event_id": "{{ event.id }}",
+  "kind": "{{ event.kind }}",
+  "message_id": "{{ message.id }}",
+  "reason": "{{ event.data.failure_reason }}"
+}
+```
+
+### معنى الحالات
+
+| الحالة | المعنى |
+| --- | --- |
+| `queued` | بانتظار الإرسال أو إعادة المحاولة، حتى 5 مرات خلال يوم |
+| `accepted` | استلمته OneSignal. **لا يعني أنه وصل** |
+| `delivered` | أكد جهاز وصوله. يحتاج Confirmed Delivery وهي ميزة مدفوعة، ومن دونها يبقى الناجح `accepted` |
+| `failed` | لم يصل، والسبب في `error_code` |
+
+يُربط الجهاز بمعرّف الحساب في Supabase، وهو رقم عشوائي لا يظهر لغير صاحبه والإدارة. لذلك لم يُفعَّل Identity Verification في OneSignal. إن فُعّل لاحقًا فيلزم أن يوقّع الخادم رمزًا لكل زبون.
 
 ## 3. Cloudflare Pages — المرحلة 9
 
@@ -56,7 +97,7 @@
 
 - البناء في GitHub Actions ثم رفع الناتج عبر Wrangler، لأن بيئة بناء Pages لا تتضمن Flutter.
 - Pages يعيد `index.html` للمسارات غير المعروفة ما دام لا يوجد `404.html`، فيعمل تحديث الصفحة والروابط المباشرة.
-- ترويسات الأمان في `web/_headers`. تُضاف Content-Security-Policy بعد معرفة نطاقات Supabase وOneSignal والخرائط.
+- ترويسات الأمان في `web/_headers`، وتضيف `tool/web_headers.dart` سياسة Content-Security-Policy وقت البناء.
 - يمكن وضع Cloudflare Access أمام لوحة الإدارة كطبقة إضافية.
 
 ## 4. متاجر التطبيقات — المرحلة 9
@@ -67,4 +108,4 @@
 
 ## الخرائط
 
-خوادم OpenStreetMap العامة محدودة الاستخدام وغير مضمونة للتطبيقات التجارية. يُختار مزوّد بلاطات مبني على OpenStreetMap في المرحلة 4، ويُضاف نص الإسناد إلى الخريطة.
+خوادم OpenStreetMap العامة محدودة الاستخدام وغير مضمونة للتطبيقات التجارية. تكفي للبداية. عند زيادة الاستخدام اشترك لدى مزوّد بلاطات مبني على OpenStreetMap وضع رابطه في `MAP_TILE_URL`. نص الإسناد ظاهر على الخريطة.

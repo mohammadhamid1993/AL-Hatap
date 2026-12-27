@@ -23,3 +23,6 @@ fi
 # CanvasKit is bundled so the app does not depend on Google's CDN at runtime.
 flutter build web --release --no-web-resources-cdn \
   --dart-define-from-file="$config"
+dart ../../tool/web_headers.dart "$app" "$config" build/web/_headers
+# Flutter's own worker only removes itself; sw.js took its place.
+rm -f build/web/flutter_service_worker.js
