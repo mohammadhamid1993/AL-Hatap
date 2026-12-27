@@ -195,21 +195,18 @@ class _EnrolState extends ConsumerState<_Enrol> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: Spacing.md,
       children: [
-        Text(l10n.enrolIntro),
-        if (enrolment == null)
-          ActionButton(label: l10n.enrolStart, onPressed: _start)
-        else ...[
+        if (enrolment == null) ...[
+          Text(l10n.enrolIntro),
+          ActionButton(label: l10n.enrolStart, onPressed: _start),
+        ] else ...[
+          Text(l10n.enrolQr),
           Center(
-            child: Semantics(
-              label: l10n.enrolQr,
-              image: true,
-              child: Container(
-                color: Colors.white,
-                padding: const EdgeInsets.all(Spacing.md),
-                child: CustomPaint(
-                  size: const Size.square(208),
-                  painter: _QrPainter(enrolment.uri),
-                ),
+            child: Container(
+              color: Colors.white,
+              padding: const EdgeInsets.all(Spacing.md),
+              child: CustomPaint(
+                size: const Size.square(208),
+                painter: _QrPainter(enrolment.uri),
               ),
             ),
           ),
