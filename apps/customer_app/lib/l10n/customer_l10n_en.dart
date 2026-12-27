@@ -35,36 +35,486 @@ class CustomerL10nEn extends CustomerL10n {
       'Oil changes, maintenance, tires and accessories in one place.';
 
   @override
-  String get browseServices => 'Browse services';
-
-  @override
   String get openStore => 'Open the store';
 
   @override
   String get servicesEmptyTitle => 'No services to show';
 
   @override
-  String get servicesEmptyMessage =>
-      'Services and prices will appear here once the app is connected to the server.';
+  String get servicesEmptyMessage => 'The centre has not added services yet.';
 
   @override
   String get storeEmptyTitle => 'No products to show';
 
   @override
-  String get storeEmptyMessage =>
-      'Products will appear here once the app is connected to the server.';
+  String get storeEmptyMessage => 'No products match your choice.';
 
   @override
   String get bookingsEmptyTitle => 'No bookings';
 
   @override
   String get bookingsEmptyMessage =>
-      'You\'ll be able to book and follow appointments here once the app is connected to the server.';
+      'Book your first visit at a time that suits you.';
 
   @override
   String get accountEmptyTitle => 'You\'re not signed in';
 
   @override
   String get accountEmptyMessage =>
-      'Sign-up and sign-in will be available once the app is connected to the server.';
+      'Sign in to book visits, follow your orders and collect loyalty.';
+
+  @override
+  String get signUp => 'Create account';
+
+  @override
+  String get fullName => 'Full name';
+
+  @override
+  String get haveAccount => 'I have an account';
+
+  @override
+  String get noAccount => 'I don\'t have an account';
+
+  @override
+  String get forgotPassword => 'Forgot password';
+
+  @override
+  String get resetIntro =>
+      'Ask for a code, and the centre will send it to your registered number on WhatsApp. It works for 30 minutes.';
+
+  @override
+  String get requestCode => 'Ask for a code';
+
+  @override
+  String get codeRequested =>
+      'If the number is registered, the centre will send you a code on WhatsApp.';
+
+  @override
+  String get haveCode => 'I have the code';
+
+  @override
+  String get resetCode => 'Code';
+
+  @override
+  String get newPassword => 'New password';
+
+  @override
+  String get setPassword => 'Set password';
+
+  @override
+  String get passwordChanged => 'Password changed.';
+
+  @override
+  String get currentPassword => 'Current password';
+
+  @override
+  String get changePassword => 'Change password';
+
+  @override
+  String get profile => 'Profile';
+
+  @override
+  String get marketing => 'Receive offers';
+
+  @override
+  String get deleteAccount => 'Delete account';
+
+  @override
+  String get deleteAccountMessage =>
+      'Your account, cars, loyalty and rewards are deleted for good, and unconfirmed bookings and orders are cancelled. This cannot be undone.';
+
+  @override
+  String get vehicles => 'My cars';
+
+  @override
+  String get addVehicle => 'Add a car';
+
+  @override
+  String get editVehicle => 'Edit car';
+
+  @override
+  String get vehiclesEmptyTitle => 'No cars';
+
+  @override
+  String get vehiclesEmptyMessage =>
+      'Add your car to book for it and find parts that fit.';
+
+  @override
+  String get make => 'Make';
+
+  @override
+  String get model => 'Model';
+
+  @override
+  String get other => 'Not in the list';
+
+  @override
+  String get makeName => 'Make name';
+
+  @override
+  String get modelName => 'Model name';
+
+  @override
+  String get year => 'Year';
+
+  @override
+  String get plate => 'Plate number';
+
+  @override
+  String get photo => 'Car photo';
+
+  @override
+  String get choosePhoto => 'Choose photo';
+
+  @override
+  String get removePhoto => 'Remove photo';
+
+  @override
+  String get deleteVehicleMessage =>
+      'The car disappears from your account. The centre keeps its service history.';
+
+  @override
+  String get serviceHistory => 'Service history';
+
+  @override
+  String get serviceHistoryEmpty => 'No services recorded for this car.';
+
+  @override
+  String get bookNow => 'Book a visit';
+
+  @override
+  String get newBooking => 'New booking';
+
+  @override
+  String priceFrom(String price) {
+    return 'From $price';
+  }
+
+  @override
+  String get notBookable =>
+      'This service cannot be booked in the app. Contact the centre.';
+
+  @override
+  String get chooseServices => 'Services';
+
+  @override
+  String get chooseVehicle => 'Car';
+
+  @override
+  String get chooseDay => 'Day';
+
+  @override
+  String get chooseTime => 'Time';
+
+  @override
+  String get noSlots => 'No free times on this day.';
+
+  @override
+  String get noOpenDays => 'The centre has not set its opening hours yet.';
+
+  @override
+  String get useReward => 'Use my free oil change';
+
+  @override
+  String get noteOptional => 'Notes (optional)';
+
+  @override
+  String get estimatedTotal => 'Estimated price';
+
+  @override
+  String get duration => 'Approximate time';
+
+  @override
+  String get sendBooking => 'Send booking';
+
+  @override
+  String get bookingSent =>
+      'The centre has your booking. We will tell you when it is confirmed.';
+
+  @override
+  String bookingNumber(int number) {
+    return 'Booking $number';
+  }
+
+  @override
+  String get cancelBooking => 'Cancel booking';
+
+  @override
+  String get cancelBookingMessage => 'The time becomes free for someone else.';
+
+  @override
+  String cancelUntil(String duration) {
+    return 'You can cancel in the app up to $duration before the visit.';
+  }
+
+  @override
+  String get freeOilChange => 'Free oil change';
+
+  @override
+  String get reason => 'Reason';
+
+  @override
+  String get search => 'Search products';
+
+  @override
+  String get allCategories => 'All';
+
+  @override
+  String get forMyCar => 'Fits my car';
+
+  @override
+  String get anyCar => 'Any car';
+
+  @override
+  String get availabilityOnOrder =>
+      'Not in stock now. You can order it and the centre will confirm.';
+
+  @override
+  String get available => 'In stock';
+
+  @override
+  String get fitsAll => 'Fits every car';
+
+  @override
+  String get fits => 'Fits';
+
+  @override
+  String get specs => 'Specifications';
+
+  @override
+  String get allModels => 'all models';
+
+  @override
+  String yearsRange(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String get addToCart => 'Add to cart';
+
+  @override
+  String get addedToCart => 'Added to cart';
+
+  @override
+  String get cart => 'Cart';
+
+  @override
+  String get cartEmptyTitle => 'Your cart is empty';
+
+  @override
+  String get cartEmptyMessage => 'Add products from the store to order them.';
+
+  @override
+  String get quantity => 'Quantity';
+
+  @override
+  String get increase => 'Increase';
+
+  @override
+  String get decrease => 'Decrease';
+
+  @override
+  String get remove => 'Remove';
+
+  @override
+  String get noLongerSold =>
+      'This product is no longer for sale. Remove it to continue.';
+
+  @override
+  String get checkout => 'Check out';
+
+  @override
+  String get receiveMethod => 'How to receive it';
+
+  @override
+  String get governorate => 'Governorate';
+
+  @override
+  String get location => 'Delivery location';
+
+  @override
+  String get chooseOnMap => 'Choose on the map';
+
+  @override
+  String get changeLocation => 'Change location';
+
+  @override
+  String get locationChosen => 'Location chosen';
+
+  @override
+  String get locationRequired => 'Choose the delivery location on the map.';
+
+  @override
+  String get locationPrivacy =>
+      'The location is used only to deliver this order, then deleted.';
+
+  @override
+  String get useThisLocation => 'Use this location';
+
+  @override
+  String get myLocation => 'My location';
+
+  @override
+  String get locationUnavailable =>
+      'Your location could not be found. Move the map to it.';
+
+  @override
+  String get mapHint => 'Move the map until the pin is over the place.';
+
+  @override
+  String get sendOrder => 'Send order';
+
+  @override
+  String get orderSent =>
+      'The centre has your order. We will tell you when it is confirmed.';
+
+  @override
+  String get openMap => 'Open location in maps';
+
+  @override
+  String get orders => 'My orders';
+
+  @override
+  String orderNumber(int number) {
+    return 'Order $number';
+  }
+
+  @override
+  String get ordersEmptyTitle => 'No orders';
+
+  @override
+  String get ordersEmptyMessage => 'Your store orders will appear here.';
+
+  @override
+  String get cancelOrder => 'Cancel order';
+
+  @override
+  String get cancelOrderMessage =>
+      'The centre will not process it once cancelled.';
+
+  @override
+  String get reorder => 'Order again';
+
+  @override
+  String get share => 'Share';
+
+  @override
+  String get contactWhatsApp => 'Contact on WhatsApp';
+
+  @override
+  String orderQuestion(int number) {
+    return 'Hello, I have a question about order $number.';
+  }
+
+  @override
+  String get track => 'Progress';
+
+  @override
+  String get notFound => 'We could not find this page in your account.';
+
+  @override
+  String get loyalty => 'Loyalty card';
+
+  @override
+  String loyaltyRemaining(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more for a free oil change',
+      one: '1 more for a free oil change',
+      zero: 'Card complete',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String loyaltyProgress(int done, int target) {
+    return '$done of $target';
+  }
+
+  @override
+  String loyaltyRule(int target) {
+    return 'Every $target paid oil changes earn a free one: oil, filter and labour.';
+  }
+
+  @override
+  String rewardsReady(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You have $count free oil changes',
+      one: 'You have a free oil change',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rewards => 'Rewards';
+
+  @override
+  String rewardEarned(String date) {
+    return 'Earned on $date';
+  }
+
+  @override
+  String rewardUsed(String date) {
+    return 'Used on $date';
+  }
+
+  @override
+  String get history => 'History';
+
+  @override
+  String get historyEmpty => 'Nothing recorded yet.';
+
+  @override
+  String get inviteTitle => 'Visited us before?';
+
+  @override
+  String get inviteMessage =>
+      'Enter the invitation code the centre sent you to move your past visits to this account.';
+
+  @override
+  String get inviteCode => 'Invitation code';
+
+  @override
+  String get link => 'Link';
+
+  @override
+  String get linked => 'Your past visits are now in this account.';
+
+  @override
+  String get notifications => 'Notifications';
+
+  @override
+  String get notificationsEmptyTitle => 'No notifications';
+
+  @override
+  String get notificationsEmptyMessage =>
+      'Updates on bookings, orders and loyalty will appear here.';
+
+  @override
+  String get markRead => 'Mark all as read';
+
+  @override
+  String get offers => 'Offers';
+
+  @override
+  String get featured => 'Featured products';
+
+  @override
+  String get seeAll => 'See all';
+
+  @override
+  String get visitUs => 'Visit us';
+
+  @override
+  String unread(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count unread',
+    );
+    return '$_temp0';
+  }
 }

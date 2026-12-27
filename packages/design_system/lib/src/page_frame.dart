@@ -9,12 +9,20 @@ class PageFrame extends StatelessWidget {
     required this.title,
     required this.children,
     this.maxWidth = 1120,
+    this.actions = const [],
+    this.onRefresh,
     super.key,
   });
 
   final String title;
   final List<Widget> children;
   final double maxWidth;
+
+  /// Shown at the end of the heading.
+  final List<Widget> actions;
+
+  /// Adds pull-to-refresh.
+  final Future<void> Function()? onRefresh;
 
   @override
   Widget build(BuildContext context) {
@@ -24,30 +32,37 @@ class PageFrame extends StatelessWidget {
         alignment: Alignment.topCenter,
         child: ConstrainedBox(
           constraints: BoxConstraints(maxWidth: maxWidth + padding * 2),
-          child: ListView(
-            padding: EdgeInsets.all(padding),
-            children: [
-              Row(
-                spacing: Spacing.sm,
-                children: [
-                  if (Navigator.canPop(context)) const BackButton(),
-                  Expanded(
-                    child: Semantics(
-                      header: true,
-                      child: Text(
-                        title,
-                        style: Theme.of(context).textTheme.headlineSmall,
+          child: _refreshable(
+            ListView(
+              padding: EdgeInsets.all(padding),
+              children: [
+                Row(
+                  spacing: Spacing.sm,
+                  children: [
+                    if (Navigator.canPop(context)) const BackButton(),
+                    Expanded(
+                      child: Semantics(
+                        header: true,
+                        child: Text(
+                          title,
+                          style: Theme.of(context).textTheme.headlineSmall,
+                        ),
                       ),
                     ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: Spacing.lg),
-              ...children,
-            ],
+                    ...actions,
+                  ],
+                ),
+                const SizedBox(height: Spacing.lg),
+                ...children,
+              ],
+            ),
           ),
         ),
       ),
     );
   }
+
+  Widget _refreshable(Widget list) => onRefresh == null
+      ? list
+      : RefreshIndicator(onRefresh: onRefresh!, child: list);
 }

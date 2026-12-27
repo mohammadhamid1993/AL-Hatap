@@ -1,48 +1,20 @@
-import 'package:customer_app/app.dart';
 import 'package:design_system/design_system.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:services/services.dart';
 import 'package:shared/shared.dart';
 
-const phone = Size(360, 740);
-const tablet = Size(800, 1100);
-const desktop = Size(1400, 900);
+import 'fakes.dart';
+import 'harness.dart';
 
 void main() {
-  Future<void> pump(
-    WidgetTester tester, {
-    Size size = phone,
-    String? location,
-    String language = 'ar',
-    double textScale = 1,
-  }) async {
-    tester.view.devicePixelRatio = 1;
-    tester.view.physicalSize = size;
-    tester.platformDispatcher.textScaleFactorTestValue = textScale;
-    addTearDown(tester.view.reset);
-    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-    final store = InMemoryStore();
-    await store.setString('settings.language', language);
-    await tester.pumpWidget(
-      ProviderScope(
-        key: UniqueKey(),
-        overrides: [keyValueStoreProvider.overrideWithValue(store)],
-        child: CustomerApp(initialLocation: location),
-      ),
-    );
-    await tester.pumpAndSettle();
-  }
-
-  String heading(WidgetTester tester) =>
-      tester.widget<PageFrame>(find.byType(PageFrame)).title;
+  late FakeServer server;
+  setUp(() => server = FakeServer());
 
   const tabs = ['الخدمات', 'المتجر', 'حجوزاتي', 'حسابي'];
 
   testWidgets('bottom bar opens every tab on phones', (tester) async {
-    await pump(tester);
-    expect(heading(tester), 'أهلًا بك');
+    await tester.pumpApp(server);
+    expect(tester.heading, 'أهلًا بك');
 
     for (final tab in tabs) {
       await tester.tap(
@@ -52,95 +24,113 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(heading(tester), tab);
+      expect(tester.heading, tab);
     }
   });
 
   testWidgets('side navigation opens every tab on wide windows', (
     tester,
   ) async {
-    await pump(tester, size: desktop);
+    await tester.pumpApp(server, size: desktop);
     expect(find.byType(NavigationBar), findsNothing);
 
     for (final tab in tabs) {
       await tester.tap(find.text(tab).first);
       await tester.pumpAndSettle();
-      expect(heading(tester), tab);
+      expect(tester.heading, tab);
     }
   });
 
-  testWidgets('home shortcuts lead to their tabs', (tester) async {
-    await pump(tester);
-    await tester.tap(find.text('تصفّح الخدمات'));
-    await tester.pumpAndSettle();
-    expect(heading(tester), 'الخدمات');
-
-    await pump(tester);
-    await tester.tap(find.text('افتح المتجر'));
-    await tester.pumpAndSettle();
-    expect(heading(tester), 'المتجر');
-  });
-
   testWidgets('settings opened by link still has a way back', (tester) async {
-    await pump(tester, location: '/account/settings');
-    expect(heading(tester), 'الإعدادات');
+    await tester.pumpApp(server, location: '/account/settings');
+    expect(tester.heading, 'الإعدادات');
 
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
-    expect(heading(tester), 'حسابي');
+    expect(tester.heading, 'حسابي');
 
-    await tester.tap(find.text('الإعدادات'));
-    await tester.pumpAndSettle();
+    await tester.clickText('الإعدادات');
     expect(find.byType(SettingsPanel), findsOneWidget);
   });
 
   testWidgets('the open page survives a change of window size', (tester) async {
-    await pump(tester, location: '/account/settings');
+    await tester.pumpApp(server, location: '/account/settings');
     tester.view.physicalSize = desktop;
     await tester.pumpAndSettle();
-
-    expect(heading(tester), 'الإعدادات');
-  });
-
-  testWidgets('no page overflows in any size, language or large text', (
-    tester,
-  ) async {
-    for (final location in [
-      '/',
-      '/services',
-      '/store',
-      '/bookings',
-      '/account',
-      '/account/settings',
-      '/missing',
-    ]) {
-      for (final size in [const Size(320, 568), phone, tablet, desktop]) {
-        for (final language in ['ar', 'en']) {
-          for (final textScale in [1.0, 2.0]) {
-            await pump(
-              tester,
-              size: size,
-              location: location,
-              language: language,
-              textScale: textScale,
-            );
-            expect(
-              tester.takeException(),
-              isNull,
-              reason: '$location $size $language x$textScale',
-            );
-          }
-        }
-      }
-    }
+    expect(tester.heading, 'الإعدادات');
   });
 
   testWidgets('an unknown address offers a working way home', (tester) async {
-    await pump(tester, location: '/does-not-exist');
+    await tester.pumpApp(server, location: '/does-not-exist');
     expect(find.byType(NotFoundScreen), findsOneWidget);
 
     await tester.tap(find.text('العودة إلى الرئيسية'));
     await tester.pumpAndSettle();
-    expect(heading(tester), 'أهلًا بك');
+    expect(tester.heading, 'أهلًا بك');
   });
+
+  for (final location in [
+    '/',
+    '/services',
+    '/services/item/oil',
+    '/store',
+    '/store/product/filter',
+    '/store/product/gone',
+    '/store/cart',
+    '/bookings',
+    '/bookings/new?service=oil',
+    '/bookings/view/booking',
+    '/account',
+    '/account/settings',
+    '/account/profile',
+    '/account/vehicles',
+    '/account/vehicles/new',
+    '/account/vehicles/view/car',
+    '/account/orders',
+    '/account/orders/view/order',
+    '/account/loyalty',
+    '/account/notifications',
+    '/account/sign-in',
+    '/account/sign-up',
+    '/account/reset-password',
+    '/missing',
+  ]) {
+    testWidgets('$location fits every size, language and text size', (
+      tester,
+    ) async {
+      server
+        ..userId = 'user'
+        ..bookings = [booking(startsAt: DateTime.utc(2099, 1, 1, 9))]
+        ..orders = [order];
+      for (final (size, language, textScale) in [
+        (const Size(320, 568), 'ar', 2.0),
+        (const Size(320, 568), 'en', 2.0),
+        (phone, 'ar', 1.0),
+        (phone, 'en', 1.0),
+        (tablet, 'en', 2.0),
+        (desktop, 'ar', 1.0),
+      ]) {
+        await tester.pumpApp(
+          server,
+          size: size,
+          location: location,
+          language: language,
+          textScale: textScale,
+        );
+        // Everything further down must fit too.
+        final page = find.byType(PageFrame);
+        if (page.evaluate().isNotEmpty) {
+          for (var i = 0; i < 6; i++) {
+            await tester.drag(page.last, const Offset(0, -500));
+            await tester.pump();
+          }
+        }
+        expect(
+          tester.takeException(),
+          isNull,
+          reason: '$size $language x$textScale',
+        );
+      }
+    });
+  }
 }

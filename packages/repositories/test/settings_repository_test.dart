@@ -6,6 +6,9 @@ import 'package:services/services.dart';
 
 final class _BrokenStore implements KeyValueStore {
   @override
+  Future<void> removeWhere(bool Function(String key) test) async {}
+
+  @override
   String? getString(String key) => 'unknown';
 
   @override

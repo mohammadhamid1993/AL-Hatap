@@ -9,21 +9,27 @@ environment:
   flutter: ">=3.50.0"
 
 dependencies:
+  core: any
   design_system: any
   flutter:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
+  flutter_riverpod: ^3.5.0
+  flutter_map: ^8.4.0
   go_router: ^18.2.1
   intl: ^0.20.3
+  latlong2: ^0.10.1
   material_ui: ^1.14.0
+  models: any
+  repositories: any
+  services: any
   shared: any
+  validators: any
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_riverpod: any
-  services: any
 
 flutter:
   generate: true

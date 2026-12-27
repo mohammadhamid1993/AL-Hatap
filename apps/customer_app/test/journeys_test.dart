@@ -1,0 +1,253 @@
+import 'package:core/core.dart';
+import 'package:customer_app/features/store/cart_screen.dart';
+import 'package:customer_app/routes.dart';
+import 'package:flutter_map/flutter_map.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:models/models.dart';
+import 'package:services/services.dart';
+import 'package:shared/shared.dart';
+
+import 'fakes.dart';
+import 'harness.dart';
+
+void main() {
+  late FakeServer server;
+  setUp(() => server = FakeServer());
+
+  testWidgets('a guest signs in and returns to the page that asked', (
+    tester,
+  ) async {
+    await tester.pumpApp(server, location: '/bookings');
+    await tester.clickText('تسجيل الدخول');
+    await tester.click(find.byType(ActionButton));
+    expect(server.calls, isEmpty, reason: 'empty fields must not be sent');
+
+    await tester.fill('رقم الهاتف', '0770 123 4567');
+    await tester.fill('كلمة المرور', 'password1');
+    await tester.click(find.byType(ActionButton));
+
+    expect(server.calls['signIn']!['password'], 'password1');
+    expect(tester.heading, 'حجوزاتي');
+    expect(find.text('لا توجد حجوزات'), findsOneWidget);
+  });
+
+  test('sign-in never leads outside the app', () {
+    expect(Routes.afterSignIn('/store/cart'), '/store/cart');
+    for (final from in [
+      null,
+      '',
+      'https://evil.test',
+      '//evil.test',
+      r'/\evil.test',
+    ]) {
+      expect(Routes.afterSignIn(from), Routes.account);
+    }
+  });
+
+  testWidgets('a wrong password is explained', (tester) async {
+    server.failure = const RejectedFailure('invalid_credentials');
+    await tester.pumpApp(server, location: '/account/sign-in');
+    await tester.fill('رقم الهاتف', '07701234567');
+    await tester.fill('كلمة المرور', 'password1');
+    await tester.click(find.byType(ActionButton));
+
+    expect(server.userId, isNull);
+    expect(find.byType(SnackBar), findsOneWidget);
+    expect(tester.heading, 'تسجيل الدخول');
+  });
+
+  testWidgets('booking a service sends the chosen car and time', (
+    tester,
+  ) async {
+    final slot = DateTime.utc(2099, 1, 1, 9);
+    server
+      ..userId = 'user'
+      ..slots = [slot];
+    await tester.pumpApp(server, location: '/bookings/new?service=oil');
+
+    ActionButton send() =>
+        tester.widget<ActionButton>(find.byType(ActionButton));
+    await tester.scrollTo(find.byType(ActionButton));
+    expect(send().onPressed, isNull);
+
+    final days = find.descendant(
+      of: find.byWidgetPredicate(
+        (w) => w is ListView && w.scrollDirection == Axis.horizontal,
+      ),
+      matching: find.byType(ChoiceChip),
+    );
+    await tester.click(days.first);
+    await tester.click(find.textContaining('12:00'));
+    await tester.click(find.byType(ActionButton));
+
+    expect(server.calls['book'], containsPair('vehicleId', 'car'));
+    expect(server.calls['book'], containsPair('serviceIds', ['oil']));
+    expect(server.calls['book'], containsPair('startsAt', slot));
+    expect(server.calls['book'], containsPair('useReward', false));
+    expect(tester.heading, contains('1001'));
+  });
+
+  testWidgets('a booking about to start cannot be cancelled', (tester) async {
+    server
+      ..userId = 'user'
+      ..bookings = [
+        booking(startsAt: DateTime.now().add(const Duration(hours: 1))),
+      ];
+    await tester.pumpApp(server, location: '/bookings/view/booking');
+    await tester.drag(find.byType(ListView).last, const Offset(0, -2000));
+    await tester.pumpAndSettle();
+    expect(find.byType(ActionButton), findsNothing);
+
+    server.bookings = [
+      booking(startsAt: DateTime.now().add(const Duration(hours: 5))),
+    ];
+    await tester.pumpApp(server, location: '/bookings/view/booking');
+    await tester.scrollTo(find.byType(ActionButton));
+    await tester.tap(find.byType(ActionButton));
+    // The button keeps spinning while the question is open.
+    await tester.pump(const Duration(seconds: 1));
+    expect(server.calls, isEmpty, reason: 'asks first');
+    await tester.tap(
+      find.descendant(
+        of: find.byType(AlertDialog),
+        matching: find.byType(FilledButton),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(server.calls, contains('cancelBooking'));
+  });
+
+  testWidgets('an order goes from product to confirmation', (tester) async {
+    server.userId = 'user';
+    await tester.pumpApp(server, location: '/store/product/filter');
+    await tester.click(find.byIcon(Icons.add));
+    await tester.click(find.byIcon(Icons.add_shopping_cart));
+    await tester.tap(find.byType(SnackBarAction));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('24,000'), findsWidgets);
+    await tester.click(find.widgetWithText(FilledButton, 'إتمام الطلب'));
+
+    server.failure = const NetworkFailure();
+    await tester.click(find.byType(ActionButton));
+    final first = server.calls['order']!['requestId'];
+    expect(find.byType(SnackBar), findsOneWidget);
+
+    await tester.click(find.byType(ActionButton));
+    expect(server.calls['order'], containsPair('expectedTotal', 24000));
+    expect(
+      server.calls['order'],
+      containsPair('requestId', first),
+      reason: 'a retry must not create a second order',
+    );
+    expect(tester.heading, contains('5001'));
+
+    await tester.click(find.byIcon(Icons.storefront_outlined));
+    expect(find.byType(EmptyCart), findsOneWidget);
+  });
+
+  testWidgets('delivery needs a place chosen on the map', (tester) async {
+    server.userId = 'user';
+    final device = FakeDevice()..location = const GeoPoint(33.31, 44.42);
+    await tester.pumpApp(
+      server,
+      location: '/store/product/filter',
+      device: device,
+    );
+    await tester.click(find.byIcon(Icons.add_shopping_cart));
+    await tester.tap(find.byType(SnackBarAction));
+    await tester.pumpAndSettle();
+    await tester.click(find.widgetWithText(FilledButton, 'إتمام الطلب'));
+    await tester.clickText('توصيل');
+    await tester.click(find.byType(DropdownButtonFormField<String>));
+    await tester.tap(find.text('بغداد').last);
+    await tester.pumpAndSettle();
+
+    await tester.click(find.byType(ActionButton));
+    expect(server.calls, isEmpty, reason: 'no place chosen yet');
+
+    await tester.click(find.byIcon(Icons.map_outlined));
+    expect(find.byType(FlutterMap), findsOneWidget);
+    final use = find.descendant(
+      of: find.byType(Dialog),
+      matching: find.byType(FilledButton),
+    );
+    expect(tester.widget<FilledButton>(use).onPressed, isNull);
+    await tester.tap(find.byIcon(Icons.my_location));
+    await tester.pumpAndSettle();
+    await tester.tap(use);
+    await tester.pumpAndSettle();
+    await tester.click(find.byType(ActionButton));
+
+    final address = server.calls['order']!['address']! as DeliveryAddress;
+    expect(address.latitude, closeTo(33.31, 1e-6));
+    expect(address.governorateId, 'baghdad');
+    expect(server.calls['order'], containsPair('expectedTotal', 17000));
+  });
+
+  testWidgets('a product no longer sold must leave the cart first', (
+    tester,
+  ) async {
+    server.userId = 'user';
+    await tester.pumpApp(server, location: '/store/product/filter');
+    await tester.click(find.byIcon(Icons.add_shopping_cart));
+    server.products = [wiper];
+    await tester.tap(find.byType(SnackBarAction));
+    await tester.pumpAndSettle();
+
+    FilledButton checkout() => tester.widget<FilledButton>(
+      find.widgetWithText(FilledButton, 'إتمام الطلب'),
+    );
+    expect(checkout().onPressed, isNull);
+    await tester.click(find.byIcon(Icons.delete_outline));
+    expect(find.widgetWithText(FilledButton, 'إتمام الطلب'), findsNothing);
+  });
+
+  testWidgets('a car missing from the list is typed by hand', (tester) async {
+    server.userId = 'user';
+    await tester.pumpApp(server, location: '/account/vehicles/new');
+    await tester.click(find.byType(DropdownButtonFormField<String>));
+    await tester.tap(find.text('غير موجود في القائمة').last);
+    await tester.pumpAndSettle();
+    await tester.fill('اسم الشركة', 'سايبا');
+    await tester.fill('اسم الموديل', 'طيبة');
+    await tester.click(find.byType(DropdownButtonFormField<int>));
+    await tester.tap(find.text('${baghdadToday().year}').last);
+    await tester.pumpAndSettle();
+    await tester.fill('رقم اللوحة', '999');
+    await tester.click(find.widgetWithText(ActionButton, 'حفظ'));
+
+    expect(server.calls['addVehicle'], containsPair('other_make', 'سايبا'));
+    expect(server.calls['addVehicle'], containsPair('make_id', null));
+    expect(tester.heading, 'سياراتي');
+    expect(find.textContaining('سايبا طيبة'), findsOneWidget);
+  });
+
+  testWidgets('an invitation code links earlier visits', (tester) async {
+    server.userId = 'user';
+    await tester.pumpApp(server, location: '/account/loyalty');
+    final code = find.byType(TextFormField);
+    await tester.scrollTo(code);
+    await tester.enterText(code, 'BAD');
+    await tester.click(find.byType(ActionButton));
+    expect(find.text('الرمز غير صحيح أو انتهت صلاحيته.'), findsOneWidget);
+  });
+
+  testWidgets('signing out hides personal pages', (tester) async {
+    server.userId = 'user';
+    await tester.pumpApp(server, location: '/account');
+    expect(find.text('علي حسن'), findsOneWidget);
+    await tester.clickText('تسجيل الخروج');
+    expect(find.text('علي حسن'), findsNothing);
+    expect(find.text('إنشاء حساب'), findsOneWidget);
+  });
+
+  testWidgets('an unread notification opens what it is about', (tester) async {
+    server
+      ..userId = 'user'
+      ..orders = [order];
+    await tester.pumpApp(server, location: '/account/notifications');
+    await tester.clickText('طلبك جاهز');
+    expect(tester.heading, contains('5001'));
+  });
+}

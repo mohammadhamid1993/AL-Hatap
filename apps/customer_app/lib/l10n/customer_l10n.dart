@@ -143,12 +143,6 @@ abstract class CustomerL10n {
   /// **'تبديل الزيت والصيانة والإطارات والإكسسوارات في مكان واحد.'**
   String get homeMessage;
 
-  /// No description provided for @browseServices.
-  ///
-  /// In ar, this message translates to:
-  /// **'تصفّح الخدمات'**
-  String get browseServices;
-
   /// No description provided for @openStore.
   ///
   /// In ar, this message translates to:
@@ -164,7 +158,7 @@ abstract class CustomerL10n {
   /// No description provided for @servicesEmptyMessage.
   ///
   /// In ar, this message translates to:
-  /// **'ستظهر الخدمات وأسعارها هنا بعد ربط التطبيق بالخادم.'**
+  /// **'لم يضف المركز خدمات بعد.'**
   String get servicesEmptyMessage;
 
   /// No description provided for @storeEmptyTitle.
@@ -176,7 +170,7 @@ abstract class CustomerL10n {
   /// No description provided for @storeEmptyMessage.
   ///
   /// In ar, this message translates to:
-  /// **'ستظهر المنتجات هنا بعد ربط التطبيق بالخادم.'**
+  /// **'لا توجد منتجات تطابق اختيارك.'**
   String get storeEmptyMessage;
 
   /// No description provided for @bookingsEmptyTitle.
@@ -188,7 +182,7 @@ abstract class CustomerL10n {
   /// No description provided for @bookingsEmptyMessage.
   ///
   /// In ar, this message translates to:
-  /// **'ستتمكن من حجز موعد ومتابعته هنا بعد ربط التطبيق بالخادم.'**
+  /// **'احجز موعدك الأول واختر الوقت الذي يناسبك.'**
   String get bookingsEmptyMessage;
 
   /// No description provided for @accountEmptyTitle.
@@ -200,8 +194,800 @@ abstract class CustomerL10n {
   /// No description provided for @accountEmptyMessage.
   ///
   /// In ar, this message translates to:
-  /// **'سيتوفر إنشاء الحساب وتسجيل الدخول بعد ربط التطبيق بالخادم.'**
+  /// **'سجّل الدخول لحجز المواعيد ومتابعة طلباتك وجمع عمليات الولاء.'**
   String get accountEmptyMessage;
+
+  /// No description provided for @signUp.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء حساب'**
+  String get signUp;
+
+  /// No description provided for @fullName.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاسم الكامل'**
+  String get fullName;
+
+  /// No description provided for @haveAccount.
+  ///
+  /// In ar, this message translates to:
+  /// **'لدي حساب'**
+  String get haveAccount;
+
+  /// No description provided for @noAccount.
+  ///
+  /// In ar, this message translates to:
+  /// **'ليس لدي حساب'**
+  String get noAccount;
+
+  /// No description provided for @forgotPassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسيت كلمة المرور'**
+  String get forgotPassword;
+
+  /// No description provided for @resetIntro.
+  ///
+  /// In ar, this message translates to:
+  /// **'اطلب رمزًا، وسيرسله المركز إلى رقمك المسجّل عبر واتساب. الرمز صالح 30 دقيقة.'**
+  String get resetIntro;
+
+  /// No description provided for @requestCode.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلب الرمز'**
+  String get requestCode;
+
+  /// No description provided for @codeRequested.
+  ///
+  /// In ar, this message translates to:
+  /// **'إذا كان الرقم مسجّلًا فسيصلك الرمز من المركز عبر واتساب.'**
+  String get codeRequested;
+
+  /// No description provided for @haveCode.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصلني الرمز'**
+  String get haveCode;
+
+  /// No description provided for @resetCode.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرمز'**
+  String get resetCode;
+
+  /// No description provided for @newPassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة المرور الجديدة'**
+  String get newPassword;
+
+  /// No description provided for @setPassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعيين كلمة المرور'**
+  String get setPassword;
+
+  /// No description provided for @passwordChanged.
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيّرت كلمة المرور.'**
+  String get passwordChanged;
+
+  /// No description provided for @currentPassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة المرور الحالية'**
+  String get currentPassword;
+
+  /// No description provided for @changePassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيير كلمة المرور'**
+  String get changePassword;
+
+  /// No description provided for @profile.
+  ///
+  /// In ar, this message translates to:
+  /// **'الملف الشخصي'**
+  String get profile;
+
+  /// No description provided for @marketing.
+  ///
+  /// In ar, this message translates to:
+  /// **'استلام إشعارات العروض'**
+  String get marketing;
+
+  /// No description provided for @deleteAccount.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف الحساب'**
+  String get deleteAccount;
+
+  /// No description provided for @deleteAccountMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'يُحذف حسابك وسياراتك وعمليات الولاء والمكافآت نهائيًا، وتُلغى الحجوزات والطلبات غير المؤكدة. لا يمكن التراجع.'**
+  String get deleteAccountMessage;
+
+  /// No description provided for @vehicles.
+  ///
+  /// In ar, this message translates to:
+  /// **'سياراتي'**
+  String get vehicles;
+
+  /// No description provided for @addVehicle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة سيارة'**
+  String get addVehicle;
+
+  /// No description provided for @editVehicle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل السيارة'**
+  String get editVehicle;
+
+  /// No description provided for @vehiclesEmptyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد سيارات'**
+  String get vehiclesEmptyTitle;
+
+  /// No description provided for @vehiclesEmptyMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف سيارتك لتحجز لها وتعرف القطع المناسبة.'**
+  String get vehiclesEmptyMessage;
+
+  /// No description provided for @make.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشركة'**
+  String get make;
+
+  /// No description provided for @model.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموديل'**
+  String get model;
+
+  /// No description provided for @other.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير موجود في القائمة'**
+  String get other;
+
+  /// No description provided for @makeName.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم الشركة'**
+  String get makeName;
+
+  /// No description provided for @modelName.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم الموديل'**
+  String get modelName;
+
+  /// No description provided for @year.
+  ///
+  /// In ar, this message translates to:
+  /// **'سنة الصنع'**
+  String get year;
+
+  /// No description provided for @plate.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم اللوحة'**
+  String get plate;
+
+  /// No description provided for @photo.
+  ///
+  /// In ar, this message translates to:
+  /// **'صورة السيارة'**
+  String get photo;
+
+  /// No description provided for @choosePhoto.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختيار صورة'**
+  String get choosePhoto;
+
+  /// No description provided for @removePhoto.
+  ///
+  /// In ar, this message translates to:
+  /// **'إزالة الصورة'**
+  String get removePhoto;
+
+  /// No description provided for @deleteVehicleMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'تختفي السيارة من حسابك. يبقى سجل خدماتها محفوظًا لدى المركز.'**
+  String get deleteVehicleMessage;
+
+  /// No description provided for @serviceHistory.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجل الخدمات'**
+  String get serviceHistory;
+
+  /// No description provided for @serviceHistoryEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد خدمات مسجّلة لهذه السيارة.'**
+  String get serviceHistoryEmpty;
+
+  /// No description provided for @bookNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'احجز موعدًا'**
+  String get bookNow;
+
+  /// No description provided for @newBooking.
+  ///
+  /// In ar, this message translates to:
+  /// **'حجز جديد'**
+  String get newBooking;
+
+  /// No description provided for @priceFrom.
+  ///
+  /// In ar, this message translates to:
+  /// **'يبدأ من {price}'**
+  String priceFrom(String price);
+
+  /// No description provided for @notBookable.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذه الخدمة لا تُحجز من التطبيق. تواصل مع المركز.'**
+  String get notBookable;
+
+  /// No description provided for @chooseServices.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخدمات'**
+  String get chooseServices;
+
+  /// No description provided for @chooseVehicle.
+  ///
+  /// In ar, this message translates to:
+  /// **'السيارة'**
+  String get chooseVehicle;
+
+  /// No description provided for @chooseDay.
+  ///
+  /// In ar, this message translates to:
+  /// **'اليوم'**
+  String get chooseDay;
+
+  /// No description provided for @chooseTime.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوقت'**
+  String get chooseTime;
+
+  /// No description provided for @noSlots.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد أوقات متاحة في هذا اليوم.'**
+  String get noSlots;
+
+  /// No description provided for @noOpenDays.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يحدد المركز أوقات العمل بعد.'**
+  String get noOpenDays;
+
+  /// No description provided for @useReward.
+  ///
+  /// In ar, this message translates to:
+  /// **'استخدام تبديل الزيت المجاني'**
+  String get useReward;
+
+  /// No description provided for @noteOptional.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظات (اختياري)'**
+  String get noteOptional;
+
+  /// No description provided for @estimatedTotal.
+  ///
+  /// In ar, this message translates to:
+  /// **'السعر التقديري'**
+  String get estimatedTotal;
+
+  /// No description provided for @duration.
+  ///
+  /// In ar, this message translates to:
+  /// **'المدة التقريبية'**
+  String get duration;
+
+  /// No description provided for @sendBooking.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال الحجز'**
+  String get sendBooking;
+
+  /// No description provided for @bookingSent.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصل حجزك إلى المركز. سنخبرك عند تأكيده.'**
+  String get bookingSent;
+
+  /// No description provided for @bookingNumber.
+  ///
+  /// In ar, this message translates to:
+  /// **'حجز رقم {number}'**
+  String bookingNumber(int number);
+
+  /// No description provided for @cancelBooking.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء الحجز'**
+  String get cancelBooking;
+
+  /// No description provided for @cancelBookingMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيُتاح الموعد لزبون آخر.'**
+  String get cancelBookingMessage;
+
+  /// No description provided for @cancelUntil.
+  ///
+  /// In ar, this message translates to:
+  /// **'يمكنك الإلغاء من التطبيق قبل الموعد بـ {duration}.'**
+  String cancelUntil(String duration);
+
+  /// No description provided for @freeOilChange.
+  ///
+  /// In ar, this message translates to:
+  /// **'تبديل زيت مجاني'**
+  String get freeOilChange;
+
+  /// No description provided for @reason.
+  ///
+  /// In ar, this message translates to:
+  /// **'السبب'**
+  String get reason;
+
+  /// No description provided for @search.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث عن منتج'**
+  String get search;
+
+  /// No description provided for @allCategories.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكل'**
+  String get allCategories;
+
+  /// No description provided for @forMyCar.
+  ///
+  /// In ar, this message translates to:
+  /// **'يناسب سيارتي'**
+  String get forMyCar;
+
+  /// No description provided for @anyCar.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل السيارات'**
+  String get anyCar;
+
+  /// No description provided for @availabilityOnOrder.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير متوفر حاليًا. يمكنك طلبه ويؤكده المركز.'**
+  String get availabilityOnOrder;
+
+  /// No description provided for @available.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوفر'**
+  String get available;
+
+  /// No description provided for @fitsAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'يناسب جميع السيارات'**
+  String get fitsAll;
+
+  /// No description provided for @fits.
+  ///
+  /// In ar, this message translates to:
+  /// **'يناسب'**
+  String get fits;
+
+  /// No description provided for @specs.
+  ///
+  /// In ar, this message translates to:
+  /// **'المواصفات'**
+  String get specs;
+
+  /// No description provided for @allModels.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل الموديلات'**
+  String get allModels;
+
+  /// No description provided for @yearsRange.
+  ///
+  /// In ar, this message translates to:
+  /// **'{from} – {to}'**
+  String yearsRange(String from, String to);
+
+  /// No description provided for @addToCart.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف إلى السلة'**
+  String get addToCart;
+
+  /// No description provided for @addedToCart.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُضيف إلى السلة'**
+  String get addedToCart;
+
+  /// No description provided for @cart.
+  ///
+  /// In ar, this message translates to:
+  /// **'السلة'**
+  String get cart;
+
+  /// No description provided for @cartEmptyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'السلة فارغة'**
+  String get cartEmptyTitle;
+
+  /// No description provided for @cartEmptyMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف منتجات من المتجر لتطلبها.'**
+  String get cartEmptyMessage;
+
+  /// No description provided for @quantity.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكمية'**
+  String get quantity;
+
+  /// No description provided for @increase.
+  ///
+  /// In ar, this message translates to:
+  /// **'زيادة'**
+  String get increase;
+
+  /// No description provided for @decrease.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقليل'**
+  String get decrease;
+
+  /// No description provided for @remove.
+  ///
+  /// In ar, this message translates to:
+  /// **'إزالة'**
+  String get remove;
+
+  /// No description provided for @noLongerSold.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يعد هذا المنتج معروضًا. أزله للمتابعة.'**
+  String get noLongerSold;
+
+  /// No description provided for @checkout.
+  ///
+  /// In ar, this message translates to:
+  /// **'إتمام الطلب'**
+  String get checkout;
+
+  /// No description provided for @receiveMethod.
+  ///
+  /// In ar, this message translates to:
+  /// **'طريقة الاستلام'**
+  String get receiveMethod;
+
+  /// No description provided for @governorate.
+  ///
+  /// In ar, this message translates to:
+  /// **'المحافظة'**
+  String get governorate;
+
+  /// No description provided for @location.
+  ///
+  /// In ar, this message translates to:
+  /// **'موقع التوصيل'**
+  String get location;
+
+  /// No description provided for @chooseOnMap.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديد الموقع على الخريطة'**
+  String get chooseOnMap;
+
+  /// No description provided for @changeLocation.
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيير الموقع'**
+  String get changeLocation;
+
+  /// No description provided for @locationChosen.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تحديد الموقع'**
+  String get locationChosen;
+
+  /// No description provided for @locationRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'حدّد موقع التوصيل على الخريطة.'**
+  String get locationRequired;
+
+  /// No description provided for @locationPrivacy.
+  ///
+  /// In ar, this message translates to:
+  /// **'يُستخدم الموقع لتوصيل هذا الطلب فقط، ثم يُحذف بعد انتهائه.'**
+  String get locationPrivacy;
+
+  /// No description provided for @useThisLocation.
+  ///
+  /// In ar, this message translates to:
+  /// **'اعتماد هذا الموقع'**
+  String get useThisLocation;
+
+  /// No description provided for @myLocation.
+  ///
+  /// In ar, this message translates to:
+  /// **'موقعي الحالي'**
+  String get myLocation;
+
+  /// No description provided for @locationUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر معرفة موقعك. حرّك الخريطة إليه.'**
+  String get locationUnavailable;
+
+  /// No description provided for @mapHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'حرّك الخريطة حتى يصبح المؤشر فوق المكان.'**
+  String get mapHint;
+
+  /// No description provided for @sendOrder.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال الطلب'**
+  String get sendOrder;
+
+  /// No description provided for @orderSent.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصل طلبك إلى المركز. سنخبرك عند تأكيده.'**
+  String get orderSent;
+
+  /// No description provided for @openMap.
+  ///
+  /// In ar, this message translates to:
+  /// **'فتح الموقع في الخريطة'**
+  String get openMap;
+
+  /// No description provided for @orders.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلباتي'**
+  String get orders;
+
+  /// No description provided for @orderNumber.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلب رقم {number}'**
+  String orderNumber(int number);
+
+  /// No description provided for @ordersEmptyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد طلبات'**
+  String get ordersEmptyTitle;
+
+  /// No description provided for @ordersEmptyMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'ستظهر طلباتك من المتجر هنا.'**
+  String get ordersEmptyMessage;
+
+  /// No description provided for @cancelOrder.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء الطلب'**
+  String get cancelOrder;
+
+  /// No description provided for @cancelOrderMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'لن يصل الطلب إلى المركز بعد الإلغاء.'**
+  String get cancelOrderMessage;
+
+  /// No description provided for @reorder.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة الطلب'**
+  String get reorder;
+
+  /// No description provided for @share.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاركة'**
+  String get share;
+
+  /// No description provided for @contactWhatsApp.
+  ///
+  /// In ar, this message translates to:
+  /// **'تواصل عبر واتساب'**
+  String get contactWhatsApp;
+
+  /// No description provided for @orderQuestion.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرحبًا، أستفسر عن الطلب رقم {number}.'**
+  String orderQuestion(int number);
+
+  /// No description provided for @track.
+  ///
+  /// In ar, this message translates to:
+  /// **'متابعة الحالة'**
+  String get track;
+
+  /// No description provided for @notFound.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم نجد هذه الصفحة في حسابك.'**
+  String get notFound;
+
+  /// No description provided for @loyalty.
+  ///
+  /// In ar, this message translates to:
+  /// **'بطاقة الولاء'**
+  String get loyalty;
+
+  /// No description provided for @loyaltyRemaining.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{اكتملت البطاقة} =1{بقيت عملية واحدة لتبديل زيت مجاني} =2{بقيت عمليتان لتبديل زيت مجاني} few{بقيت {count} عمليات لتبديل زيت مجاني} other{بقيت {count} عملية لتبديل زيت مجاني}}'**
+  String loyaltyRemaining(int count);
+
+  /// No description provided for @loyaltyProgress.
+  ///
+  /// In ar, this message translates to:
+  /// **'{done} من {target}'**
+  String loyaltyProgress(int done, int target);
+
+  /// No description provided for @loyaltyRule.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل {target} عمليات تبديل زيت مدفوعة تمنحك عملية مجانية تشمل الزيت والفلتر وأجور العمل.'**
+  String loyaltyRule(int target);
+
+  /// No description provided for @rewardsReady.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{لديك تبديل زيت مجاني} =2{لديك تبديلا زيت مجانيان} other{لديك {count} تبديلات زيت مجانية}}'**
+  String rewardsReady(int count);
+
+  /// No description provided for @rewards.
+  ///
+  /// In ar, this message translates to:
+  /// **'المكافآت'**
+  String get rewards;
+
+  /// No description provided for @rewardEarned.
+  ///
+  /// In ar, this message translates to:
+  /// **'استُحقت في {date}'**
+  String rewardEarned(String date);
+
+  /// No description provided for @rewardUsed.
+  ///
+  /// In ar, this message translates to:
+  /// **'استُخدمت في {date}'**
+  String rewardUsed(String date);
+
+  /// No description provided for @history.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجل العمليات'**
+  String get history;
+
+  /// No description provided for @historyEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد عمليات مسجّلة بعد.'**
+  String get historyEmpty;
+
+  /// No description provided for @inviteTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'هل زرت المركز من قبل؟'**
+  String get inviteTitle;
+
+  /// No description provided for @inviteMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل رمز الدعوة الذي أرسله المركز لنقل عملياتك السابقة إلى حسابك.'**
+  String get inviteMessage;
+
+  /// No description provided for @inviteCode.
+  ///
+  /// In ar, this message translates to:
+  /// **'رمز الدعوة'**
+  String get inviteCode;
+
+  /// No description provided for @link.
+  ///
+  /// In ar, this message translates to:
+  /// **'ربط'**
+  String get link;
+
+  /// No description provided for @linked.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتقلت عملياتك السابقة إلى حسابك.'**
+  String get linked;
+
+  /// No description provided for @notifications.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإشعارات'**
+  String get notifications;
+
+  /// No description provided for @notificationsEmptyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد إشعارات'**
+  String get notificationsEmptyTitle;
+
+  /// No description provided for @notificationsEmptyMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'ستصلك هنا تحديثات الحجوزات والطلبات والولاء.'**
+  String get notificationsEmptyMessage;
+
+  /// No description provided for @markRead.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعليم الكل كمقروء'**
+  String get markRead;
+
+  /// No description provided for @offers.
+  ///
+  /// In ar, this message translates to:
+  /// **'العروض'**
+  String get offers;
+
+  /// No description provided for @featured.
+  ///
+  /// In ar, this message translates to:
+  /// **'منتجات مميزة'**
+  String get featured;
+
+  /// No description provided for @seeAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض الكل'**
+  String get seeAll;
+
+  /// No description provided for @visitUs.
+  ///
+  /// In ar, this message translates to:
+  /// **'زيارة المركز'**
+  String get visitUs;
+
+  /// No description provided for @unread.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, other{{count} غير مقروء}}'**
+  String unread(int count);
 }
 
 class _CustomerL10nDelegate extends LocalizationsDelegate<CustomerL10n> {

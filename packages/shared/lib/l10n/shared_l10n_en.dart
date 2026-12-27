@@ -52,6 +52,198 @@ class SharedL10nEn extends SharedL10n {
   }
 
   @override
-  String get connectionInactive =>
-      'Server settings are present, but the connection isn\'t active yet.';
+  String serverError(String code) {
+    String _temp0 = intl.Intl.selectLogic(code, {
+      'invalid_phone':
+          'That phone number is not valid. Write it like 07701234567.',
+      'invalid_name': 'Enter a name of at least two letters.',
+      'invalid_credentials': 'The phone number or password is wrong.',
+      'user_already_exists': 'This number already has an account. Sign in, or ask for help with the password.',
+      'weak_password': 'That password is too short. Use at least 8 characters.',
+      'same_password': 'The new password is the same as the current one.',
+      'over_request_rate_limit':
+          'Too many attempts. Wait a little and try again.',
+      'too_many_attempts': 'Too many attempts. Try again in an hour.',
+      'invalid_code': 'That code is wrong or has expired.',
+      'mfa_verification_failed': 'The authenticator code is wrong.',
+      'account_blocked': 'Your account is suspended. Contact the centre.',
+      'not_authenticated': 'Sign in first.',
+      'forbidden': 'You are not allowed to do this.',
+      'not_found': 'This item no longer exists.',
+      'slot_unavailable': 'That time is no longer available. Choose another.',
+      'service_unavailable':
+          'One of the chosen services is no longer available.',
+      'too_many_bookings': 'You have reached the limit of open bookings.',
+      'too_late_to_cancel':
+          'It is too late to cancel in the app. Contact the centre.',
+      'vehicle_not_found': 'The chosen car was not found.',
+      'vehicle_has_bookings': 'This car has an open booking. Cancel it first.',
+      'too_many_vehicles': 'You have reached the limit of cars.',
+      'invalid_year': 'The year is not valid.',
+      'no_reward_available': 'There is no reward available.',
+      'reward_not_applicable': 'The reward is for oil changes only.',
+      'reward_must_be_free': 'With a reward the amount must be zero.',
+      'reward_available': 'The customer has an unused free oil change.',
+      'reward_already_used':
+          'The reward this earned has been used, so it cannot be voided.',
+      'product_unavailable': 'A product is no longer for sale. Check the cart.',
+      'price_changed':
+          'The price has changed. Check the new total, then send the order.',
+      'too_many_orders': 'You have too many orders waiting for confirmation.',
+      'delivery_unavailable': 'Delivery is not available for this governorate.',
+      'has_active_orders': 'An order or booking is in progress. The account can be deleted once it is finished.',
+      'is_admin': 'An administrator account cannot be deleted.',
+      'invalid_transition': 'The status has changed. Refresh and try again.',
+      'insufficient_stock': 'There is not enough stock.',
+      'reason_required': 'Enter a reason.',
+      'invalid_amount': 'The amount is not valid.',
+      'invalid_quantity': 'The quantity is not valid.',
+      'invalid_value': 'One of the values is not valid.',
+      'invalid_period': 'The period is not valid.',
+      'already_exists': 'This already exists.',
+      'already_voided': 'This was already voided.',
+      'in_use': 'It cannot be deleted because other records use it. You can deactivate it.',
+      'account_exists': 'This number has an account in the app.',
+      'customer_exists': 'This customer is already registered.',
+      'customer_not_found': 'This customer no longer exists.',
+      'order_not_editable': 'This order can no longer be changed.',
+      'file_too_large': 'The picture is too large. The limit is 5 MB.',
+      'other': 'The request could not be completed. ($code)',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get errorNetwork =>
+      'There is no connection, or the server is not responding.';
+
+  @override
+  String get errorSession => 'Your session has ended. Sign in again.';
+
+  @override
+  String get errorUnexpected => 'Something went wrong. Try again.';
+
+  @override
+  String get retry => 'Try again';
+
+  @override
+  String get offlineNotice =>
+      'No connection. Showing the last data saved on this device.';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get saved => 'Saved';
+
+  @override
+  String get phone => 'Phone number';
+
+  @override
+  String get password => 'Password';
+
+  @override
+  String get showPassword => 'Show password';
+
+  @override
+  String get hidePassword => 'Hide password';
+
+  @override
+  String get signIn => 'Sign in';
+
+  @override
+  String get signOut => 'Sign out';
+
+  @override
+  String get fieldRequired => 'This field is required';
+
+  @override
+  String get passwordRule => 'At least 8 characters';
+
+  @override
+  String get notConnectedTitle => 'The app is not ready yet';
+
+  @override
+  String price(String amount) {
+    return '$amount IQD';
+  }
+
+  @override
+  String get free => 'Free';
+
+  @override
+  String minutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes',
+      one: '1 minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bookingStatus(String status) {
+    String _temp0 = intl.Intl.selectLogic(status, {
+      'pending': 'Waiting for confirmation',
+      'confirmed': 'Confirmed',
+      'in_progress': 'In progress',
+      'completed': 'Completed',
+      'cancelled': 'Cancelled',
+      'other': '$status',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String orderStatus(String status) {
+    String _temp0 = intl.Intl.selectLogic(status, {
+      'pending_confirmation': 'Waiting for confirmation',
+      'preparing': 'Preparing',
+      'ready_for_pickup': 'Ready for pickup',
+      'out_for_delivery': 'Out for delivery',
+      'completed': 'Completed',
+      'rejected': 'Declined',
+      'cancelled': 'Cancelled',
+      'other': '$status',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String fulfillment(String method) {
+    String _temp0 = intl.Intl.selectLogic(method, {
+      'delivery': 'Delivery',
+      'pickup': 'Pickup from the centre',
+      'other': '$method',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get loadMore => 'Show more';
+
+  @override
+  String get photoRejected => 'Choose a JPEG, PNG or WebP picture.';
+
+  @override
+  String get cannotOpen => 'Your device could not open this link.';
+
+  @override
+  String get subtotal => 'Subtotal';
+
+  @override
+  String get deliveryFee => 'Delivery fee';
+
+  @override
+  String get total => 'Total';
+
+  @override
+  String get payInCash => 'Pay in cash on hand-over';
 }

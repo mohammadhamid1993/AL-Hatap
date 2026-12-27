@@ -12,7 +12,13 @@ final class AppConfig {
     required this.supabaseUrl,
     required this.supabasePublishableKey,
     required this.oneSignalAppId,
+    this.mapTileUrl = defaultMapTileUrl,
   });
+
+  /// OpenStreetMap's own servers. Fine for light use, with no guarantee: see
+  /// docs/INTEGRATION_PLAN.md.
+  static const defaultMapTileUrl =
+      'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 
   final AppEnvironment environment;
   final Uri supabaseUrl;
@@ -20,6 +26,9 @@ final class AppConfig {
 
   /// Null until push notifications are set up.
   final String? oneSignalAppId;
+
+  /// Template with `{z}`, `{x}` and `{y}`.
+  final String mapTileUrl;
 }
 
 sealed class ConfigStatus {
@@ -51,6 +60,7 @@ abstract final class ConfigKeys {
   static const supabaseUrl = 'SUPABASE_URL';
   static const supabasePublishableKey = 'SUPABASE_PUBLISHABLE_KEY';
   static const oneSignalAppId = 'ONESIGNAL_APP_ID';
+  static const mapTileUrl = 'MAP_TILE_URL';
 }
 
 /// Reads the values compiled into this build.
@@ -61,6 +71,7 @@ ConfigStatus readBuildConfig() => parseConfig(const {
     ConfigKeys.supabasePublishableKey,
   ),
   ConfigKeys.oneSignalAppId: String.fromEnvironment(ConfigKeys.oneSignalAppId),
+  ConfigKeys.mapTileUrl: String.fromEnvironment(ConfigKeys.mapTileUrl),
 });
 
 ConfigStatus parseConfig(Map<String, String> values) {
@@ -69,6 +80,7 @@ ConfigStatus parseConfig(Map<String, String> values) {
   final urlText = read(ConfigKeys.supabaseUrl);
   final key = read(ConfigKeys.supabasePublishableKey);
   final oneSignalAppId = read(ConfigKeys.oneSignalAppId);
+  final mapTileUrl = read(ConfigKeys.mapTileUrl);
 
   if (urlText.isEmpty && key.isEmpty && oneSignalAppId.isEmpty) {
     return const ConfigMissing();
@@ -86,6 +98,8 @@ ConfigStatus parseConfig(Map<String, String> values) {
       ConfigKeys.supabasePublishableKey,
     if (oneSignalAppId.isNotEmpty && !_uuid.hasMatch(oneSignalAppId))
       ConfigKeys.oneSignalAppId,
+    if (mapTileUrl.isNotEmpty && !_isTileTemplate(mapTileUrl))
+      ConfigKeys.mapTileUrl,
   ];
   if (invalid.isNotEmpty || environment == null || url == null) {
     return ConfigInvalid(List.unmodifiable(invalid));
@@ -97,6 +111,7 @@ ConfigStatus parseConfig(Map<String, String> values) {
       supabaseUrl: url,
       supabasePublishableKey: key,
       oneSignalAppId: oneSignalAppId.isEmpty ? null : oneSignalAppId,
+      mapTileUrl: mapTileUrl.isEmpty ? AppConfig.defaultMapTileUrl : mapTileUrl,
     ),
   );
 }
@@ -118,6 +133,9 @@ bool isPrivilegedSupabaseKey(String key) {
     return true;
   }
 }
+
+bool _isTileTemplate(String url) =>
+    url.startsWith('https://') && ['{z}', '{x}', '{y}'].every(url.contains);
 
 const _localHosts = {'localhost', '127.0.0.1', '10.0.2.2'};
 

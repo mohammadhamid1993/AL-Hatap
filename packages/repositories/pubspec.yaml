@@ -11,8 +11,12 @@ dependencies:
   core: any
   flutter:
     sdk: flutter
+  http: ^1.7.0
   models: any
   services: any
+  validators: any
+  supabase: ^2.16.7
+  uuid: ^4.7.0
 
 dev_dependencies:
   flutter_test:

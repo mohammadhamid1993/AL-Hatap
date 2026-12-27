@@ -8,6 +8,9 @@ import 'package:shared/shared.dart';
 
 final class _ReadOnlyStore implements KeyValueStore {
   @override
+  Future<void> removeWhere(bool Function(String key) test) async {}
+
+  @override
   String? getString(String key) => null;
 
   @override
@@ -15,18 +18,27 @@ final class _ReadOnlyStore implements KeyValueStore {
       Future.error(Exception('blocked'));
 }
 
+final ready = ConfigReady(
+  AppConfig(
+    environment: AppEnvironment.development,
+    supabaseUrl: Uri.parse('http://localhost'),
+    supabasePublishableKey: 'test',
+    oneSignalAppId: null,
+  ),
+);
+
 void main() {
   Future<void> pump(
     WidgetTester tester, {
     KeyValueStore? store,
-    ConfigStatus status = const ConfigMissing(),
+    ConfigStatus? status,
   }) async {
     await tester.pumpWidget(
       ProviderScope(
         key: UniqueKey(),
         overrides: [
           keyValueStoreProvider.overrideWithValue(store ?? InMemoryStore()),
-          configStatusProvider.overrideWithValue(status),
+          configStatusProvider.overrideWithValue(status ?? ready),
         ],
         child: AlHatapApp(
           title: (_) => 'test',
@@ -35,9 +47,7 @@ void main() {
             routes: [
               GoRoute(
                 path: '/',
-                builder: (_, _) => const Scaffold(
-                  body: Column(children: [ConnectionNotice(), SettingsPanel()]),
-                ),
+                builder: (_, _) => const Scaffold(body: SettingsPanel()),
               ),
             ],
           ),
@@ -95,11 +105,12 @@ void main() {
     expect(find.byType(LicensePage), findsOneWidget);
   });
 
-  testWidgets('the notice reports the real configuration state', (
+  testWidgets('a build without a server says so and shows nothing else', (
     tester,
   ) async {
-    await pump(tester);
+    await pump(tester, status: const ConfigMissing());
     expect(find.text('التطبيق غير مربوط بالخادم بعد.'), findsOneWidget);
+    expect(find.byType(SettingsPanel), findsNothing);
 
     await pump(tester, status: const ConfigInvalid([ConfigKeys.supabaseUrl]));
     expect(find.textContaining(ConfigKeys.supabaseUrl), findsOneWidget);

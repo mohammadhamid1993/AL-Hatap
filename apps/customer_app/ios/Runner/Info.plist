@@ -24,6 +24,10 @@
 	<string>????</string>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>لتحديد مكان توصيل طلبك على الخريطة.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>لإضافة صورة سيارتك.</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>UIApplicationSceneManifest</key>

@@ -1,3 +1,6 @@
+import 'package:json_annotation/json_annotation.dart';
+
+@JsonEnum(valueField: 'wireValue')
 enum OrderStatus {
   pendingConfirmation('pending_confirmation'),
   preparing('preparing'),
@@ -10,7 +13,4 @@ enum OrderStatus {
   const OrderStatus(this.wireValue);
 
   final String wireValue;
-
-  static OrderStatus fromWire(String value) =>
-      values.firstWhere((e) => e.wireValue == value);
 }

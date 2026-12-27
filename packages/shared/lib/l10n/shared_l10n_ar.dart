@@ -52,6 +52,196 @@ class SharedL10nAr extends SharedL10n {
   }
 
   @override
-  String get connectionInactive =>
-      'إعدادات الخادم موجودة، ولم يُفعَّل الاتصال بعد.';
+  String serverError(String code) {
+    String _temp0 = intl.Intl.selectLogic(code, {
+      'invalid_phone': 'رقم الهاتف غير صحيح. اكتبه مثل 07701234567.',
+      'invalid_name': 'اكتب اسمًا من حرفين على الأقل.',
+      'invalid_credentials': 'رقم الهاتف أو كلمة المرور غير صحيحة.',
+      'user_already_exists':
+          'هذا الرقم مسجّل. سجّل الدخول أو اطلب استعادة كلمة المرور.',
+      'weak_password': 'كلمة المرور قصيرة. استخدم 8 أحرف على الأقل.',
+      'same_password': 'كلمة المرور الجديدة مطابقة للحالية.',
+      'over_request_rate_limit': 'محاولات كثيرة. انتظر قليلًا ثم حاول مجددًا.',
+      'too_many_attempts': 'محاولات كثيرة. حاول بعد ساعة.',
+      'invalid_code': 'الرمز غير صحيح أو انتهت صلاحيته.',
+      'mfa_verification_failed': 'رمز تطبيق المصادقة غير صحيح.',
+      'account_blocked': 'حسابك موقوف. تواصل مع المركز.',
+      'not_authenticated': 'سجّل الدخول أولًا.',
+      'forbidden': 'ليست لديك صلاحية لهذا الإجراء.',
+      'not_found': 'لم يعد هذا العنصر موجودًا.',
+      'slot_unavailable': 'لم يعد هذا الموعد متاحًا. اختر وقتًا آخر.',
+      'service_unavailable': 'إحدى الخدمات المختارة لم تعد متاحة.',
+      'too_many_bookings': 'بلغت الحد الأقصى للحجوزات المفتوحة.',
+      'too_late_to_cancel': 'انتهى وقت الإلغاء من التطبيق. تواصل مع المركز.',
+      'vehicle_not_found': 'السيارة المختارة غير موجودة.',
+      'vehicle_has_bookings': 'لهذه السيارة حجز مفتوح. ألغِ الحجز أولًا.',
+      'too_many_vehicles': 'بلغت الحد الأقصى للسيارات.',
+      'invalid_year': 'سنة الصنع غير صحيحة.',
+      'no_reward_available': 'لا توجد مكافأة متاحة.',
+      'reward_not_applicable': 'المكافأة لتبديل الزيت فقط.',
+      'reward_must_be_free': 'مع المكافأة يكون المبلغ صفرًا.',
+      'reward_available': 'لدى الزبون تبديل زيت مجاني لم يُستخدم.',
+      'reward_already_used':
+          'استُخدمت المكافأة الناتجة عن هذه العملية، فلا يمكن إلغاؤها.',
+      'product_unavailable': 'أحد المنتجات لم يعد معروضًا. راجع السلة.',
+      'price_changed': 'تغيّر السعر. راجع الإجمالي الجديد ثم أرسل الطلب.',
+      'too_many_orders': 'لديك طلبات كثيرة بانتظار التأكيد.',
+      'delivery_unavailable': 'التوصيل غير متاح لهذه المحافظة.',
+      'has_active_orders':
+          'لديك طلب أو حجز قيد التنفيذ. يمكن حذف الحساب بعد انتهائه.',
+      'is_admin': 'لا يمكن حذف حساب المدير.',
+      'invalid_transition': 'تغيّرت الحالة. حدّث الصفحة وحاول مجددًا.',
+      'insufficient_stock': 'الكمية في المخزون لا تكفي.',
+      'reason_required': 'اكتب السبب.',
+      'invalid_amount': 'المبلغ غير صحيح.',
+      'invalid_quantity': 'الكمية غير صحيحة.',
+      'invalid_value': 'إحدى القيم غير صحيحة.',
+      'invalid_period': 'الفترة غير صحيحة.',
+      'already_exists': 'هذا العنصر موجود مسبقًا.',
+      'already_voided': 'أُلغيت هذه العملية من قبل.',
+      'in_use': 'لا يمكن الحذف لأن سجلات أخرى تستخدم هذا العنصر. يمكنك تعطيله.',
+      'account_exists': 'لهذا الرقم حساب في التطبيق.',
+      'customer_exists': 'هذا الزبون مسجّل من قبل.',
+      'customer_not_found': 'لم يعد هذا الزبون موجودًا.',
+      'order_not_editable': 'لا يمكن تعديل هذا الطلب.',
+      'file_too_large': 'الصورة كبيرة. الحد 5 ميغابايت.',
+      'other': 'تعذّر تنفيذ الطلب. ($code)',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get errorNetwork => 'لا يوجد اتصال بالإنترنت، أو أن الخادم لا يستجيب.';
+
+  @override
+  String get errorSession => 'انتهت جلستك. سجّل الدخول من جديد.';
+
+  @override
+  String get errorUnexpected => 'حدث خطأ غير متوقع. حاول مجددًا.';
+
+  @override
+  String get retry => 'إعادة المحاولة';
+
+  @override
+  String get offlineNotice =>
+      'لا يوجد اتصال. تظهر آخر بيانات محفوظة على هذا الجهاز.';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get save => 'حفظ';
+
+  @override
+  String get delete => 'حذف';
+
+  @override
+  String get saved => 'تم الحفظ';
+
+  @override
+  String get phone => 'رقم الهاتف';
+
+  @override
+  String get password => 'كلمة المرور';
+
+  @override
+  String get showPassword => 'إظهار كلمة المرور';
+
+  @override
+  String get hidePassword => 'إخفاء كلمة المرور';
+
+  @override
+  String get signIn => 'تسجيل الدخول';
+
+  @override
+  String get signOut => 'تسجيل الخروج';
+
+  @override
+  String get fieldRequired => 'هذا الحقل مطلوب';
+
+  @override
+  String get passwordRule => '8 أحرف على الأقل';
+
+  @override
+  String get notConnectedTitle => 'التطبيق غير جاهز بعد';
+
+  @override
+  String price(String amount) {
+    return '$amount د.ع';
+  }
+
+  @override
+  String get free => 'مجانًا';
+
+  @override
+  String minutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count دقيقة',
+      few: '$count دقائق',
+      two: 'دقيقتان',
+      one: 'دقيقة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bookingStatus(String status) {
+    String _temp0 = intl.Intl.selectLogic(status, {
+      'pending': 'بانتظار التأكيد',
+      'confirmed': 'مؤكد',
+      'in_progress': 'قيد التنفيذ',
+      'completed': 'مكتمل',
+      'cancelled': 'ملغى',
+      'other': '$status',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String orderStatus(String status) {
+    String _temp0 = intl.Intl.selectLogic(status, {
+      'pending_confirmation': 'بانتظار التأكيد',
+      'preparing': 'قيد التجهيز',
+      'ready_for_pickup': 'جاهز للاستلام',
+      'out_for_delivery': 'قيد التوصيل',
+      'completed': 'مكتمل',
+      'rejected': 'مرفوض',
+      'cancelled': 'ملغى',
+      'other': '$status',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String fulfillment(String method) {
+    String _temp0 = intl.Intl.selectLogic(method, {
+      'delivery': 'توصيل',
+      'pickup': 'استلام من المركز',
+      'other': '$method',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get loadMore => 'عرض المزيد';
+
+  @override
+  String get photoRejected => 'اختر صورة بصيغة JPEG أو PNG أو WebP.';
+
+  @override
+  String get cannotOpen => 'تعذّر فتح هذا الرابط على جهازك.';
+
+  @override
+  String get subtotal => 'المجموع';
+
+  @override
+  String get deliveryFee => 'رسوم التوصيل';
+
+  @override
+  String get total => 'الإجمالي';
+
+  @override
+  String get payInCash => 'الدفع نقدًا عند التسليم';
 }

@@ -1,0 +1,455 @@
+import 'dart:async';
+
+import 'package:core/core.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:models/models.dart';
+import 'package:repositories/repositories.dart';
+import 'package:services/services.dart';
+
+final ready = ConfigReady(
+  AppConfig(
+    environment: AppEnvironment.development,
+    supabaseUrl: Uri.parse('http://localhost'),
+    supabasePublishableKey: 'test',
+    oneSignalAppId: null,
+  ),
+);
+
+const oilChange = CarService(
+  id: 'oil',
+  categoryId: 'maintenance',
+  nameAr: 'تبديل الدهن',
+  nameEn: 'Oil change',
+  descriptionAr: 'تبديل دهن المحرك مع الفلتر.',
+  price: 25000,
+  durationMinutes: 30,
+  countsForLoyalty: true,
+);
+const inspection = CarService(
+  id: 'inspection',
+  categoryId: 'maintenance',
+  nameAr: 'فحص عام',
+  nameEn: 'Inspection',
+  price: 10000,
+  priceIsStarting: true,
+  durationMinutes: 60,
+);
+const filter = Product(
+  id: 'filter',
+  categoryId: 'filters',
+  nameAr: 'فلتر هواء',
+  nameEn: 'Air filter',
+  price: 12000,
+  isFeatured: true,
+  isInStock: true,
+  specs: [ProductSpec(labelAr: 'النوع', valueAr: 'ورقي')],
+  fits: [VehicleFit(makeId: 'toyota', yearFrom: 2015, yearTo: 2020)],
+);
+const wiper = Product(
+  id: 'wiper',
+  categoryId: 'filters',
+  nameAr: 'مساحة زجاج',
+  price: 8000,
+  fitsAllVehicles: true,
+);
+const toyota = VehicleMake(id: 'toyota', nameEn: 'Toyota', nameAr: 'تويوتا');
+const corolla = VehicleModel(
+  id: 'corolla',
+  makeId: 'toyota',
+  nameEn: 'Corolla',
+  nameAr: 'كورولا',
+);
+const car = Vehicle(
+  id: 'car',
+  makeId: 'toyota',
+  modelId: 'corolla',
+  year: 2018,
+  plateNumber: '12345 بغداد',
+  make: toyota,
+  model: corolla,
+);
+final profile = Profile(
+  id: 'me',
+  userId: 'user',
+  fullName: 'علي حسن',
+  phone: '+9647701234567',
+  createdAt: DateTime.utc(2026),
+);
+
+/// The server's side of the tests: what it holds and what it was asked to do.
+class FakeServer {
+  String? userId;
+  final users = StreamController<String?>.broadcast();
+  List<Vehicle> vehicles = [car];
+  List<Booking> bookings = [];
+  List<Order> orders = [];
+  List<Product> products = [filter, wiper];
+  LoyaltyStatus loyalty = const LoyaltyStatus(punches: 4, target: 9);
+  List<DateTime> slots = [];
+
+  /// Thrown by the next write.
+  AppFailure? failure;
+  final calls = <String, Map<String, Object?>>{};
+
+  void write(String name, [Map<String, Object?> arguments = const {}]) {
+    calls[name] = arguments;
+    final failure = this.failure;
+    this.failure = null;
+    if (failure != null) throw failure;
+  }
+
+  void signIn(String? id) {
+    userId = id;
+    users.add(id);
+  }
+}
+
+class FakeAuth extends Fake implements AuthRepository {
+  FakeAuth(this.server);
+  final FakeServer server;
+
+  @override
+  String? get userId => server.userId;
+
+  @override
+  Stream<String?> watchUserId() => server.users.stream;
+
+  @override
+  Future<void> signIn(String phone, String password) async {
+    server
+      ..write('signIn', {'phone': phone, 'password': password})
+      ..signIn('user');
+  }
+
+  @override
+  Future<void> signUp({
+    required String name,
+    required String phone,
+    required String password,
+  }) async {
+    server
+      ..write('signUp', {'name': name, 'phone': phone})
+      ..signIn('user');
+  }
+
+  @override
+  Future<void> signOut() async => server.signIn(null);
+
+  @override
+  Future<void> requestPasswordReset(String phone) async =>
+      server.write('requestReset', {'phone': phone});
+
+  @override
+  Future<void> resetPassword({
+    required String phone,
+    required String code,
+    required String password,
+  }) async => server.write('reset', {'phone': phone, 'code': code});
+}
+
+class FakeCatalog extends Fake implements CatalogRepository {
+  FakeCatalog(this.server);
+  final FakeServer server;
+
+  @override
+  String imageUrl(String path) => 'http://localhost/$path';
+
+  @override
+  Future<List<ServiceCategory>> serviceCategories() async => const [
+    ServiceCategory(id: 'maintenance', code: 'maintenance', nameAr: 'الصيانة'),
+  ];
+
+  @override
+  Future<List<CarService>> services() async => const [oilChange, inspection];
+
+  @override
+  Future<List<ProductCategory>> productCategories() async => const [
+    ProductCategory(id: 'filters', nameAr: 'فلاتر', nameEn: 'Filters'),
+  ];
+
+  @override
+  Future<List<Product>> products(ProductQuery query, {int page = 0}) async => [
+    for (final product in server.products)
+      if (product.nameAr.contains(query.text) &&
+          (!query.featuredOnly || product.isFeatured))
+        product,
+  ];
+
+  @override
+  Future<List<Product>> productsById(List<String> ids) async => [
+    for (final product in server.products)
+      if (ids.contains(product.id)) product,
+  ];
+
+  @override
+  Future<Product?> product(String id) async =>
+      server.products.where((product) => product.id == id).firstOrNull;
+
+  @override
+  Future<List<Offer>> offers() async => const [];
+
+  @override
+  Future<List<VehicleMake>> vehicleMakes() async => const [toyota];
+
+  @override
+  Future<List<VehicleModel>> vehicleModels() async => const [corolla];
+
+  @override
+  Future<CentreInfo> centre() async => const CentreInfo(
+    whatsappPhone: '+9647800000000',
+    addressAr: 'بغداد',
+    latitude: 33.3,
+    longitude: 44.3,
+    loyaltyRequiredCount: 9,
+    deliveryRetentionDays: 7,
+  );
+}
+
+class FakeCustomer extends Fake implements CustomerRepository {
+  FakeCustomer(this.server);
+  final FakeServer server;
+
+  @override
+  Future<Profile> profile() async => _profile;
+
+  @override
+  Future<List<Vehicle>> vehicles(String profileId) async => server.vehicles;
+
+  @override
+  Future<void> addVehicle(VehicleDraft draft) async {
+    server.write('addVehicle', draft.toJson());
+    server.vehicles = [
+      ...server.vehicles,
+      Vehicle(
+        id: 'new',
+        makeId: draft.makeId,
+        modelId: draft.modelId,
+        otherMake: draft.otherMake,
+        otherModel: draft.otherModel,
+        year: draft.year,
+        plateNumber: draft.plateNumber,
+      ),
+    ];
+  }
+
+  @override
+  Future<void> deleteVehicle(String id) async =>
+      server.write('deleteVehicle', {'id': id});
+
+  @override
+  Future<List<ServiceRecord>> serviceRecords(
+    String profileId, {
+    String? vehicleId,
+  }) async => [
+    ServiceRecord(
+      id: 'record',
+      nameAr: 'تبديل الدهن',
+      amountPaid: 25000,
+      performedAt: DateTime.utc(2026, 3, 1, 9),
+    ),
+  ];
+
+  @override
+  Future<LoyaltyStatus> loyalty(String profileId) async => server.loyalty;
+
+  @override
+  Future<String?> redeemInvitation(String code) async {
+    server.write('redeem', {'code': code});
+    return code == 'GOOD' ? null : 'invalid_code';
+  }
+
+  @override
+  Future<List<AppNotification>> notifications(String profileId) async => [
+    AppNotification(
+      id: 'n',
+      type: NotificationType.order,
+      titleAr: 'طلبك جاهز',
+      titleEn: 'Your order is ready',
+      bodyAr: 'يمكنك استلامه.',
+      bodyEn: 'You can collect it.',
+      entityId: 'order',
+      createdAt: DateTime.utc(2026, 3, 1, 9),
+    ),
+  ];
+}
+
+final _profile = profile;
+
+class FakeBookings extends Fake implements BookingRepository {
+  FakeBookings(this.server);
+  final FakeServer server;
+
+  @override
+  Future<BookingSettings> settings() async => const BookingSettings(
+    capacity: 2,
+    maxActivePerCustomer: 3,
+    slotIntervalMinutes: 30,
+    minNoticeMinutes: 60,
+    maxDaysAhead: 14,
+    cancelCutoffMinutes: 120,
+  );
+
+  @override
+  Future<List<BusinessHours>> businessHours() async => [
+    for (var day = 0; day < 7; day++)
+      BusinessHours(
+        id: '$day',
+        weekday: day,
+        opensAt: '08:00:00',
+        closesAt: '18:00:00',
+      ),
+  ];
+
+  @override
+  Future<List<DateTime>> availableSlots(
+    DateTime day,
+    List<String> serviceIds,
+  ) async => server.slots;
+
+  @override
+  Future<String> create({
+    required String requestId,
+    required String vehicleId,
+    required List<String> serviceIds,
+    required DateTime startsAt,
+    required bool useReward,
+    String? note,
+  }) async {
+    server.write('book', {
+      'requestId': requestId,
+      'vehicleId': vehicleId,
+      'serviceIds': serviceIds,
+      'startsAt': startsAt,
+      'useReward': useReward,
+    });
+    server.bookings = [booking(startsAt: startsAt)];
+    return 'booking';
+  }
+
+  @override
+  Future<List<Booking>> mine(String profileId) async => server.bookings;
+
+  @override
+  Future<void> cancel(String id) async => server.write('cancelBooking');
+}
+
+class FakeOrders extends Fake implements OrderRepository {
+  FakeOrders(this.server);
+  final FakeServer server;
+
+  @override
+  Future<List<Governorate>> governorates() async => const [
+    Governorate(id: 'baghdad', nameAr: 'بغداد', nameEn: 'Baghdad'),
+  ];
+
+  @override
+  Future<bool> deliveryEnabled() async => true;
+
+  @override
+  Future<Quote> quote(
+    List<CartLine> lines,
+    FulfillmentMethod method, {
+    String? governorateId,
+  }) async {
+    final subtotal = lines.fold(
+      0,
+      (sum, line) =>
+          sum +
+          line.quantity *
+              server.products.firstWhere((p) => p.id == line.productId).price,
+    );
+    final fee = method == FulfillmentMethod.delivery ? 5000 : 0;
+    return Quote(subtotal: subtotal, deliveryFee: fee, total: subtotal + fee);
+  }
+
+  @override
+  Future<String> create({
+    required String requestId,
+    required List<CartLine> lines,
+    required FulfillmentMethod method,
+    required int expectedTotal,
+    DeliveryAddress? address,
+    String? note,
+  }) async {
+    server.write('order', {
+      'requestId': requestId,
+      'lines': lines,
+      'method': method,
+      'expectedTotal': expectedTotal,
+      'address': address,
+    });
+    server.orders = [order];
+    return 'order';
+  }
+
+  @override
+  Future<List<Order>> mine(String profileId) async => server.orders;
+
+  @override
+  Future<void> cancel(String id) async => server.write('cancelOrder');
+}
+
+class FakeDevice extends Fake implements DeviceServices {
+  final opened = <Uri>[];
+  GeoPoint? location;
+
+  @override
+  Future<bool> open(Uri uri) async {
+    opened.add(uri);
+    return true;
+  }
+
+  @override
+  Future<GeoPoint?> currentLocation() async => location;
+}
+
+Booking booking({
+  required DateTime startsAt,
+  BookingStatus status = BookingStatus.pending,
+}) => Booking(
+  id: 'booking',
+  bookingNumber: 1001,
+  startsAt: startsAt,
+  endsAt: startsAt.add(const Duration(minutes: 30)),
+  status: status,
+  vehicle: car,
+  services: const [
+    BookedService(
+      id: 'line',
+      serviceId: 'oil',
+      nameAr: 'تبديل الدهن',
+      price: 25000,
+      durationMinutes: 30,
+      countsForLoyalty: true,
+    ),
+  ],
+  history: [BookingEvent(status: status, createdAt: DateTime.utc(2026, 3))],
+);
+
+final order = Order(
+  id: 'order',
+  orderNumber: 5001,
+  profileId: 'me',
+  fulfillment: FulfillmentMethod.pickup,
+  status: OrderStatus.pendingConfirmation,
+  subtotal: 24000,
+  deliveryFee: 0,
+  total: 24000,
+  createdAt: DateTime.utc(2026, 3),
+  items: const [
+    OrderItem(
+      id: 'item',
+      productId: 'filter',
+      nameAr: 'فلتر هواء',
+      unitPrice: 12000,
+      quantity: 2,
+      lineTotal: 24000,
+    ),
+  ],
+  history: [
+    OrderEvent(
+      status: OrderStatus.pendingConfirmation,
+      createdAt: DateTime.utc(2026, 3),
+    ),
+  ],
+);

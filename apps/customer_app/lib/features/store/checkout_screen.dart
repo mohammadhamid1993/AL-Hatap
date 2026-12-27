@@ -1,0 +1,283 @@
+import 'package:core/core.dart';
+import 'package:design_system/design_system.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:models/models.dart';
+import 'package:repositories/repositories.dart';
+import 'package:services/services.dart';
+import 'package:shared/shared.dart';
+import 'package:validators/validators.dart';
+
+import '../../l10n/customer_l10n.dart';
+import '../../routes.dart';
+import '../../state.dart';
+import '../../widgets/common.dart';
+import '../auth/auth_screens.dart';
+import 'cart_screen.dart';
+import 'location_picker.dart';
+
+class CheckoutScreen extends ConsumerWidget {
+  const CheckoutScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = CustomerL10n.of(context);
+    return PageFrame(
+      title: l10n.checkout,
+      maxWidth: 640,
+      children: [
+        AccountOnly(
+          child: ref.watch(cartProvider).isEmpty
+              ? const EmptyCart()
+              : AsyncView(
+                  value: ref.watch(profileProvider),
+                  onRetry: () => ref.invalidate(profileProvider),
+                  builder: (profile) => _CheckoutForm(profile!),
+                ),
+        ),
+      ],
+    );
+  }
+}
+
+class _CheckoutForm extends ConsumerStatefulWidget {
+  const _CheckoutForm(this.profile);
+
+  final Profile profile;
+
+  @override
+  ConsumerState<_CheckoutForm> createState() => _CheckoutFormState();
+}
+
+class _CheckoutFormState extends ConsumerState<_CheckoutForm> {
+  final _form = GlobalKey<FormState>();
+  final _requestId = RequestId();
+  late final _name = TextEditingController(text: widget.profile.fullName);
+  late final _phone = TextEditingController(
+    text: localIraqiPhone(widget.profile.phone ?? ''),
+  );
+  final _addressNotes = TextEditingController();
+  final _note = TextEditingController();
+  FulfillmentMethod _method = FulfillmentMethod.pickup;
+  String? _governorateId;
+  GeoPoint? _location;
+  bool _locationMissing = false;
+
+  @override
+  void dispose() {
+    _name.dispose();
+    _phone.dispose();
+    _addressNotes.dispose();
+    _note.dispose();
+    super.dispose();
+  }
+
+  bool get _delivery => _method == FulfillmentMethod.delivery;
+
+  Future<void> _send(Quote quote) async {
+    final valid = _form.currentState!.validate();
+    setState(() => _locationMissing = _delivery && _location == null);
+    if (!valid || _locationMissing) return;
+
+    final address = _delivery
+        ? DeliveryAddress(
+            name: _name.text.trim(),
+            phone: _phone.text,
+            governorateId: _governorateId!,
+            latitude: _location!.latitude,
+            longitude: _location!.longitude,
+            notes: _addressNotes.text.trim(),
+          )
+        : null;
+    final lines = ref.read(cartProvider);
+    final note = _note.text.trim();
+    final String id;
+    try {
+      id = await ref
+          .read(orderRepositoryProvider)
+          .create(
+            requestId: _requestId.forContent([
+              [for (final line in lines) line.toJson()],
+              _method.wireValue,
+              quote.total,
+              address?.toJson(),
+              note,
+            ]),
+            lines: lines,
+            method: _method,
+            expectedTotal: quote.total,
+            address: address,
+            note: note,
+          );
+    } on RejectedFailure {
+      // The new price, or the product that is gone, must show on the page.
+      ref
+        ..invalidate(quoteProvider)
+        ..invalidate(cartProductsProvider);
+      rethrow;
+    }
+    if (!mounted) return;
+    final l10n = CustomerL10n.of(context);
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(l10n.orderSent)));
+    context.go(Routes.order(id));
+    ref
+      ..invalidate(ordersProvider)
+      ..read(cartProvider.notifier).clear();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = CustomerL10n.of(context);
+    final shared = SharedL10n.of(context);
+    final deliveryEnabled = ref.watch(deliveryEnabledProvider).value ?? false;
+    final governorates = ref.watch(governoratesProvider).value ?? const [];
+    final needsGovernorate = _delivery && _governorateId == null;
+    final quoteKey = (
+      method: _method,
+      governorateId: _delivery ? _governorateId : null,
+    );
+
+    return Form(
+      key: _form,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: Spacing.md,
+        children: [
+          Text(
+            l10n.receiveMethod,
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          SegmentedButton<FulfillmentMethod>(
+            showSelectedIcon: false,
+            segments: [
+              for (final method in [
+                FulfillmentMethod.pickup,
+                if (deliveryEnabled) FulfillmentMethod.delivery,
+              ])
+                ButtonSegment(
+                  value: method,
+                  label: Text(shared.fulfillment(method.wireValue)),
+                ),
+            ],
+            selected: {_method},
+            onSelectionChanged: (values) =>
+                setState(() => _method = values.single),
+          ),
+          if (_delivery) ...[
+            NameField(controller: _name),
+            PhoneField(controller: _phone),
+            DropdownButtonFormField<String>(
+              initialValue: _governorateId,
+              isExpanded: true,
+              decoration: InputDecoration(labelText: l10n.governorate),
+              items: [
+                for (final g in governorates)
+                  DropdownMenuItem(
+                    value: g.id,
+                    child: Text(context.pick(g.nameAr, g.nameEn)),
+                  ),
+              ],
+              onChanged: (id) => setState(() => _governorateId = id),
+              validator: (id) => id == null ? shared.fieldRequired : null,
+            ),
+            PaddedCard(
+              children: [
+                Row(
+                  spacing: Spacing.sm,
+                  children: [
+                    Icon(
+                      _location == null
+                          ? Icons.location_off_outlined
+                          : Icons.where_to_vote_outlined,
+                      color: _location == null
+                          ? null
+                          : StatusColors.of(context).success,
+                    ),
+                    Expanded(
+                      child: Text(
+                        _location == null
+                            ? l10n.locationRequired
+                            : l10n.locationChosen,
+                        style: _locationMissing
+                            ? TextStyle(
+                                color: Theme.of(context).colorScheme.error,
+                              )
+                            : null,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: Spacing.sm),
+                OutlinedButton.icon(
+                  onPressed: () async {
+                    final picked = await pickLocation(context, _location);
+                    if (picked != null && mounted) {
+                      setState(() {
+                        _location = picked;
+                        _locationMissing = false;
+                      });
+                    }
+                  },
+                  icon: const Icon(Icons.map_outlined),
+                  label: Text(
+                    _location == null ? l10n.chooseOnMap : l10n.changeLocation,
+                  ),
+                ),
+                const SizedBox(height: Spacing.sm),
+                Text(
+                  l10n.locationPrivacy,
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              ],
+            ),
+          ],
+          AppTextField(
+            controller: _delivery ? _addressNotes : _note,
+            label: l10n.noteOptional,
+            maxLength: 300,
+            maxLines: 3,
+          ),
+          // The fee depends on the governorate.
+          if (needsGovernorate)
+            FilledButton(onPressed: null, child: Text(l10n.sendOrder))
+          else
+            AsyncView(
+              value: ref.watch(quoteProvider(quoteKey)),
+              onRetry: () => ref.invalidate(quoteProvider(quoteKey)),
+              builder: (quote) => Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: Spacing.md,
+                children: [
+                  PaddedCard(
+                    children: [
+                      InfoRow(
+                        label: shared.subtotal,
+                        value: context.money(quote.subtotal),
+                      ),
+                      if (_delivery)
+                        InfoRow(
+                          label: shared.deliveryFee,
+                          value: context.money(quote.deliveryFee),
+                        ),
+                      InfoRow(
+                        label: shared.total,
+                        value: context.money(quote.total),
+                        emphasized: true,
+                      ),
+                      Text(shared.payInCash),
+                    ],
+                  ),
+                  ActionButton(
+                    label: l10n.sendOrder,
+                    onPressed: () => _send(quote),
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}

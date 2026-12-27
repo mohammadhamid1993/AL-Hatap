@@ -1,3 +1,4 @@
+import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -12,9 +13,18 @@ Future<void> bootstrap(Widget app) async {
   usePathUrlStrategy();
   registerFontLicense();
 
+  final config = readBuildConfig();
   runApp(
     ProviderScope(
-      overrides: [keyValueStoreProvider.overrideWithValue(await _openStore())],
+      // Failed reads are tried again by the user, who sees why they failed.
+      retry: (_, _) => null,
+      overrides: [
+        keyValueStoreProvider.overrideWithValue(await _openStore()),
+        if (config is ConfigReady)
+          supabaseClientProvider.overrideWithValue(
+            await openSupabase(config.config),
+          ),
+      ],
       child: app,
     ),
   );

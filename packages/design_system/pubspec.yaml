@@ -8,6 +8,7 @@ environment:
   sdk: ^3.14.0
 
 dependencies:
+  cached_network_image: ^4.1.2
   flutter:
     sdk: flutter
   material_ui: ^1.14.0

@@ -1,46 +1,34 @@
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/shared_l10n.dart';
-import 'providers.dart';
 
-/// States how this build is configured. Phase 3 replaces it with the live
-/// connection state.
-class ConnectionNotice extends ConsumerWidget {
-  const ConnectionNotice({super.key});
+/// Shown instead of the app when this build cannot reach a server.
+class NotConfiguredScreen extends StatelessWidget {
+  const NotConfiguredScreen({required this.status, super.key});
+
+  final ConfigStatus status;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l10n = SharedL10n.of(context);
-    final colors = StatusColors.of(context);
-    final (icon, color, message) = switch (ref.watch(configStatusProvider)) {
-      ConfigMissing() => (
-        Icons.cloud_off_outlined,
-        colors.warning,
-        l10n.connectionMissing,
-      ),
-      ConfigInvalid(:final keys) => (
-        Icons.error_outline,
-        Theme.of(context).colorScheme.error,
-        l10n.connectionInvalid(keys.join(' · ')),
-      ),
-      ConfigReady() => (
-        Icons.settings_outlined,
-        colors.info,
-        l10n.connectionInactive,
-      ),
-    };
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(Spacing.md),
-        child: Row(
-          spacing: Spacing.md,
-          children: [
-            Icon(icon, color: color),
-            Expanded(child: Text(message)),
-          ],
+    return Scaffold(
+      body: SafeArea(
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(Spacing.md),
+            child: EmptyState(
+              icon: Icons.cloud_off_outlined,
+              title: l10n.notConnectedTitle,
+              message: switch (status) {
+                ConfigInvalid(:final keys) => l10n.connectionInvalid(
+                  keys.join(' · '),
+                ),
+                _ => l10n.connectionMissing,
+              },
+            ),
+          ),
         ),
       ),
     );

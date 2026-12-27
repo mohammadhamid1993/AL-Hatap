@@ -23,6 +23,8 @@ dependencies:
   models: any
   repositories: any
   services: any
+  supabase: any
+  validators: any
 
 dev_dependencies:
   flutter_test:

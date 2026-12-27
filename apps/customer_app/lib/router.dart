@@ -3,16 +3,26 @@ import 'package:go_router/go_router.dart';
 import 'package:shared/shared.dart';
 
 import 'features/account/account_screen.dart';
+import 'features/account/profile_screen.dart';
 import 'features/account/settings_screen.dart';
+import 'features/auth/auth_screens.dart';
 import 'features/bookings/bookings_screen.dart';
+import 'features/bookings/new_booking_screen.dart';
 import 'features/home/home_screen.dart';
+import 'features/loyalty/loyalty_screen.dart';
+import 'features/notifications/notifications_screen.dart';
+import 'features/orders/orders_screen.dart';
 import 'features/services/services_screen.dart';
+import 'features/store/cart_screen.dart';
+import 'features/store/checkout_screen.dart';
+import 'features/store/product_screen.dart';
 import 'features/store/store_screen.dart';
+import 'features/vehicles/vehicles_screen.dart';
 import 'routes.dart';
 import 'shell/customer_shell.dart';
 
 /// Branches are listed in the same order as the destinations in
-/// [CustomerShell].
+/// [CustomerShell]. Paths match the ones [Routes] builds.
 GoRouter createRouter({String? initialLocation}) => GoRouter(
   initialLocation: initialLocation,
   routes: [
@@ -20,29 +30,67 @@ GoRouter createRouter({String? initialLocation}) => GoRouter(
       builder: (_, _, shell) => CustomerShell(shell: shell),
       branches: [
         _branch(Routes.home, const HomeScreen()),
-        _branch(Routes.services, const ServicesScreen()),
-        _branch(Routes.store, const StoreScreen()),
-        _branch(Routes.bookings, const BookingsScreen()),
-        StatefulShellBranch(
-          routes: [
-            GoRoute(
-              path: Routes.account,
-              builder: (_, _) => const AccountScreen(),
-              routes: [
-                GoRoute(
-                  path: Routes.settingsSegment,
-                  builder: (_, _) => const SettingsScreen(),
-                ),
-              ],
+        _branch(Routes.services, const ServicesScreen(), [
+          _page('item/:id', (state) => ServiceScreen(id: _id(state))),
+        ]),
+        _branch(Routes.store, const StoreScreen(), [
+          _page('product/:id', (state) => ProductScreen(id: _id(state))),
+          _page('cart', (_) => const CartScreen(), [
+            _page('checkout', (_) => const CheckoutScreen()),
+          ]),
+        ]),
+        _branch(Routes.bookings, const BookingsScreen(), [
+          _page(
+            'new',
+            (state) => NewBookingScreen(
+              // A new page for each starting service.
+              key: state.pageKey,
+              serviceId: state.uri.queryParameters['service'],
             ),
-          ],
-        ),
+          ),
+          _page('view/:id', (state) => BookingScreen(id: _id(state))),
+        ]),
+        _branch(Routes.account, const AccountScreen(), [
+          _page('settings', (_) => const SettingsScreen()),
+          _page('profile', (_) => const ProfileScreen()),
+          _page('vehicles', (_) => const VehiclesScreen(), [
+            _page('new', (_) => const NewVehicleScreen()),
+            _page('view/:id', (state) => VehicleScreen(id: _id(state))),
+          ]),
+          _page('orders', (_) => const OrdersScreen(), [
+            _page('view/:id', (state) => OrderScreen(id: _id(state))),
+          ]),
+          _page('loyalty', (_) => const LoyaltyScreen()),
+          _page('notifications', (_) => const NotificationsScreen()),
+          _page(
+            'sign-in',
+            (state) => SignInScreen(from: state.uri.queryParameters['from']),
+          ),
+          _page(
+            'sign-up',
+            (state) => SignUpScreen(from: state.uri.queryParameters['from']),
+          ),
+          _page('reset-password', (_) => const ResetPasswordScreen()),
+        ]),
       ],
     ),
   ],
   errorBuilder: (_, _) => const NotFoundScreen(),
 );
 
-StatefulShellBranch _branch(String path, Widget screen) => StatefulShellBranch(
-  routes: [GoRoute(path: path, builder: (_, _) => screen)],
+String _id(GoRouterState state) => state.pathParameters['id']!;
+
+StatefulShellBranch _branch(
+  String path,
+  Widget screen, [
+  List<RouteBase> children = const [],
+]) => StatefulShellBranch(
+  routes: [GoRoute(path: path, builder: (_, _) => screen, routes: children)],
 );
+
+GoRoute _page(
+  String path,
+  Widget Function(GoRouterState state) build, [
+  List<RouteBase> children = const [],
+]) =>
+    GoRoute(path: path, builder: (_, state) => build(state), routes: children);

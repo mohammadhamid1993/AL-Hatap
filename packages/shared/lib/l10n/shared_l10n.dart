@@ -173,11 +173,197 @@ abstract class SharedL10n {
   /// **'إعدادات الخادم غير صالحة: {keys}'**
   String connectionInvalid(String keys);
 
-  /// No description provided for @connectionInactive.
+  /// No description provided for @serverError.
   ///
   /// In ar, this message translates to:
-  /// **'إعدادات الخادم موجودة، ولم يُفعَّل الاتصال بعد.'**
-  String get connectionInactive;
+  /// **'{code, select, invalid_phone{رقم الهاتف غير صحيح. اكتبه مثل 07701234567.} invalid_name{اكتب اسمًا من حرفين على الأقل.} invalid_credentials{رقم الهاتف أو كلمة المرور غير صحيحة.} user_already_exists{هذا الرقم مسجّل. سجّل الدخول أو اطلب استعادة كلمة المرور.} weak_password{كلمة المرور قصيرة. استخدم 8 أحرف على الأقل.} same_password{كلمة المرور الجديدة مطابقة للحالية.} over_request_rate_limit{محاولات كثيرة. انتظر قليلًا ثم حاول مجددًا.} too_many_attempts{محاولات كثيرة. حاول بعد ساعة.} invalid_code{الرمز غير صحيح أو انتهت صلاحيته.} mfa_verification_failed{رمز تطبيق المصادقة غير صحيح.} account_blocked{حسابك موقوف. تواصل مع المركز.} not_authenticated{سجّل الدخول أولًا.} forbidden{ليست لديك صلاحية لهذا الإجراء.} not_found{لم يعد هذا العنصر موجودًا.} slot_unavailable{لم يعد هذا الموعد متاحًا. اختر وقتًا آخر.} service_unavailable{إحدى الخدمات المختارة لم تعد متاحة.} too_many_bookings{بلغت الحد الأقصى للحجوزات المفتوحة.} too_late_to_cancel{انتهى وقت الإلغاء من التطبيق. تواصل مع المركز.} vehicle_not_found{السيارة المختارة غير موجودة.} vehicle_has_bookings{لهذه السيارة حجز مفتوح. ألغِ الحجز أولًا.} too_many_vehicles{بلغت الحد الأقصى للسيارات.} invalid_year{سنة الصنع غير صحيحة.} no_reward_available{لا توجد مكافأة متاحة.} reward_not_applicable{المكافأة لتبديل الزيت فقط.} reward_must_be_free{مع المكافأة يكون المبلغ صفرًا.} reward_available{لدى الزبون تبديل زيت مجاني لم يُستخدم.} reward_already_used{استُخدمت المكافأة الناتجة عن هذه العملية، فلا يمكن إلغاؤها.} product_unavailable{أحد المنتجات لم يعد معروضًا. راجع السلة.} price_changed{تغيّر السعر. راجع الإجمالي الجديد ثم أرسل الطلب.} too_many_orders{لديك طلبات كثيرة بانتظار التأكيد.} delivery_unavailable{التوصيل غير متاح لهذه المحافظة.} has_active_orders{لديك طلب أو حجز قيد التنفيذ. يمكن حذف الحساب بعد انتهائه.} is_admin{لا يمكن حذف حساب المدير.} invalid_transition{تغيّرت الحالة. حدّث الصفحة وحاول مجددًا.} insufficient_stock{الكمية في المخزون لا تكفي.} reason_required{اكتب السبب.} invalid_amount{المبلغ غير صحيح.} invalid_quantity{الكمية غير صحيحة.} invalid_value{إحدى القيم غير صحيحة.} invalid_period{الفترة غير صحيحة.} already_exists{هذا العنصر موجود مسبقًا.} already_voided{أُلغيت هذه العملية من قبل.} in_use{لا يمكن الحذف لأن سجلات أخرى تستخدم هذا العنصر. يمكنك تعطيله.} account_exists{لهذا الرقم حساب في التطبيق.} customer_exists{هذا الزبون مسجّل من قبل.} customer_not_found{لم يعد هذا الزبون موجودًا.} order_not_editable{لا يمكن تعديل هذا الطلب.} file_too_large{الصورة كبيرة. الحد 5 ميغابايت.} other{تعذّر تنفيذ الطلب. ({code})}}'**
+  String serverError(String code);
+
+  /// No description provided for @errorNetwork.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد اتصال بالإنترنت، أو أن الخادم لا يستجيب.'**
+  String get errorNetwork;
+
+  /// No description provided for @errorSession.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهت جلستك. سجّل الدخول من جديد.'**
+  String get errorSession;
+
+  /// No description provided for @errorUnexpected.
+  ///
+  /// In ar, this message translates to:
+  /// **'حدث خطأ غير متوقع. حاول مجددًا.'**
+  String get errorUnexpected;
+
+  /// No description provided for @retry.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة المحاولة'**
+  String get retry;
+
+  /// No description provided for @offlineNotice.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد اتصال. تظهر آخر بيانات محفوظة على هذا الجهاز.'**
+  String get offlineNotice;
+
+  /// No description provided for @cancel.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء'**
+  String get cancel;
+
+  /// No description provided for @save.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ'**
+  String get save;
+
+  /// No description provided for @delete.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف'**
+  String get delete;
+
+  /// No description provided for @saved.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم الحفظ'**
+  String get saved;
+
+  /// No description provided for @phone.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم الهاتف'**
+  String get phone;
+
+  /// No description provided for @password.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة المرور'**
+  String get password;
+
+  /// No description provided for @showPassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'إظهار كلمة المرور'**
+  String get showPassword;
+
+  /// No description provided for @hidePassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'إخفاء كلمة المرور'**
+  String get hidePassword;
+
+  /// No description provided for @signIn.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الدخول'**
+  String get signIn;
+
+  /// No description provided for @signOut.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الخروج'**
+  String get signOut;
+
+  /// No description provided for @fieldRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الحقل مطلوب'**
+  String get fieldRequired;
+
+  /// No description provided for @passwordRule.
+  ///
+  /// In ar, this message translates to:
+  /// **'8 أحرف على الأقل'**
+  String get passwordRule;
+
+  /// No description provided for @notConnectedTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'التطبيق غير جاهز بعد'**
+  String get notConnectedTitle;
+
+  /// No description provided for @price.
+  ///
+  /// In ar, this message translates to:
+  /// **'{amount} د.ع'**
+  String price(String amount);
+
+  /// No description provided for @free.
+  ///
+  /// In ar, this message translates to:
+  /// **'مجانًا'**
+  String get free;
+
+  /// No description provided for @minutes.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{دقيقة} =2{دقيقتان} few{{count} دقائق} other{{count} دقيقة}}'**
+  String minutes(int count);
+
+  /// No description provided for @bookingStatus.
+  ///
+  /// In ar, this message translates to:
+  /// **'{status, select, pending{بانتظار التأكيد} confirmed{مؤكد} in_progress{قيد التنفيذ} completed{مكتمل} cancelled{ملغى} other{{status}}}'**
+  String bookingStatus(String status);
+
+  /// No description provided for @orderStatus.
+  ///
+  /// In ar, this message translates to:
+  /// **'{status, select, pending_confirmation{بانتظار التأكيد} preparing{قيد التجهيز} ready_for_pickup{جاهز للاستلام} out_for_delivery{قيد التوصيل} completed{مكتمل} rejected{مرفوض} cancelled{ملغى} other{{status}}}'**
+  String orderStatus(String status);
+
+  /// No description provided for @fulfillment.
+  ///
+  /// In ar, this message translates to:
+  /// **'{method, select, delivery{توصيل} pickup{استلام من المركز} other{{method}}}'**
+  String fulfillment(String method);
+
+  /// No description provided for @loadMore.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض المزيد'**
+  String get loadMore;
+
+  /// No description provided for @photoRejected.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر صورة بصيغة JPEG أو PNG أو WebP.'**
+  String get photoRejected;
+
+  /// No description provided for @cannotOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر فتح هذا الرابط على جهازك.'**
+  String get cannotOpen;
+
+  /// No description provided for @subtotal.
+  ///
+  /// In ar, this message translates to:
+  /// **'المجموع'**
+  String get subtotal;
+
+  /// No description provided for @deliveryFee.
+  ///
+  /// In ar, this message translates to:
+  /// **'رسوم التوصيل'**
+  String get deliveryFee;
+
+  /// No description provided for @total.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإجمالي'**
+  String get total;
+
+  /// No description provided for @payInCash.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدفع نقدًا عند التسليم'**
+  String get payInCash;
 }
 
 class _SharedL10nDelegate extends LocalizationsDelegate<SharedL10n> {

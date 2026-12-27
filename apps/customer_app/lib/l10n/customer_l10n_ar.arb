@@ -8,14 +8,242 @@
   "account": "حسابي",
   "homeTitle": "أهلًا بك",
   "homeMessage": "تبديل الزيت والصيانة والإطارات والإكسسوارات في مكان واحد.",
-  "browseServices": "تصفّح الخدمات",
   "openStore": "افتح المتجر",
   "servicesEmptyTitle": "لا توجد خدمات لعرضها",
-  "servicesEmptyMessage": "ستظهر الخدمات وأسعارها هنا بعد ربط التطبيق بالخادم.",
+  "servicesEmptyMessage": "لم يضف المركز خدمات بعد.",
   "storeEmptyTitle": "لا توجد منتجات لعرضها",
-  "storeEmptyMessage": "ستظهر المنتجات هنا بعد ربط التطبيق بالخادم.",
+  "storeEmptyMessage": "لا توجد منتجات تطابق اختيارك.",
   "bookingsEmptyTitle": "لا توجد حجوزات",
-  "bookingsEmptyMessage": "ستتمكن من حجز موعد ومتابعته هنا بعد ربط التطبيق بالخادم.",
+  "bookingsEmptyMessage": "احجز موعدك الأول واختر الوقت الذي يناسبك.",
   "accountEmptyTitle": "لم تسجّل الدخول",
-  "accountEmptyMessage": "سيتوفر إنشاء الحساب وتسجيل الدخول بعد ربط التطبيق بالخادم."
+  "accountEmptyMessage": "سجّل الدخول لحجز المواعيد ومتابعة طلباتك وجمع عمليات الولاء.",
+  "signUp": "إنشاء حساب",
+  "fullName": "الاسم الكامل",
+  "haveAccount": "لدي حساب",
+  "noAccount": "ليس لدي حساب",
+  "forgotPassword": "نسيت كلمة المرور",
+  "resetIntro": "اطلب رمزًا، وسيرسله المركز إلى رقمك المسجّل عبر واتساب. الرمز صالح 30 دقيقة.",
+  "requestCode": "طلب الرمز",
+  "codeRequested": "إذا كان الرقم مسجّلًا فسيصلك الرمز من المركز عبر واتساب.",
+  "haveCode": "وصلني الرمز",
+  "resetCode": "الرمز",
+  "newPassword": "كلمة المرور الجديدة",
+  "setPassword": "تعيين كلمة المرور",
+  "passwordChanged": "تغيّرت كلمة المرور.",
+  "currentPassword": "كلمة المرور الحالية",
+  "changePassword": "تغيير كلمة المرور",
+  "profile": "الملف الشخصي",
+  "marketing": "استلام إشعارات العروض",
+  "deleteAccount": "حذف الحساب",
+  "deleteAccountMessage": "يُحذف حسابك وسياراتك وعمليات الولاء والمكافآت نهائيًا، وتُلغى الحجوزات والطلبات غير المؤكدة. لا يمكن التراجع.",
+  "vehicles": "سياراتي",
+  "addVehicle": "إضافة سيارة",
+  "editVehicle": "تعديل السيارة",
+  "vehiclesEmptyTitle": "لا توجد سيارات",
+  "vehiclesEmptyMessage": "أضف سيارتك لتحجز لها وتعرف القطع المناسبة.",
+  "make": "الشركة",
+  "model": "الموديل",
+  "other": "غير موجود في القائمة",
+  "makeName": "اسم الشركة",
+  "modelName": "اسم الموديل",
+  "year": "سنة الصنع",
+  "plate": "رقم اللوحة",
+  "photo": "صورة السيارة",
+  "choosePhoto": "اختيار صورة",
+  "removePhoto": "إزالة الصورة",
+  "deleteVehicleMessage": "تختفي السيارة من حسابك. يبقى سجل خدماتها محفوظًا لدى المركز.",
+  "serviceHistory": "سجل الخدمات",
+  "serviceHistoryEmpty": "لا توجد خدمات مسجّلة لهذه السيارة.",
+  "bookNow": "احجز موعدًا",
+  "newBooking": "حجز جديد",
+  "priceFrom": "يبدأ من {price}",
+  "@priceFrom": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "notBookable": "هذه الخدمة لا تُحجز من التطبيق. تواصل مع المركز.",
+  "chooseServices": "الخدمات",
+  "chooseVehicle": "السيارة",
+  "chooseDay": "اليوم",
+  "chooseTime": "الوقت",
+  "noSlots": "لا توجد أوقات متاحة في هذا اليوم.",
+  "noOpenDays": "لم يحدد المركز أوقات العمل بعد.",
+  "useReward": "استخدام تبديل الزيت المجاني",
+  "noteOptional": "ملاحظات (اختياري)",
+  "estimatedTotal": "السعر التقديري",
+  "duration": "المدة التقريبية",
+  "sendBooking": "إرسال الحجز",
+  "bookingSent": "وصل حجزك إلى المركز. سنخبرك عند تأكيده.",
+  "bookingNumber": "حجز رقم {number}",
+  "@bookingNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "cancelBooking": "إلغاء الحجز",
+  "cancelBookingMessage": "سيُتاح الموعد لزبون آخر.",
+  "cancelUntil": "يمكنك الإلغاء من التطبيق قبل الموعد بـ {duration}.",
+  "@cancelUntil": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "freeOilChange": "تبديل زيت مجاني",
+  "reason": "السبب",
+  "search": "ابحث عن منتج",
+  "allCategories": "الكل",
+  "forMyCar": "يناسب سيارتي",
+  "anyCar": "كل السيارات",
+  "availabilityOnOrder": "غير متوفر حاليًا. يمكنك طلبه ويؤكده المركز.",
+  "available": "متوفر",
+  "fitsAll": "يناسب جميع السيارات",
+  "fits": "يناسب",
+  "specs": "المواصفات",
+  "allModels": "كل الموديلات",
+  "yearsRange": "{from} – {to}",
+  "@yearsRange": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "addToCart": "أضف إلى السلة",
+  "addedToCart": "أُضيف إلى السلة",
+  "cart": "السلة",
+  "cartEmptyTitle": "السلة فارغة",
+  "cartEmptyMessage": "أضف منتجات من المتجر لتطلبها.",
+  "quantity": "الكمية",
+  "increase": "زيادة",
+  "decrease": "تقليل",
+  "remove": "إزالة",
+  "noLongerSold": "لم يعد هذا المنتج معروضًا. أزله للمتابعة.",
+  "checkout": "إتمام الطلب",
+  "receiveMethod": "طريقة الاستلام",
+  "governorate": "المحافظة",
+  "location": "موقع التوصيل",
+  "chooseOnMap": "تحديد الموقع على الخريطة",
+  "changeLocation": "تغيير الموقع",
+  "locationChosen": "تم تحديد الموقع",
+  "locationRequired": "حدّد موقع التوصيل على الخريطة.",
+  "locationPrivacy": "يُستخدم الموقع لتوصيل هذا الطلب فقط، ثم يُحذف بعد انتهائه.",
+  "useThisLocation": "اعتماد هذا الموقع",
+  "myLocation": "موقعي الحالي",
+  "locationUnavailable": "تعذّر معرفة موقعك. حرّك الخريطة إليه.",
+  "mapHint": "حرّك الخريطة حتى يصبح المؤشر فوق المكان.",
+  "sendOrder": "إرسال الطلب",
+  "orderSent": "وصل طلبك إلى المركز. سنخبرك عند تأكيده.",
+  "openMap": "فتح الموقع في الخريطة",
+  "orders": "طلباتي",
+  "orderNumber": "طلب رقم {number}",
+  "@orderNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "ordersEmptyTitle": "لا توجد طلبات",
+  "ordersEmptyMessage": "ستظهر طلباتك من المتجر هنا.",
+  "cancelOrder": "إلغاء الطلب",
+  "cancelOrderMessage": "لن يصل الطلب إلى المركز بعد الإلغاء.",
+  "reorder": "إعادة الطلب",
+  "share": "مشاركة",
+  "contactWhatsApp": "تواصل عبر واتساب",
+  "orderQuestion": "مرحبًا، أستفسر عن الطلب رقم {number}.",
+  "@orderQuestion": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "track": "متابعة الحالة",
+  "notFound": "لم نجد هذه الصفحة في حسابك.",
+  "loyalty": "بطاقة الولاء",
+  "loyaltyRemaining": "{count, plural, =0{اكتملت البطاقة} =1{بقيت عملية واحدة لتبديل زيت مجاني} =2{بقيت عمليتان لتبديل زيت مجاني} few{بقيت {count} عمليات لتبديل زيت مجاني} other{بقيت {count} عملية لتبديل زيت مجاني}}",
+  "@loyaltyRemaining": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "loyaltyProgress": "{done} من {target}",
+  "@loyaltyProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "loyaltyRule": "كل {target} عمليات تبديل زيت مدفوعة تمنحك عملية مجانية تشمل الزيت والفلتر وأجور العمل.",
+  "@loyaltyRule": {
+    "placeholders": {
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardsReady": "{count, plural, =1{لديك تبديل زيت مجاني} =2{لديك تبديلا زيت مجانيان} other{لديك {count} تبديلات زيت مجانية}}",
+  "@rewardsReady": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rewards": "المكافآت",
+  "rewardEarned": "استُحقت في {date}",
+  "@rewardEarned": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "rewardUsed": "استُخدمت في {date}",
+  "@rewardUsed": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "history": "سجل العمليات",
+  "historyEmpty": "لا توجد عمليات مسجّلة بعد.",
+  "inviteTitle": "هل زرت المركز من قبل؟",
+  "inviteMessage": "أدخل رمز الدعوة الذي أرسله المركز لنقل عملياتك السابقة إلى حسابك.",
+  "inviteCode": "رمز الدعوة",
+  "link": "ربط",
+  "linked": "انتقلت عملياتك السابقة إلى حسابك.",
+  "notifications": "الإشعارات",
+  "notificationsEmptyTitle": "لا توجد إشعارات",
+  "notificationsEmptyMessage": "ستصلك هنا تحديثات الحجوزات والطلبات والولاء.",
+  "markRead": "تعليم الكل كمقروء",
+  "offers": "العروض",
+  "featured": "منتجات مميزة",
+  "seeAll": "عرض الكل",
+  "visitUs": "زيارة المركز",
+  "unread": "{count, plural, other{{count} غير مقروء}}",
+  "@unread": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

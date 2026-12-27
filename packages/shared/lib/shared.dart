@@ -1,8 +1,12 @@
 export 'l10n/shared_l10n.dart';
 export 'src/al_hatap_app.dart';
+export 'src/async_widgets.dart';
 export 'src/bootstrap.dart';
 export 'src/connection_notice.dart';
+export 'src/fields.dart';
+export 'src/formatting.dart';
 export 'src/not_found_screen.dart';
 export 'src/providers.dart';
 export 'src/settings_controllers.dart';
 export 'src/settings_panel.dart';
+export 'src/status_views.dart';
