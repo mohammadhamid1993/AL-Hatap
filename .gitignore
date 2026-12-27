@@ -1,0 +1,48 @@
+# Secrets and per-environment configuration
+.env
+.env.*
+!.env.example
+apps/*/config/*.json
+!apps/*/config/example.json
+**/android/key.properties
+*.jks
+*.keystore
+*.p8
+*.p12
+*.pem
+*.cer
+*.mobileprovision
+google-services.json
+GoogleService-Info.plist
+*service-account*.json
+
+# Supabase CLI local state
+supabase/.temp/
+supabase/.branches/
+
+# Cloudflare Wrangler local state
+.wrangler/
+
+# Dart / Flutter
+.dart_tool/
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+coverage/
+app.*.symbols
+app.*.map.json
+**/ios/Flutter/.last_build_id
+pubspec_overrides.yaml
+
+# IDE / OS
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/*
+!.vscode/launch.json
+.DS_Store
+*.log
+*.swp

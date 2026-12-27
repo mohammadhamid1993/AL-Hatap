@@ -1,0 +1,11 @@
+name: validators
+description: Input normalization and validation. Pure Dart.
+publish_to: none
+version: 0.1.0
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+dev_dependencies:
+  test: any

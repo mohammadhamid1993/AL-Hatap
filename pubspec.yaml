@@ -1,0 +1,69 @@
+name: al_hatap_workspace
+description: AL-HATAP Auto Service Center monorepo.
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+
+workspace:
+  - apps/customer_app
+  - apps/admin_app
+  - packages/core
+  - packages/shared
+  - packages/design_system
+  - packages/models
+  - packages/services
+  - packages/validators
+  - packages/repositories
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  melos: ^8.11.1
+
+# Melos 7+ no longer reads melos.yaml: its configuration lives here.
+melos:
+  name: al_hatap
+
+  scripts:
+    format:
+      description: Check formatting without changing files.
+      run: dart format --output=none --set-exit-if-changed apps packages
+
+    analyze:
+      description: Analyze every package, treating infos as errors.
+      run: flutter analyze --fatal-infos --fatal-warnings
+
+    test:
+      description: Run all unit and widget tests.
+      steps:
+        - test:dart
+        - test:flutter
+
+    test:dart:
+      description: Run tests of the pure Dart packages.
+      exec:
+        command: dart test
+        concurrency: 2
+      packageFilters:
+        dirExists: test
+        flutter: false
+
+    test:flutter:
+      description: Run tests of the Flutter packages and apps.
+      exec:
+        command: flutter test
+        concurrency: 2
+      packageFilters:
+        dirExists: test
+        flutter: true
+
+    build:web:
+      description: Build both web apps for production.
+      run: bash tool/build_web.sh customer && bash tool/build_web.sh admin
+
+    check:
+      description: Everything that must pass before a commit.
+      steps:
+        - format
+        - analyze
+        - test

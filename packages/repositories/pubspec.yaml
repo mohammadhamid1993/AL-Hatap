@@ -1,0 +1,19 @@
+name: repositories
+description: Data access behind domain-typed interfaces.
+publish_to: none
+version: 0.1.0
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  core: any
+  flutter:
+    sdk: flutter
+  models: any
+  services: any
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
