@@ -1,0 +1,89 @@
+-- Included by every test file, inside its transaction.
+create extension if not exists pgtap with schema extensions;
+set local search_path = extensions, public;
+
+create schema tests;
+grant usage on schema tests to anon, authenticated;
+alter default privileges in schema tests grant execute on functions to public;
+
+create function tests.new_user(p_phone text, p_name text)
+returns uuid language sql as $$
+  insert into auth.users (id, aud, role, phone, raw_user_meta_data)
+  values (gen_random_uuid(), 'authenticated', 'authenticated', p_phone,
+    jsonb_build_object('full_name', p_name))
+  returning id
+$$;
+
+-- Acts as this user, exactly as the API would.
+create function tests.login(p_user uuid, p_aal text default 'aal1')
+returns void language plpgsql as $$
+begin
+  perform set_config('request.jwt.claims', json_build_object(
+    'sub', p_user, 'role', 'authenticated', 'aal', p_aal)::text, true);
+  set local role authenticated;
+end $$;
+
+create function tests.guest() returns void language plpgsql as $$
+begin
+  perform set_config('request.jwt.claims', '{"role":"anon"}', true);
+  set local role anon;
+end $$;
+
+-- The session user, for checks and set-up.
+create function tests.logout() returns void language plpgsql as $$
+begin
+  reset role;
+  perform set_config('request.jwt.claims', '', true);
+end $$;
+
+-- Values shared between statements, whatever the role.
+create function tests.put(p_key text, p_value text) returns void language sql as $$
+  select set_config('tests.' || p_key, p_value, true)
+$$;
+create function tests.id(p_key text) returns uuid language sql as $$
+  select current_setting('tests.' || p_key)::uuid
+$$;
+
+select tests.put('alice', tests.new_user('9647701111111', 'Alice')::text);
+select tests.put('bob', tests.new_user('9647702222222', 'Bob')::text);
+select tests.put('admin', tests.new_user('9647703333333', 'Admin')::text);
+insert into public.admin_users (user_id) values (tests.id('admin'));
+select tests.put('alice_profile', id::text) from profiles where user_id = tests.id('alice');
+select tests.put('bob_profile', id::text) from profiles where user_id = tests.id('bob');
+
+insert into vehicles (id, profile_id, other_make, other_model, year, plate_number)
+values
+  ('a0000000-0000-4000-8000-000000000001', tests.id('alice_profile'), 'A', 'A', 2020, 'A1'),
+  ('b0000000-0000-4000-8000-000000000001', tests.id('bob_profile'), 'B', 'B', 2020, 'B1');
+
+insert into service_categories (id, code, name_ar)
+values ('c0000000-0000-4000-8000-000000000001', 'test', 'اختبار');
+insert into services (id, category_id, name_ar, price, duration_minutes, counts_for_loyalty)
+values
+  ('50000000-0000-4000-8000-000000000001', 'c0000000-0000-4000-8000-000000000001', 'زيت', 40000, 30, true),
+  ('50000000-0000-4000-8000-000000000002', 'c0000000-0000-4000-8000-000000000001', 'فحص', 25000, 60, false);
+
+insert into product_categories (id, name_ar)
+values ('c0000000-0000-4000-8000-000000000002', 'اختبار');
+insert into products (id, category_id, name_ar, price, fits_all_vehicles)
+values
+  ('90000000-0000-4000-8000-000000000001', 'c0000000-0000-4000-8000-000000000002', 'فلتر', 10000, true),
+  ('90000000-0000-4000-8000-000000000002', 'c0000000-0000-4000-8000-000000000002', 'مساحات', 7500, true);
+update inventory set quantity = 5
+where product_id = '90000000-0000-4000-8000-000000000001';
+
+-- Open every day from 9:00 to 17:00 for up to one car.
+delete from business_hours;
+delete from holidays;
+insert into business_hours (weekday, opens_at, closes_at)
+select d, '09:00', '17:00' from generate_series(0, 6) d;
+update booking_settings set capacity = 1, max_bookings_per_day = null,
+  slot_interval_minutes = 30, min_notice_minutes = 60, max_days_ahead = 30,
+  cancel_cutoff_minutes = 120, max_active_per_customer = 3;
+
+-- A Baghdad wall-clock time some days from today.
+create function tests.at(p_days integer, p_time time)
+returns timestamptz language sql stable as $$
+  select ((now() at time zone 'Asia/Baghdad')::date + p_days + p_time)
+    at time zone 'Asia/Baghdad'
+$$;

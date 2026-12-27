@@ -15,6 +15,7 @@ workspace:
   - packages/services
   - packages/validators
   - packages/repositories
+  - supabase/tests/api
 
 dev_dependencies:
   flutter_lints: ^6.0.0
@@ -55,6 +56,7 @@ melos:
       packageFilters:
         dirExists: test
         flutter: false
+        ignore: backend_tests
 
     test:flutter:
       description: Run tests of the Flutter packages and apps.
@@ -64,6 +66,10 @@ melos:
       packageFilters:
         dirExists: test
         flutter: true
+
+    test:backend:
+      description: Rebuild the local database and run all backend tests.
+      run: bash tool/test_backend.sh
 
     build:web:
       description: Build both web apps for production.

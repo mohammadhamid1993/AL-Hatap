@@ -1,0 +1,289 @@
+import 'package:test/test.dart';
+
+import 'support.dart';
+
+void main() {
+  const customerCount = 8;
+  final server = Client.server();
+  late final Client admin;
+  late final List<Client> customers;
+  late final String oilChange;
+  late final String category;
+
+  Future<String> newProduct(int stock) async {
+    final product = await server.insert('products', {
+      'category_id': category,
+      'name_ar': 'منتج ${uuid()}',
+      'price': 10000,
+      'fits_all_vehicles': true,
+    });
+    final id = product['id'] as String;
+    final adjusted = await admin.rpc('adjust_inventory', {
+      'p_request_id': uuid(),
+      'p_product_id': id,
+      'p_delta': stock,
+      'p_reason': 'restock',
+    });
+    expect(adjusted.ok, isTrue, reason: adjusted.body);
+    return id;
+  }
+
+  /// What private.grant_admin does, through the APIs a test can reach.
+  Future<void> grantAdmin(Client client) async {
+    final updated = await server.send(
+      'PUT',
+      '/auth/v1/admin/users/${client.userId}',
+      {'email': '${client.userId}@example.com', 'email_confirm': true},
+    );
+    expect(updated.ok, isTrue, reason: updated.body);
+    await server.insert('admin_users', {'user_id': client.userId});
+  }
+
+  Json orderArgs(String product, int quantity, {String? requestId}) => {
+    'p_request_id': requestId ?? uuid(),
+    'p_items': [
+      {'product_id': product, 'quantity': quantity},
+    ],
+    'p_fulfillment': 'pickup',
+    'p_expected_total': 10000 * quantity,
+  };
+
+  Future<String> profileOf(Client customer) async =>
+      (await customer.select('profiles?select=id')).single['id'] as String;
+
+  setUpAll(() async {
+    admin = await Client.signUp('+9647800000000', 'Admin');
+    await grantAdmin(admin);
+    await admin.passSecondFactor();
+    customers = await Future.wait([
+      for (var i = 1; i <= customerCount; i++)
+        Client.signUp('+964780000000$i', 'Customer $i'),
+    ]);
+
+    final oilCategory = (await server.select(
+      'service_categories?code=eq.oil_change',
+    )).single['id'];
+    oilChange =
+        (await server.insert('services', {
+              'category_id': oilCategory,
+              'name_ar': 'زيت',
+              'price': 40000,
+              'duration_minutes': 30,
+              'counts_for_loyalty': true,
+            }))['id']
+            as String;
+    category =
+        (await server.insert('product_categories', {'name_ar': 'اختبار'}))['id']
+            as String;
+    for (var day = 0; day < 7; day++) {
+      await server.insert('business_hours', {
+        'weekday': day,
+        'opens_at': '09:00',
+        'closes_at': '17:00',
+      });
+    }
+  });
+
+  group('at the same moment', () {
+    test('one slot goes to one of many customers', () async {
+      final vehicles = await Future.wait([
+        for (final customer in customers)
+          customer.insert('vehicles', {
+            'other_make': 'X',
+            'other_model': 'X',
+            'year': 2020,
+            'plate_number': '1',
+          }),
+      ]);
+      final day = DateTime.now().toUtc().add(const Duration(days: 3));
+      final date = day.toIso8601String().substring(0, 10);
+
+      final results = await Future.wait([
+        for (final (i, customer) in customers.indexed)
+          customer.rpc('create_booking', {
+            'p_request_id': uuid(),
+            'p_vehicle_id': vehicles[i]['id'],
+            'p_service_ids': [oilChange],
+            'p_starts_at': '${date}T10:00:00+03:00',
+          }),
+      ]);
+
+      expect(results.where((r) => r.ok), hasLength(1));
+      expect(
+        results.where((r) => !r.ok).map((r) => r.error),
+        everyElement('slot_unavailable'),
+      );
+      expect(await server.select('bookings?select=id'), hasLength(1));
+    });
+
+    test('a request sent many times creates one order', () async {
+      final product = await newProduct(5);
+      final args = orderArgs(product, 1, requestId: uuid());
+
+      final results = await Future.wait([
+        for (var i = 0; i < 8; i++) customers.first.rpc('create_order', args),
+      ]);
+
+      expect(results.map((r) => r.ok), everyElement(isTrue));
+      expect(results.map((r) => r.body).toSet(), hasLength(1));
+      expect(
+        await server.select('order_items?product_id=eq.$product'),
+        hasLength(1),
+      );
+    });
+
+    test('the last items go to one of many orders', () async {
+      final product = await newProduct(3);
+      final orders = await Future.wait([
+        for (final customer in customers)
+          customer.rpc('create_order', orderArgs(product, 2)),
+      ]);
+
+      final results = await Future.wait([
+        for (final order in orders)
+          admin.rpc('set_order_status', {
+            'p_order_id': (order.json as Json)['id'],
+            'p_status': 'preparing',
+          }),
+      ]);
+
+      expect(results.where((r) => r.ok), hasLength(1));
+      expect(
+        results.where((r) => !r.ok).map((r) => r.error),
+        everyElement('insufficient_stock'),
+      );
+      final stock = await admin.select('inventory?product_id=eq.$product');
+      expect(stock.single['quantity'], 1);
+    });
+
+    test('an order confirmed many times is deducted once', () async {
+      final product = await newProduct(10);
+      final order = await customers.first.rpc(
+        'create_order',
+        orderArgs(product, 2),
+      );
+
+      final results = await Future.wait([
+        for (var i = 0; i < 6; i++)
+          admin.rpc('set_order_status', {
+            'p_order_id': (order.json as Json)['id'],
+            'p_status': 'preparing',
+          }),
+      ]);
+
+      expect(results.where((r) => r.ok), hasLength(1));
+      final stock = await admin.select('inventory?product_id=eq.$product');
+      expect(stock.single['quantity'], 8);
+    });
+
+    test('nine oil changes earn exactly one reward', () async {
+      final profile = await profileOf(customers.first);
+
+      final results = await Future.wait([
+        for (var i = 0; i < 9; i++)
+          admin.rpc('record_visit', {
+            'p_request_id': uuid(),
+            'p_profile_id': profile,
+            'p_service_id': oilChange,
+            'p_amount_paid': 40000,
+          }),
+      ]);
+
+      expect(results.map((r) => r.ok), everyElement(isTrue));
+      final account = await customers.first.select('loyalty_accounts');
+      expect(account.single['punches'], 0);
+      expect(
+        await customers.first.select('loyalty_rewards?status=eq.available'),
+        hasLength(1),
+      );
+    });
+  });
+
+  group('sign-in', () {
+    test('a one-time-code request cannot reserve a phone', () async {
+      await Client.guest().send('POST', '/auth/v1/otp', {
+        'phone': '+9647899999999',
+      });
+
+      expect(
+        await server.select('profiles?phone=eq.%2B9647899999999'),
+        isEmpty,
+      );
+    });
+
+    test('an administrator needs the second factor', () async {
+      final second = await Client.signUp('+9647800000009', 'Second');
+      await grantAdmin(second);
+      const args = {'p_from': '2026-01-01', 'p_to': '2026-01-31'};
+
+      expect((await second.rpc('dashboard_summary', args)).error, 'forbidden');
+      await second.passSecondFactor();
+      expect((await second.rpc('dashboard_summary', args)).ok, isTrue);
+    });
+
+    test('a deleted account can no longer be used', () async {
+      final leaving = await Client.signUp('+9647800000010', 'Leaving');
+
+      expect((await leaving.rpc('delete_my_account')).ok, isTrue);
+      expect(await leaving.select('profiles?select=id'), isEmpty);
+      final signIn = await Client.guest().send(
+        'POST',
+        '/auth/v1/token?grant_type=password',
+        {'phone': '+9647800000010', 'password': 'secret-123'},
+      );
+      expect(signIn.ok, isFalse);
+    });
+  });
+
+  group('files', () {
+    test('vehicle photos are private to their owner', () async {
+      final [owner, other, ...] = customers;
+      final path = '${owner.userId}/car.png';
+
+      expect((await owner.upload('vehicles', path)).ok, isTrue);
+      Future<bool> canRead(Client client) async =>
+          (await client.send('GET', '/storage/v1/object/vehicles/$path')).ok;
+      expect(await canRead(owner), isTrue);
+      expect(await canRead(admin), isTrue);
+      expect(await canRead(other), isFalse);
+      expect(await canRead(Client.guest()), isFalse);
+      expect(
+        (await Client.guest().send(
+          'GET',
+          '/storage/v1/object/public/vehicles/$path',
+        )).ok,
+        isFalse,
+      );
+      expect(
+        (await other.upload('vehicles', '${owner.userId}/x.png')).ok,
+        isFalse,
+      );
+      await other.send('DELETE', '/storage/v1/object/vehicles/$path');
+      expect(await canRead(owner), isTrue);
+    });
+
+    test('only administrators change the catalogue', () async {
+      expect((await customers.first.upload('catalog', 'a.png')).ok, isFalse);
+      expect((await Client.guest().upload('catalog', 'b.png')).ok, isFalse);
+      expect((await admin.upload('catalog', 'c.png')).ok, isTrue);
+      expect(
+        (await Client.guest().send(
+          'GET',
+          '/storage/v1/object/public/catalog/c.png',
+        )).ok,
+        isTrue,
+      );
+    });
+
+    test('files that are not images are refused', () async {
+      for (final type in ['text/html', 'image/svg+xml', 'application/pdf']) {
+        final result = await admin.upload(
+          'catalog',
+          'file-${type.hashCode}',
+          type: type,
+        );
+        expect(result.ok, isFalse, reason: type);
+      }
+    });
+  });
+}

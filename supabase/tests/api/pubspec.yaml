@@ -1,0 +1,13 @@
+name: backend_tests
+description: Tests that need the running API. Start them with tool/test_backend.sh.
+publish_to: none
+version: 0.1.0
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+dev_dependencies:
+  crypto: any
+  http: any
+  test: any

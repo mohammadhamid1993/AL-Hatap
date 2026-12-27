@@ -2,7 +2,7 @@
 
 نظام Flutter متكامل: تطبيق زبائن (Android وiOS والويب) ولوحة إدارة مستقلة (الويب والأجهزة اللوحية)، بخلفية Supabase.
 
-**الحالة: المرحلة 2 من 9.** البنية ونظام التصميم والتنقل واللغتان جاهزة. لا توجد بعد خلفية أو تسجيل دخول أو حجوزات أو متجر، والأقسام تعرض حالة فارغة تقول ذلك.
+**الحالة: المرحلة 3 من 9.** قاعدة البيانات مكتوبة ومختبرة محليًا، ولم تُطبَّق على مشروع Supabase مستضاف. التطبيقان غير مربوطين بها بعد، والأقسام تعرض حالة فارغة تقول ذلك.
 
 ## المتطلبات
 
@@ -32,6 +32,7 @@ cd apps/customer_app && flutter run --dart-define-from-file=config/development.j
 | --- | --- |
 | `dart run melos run check` | التنسيق والتحليل وكل الاختبارات. شغّله قبل كل commit |
 | `dart run melos run test` | الاختبارات فقط |
+| `dart run melos run test:backend` | اختبارات قاعدة البيانات. راجع [supabase/README.md](supabase/README.md) |
 | `dart run melos run build:web` | بناء الويب للتطبيقين من `config/production.json` |
 | `dart run melos run l10n` | توليد الترجمات بعد تعديل ملفات `.arb` |
 | `tool/build_web.sh customer development` | بناء تطبيق واحد ببيئة محددة |
@@ -50,7 +51,7 @@ packages/design_system الألوان والثيمات والخط والمكوّ
 packages/services      التعامل مع الجهاز والأنظمة الخارجية
 packages/repositories  الوصول إلى البيانات
 packages/shared        بدء التشغيل والمزوّدات والواجهات المشتركة
-supabase/              قاعدة البيانات والدوال (المرحلة 3)
+supabase/              قاعدة البيانات واختباراتها
 ```
 
 ## الأسرار
@@ -62,7 +63,7 @@ supabase/              قاعدة البيانات والدوال (المرحل�
 ## التوثيق
 
 - [المعمارية](docs/ARCHITECTURE.md)
-- [مخطط قاعدة البيانات (بانتظار الاعتماد)](docs/DATABASE_SCHEMA.md)
+- [مخطط قاعدة البيانات](docs/DATABASE_SCHEMA.md)
 - [نظام التصميم](docs/DESIGN_SYSTEM.md)
 - [المكتبات والإصدارات](docs/DEPENDENCIES.md)
 - [خطة ربط الخدمات الخارجية](docs/INTEGRATION_PLAN.md)
