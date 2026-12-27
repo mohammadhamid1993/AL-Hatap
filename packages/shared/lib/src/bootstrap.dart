@@ -1,3 +1,4 @@
+import 'package:design_system/design_system.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
@@ -9,6 +10,7 @@ import 'providers.dart';
 Future<void> bootstrap(Widget app) async {
   WidgetsFlutterBinding.ensureInitialized();
   usePathUrlStrategy();
+  registerFontLicense();
 
   runApp(
     ProviderScope(

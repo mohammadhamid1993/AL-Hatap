@@ -2,17 +2,24 @@ import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared/shared.dart';
 
+import 'l10n/admin_l10n.dart';
 import 'router.dart';
 
 class AdminApp extends StatefulWidget {
-  const AdminApp({super.key});
+  const AdminApp({this.initialLocation, super.key});
+
+  /// Opens the app on a specific route in tests.
+  @visibleForTesting
+  final String? initialLocation;
 
   @override
   State<AdminApp> createState() => _AdminAppState();
 }
 
 class _AdminAppState extends State<AdminApp> {
-  late final GoRouter _router = createRouter();
+  late final GoRouter _router = createRouter(
+    initialLocation: widget.initialLocation,
+  );
 
   @override
   void dispose() {
@@ -21,6 +28,9 @@ class _AdminAppState extends State<AdminApp> {
   }
 
   @override
-  Widget build(BuildContext context) =>
-      AlHatapApp(title: 'إدارة الحطاب', router: _router);
+  Widget build(BuildContext context) => AlHatapApp(
+    title: (context) => AdminL10n.of(context).appTitle,
+    router: _router,
+    localizationsDelegate: AdminL10n.delegate,
+  );
 }

@@ -1,0 +1,6 @@
+arb-dir: lib/l10n
+template-arb-file: shared_l10n_ar.arb
+output-localization-file: shared_l10n.dart
+output-class: SharedL10n
+nullable-getter: false
+format: true

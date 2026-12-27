@@ -2,7 +2,7 @@
 
 نظام Flutter متكامل: تطبيق زبائن (Android وiOS والويب) ولوحة إدارة مستقلة (الويب والأجهزة اللوحية)، بخلفية Supabase.
 
-**الحالة: المرحلة 1 من 9.** البنية جاهزة. لا توجد بعد خلفية أو تسجيل دخول أو حجوزات أو متجر.
+**الحالة: المرحلة 2 من 9.** البنية ونظام التصميم والتنقل واللغتان جاهزة. لا توجد بعد خلفية أو تسجيل دخول أو حجوزات أو متجر، والأقسام تعرض حالة فارغة تقول ذلك.
 
 ## المتطلبات
 
@@ -33,6 +33,7 @@ cd apps/customer_app && flutter run --dart-define-from-file=config/development.j
 | `dart run melos run check` | التنسيق والتحليل وكل الاختبارات. شغّله قبل كل commit |
 | `dart run melos run test` | الاختبارات فقط |
 | `dart run melos run build:web` | بناء الويب للتطبيقين من `config/production.json` |
+| `dart run melos run l10n` | توليد الترجمات بعد تعديل ملفات `.arb` |
 | `tool/build_web.sh customer development` | بناء تطبيق واحد ببيئة محددة |
 
 إعدادات Melos موجودة في `pubspec.yaml` الرئيسي، لأن Melos 7 وما بعده لا يقرأ `melos.yaml`.
@@ -45,7 +46,7 @@ apps/admin_app         لوحة الإدارة          com.alhatap.admin
 packages/core          الإعدادات والأخطاء    (Dart فقط)
 packages/models        أنواع المجال          (Dart فقط)
 packages/validators    التحقق من المدخلات    (Dart فقط)
-packages/design_system الألوان والثيمات
+packages/design_system الألوان والثيمات والخط والمكوّنات
 packages/services      التعامل مع الجهاز والأنظمة الخارجية
 packages/repositories  الوصول إلى البيانات
 packages/shared        بدء التشغيل والمزوّدات والواجهات المشتركة
@@ -61,5 +62,6 @@ supabase/              قاعدة البيانات والدوال (المرحل�
 ## التوثيق
 
 - [المعمارية](docs/ARCHITECTURE.md)
+- [نظام التصميم](docs/DESIGN_SYSTEM.md)
 - [المكتبات والإصدارات](docs/DEPENDENCIES.md)
 - [خطة ربط الخدمات الخارجية](docs/INTEGRATION_PLAN.md)

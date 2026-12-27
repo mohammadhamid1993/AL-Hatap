@@ -4,24 +4,35 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:models/models.dart';
 
-import 'theme_controller.dart';
+import '../l10n/shared_l10n.dart';
+import 'settings_controllers.dart';
 
-/// Root widget shared by both apps; each supplies its own title and routes.
+/// Root widget shared by both apps; each supplies its title, routes and
+/// translations.
 class AlHatapApp extends ConsumerWidget {
-  const AlHatapApp({required this.title, required this.router, super.key});
+  const AlHatapApp({
+    required this.title,
+    required this.router,
+    required this.localizationsDelegate,
+    super.key,
+  });
 
-  final String title;
+  final String Function(BuildContext context) title;
   final GoRouter router;
+  final LocalizationsDelegate<Object> localizationsDelegate;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => MaterialApp.router(
-    title: title,
+    onGenerateTitle: title,
     debugShowCheckedModeBanner: false,
     routerConfig: router,
-    // English is added together with the translations in phase 2.
-    locale: const Locale('ar'),
-    supportedLocales: const [Locale('ar')],
-    localizationsDelegates: GlobalMaterialLocalizations.delegates,
+    locale: Locale(ref.watch(languageControllerProvider).code),
+    supportedLocales: SharedL10n.supportedLocales,
+    localizationsDelegates: [
+      localizationsDelegate,
+      SharedL10n.delegate,
+      ...GlobalMaterialLocalizations.delegates,
+    ],
     theme: BrandTheme.light,
     darkTheme: BrandTheme.dark,
     themeMode: switch (ref.watch(themeControllerProvider)) {

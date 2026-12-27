@@ -1,0 +1,15 @@
+{
+  "@@locale": "ar",
+  "appTitle": "إدارة الحطاب",
+  "dashboard": "لوحة المتابعة",
+  "bookings": "الحجوزات",
+  "orders": "الطلبات",
+  "services": "الخدمات",
+  "products": "المنتجات",
+  "inventory": "المخزون",
+  "customers": "العملاء",
+  "offers": "العروض",
+  "reports": "التقارير",
+  "sectionEmptyTitle": "لا توجد بيانات لعرضها",
+  "sectionEmptyMessage": "ستظهر بيانات هذا القسم بعد ربط اللوحة بالخادم."
+}

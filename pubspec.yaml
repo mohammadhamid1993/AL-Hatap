@@ -29,6 +29,14 @@ melos:
       description: Check formatting without changing files.
       run: dart format --output=none --set-exit-if-changed apps packages
 
+    l10n:
+      description: Regenerate translations after editing an .arb file.
+      exec:
+        command: flutter gen-l10n
+        concurrency: 1
+      packageFilters:
+        fileExists: l10n.yaml
+
     analyze:
       description: Analyze every package, treating infos as errors.
       run: flutter analyze --fatal-infos --fatal-warnings

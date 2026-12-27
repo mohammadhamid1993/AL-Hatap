@@ -6,7 +6,7 @@ import 'package:services/services.dart';
 
 final class _BrokenStore implements KeyValueStore {
   @override
-  String? getString(String key) => 'not-a-theme';
+  String? getString(String key) => 'unknown';
 
   @override
   Future<void> setString(String key, String value) =>
@@ -14,11 +14,19 @@ final class _BrokenStore implements KeyValueStore {
 }
 
 void main() {
-  test('dark is the default theme', () {
-    expect(
-      LocalSettingsRepository(InMemoryStore()).loadTheme(),
-      ThemePreference.dark,
-    );
+  test('dark and Arabic are the defaults', () {
+    final repository = LocalSettingsRepository(InMemoryStore());
+
+    expect(repository.loadTheme(), ThemePreference.dark);
+    expect(repository.loadLanguage(), AppLanguage.arabic);
+  });
+
+  test('a saved language is loaded back', () async {
+    final store = InMemoryStore();
+
+    await LocalSettingsRepository(store).saveLanguage(AppLanguage.english);
+
+    expect(LocalSettingsRepository(store).loadLanguage(), AppLanguage.english);
   });
 
   test('a saved theme is loaded back', () async {
@@ -31,11 +39,11 @@ void main() {
     expect(LocalSettingsRepository(store).loadTheme(), ThemePreference.light);
   });
 
-  test('an unknown stored value falls back to dark', () {
-    expect(
-      LocalSettingsRepository(_BrokenStore()).loadTheme(),
-      ThemePreference.dark,
-    );
+  test('unknown stored values fall back to the defaults', () {
+    final repository = LocalSettingsRepository(_BrokenStore());
+
+    expect(repository.loadTheme(), ThemePreference.dark);
+    expect(repository.loadLanguage(), AppLanguage.arabic);
   });
 
   test('a storage error is returned as a failure', () async {

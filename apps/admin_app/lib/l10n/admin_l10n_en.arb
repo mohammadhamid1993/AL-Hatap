@@ -1,0 +1,15 @@
+{
+  "@@locale": "en",
+  "appTitle": "Al-Hatap Admin",
+  "dashboard": "Dashboard",
+  "bookings": "Bookings",
+  "orders": "Orders",
+  "services": "Services",
+  "products": "Products",
+  "inventory": "Inventory",
+  "customers": "Customers",
+  "offers": "Offers",
+  "reports": "Reports",
+  "sectionEmptyTitle": "No data to show",
+  "sectionEmptyMessage": "This section's data will appear once the panel is connected to the server."
+}

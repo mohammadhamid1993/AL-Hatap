@@ -15,3 +15,17 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
+
+flutter:
+  assets:
+    - packages/design_system/fonts/OFL.txt
+  fonts:
+    - family: IBMPlexSansArabic
+      fonts:
+        - asset: packages/design_system/fonts/IBMPlexSansArabic-Regular.ttf
+        - asset: packages/design_system/fonts/IBMPlexSansArabic-Medium.ttf
+          weight: 500
+        - asset: packages/design_system/fonts/IBMPlexSansArabic-SemiBold.ttf
+          weight: 600
+        - asset: packages/design_system/fonts/IBMPlexSansArabic-Bold.ttf
+          weight: 700

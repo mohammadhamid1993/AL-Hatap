@@ -1,0 +1,40 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/shared.dart';
+
+import '../l10n/admin_l10n.dart';
+
+/// Sections of the panel, in navigation order.
+enum AdminSection {
+  dashboard('/', Icons.space_dashboard_outlined, Icons.space_dashboard),
+  bookings('/bookings', Icons.event_outlined, Icons.event),
+  orders('/orders', Icons.receipt_long_outlined, Icons.receipt_long),
+  services('/services', Icons.car_repair_outlined, Icons.car_repair),
+  products('/products', Icons.sell_outlined, Icons.sell),
+  inventory('/inventory', Icons.inventory_2_outlined, Icons.inventory_2),
+  customers('/customers', Icons.group_outlined, Icons.group),
+  offers('/offers', Icons.campaign_outlined, Icons.campaign),
+  reports('/reports', Icons.insert_chart_outlined, Icons.insert_chart),
+  settings('/settings', Icons.settings_outlined, Icons.settings);
+
+  const AdminSection(this.path, this.icon, this.selectedIcon);
+
+  final String path;
+  final IconData icon;
+  final IconData selectedIcon;
+
+  String label(BuildContext context) {
+    final l10n = AdminL10n.of(context);
+    return switch (this) {
+      dashboard => l10n.dashboard,
+      bookings => l10n.bookings,
+      orders => l10n.orders,
+      services => l10n.services,
+      products => l10n.products,
+      inventory => l10n.inventory,
+      customers => l10n.customers,
+      offers => l10n.offers,
+      reports => l10n.reports,
+      settings => SharedL10n.of(context).settings,
+    };
+  }
+}

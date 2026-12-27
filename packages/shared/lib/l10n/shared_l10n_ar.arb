@@ -1,0 +1,18 @@
+{
+  "@@locale": "ar",
+  "centerName": "مركز الحطاب لخدمة السيارات",
+  "settings": "الإعدادات",
+  "language": "اللغة",
+  "appearance": "المظهر",
+  "appearanceDark": "داكن",
+  "appearanceLight": "نهاري",
+  "settingNotSaved": "طُبّق التغيير، لكن تعذّر حفظه على هذا الجهاز.",
+  "openSourceLicenses": "تراخيص البرمجيات",
+  "notFoundTitle": "هذه الصفحة غير موجودة",
+  "notFoundMessage": "قد يكون الرابط قديمًا أو مكتوبًا بشكل غير صحيح.",
+  "backToHome": "العودة إلى الرئيسية",
+  "connectionMissing": "التطبيق غير مربوط بالخادم بعد.",
+  "connectionInvalid": "إعدادات الخادم غير صالحة: {keys}",
+  "@connectionInvalid": {"placeholders": {"keys": {"type": "String"}}},
+  "connectionInactive": "إعدادات الخادم موجودة، ولم يُفعَّل الاتصال بعد."
+}

@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:design_system/design_system.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -29,6 +30,16 @@ void main() {
         (c.onSurfaceVariant, c.surfaceContainerHigh),
         (c.onPrimary, c.primary),
         (c.onSecondary, c.secondary),
+        (c.onInverseSurface, c.inverseSurface),
+        (c.error, c.surface),
+        for (final status in [theme.extension<StatusColors>()!]) ...[
+          (status.success, c.surface),
+          (status.success, c.surfaceContainer),
+          (status.warning, c.surface),
+          (status.warning, c.surfaceContainer),
+          (status.info, c.surface),
+          (status.info, c.surfaceContainer),
+        ],
       ]) {
         expect(
           contrast(foreground, background),
@@ -37,5 +48,32 @@ void main() {
         );
       }
     }
+  });
+
+  test('component text styles carry the brand font and a size', () {
+    for (final theme in [BrandTheme.dark, BrandTheme.light]) {
+      for (final style in [
+        theme.textTheme.titleLarge,
+        theme.appBarTheme.titleTextStyle,
+      ]) {
+        expect(style?.fontFamily, 'packages/design_system/IBMPlexSansArabic');
+        expect(style?.fontSize, isNotNull);
+      }
+    }
+  });
+
+  test('window sizes switch at the documented widths', () {
+    expect(WindowSize.forWidth(599), WindowSize.compact);
+    expect(WindowSize.forWidth(600), WindowSize.medium);
+    expect(WindowSize.forWidth(1099), WindowSize.medium);
+    expect(WindowSize.forWidth(1100), WindowSize.expanded);
+  });
+
+  testWidgets('the font licence is registered', (tester) async {
+    registerFontLicense();
+    final packages = await tester.runAsync(
+      () => LicenseRegistry.licenses.expand((e) => e.packages).toList(),
+    );
+    expect(packages, contains('IBM Plex Sans Arabic'));
   });
 }

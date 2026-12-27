@@ -1,0 +1,21 @@
+{
+  "@@locale": "en",
+  "appTitle": "Al-Hatap",
+  "home": "Home",
+  "services": "Services",
+  "store": "Store",
+  "bookings": "Bookings",
+  "account": "Account",
+  "homeTitle": "Welcome",
+  "homeMessage": "Oil changes, maintenance, tires and accessories in one place.",
+  "browseServices": "Browse services",
+  "openStore": "Open the store",
+  "servicesEmptyTitle": "No services to show",
+  "servicesEmptyMessage": "Services and prices will appear here once the app is connected to the server.",
+  "storeEmptyTitle": "No products to show",
+  "storeEmptyMessage": "Products will appear here once the app is connected to the server.",
+  "bookingsEmptyTitle": "No bookings",
+  "bookingsEmptyMessage": "You'll be able to book and follow appointments here once the app is connected to the server.",
+  "accountEmptyTitle": "You're not signed in",
+  "accountEmptyMessage": "Sign-up and sign-in will be available once the app is connected to the server."
+}

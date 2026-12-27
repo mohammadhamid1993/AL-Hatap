@@ -1,0 +1,21 @@
+{
+  "@@locale": "ar",
+  "appTitle": "مركز الحطاب",
+  "home": "الرئيسية",
+  "services": "الخدمات",
+  "store": "المتجر",
+  "bookings": "حجوزاتي",
+  "account": "حسابي",
+  "homeTitle": "أهلًا بك",
+  "homeMessage": "تبديل الزيت والصيانة والإطارات والإكسسوارات في مكان واحد.",
+  "browseServices": "تصفّح الخدمات",
+  "openStore": "افتح المتجر",
+  "servicesEmptyTitle": "لا توجد خدمات لعرضها",
+  "servicesEmptyMessage": "ستظهر الخدمات وأسعارها هنا بعد ربط التطبيق بالخادم.",
+  "storeEmptyTitle": "لا توجد منتجات لعرضها",
+  "storeEmptyMessage": "ستظهر المنتجات هنا بعد ربط التطبيق بالخادم.",
+  "bookingsEmptyTitle": "لا توجد حجوزات",
+  "bookingsEmptyMessage": "ستتمكن من حجز موعد ومتابعته هنا بعد ربط التطبيق بالخادم.",
+  "accountEmptyTitle": "لم تسجّل الدخول",
+  "accountEmptyMessage": "سيتوفر إنشاء الحساب وتسجيل الدخول بعد ربط التطبيق بالخادم."
+}

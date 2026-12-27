@@ -9,9 +9,14 @@ environment:
   flutter: ">=3.50.0"
 
 dependencies:
+  design_system: any
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
   go_router: ^18.2.1
+  intl: ^0.20.3
+  material_ui: ^1.14.0
   shared: any
 
 dev_dependencies:
@@ -21,4 +26,11 @@ dev_dependencies:
   services: any
 
 flutter:
+  generate: true
   uses-material-design: true
+  fonts:
+    # Flutter web downloads Roboto from Google unless a family with that name
+    # exists. Pointing it at the brand font keeps start-up self-contained.
+    - family: Roboto
+      fonts:
+        - asset: packages/design_system/fonts/IBMPlexSansArabic-Regular.ttf
