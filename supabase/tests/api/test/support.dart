@@ -28,7 +28,7 @@ class Client {
   static Future<Client> signUp(String phone, String name) async {
     final client = Client.guest();
     final response = await client.send('POST', '/auth/v1/signup', {
-      'phone': phone,
+      'email': '$phone@gmail.com',
       'password': 'secret-123',
       'data': {'full_name': name},
     });

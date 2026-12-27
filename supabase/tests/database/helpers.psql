@@ -8,8 +8,8 @@ alter default privileges in schema tests grant execute on functions to public;
 
 create function tests.new_user(p_phone text, p_name text)
 returns uuid language sql as $$
-  insert into auth.users (id, aud, role, phone, raw_user_meta_data)
-  values (gen_random_uuid(), 'authenticated', 'authenticated', p_phone,
+  insert into auth.users (id, aud, role, email, raw_user_meta_data)
+  values (gen_random_uuid(), 'authenticated', 'authenticated', p_phone || '@gmail.com',
     jsonb_build_object('full_name', p_name))
   returning id
 $$;
@@ -44,9 +44,9 @@ create function tests.id(p_key text) returns uuid language sql as $$
   select current_setting('tests.' || p_key)::uuid
 $$;
 
-select tests.put('alice', tests.new_user('9647701111111', 'Alice')::text);
-select tests.put('bob', tests.new_user('9647702222222', 'Bob')::text);
-select tests.put('admin', tests.new_user('9647703333333', 'Admin')::text);
+select tests.put('alice', tests.new_user('07701111111', 'Alice')::text);
+select tests.put('bob', tests.new_user('07702222222', 'Bob')::text);
+select tests.put('admin', tests.new_user('07703333333', 'Admin')::text);
 insert into public.admin_users (user_id) values (tests.id('admin'));
 select tests.put('alice_profile', id::text) from profiles where user_id = tests.id('alice');
 select tests.put('bob_profile', id::text) from profiles where user_id = tests.id('bob');

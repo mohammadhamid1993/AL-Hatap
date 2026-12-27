@@ -28,16 +28,8 @@ void main() {
     return id;
   }
 
-  /// What private.grant_admin does, through the APIs a test can reach.
-  Future<void> grantAdmin(Client client) async {
-    final updated = await server.send(
-      'PUT',
-      '/auth/v1/admin/users/${client.userId}',
-      {'email': '${client.userId}@example.com', 'email_confirm': true},
-    );
-    expect(updated.ok, isTrue, reason: updated.body);
-    await server.insert('admin_users', {'user_id': client.userId});
-  }
+  Future<void> grantAdmin(Client client) =>
+      server.insert('admin_users', {'user_id': client.userId});
 
   Json orderArgs(String product, int quantity, {String? requestId}) => {
     'p_request_id': requestId ?? uuid(),
@@ -52,12 +44,12 @@ void main() {
       (await customer.select('profiles?select=id')).single['id'] as String;
 
   setUpAll(() async {
-    admin = await Client.signUp('+9647800000000', 'Admin');
+    admin = await Client.signUp('07800000000', 'Admin');
     await grantAdmin(admin);
     await admin.passSecondFactor();
     customers = await Future.wait([
       for (var i = 1; i <= customerCount; i++)
-        Client.signUp('+964780000000$i', 'Customer $i'),
+        Client.signUp('0780000000$i', 'Customer $i'),
     ]);
 
     final oilCategory = (await server.select(
@@ -176,33 +168,42 @@ void main() {
       expect(stock.single['quantity'], 8);
     });
 
-    test('nine oil changes earn exactly one reward', () async {
-      final profile = await profileOf(customers.first);
+    test('nine oil changes earn each customer exactly one reward', () async {
+      final profiles = await Future.wait(customers.map(profileOf));
 
       final results = await Future.wait([
         for (var i = 0; i < 9; i++)
-          admin.rpc('record_visit', {
-            'p_request_id': uuid(),
-            'p_profile_id': profile,
-            'p_service_id': oilChange,
-            'p_amount_paid': 40000,
-          }),
+          for (final profile in profiles)
+            admin.rpc('record_visit', {
+              'p_request_id': uuid(),
+              'p_profile_id': profile,
+              'p_service_id': oilChange,
+              'p_amount_paid': 40000,
+            }),
       ]);
 
       expect(results.map((r) => r.ok), everyElement(isTrue));
-      final account = await customers.first.select('loyalty_accounts');
-      expect(account.single['punches'], 0);
+      final accounts = await admin.select(
+        'loyalty_accounts?punches=neq.0&select=profile_id',
+      );
+      expect(accounts, isEmpty);
       expect(
-        await customers.first.select('loyalty_rewards?status=eq.available'),
-        hasLength(1),
+        await admin.select('loyalty_rewards?status=eq.available'),
+        hasLength(customerCount),
       );
     });
   });
 
   group('sign-in', () {
+    Future<Response> signIn(String phone, String password) =>
+        Client.guest().send('POST', '/auth/v1/token?grant_type=password', {
+          'email': '$phone@gmail.com',
+          'password': password,
+        });
+
     test('a one-time-code request cannot reserve a phone', () async {
       await Client.guest().send('POST', '/auth/v1/otp', {
-        'phone': '+9647899999999',
+        'email': '07899999999@gmail.com',
       });
 
       expect(
@@ -211,8 +212,47 @@ void main() {
       );
     });
 
+    test('an account cannot be moved to a real mailbox', () async {
+      final client = await Client.signUp('07800000011', 'Mover');
+
+      final result = await client.send('PUT', '/auth/v1/user', {
+        'email': 'real@example.com',
+      });
+
+      expect(result.ok, isFalse);
+      expect((await signIn('07800000011', 'secret-123')).ok, isTrue);
+    });
+
+    test('a forgotten password is replaced with a code', () async {
+      const phone = '07800000012';
+      final client = await Client.signUp(phone, 'Forgetful');
+      final guest = Client.guest();
+      await guest.rpc('request_password_reset', {'p_phone': phone});
+      final request = (await admin.select(
+        'password_reset_requests?select=id&user_id=eq.${client.userId}',
+      )).single;
+      final issued = await admin.rpc('issue_password_reset', {
+        'p_request_id': request['id'],
+      });
+      final code = (issued.json as Json)['code'] as String;
+
+      Future<int> reset(String code, String password) async =>
+          (await guest.send('POST', '/functions/v1/reset-password', {
+            'phone': phone,
+            'code': code,
+            'password': password,
+          })).status;
+      expect(await reset('WRONG', 'new-secret-1'), 400);
+      expect(await reset(code, 'short'), 400);
+      expect(await reset(code, 'new-secret-1'), 200);
+      expect(await reset(code, 'new-secret-2'), 400);
+
+      expect((await signIn(phone, 'secret-123')).ok, isFalse);
+      expect((await signIn(phone, 'new-secret-1')).ok, isTrue);
+    });
+
     test('an administrator needs the second factor', () async {
-      final second = await Client.signUp('+9647800000009', 'Second');
+      final second = await Client.signUp('07800000009', 'Second');
       await grantAdmin(second);
       const args = {'p_from': '2026-01-01', 'p_to': '2026-01-31'};
 
@@ -222,16 +262,11 @@ void main() {
     });
 
     test('a deleted account can no longer be used', () async {
-      final leaving = await Client.signUp('+9647800000010', 'Leaving');
+      final leaving = await Client.signUp('07800000010', 'Leaving');
 
       expect((await leaving.rpc('delete_my_account')).ok, isTrue);
       expect(await leaving.select('profiles?select=id'), isEmpty);
-      final signIn = await Client.guest().send(
-        'POST',
-        '/auth/v1/token?grant_type=password',
-        {'phone': '+9647800000010', 'password': 'secret-123'},
-      );
-      expect(signIn.ok, isFalse);
+      expect((await signIn('07800000010', 'secret-123')).ok, isFalse);
     });
   });
 

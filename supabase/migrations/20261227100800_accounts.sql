@@ -35,21 +35,14 @@ create index on public.password_reset_requests (status, created_at desc);
 -- Administrators --------------------------------------------------------------
 
 -- Run by the project owner in the SQL editor; no API role can reach it. The
--- person signs up in the customer app first. Auth refuses to enrol a second
--- factor on an account without an email, which is why one is set here. It is
--- only a label: email sign-in stays disabled.
-create function private.grant_admin(p_phone text, p_email text)
+-- person signs up in the customer app first.
+create function private.grant_admin(p_phone text)
 returns void language plpgsql set search_path = '' as $$
 declare
   v_user uuid := (select user_id from public.profiles
     where phone = private.normalize_phone(p_phone) and user_id is not null);
 begin
   if v_user is null then perform private.fail('not_found'); end if;
-  if coalesce(p_email, '') !~ '^[^@\s]+@[^@\s]+$' then
-    perform private.fail('invalid_email');
-  end if;
-  update auth.users set email = lower(p_email), email_confirmed_at = now()
-  where id = v_user;
   insert into public.admin_users (user_id) values (v_user)
   on conflict (user_id) do update set is_active = true;
 end $$;

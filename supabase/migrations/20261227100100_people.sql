@@ -63,17 +63,21 @@ begin
   return v_profile;
 end $$;
 
--- Creates the customer record with the account. Auth stores phones without '+'.
+-- People sign in with a phone number. The apps turn it into the address Auth
+-- requires, 07XXXXXXXXX@gmail.com, which nobody reads: see private.drop_email.
+create function private.phone_from_login(p_email text)
+returns text language sql immutable set search_path = '' as $$
+  select private.normalize_phone((regexp_match(p_email, '^(07\d{9})@gmail\.com$'))[1])
+$$;
+
+-- Creates the customer record with the account.
 create function private.handle_new_user()
 returns trigger language plpgsql security definer set search_path = '' as $$
 declare
-  v_phone text;
+  v_phone text := private.phone_from_login(new.email);
   v_name text := left(btrim(new.raw_user_meta_data ->> 'full_name'), 80);
 begin
-  if coalesce(new.phone, '') = '' then return new; end if;
-  v_phone := private.normalize_phone(new.phone);
   if v_phone is null then perform private.fail('invalid_phone'); end if;
-
   -- Also rejects accounts Auth would create from a bare one-time-code request.
   if coalesce(char_length(v_name), 0) < 2 then perform private.fail('invalid_name'); end if;
 
@@ -84,16 +88,27 @@ end $$;
 create trigger on_auth_user_created after insert on auth.users
   for each row execute function private.handle_new_user();
 
-create function private.handle_phone_change()
+-- Auth lets signed-in users change their own address. Here that would detach
+-- the account from its phone, or point it at a mailbox that can reset it.
+create function private.keep_login()
 returns trigger language plpgsql security definer set search_path = '' as $$
 begin
-  update public.profiles set phone = private.normalize_phone(new.phone)
-  where user_id = new.id and private.normalize_phone(new.phone) is not null;
-  return new;
+  perform private.fail('login_is_fixed');
+  return null;
 end $$;
-create trigger on_auth_user_phone_changed after update of phone on auth.users
-  for each row when (old.phone is distinct from new.phone)
-  execute function private.handle_phone_change();
+create trigger keep_login before update on auth.users
+  for each row when (old.email is distinct from new.email
+    or coalesce(new.email_change, '') <> '')
+  execute function private.keep_login();
+
+-- Auth calls this instead of sending mail. The addresses are made up, so
+-- nothing may ever leave for them, above all no recovery link.
+create function private.drop_email(event jsonb)
+returns jsonb language sql immutable set search_path = '' as $$
+  select '{}'::jsonb
+$$;
+grant usage on schema private to supabase_auth_admin;
+grant execute on function private.drop_email(jsonb) to supabase_auth_admin;
 
 -- Lets the panel tell "not an administrator" from "needs the second factor".
 create function public.my_admin_status()

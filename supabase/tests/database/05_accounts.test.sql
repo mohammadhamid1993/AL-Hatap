@@ -5,8 +5,15 @@ select tests.put('oil', '50000000-0000-4000-8000-000000000001');
 
 -- Registration
 select throws_ok($$select tests.new_user('15551234567', 'Foreign')$$, 'P0001', 'invalid_phone');
-select throws_ok($$select tests.new_user('9647704444444', '')$$, 'P0001', 'invalid_name');
-select throws_ok($$select tests.new_user('9647701111111', 'Again')$$, '23505', null,
+select throws_ok($$insert into auth.users (id, email, raw_user_meta_data)
+  values (gen_random_uuid(), 'someone@gmail.com', '{"full_name": "Someone"}')$$,
+  'P0001', 'invalid_phone', 'only addresses made from a phone can sign up');
+select throws_ok($$update auth.users set email = '07709999999@gmail.com'
+  where id = tests.id('alice')$$, 'P0001', 'login_is_fixed');
+select throws_ok($$update auth.users set email_change = 'real@example.com'
+  where id = tests.id('alice')$$, 'P0001', 'login_is_fixed');
+select throws_ok($$select tests.new_user('07704444444', '')$$, 'P0001', 'invalid_name');
+select throws_ok($$select tests.new_user('07701111111', 'Again')$$, '23505', null,
   'one account per phone');
 select is(private.normalize_phone(input), '+9647701234567', input) from unnest(array[
   '07701234567', '7701234567', '+9647701234567', '009647701234567',
@@ -124,7 +131,7 @@ select is((select status from bookings where profile_id = tests.id('bob_profile'
   'cancelled', 'open bookings are cancelled');
 select is((select row(total, customer_name, customer_phone)::text from orders),
   '(10000,,)', 'the amount stays, tied to nobody');
-select lives_ok($$select tests.new_user('9647702222222', 'New owner')$$,
+select lives_ok($$select tests.new_user('07702222222', 'New owner')$$,
   'the phone can register again');
 
 select tests.login(tests.id('admin'), 'aal2');
@@ -132,12 +139,8 @@ select throws_ok('select delete_my_account()', 'P0001', 'is_admin');
 
 -- Making an administrator
 select tests.logout();
-select throws_ok($$select private.grant_admin('07708888888', 'x@example.com')$$,
-  'P0001', 'not_found');
-select throws_ok($$select private.grant_admin('07701111111', '')$$, 'P0001', 'invalid_email');
-select private.grant_admin('07701111111', 'Owner@example.com');
-select is((select email::text from auth.users where id = tests.id('alice')),
-  'owner@example.com');
+select throws_ok($$select private.grant_admin('07708888888')$$, 'P0001', 'not_found');
+select private.grant_admin('07701111111');
 select tests.login(tests.id('alice'), 'aal2');
 select lives_ok('select dashboard_summary(current_date, current_date)');
 
