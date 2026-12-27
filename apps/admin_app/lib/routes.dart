@@ -1,0 +1,29 @@
+abstract final class Routes {
+  static const bookings = '/bookings';
+  static String booking(String id) => '$bookings/view/$id';
+  static const orders = '/orders';
+  static String order(String id) => '$orders/view/$id';
+  static String invoice(String id) => '${order(id)}/invoice';
+  static const services = '/services';
+  static const newService = '$services/new';
+  static String service(String id) => '$services/view/$id';
+  static const products = '/products';
+  static const newProduct = '$products/new';
+  static String product(String id) => '$products/view/$id';
+  static const productCategories = '$products/categories';
+  static const inventory = '/inventory';
+  static String stock(String productId) => '$inventory/view/$productId';
+  static const customers = '/customers';
+  static String customer(String id) => '$customers/view/$id';
+  static const passwordRequests = '$customers/password-requests';
+  static const offers = '/offers';
+  static const newOffer = '$offers/new';
+  static String offer(String id) => '$offers/view/$id';
+  static const reports = '/reports';
+  static const settings = '/settings';
+  static const centreSettings = '$settings/centre';
+  static const bookingSettings = '$settings/booking';
+  static const deliverySettings = '$settings/delivery';
+  static const vehicleSettings = '$settings/vehicles';
+  static const auditLog = '$settings/log';
+}

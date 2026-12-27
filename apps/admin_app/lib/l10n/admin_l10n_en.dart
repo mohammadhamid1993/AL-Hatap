@@ -40,9 +40,876 @@ class AdminL10nEn extends AdminL10n {
   String get reports => 'Reports';
 
   @override
-  String get sectionEmptyTitle => 'No data to show';
+  String get reason => 'Reason';
 
   @override
-  String get sectionEmptyMessage =>
-      'This section\'s data will appear once the panel is connected to the server.';
+  String numberBetween(Object min, Object max) {
+    return 'Enter a number from $min to $max';
+  }
+
+  @override
+  String codeSendOnly(Object phone) {
+    return 'Send the code to this number only: $phone';
+  }
+
+  @override
+  String validUntil(Object time) {
+    return 'Valid until $time';
+  }
+
+  @override
+  String get sendWhatsApp => 'Send on WhatsApp';
+
+  @override
+  String get makeMainPicture => 'Make this the main picture';
+
+  @override
+  String get addPicture => 'Add a picture';
+
+  @override
+  String get rewardFound => 'The customer has a free oil change';
+
+  @override
+  String get rewardFoundMessage =>
+      'Use the free oil change now, or keep it for another visit?';
+
+  @override
+  String get rewardKeep => 'Keep it';
+
+  @override
+  String get rewardUse => 'Use the free oil change';
+
+  @override
+  String get hidden => 'Hidden';
+
+  @override
+  String get notFound => 'This item doesn\'t exist or was deleted.';
+
+  @override
+  String get deniedTitle => 'This is not an administrator account';
+
+  @override
+  String get deniedMessage =>
+      'The system owner grants administrator access in the database. Sign in with another account, or ask for access.';
+
+  @override
+  String get codePrompt =>
+      'Open your authenticator app and enter the code it shows.';
+
+  @override
+  String get authenticatorCode => 'Authenticator code';
+
+  @override
+  String get sixDigits => 'The code has 6 digits';
+
+  @override
+  String get confirm => 'Confirm';
+
+  @override
+  String get enrolIntro =>
+      'The panel needs a second sign-in step. Install an authenticator app such as Google Authenticator on your phone, then start.';
+
+  @override
+  String get enrolStart => 'Start setup';
+
+  @override
+  String get enrolQr =>
+      'Scan this code with the authenticator app, then enter the number it shows.';
+
+  @override
+  String get enrolByHand => 'Or enter this key by hand';
+
+  @override
+  String get today => 'Today';
+
+  @override
+  String get last7Days => 'Last 7 days';
+
+  @override
+  String get last30Days => 'Last 30 days';
+
+  @override
+  String get customPeriod => 'Custom period';
+
+  @override
+  String get periodTooLong => 'The longest period is one year.';
+
+  @override
+  String get topProducts => 'Top products';
+
+  @override
+  String get topServices => 'Top services';
+
+  @override
+  String get waitingOrders => 'Orders to confirm';
+
+  @override
+  String get waitingBookings => 'Bookings to confirm';
+
+  @override
+  String get nothingWaiting => 'Nothing is waiting for you.';
+
+  @override
+  String get lowStock => 'Low stock';
+
+  @override
+  String get low => 'Low';
+
+  @override
+  String get passwordRequests => 'Password requests';
+
+  @override
+  String get revenue => 'Revenue';
+
+  @override
+  String get revenueProducts => 'Products';
+
+  @override
+  String get revenueServices => 'Services';
+
+  @override
+  String get revenueNote =>
+      'Revenue is what completed orders and services brought in. It is not profit.';
+
+  @override
+  String get noneInPeriod => 'Nothing in this period.';
+
+  @override
+  String get newCustomers => 'New customers';
+
+  @override
+  String get totalCustomers => 'All customers';
+
+  @override
+  String get deletedCustomer => 'Deleted customer';
+
+  @override
+  String get waiting => 'To confirm';
+
+  @override
+  String get day => 'Day';
+
+  @override
+  String get week => 'Week';
+
+  @override
+  String get month => 'Month';
+
+  @override
+  String get monthHint =>
+      'The number is how many bookings there are. Press a day to see them.';
+
+  @override
+  String bookingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bookings',
+      one: '1 booking',
+      zero: 'no bookings',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noBookings => 'No bookings';
+
+  @override
+  String get noBookingsMessage => 'There are no bookings in this period.';
+
+  @override
+  String bookingNumber(Object number) {
+    return 'Booking $number';
+  }
+
+  @override
+  String get customerNote => 'Customer\'s note';
+
+  @override
+  String bookingMessage(Object number, Object time, Object status) {
+    return 'Hello, about your booking $number at Al-Hatap on $time. Status: $status.';
+  }
+
+  @override
+  String priceFrom(Object price) {
+    return 'From $price';
+  }
+
+  @override
+  String get rewardRequested => 'Asked to use the free oil change';
+
+  @override
+  String get confirmBooking => 'Confirm booking';
+
+  @override
+  String get startWork => 'Start work';
+
+  @override
+  String get completeBooking => 'Complete booking';
+
+  @override
+  String get completeIntro => 'Enter what was paid for each service.';
+
+  @override
+  String get cancelBooking => 'Cancel booking';
+
+  @override
+  String get history => 'Status history';
+
+  @override
+  String get call => 'Call';
+
+  @override
+  String get openCustomer => 'Open customer';
+
+  @override
+  String orderNumber(Object number) {
+    return 'Order $number';
+  }
+
+  @override
+  String get active => 'In progress';
+
+  @override
+  String get ended => 'Ended';
+
+  @override
+  String get all => 'All';
+
+  @override
+  String get noOrders => 'No orders';
+
+  @override
+  String get noOrdersMessage => 'No orders match this filter.';
+
+  @override
+  String get invoice => 'Invoice';
+
+  @override
+  String get notEnoughStock => 'Not enough stock';
+
+  @override
+  String get notEnoughStockMessage =>
+      'The order was not changed. Add the missing stock, or decline the order.';
+
+  @override
+  String neededOfAvailable(Object needed, Object available) {
+    return 'Needs $needed, has $available';
+  }
+
+  @override
+  String get editDeliveryFee => 'Change delivery fee';
+
+  @override
+  String get confirmOrder => 'Confirm order';
+
+  @override
+  String get markReady => 'Ready for pickup';
+
+  @override
+  String get markOut => 'Out for delivery';
+
+  @override
+  String get markCompleted => 'Handed over';
+
+  @override
+  String orderMessage(Object number, Object total, Object status) {
+    return 'Hello, about your order $number from Al-Hatap for $total. Status: $status.';
+  }
+
+  @override
+  String get rejectOrder => 'Decline order';
+
+  @override
+  String get cancelOrder => 'Cancel order';
+
+  @override
+  String get locationRemoved =>
+      'The delivery location was removed when its retention period ended.';
+
+  @override
+  String get openMap => 'Open in maps';
+
+  @override
+  String get print => 'Print';
+
+  @override
+  String get shareInvoice => 'Share invoice';
+
+  @override
+  String get customer => 'Customer';
+
+  @override
+  String get receiving => 'Hand-over';
+
+  @override
+  String get category => 'Category';
+
+  @override
+  String get categories => 'Categories';
+
+  @override
+  String get nameAr => 'Arabic name';
+
+  @override
+  String get nameEn => 'English name (optional)';
+
+  @override
+  String get visible => 'Visible to customers';
+
+  @override
+  String get categoryEmpty => 'No services in this category.';
+
+  @override
+  String get newService => 'New service';
+
+  @override
+  String get editService => 'Edit service';
+
+  @override
+  String get deleteForever => 'This will be deleted for good.';
+
+  @override
+  String get descriptionAr => 'Arabic description';
+
+  @override
+  String get descriptionEn => 'English description (optional)';
+
+  @override
+  String get price => 'Price (IQD)';
+
+  @override
+  String get priceIsStarting => 'This is a starting price';
+
+  @override
+  String get durationMinutes => 'Duration in minutes';
+
+  @override
+  String get sortOrder => 'Order in lists';
+
+  @override
+  String get sortOrderHelp => 'Lower numbers come first';
+
+  @override
+  String get countsForLoyalty => 'Counts towards loyalty (oil change)';
+
+  @override
+  String get bookable => 'Can be booked in the app';
+
+  @override
+  String get noProducts => 'No products';
+
+  @override
+  String get noProductsMessage =>
+      'No products match, or none have been added yet.';
+
+  @override
+  String get featured => 'Featured';
+
+  @override
+  String get noCategories => 'There are no categories yet.';
+
+  @override
+  String get newProduct => 'New product';
+
+  @override
+  String get editProduct => 'Edit product';
+
+  @override
+  String get addSpec => 'Add a specification';
+
+  @override
+  String get specLabelAr => 'Arabic label';
+
+  @override
+  String get specValueAr => 'Arabic value';
+
+  @override
+  String get specLabelEn => 'English label (optional)';
+
+  @override
+  String get specValueEn => 'English value (optional)';
+
+  @override
+  String get specs => 'Specifications';
+
+  @override
+  String get addFit => 'Add a compatible car';
+
+  @override
+  String get allModels => 'All models';
+
+  @override
+  String get yearFrom => 'From year (optional)';
+
+  @override
+  String get yearTo => 'To year (optional)';
+
+  @override
+  String get fits => 'Compatible cars';
+
+  @override
+  String get fitsAll => 'Fits every car';
+
+  @override
+  String get addCategoryFirst => 'Add a category first';
+
+  @override
+  String get initialQuantity => 'Quantity in stock now';
+
+  @override
+  String get noLowStock => 'No products are low on stock.';
+
+  @override
+  String quantityIs(Object count) {
+    return 'Quantity: $count';
+  }
+
+  @override
+  String get pendingChanges => 'Changes not on the server yet';
+
+  @override
+  String get waitingToSend => 'Waiting for a connection';
+
+  @override
+  String get discard => 'Discard change';
+
+  @override
+  String get sendNow => 'Send now';
+
+  @override
+  String get addStock => 'Add stock';
+
+  @override
+  String get removeStock => 'Remove stock';
+
+  @override
+  String get quantity => 'Quantity';
+
+  @override
+  String get noteOptional => 'Note (optional)';
+
+  @override
+  String get savedForLater =>
+      'No connection. The change is saved and will be sent once you are back online.';
+
+  @override
+  String get lowStockThreshold => 'Low-stock limit';
+
+  @override
+  String get movements => 'Stock movements';
+
+  @override
+  String get noMovements => 'No movements yet.';
+
+  @override
+  String stockReason(String reason) {
+    String _temp0 = intl.Intl.selectLogic(reason, {
+      'initial': 'Opening stock',
+      'restock': 'Restock',
+      'adjustment': 'Adjustment',
+      'order_confirmed': 'Order confirmed',
+      'order_cancelled': 'Order cancelled',
+      'other': '$reason',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get newCustomer => 'New customer';
+
+  @override
+  String get fullName => 'Full name';
+
+  @override
+  String get newCustomerNote =>
+      'For someone who visits without an account. You can invite them later to link this record to their account.';
+
+  @override
+  String get customerExists => 'This number is already registered';
+
+  @override
+  String get accountExistsMessage =>
+      'An app account uses this number. Numbers are not verified, so check who the customer is before using it.';
+
+  @override
+  String get customerExistsMessage =>
+      'There is already a customer record with this number.';
+
+  @override
+  String get createAnyway => 'Create a separate record';
+
+  @override
+  String get searchCustomers => 'Search by name or phone';
+
+  @override
+  String get noCustomers => 'No customers';
+
+  @override
+  String get noCustomersMessage => 'No customers match.';
+
+  @override
+  String get noName => 'No name';
+
+  @override
+  String get withoutAccount => 'No account';
+
+  @override
+  String get blocked => 'Suspended';
+
+  @override
+  String get passwordRequestsNote =>
+      'Check that you are dealing with the owner of the number, then send the code to that same number.';
+
+  @override
+  String get noPasswordRequests => 'No requests';
+
+  @override
+  String get codeAlreadyIssued =>
+      'A code was issued. Issuing a new one cancels it.';
+
+  @override
+  String get issueCode => 'Issue code';
+
+  @override
+  String get passwordCode => 'Password code';
+
+  @override
+  String passwordCodeMessage(Object code) {
+    return 'Your code to set a new password in the Al-Hatap app: $code. Do not share it.';
+  }
+
+  @override
+  String get reject => 'Decline';
+
+  @override
+  String get recordVisit => 'Record a visit';
+
+  @override
+  String get service => 'Service';
+
+  @override
+  String get vehicleOptional => 'Car (optional)';
+
+  @override
+  String get none => 'None';
+
+  @override
+  String get amountPaid => 'Amount paid (IQD)';
+
+  @override
+  String get addVehicle => 'Add a car';
+
+  @override
+  String get invitation => 'Invitation code';
+
+  @override
+  String invitationMessage(Object code) {
+    return 'Your code to link your record to your account in the Al-Hatap app: $code. Do not share it.';
+  }
+
+  @override
+  String get invite => 'Invite to link an account';
+
+  @override
+  String get block => 'Suspend account';
+
+  @override
+  String get unblock => 'Lift suspension';
+
+  @override
+  String get blockMessage =>
+      'The customer will not be able to book or order until you lift this.';
+
+  @override
+  String greeting(Object name) {
+    return 'Hello $name, this is Al-Hatap Auto Service Center.';
+  }
+
+  @override
+  String get loyalty => 'Loyalty';
+
+  @override
+  String get punches => 'Oil changes counted';
+
+  @override
+  String get rewardsAvailable => 'Free oil changes available';
+
+  @override
+  String get vehicles => 'Cars';
+
+  @override
+  String get noVehicles => 'No cars registered.';
+
+  @override
+  String get serviceHistory => 'Service history';
+
+  @override
+  String get noRecords => 'No services recorded.';
+
+  @override
+  String get voidRecord => 'Void record';
+
+  @override
+  String get voided => 'Voided';
+
+  @override
+  String get deleteCustomer => 'Delete customer';
+
+  @override
+  String get noOffers => 'No offers';
+
+  @override
+  String get noOffersMessage =>
+      'Add an offer to show it on the app\'s home page.';
+
+  @override
+  String get stopped => 'Stopped';
+
+  @override
+  String get expired => 'Ended';
+
+  @override
+  String startsOn(Object date) {
+    return 'Starts $date';
+  }
+
+  @override
+  String get showingNow => 'Showing now';
+
+  @override
+  String get newOffer => 'New offer';
+
+  @override
+  String get editOffer => 'Edit offer';
+
+  @override
+  String get pictureRequired => 'Choose a picture for the offer.';
+
+  @override
+  String get choosePicture => 'Choose picture';
+
+  @override
+  String get titleAr => 'Arabic title';
+
+  @override
+  String get titleEn => 'English title (optional)';
+
+  @override
+  String get startsOnLabel => 'First day';
+
+  @override
+  String get endsOnLabel => 'Last day (optional)';
+
+  @override
+  String get opens => 'Opens';
+
+  @override
+  String get product => 'Product';
+
+  @override
+  String get activeOffer => 'Offer is on';
+
+  @override
+  String get date => 'Date';
+
+  @override
+  String get ordersCompleted => 'Completed orders';
+
+  @override
+  String get servicesDone => 'Services done';
+
+  @override
+  String get times => 'Times';
+
+  @override
+  String get count => 'Count';
+
+  @override
+  String get exportCsv => 'Export CSV';
+
+  @override
+  String get centre => 'Centre details';
+
+  @override
+  String get bookingSettings => 'Bookings and working hours';
+
+  @override
+  String get delivery => 'Delivery';
+
+  @override
+  String get vehicleNames => 'Car makes and models';
+
+  @override
+  String get auditLog => 'Change log';
+
+  @override
+  String get whatsappNumber => 'The centre\'s WhatsApp number';
+
+  @override
+  String get addressAr => 'Address in Arabic';
+
+  @override
+  String get addressEn => 'Address in English';
+
+  @override
+  String get mapLocation => 'Map location';
+
+  @override
+  String get mapLocationHelp =>
+      'Copy the coordinates from Google Maps, like 33.3152, 44.3661';
+
+  @override
+  String get loyaltyCount => 'Oil changes needed for a free one';
+
+  @override
+  String get retentionDays => 'Days to keep a delivery location';
+
+  @override
+  String get retentionHelp =>
+      'Counted after the order ends, then the location is deleted';
+
+  @override
+  String get workingHours => 'Working hours';
+
+  @override
+  String get opensAt => 'Opens at';
+
+  @override
+  String get closesAt => 'Closes at';
+
+  @override
+  String get closed => 'Closed';
+
+  @override
+  String get holidays => 'Holidays';
+
+  @override
+  String get addHoliday => 'Add a holiday';
+
+  @override
+  String get noHolidays => 'No upcoming holidays.';
+
+  @override
+  String get holidayNote =>
+      'Holidays and changed hours do not cancel existing bookings.';
+
+  @override
+  String get from => 'From';
+
+  @override
+  String get to => 'To';
+
+  @override
+  String get capacity => 'Cars served at the same time';
+
+  @override
+  String get maxPerDay => 'Most bookings per day (optional)';
+
+  @override
+  String get emptyMeansNoLimit => 'Leave empty for no limit';
+
+  @override
+  String get maxPerCustomer => 'Most open bookings per customer';
+
+  @override
+  String get slotInterval => 'Time between slots';
+
+  @override
+  String get minNotice => 'Shortest notice before a booking (minutes)';
+
+  @override
+  String get maxDaysAhead => 'Furthest ahead to book (days)';
+
+  @override
+  String get cancelCutoff => 'Latest cancellation before a booking (minutes)';
+
+  @override
+  String get defaultFee => 'Standard delivery fee';
+
+  @override
+  String get deliverHere => 'Deliver to this governorate';
+
+  @override
+  String get specialFee => 'Special fee (optional)';
+
+  @override
+  String get emptyMeansDefault => 'Leave empty to use the standard fee';
+
+  @override
+  String get deliveryAvailable => 'Delivery is available';
+
+  @override
+  String get governorates => 'Governorates';
+
+  @override
+  String get noDeliveryHere => 'No delivery';
+
+  @override
+  String get addMake => 'Add a make';
+
+  @override
+  String get addModel => 'Add a model';
+
+  @override
+  String get deleteMake => 'Delete make';
+
+  @override
+  String get deleteMakeMessage =>
+      'The make and all its models will be deleted for good.';
+
+  @override
+  String auditAction(String action) {
+    String _temp0 = intl.Intl.selectLogic(action, {
+      'insert': 'Added',
+      'update': 'Changed',
+      'delete': 'Deleted',
+      'set_booking_status': 'Status changed',
+      'complete_booking': 'Completed',
+      'record_visit': 'Visit recorded',
+      'void_service_record': 'Voided',
+      'set_order_status': 'Status changed',
+      'set_order_delivery_fee': 'Delivery fee changed',
+      'create_walk_in_customer': 'Created',
+      'set_customer_blocked': 'Suspended or restored',
+      'create_invitation': 'Invitation created',
+      'redeem_invitation': 'Record linked',
+      'issue_password_reset': 'Code issued',
+      'reject_password_reset': 'Declined',
+      'delete_customer': 'Deleted',
+      'other': '$action',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String auditEntity(String entity) {
+    String _temp0 = intl.Intl.selectLogic(entity, {
+      'app_settings': 'Centre details',
+      'admin_users': 'Administrators',
+      'vehicle_makes': 'Car makes',
+      'vehicle_models': 'Car models',
+      'service_categories': 'Service categories',
+      'services': 'Services',
+      'service_images': 'Service pictures',
+      'product_categories': 'Product categories',
+      'products': 'Products',
+      'product_images': 'Product pictures',
+      'product_vehicle_compatibility': 'Product compatibility',
+      'banners': 'Offers',
+      'inventory': 'Stock',
+      'booking_settings': 'Booking settings',
+      'business_hours': 'Working hours',
+      'holidays': 'Holidays',
+      'delivery_settings': 'Delivery settings',
+      'governorates': 'Governorates',
+      'bookings': 'Bookings',
+      'orders': 'Orders',
+      'service_records': 'Service history',
+      'profiles': 'Customers',
+      'password_reset_requests': 'Password requests',
+      'other': '$entity',
+    });
+    return '$_temp0';
+  }
 }

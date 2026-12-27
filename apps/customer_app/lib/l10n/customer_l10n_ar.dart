@@ -140,27 +140,6 @@ class CustomerL10nAr extends CustomerL10n {
       'أضف سيارتك لتحجز لها وتعرف القطع المناسبة.';
 
   @override
-  String get make => 'الشركة';
-
-  @override
-  String get model => 'الموديل';
-
-  @override
-  String get other => 'غير موجود في القائمة';
-
-  @override
-  String get makeName => 'اسم الشركة';
-
-  @override
-  String get modelName => 'اسم الموديل';
-
-  @override
-  String get year => 'سنة الصنع';
-
-  @override
-  String get plate => 'رقم اللوحة';
-
-  @override
   String get photo => 'صورة السيارة';
 
   @override

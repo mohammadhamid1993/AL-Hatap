@@ -1,3 +1,4 @@
+export 'src/admin.dart';
 export 'src/app_language.dart';
 export 'src/booking_status.dart';
 export 'src/bookings.dart';

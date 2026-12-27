@@ -364,6 +364,78 @@ abstract class SharedL10n {
   /// In ar, this message translates to:
   /// **'الدفع نقدًا عند التسليم'**
   String get payInCash;
+
+  /// No description provided for @make.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشركة'**
+  String get make;
+
+  /// No description provided for @model.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموديل'**
+  String get model;
+
+  /// No description provided for @other.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير موجود في القائمة'**
+  String get other;
+
+  /// No description provided for @makeName.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم الشركة'**
+  String get makeName;
+
+  /// No description provided for @modelName.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم الموديل'**
+  String get modelName;
+
+  /// No description provided for @year.
+  ///
+  /// In ar, this message translates to:
+  /// **'سنة الصنع'**
+  String get year;
+
+  /// No description provided for @plate.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم اللوحة'**
+  String get plate;
+
+  /// No description provided for @add.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة'**
+  String get add;
+
+  /// No description provided for @edit.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل'**
+  String get edit;
+
+  /// No description provided for @close.
+  ///
+  /// In ar, this message translates to:
+  /// **'إغلاق'**
+  String get close;
+
+  /// No description provided for @search.
+  ///
+  /// In ar, this message translates to:
+  /// **'بحث'**
+  String get search;
+
+  /// No description provided for @yes.
+  ///
+  /// In ar, this message translates to:
+  /// **'نعم'**
+  String get yes;
 }
 
 class _SharedL10nDelegate extends LocalizationsDelegate<SharedL10n> {

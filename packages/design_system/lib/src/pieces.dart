@@ -114,9 +114,10 @@ class InfoRow extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: Spacing.xs),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         spacing: Spacing.md,
         children: [
-          Expanded(
+          Flexible(
             child: Text(
               label,
               style: emphasized

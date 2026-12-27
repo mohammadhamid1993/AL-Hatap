@@ -341,48 +341,6 @@ abstract class CustomerL10n {
   /// **'أضف سيارتك لتحجز لها وتعرف القطع المناسبة.'**
   String get vehiclesEmptyMessage;
 
-  /// No description provided for @make.
-  ///
-  /// In ar, this message translates to:
-  /// **'الشركة'**
-  String get make;
-
-  /// No description provided for @model.
-  ///
-  /// In ar, this message translates to:
-  /// **'الموديل'**
-  String get model;
-
-  /// No description provided for @other.
-  ///
-  /// In ar, this message translates to:
-  /// **'غير موجود في القائمة'**
-  String get other;
-
-  /// No description provided for @makeName.
-  ///
-  /// In ar, this message translates to:
-  /// **'اسم الشركة'**
-  String get makeName;
-
-  /// No description provided for @modelName.
-  ///
-  /// In ar, this message translates to:
-  /// **'اسم الموديل'**
-  String get modelName;
-
-  /// No description provided for @year.
-  ///
-  /// In ar, this message translates to:
-  /// **'سنة الصنع'**
-  String get year;
-
-  /// No description provided for @plate.
-  ///
-  /// In ar, this message translates to:
-  /// **'رقم اللوحة'**
-  String get plate;
-
   /// No description provided for @photo.
   ///
   /// In ar, this message translates to:

@@ -246,4 +246,40 @@ class SharedL10nEn extends SharedL10n {
 
   @override
   String get payInCash => 'Pay in cash on hand-over';
+
+  @override
+  String get make => 'Make';
+
+  @override
+  String get model => 'Model';
+
+  @override
+  String get other => 'Not in the list';
+
+  @override
+  String get makeName => 'Make name';
+
+  @override
+  String get modelName => 'Model name';
+
+  @override
+  String get year => 'Year';
+
+  @override
+  String get plate => 'Plate number';
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get search => 'Search';
+
+  @override
+  String get yes => 'Yes';
 }

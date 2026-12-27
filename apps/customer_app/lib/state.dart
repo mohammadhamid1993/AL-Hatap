@@ -202,12 +202,16 @@ final cartProductsProvider = FutureProvider<Map<String, Product>>((ref) async {
 });
 
 final quoteProvider = FutureProvider.autoDispose
-    .family<Quote, ({FulfillmentMethod method, String? governorateId})>(
-      (ref, key) => ref
+    .family<Quote, ({FulfillmentMethod method, String? governorateId})>((
+      ref,
+      key,
+    ) async {
+      final lines = ref.watch(cartProvider);
+      // Emptied by the order just sent.
+      if (lines.isEmpty) {
+        return const Quote(subtotal: 0, deliveryFee: 0, total: 0);
+      }
+      return ref
           .watch(orderRepositoryProvider)
-          .quote(
-            ref.watch(cartProvider),
-            key.method,
-            governorateId: key.governorateId,
-          ),
-    );
+          .quote(lines, key.method, governorateId: key.governorateId);
+    });

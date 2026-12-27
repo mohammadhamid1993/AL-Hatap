@@ -244,4 +244,40 @@ class SharedL10nAr extends SharedL10n {
 
   @override
   String get payInCash => 'الدفع نقدًا عند التسليم';
+
+  @override
+  String get make => 'الشركة';
+
+  @override
+  String get model => 'الموديل';
+
+  @override
+  String get other => 'غير موجود في القائمة';
+
+  @override
+  String get makeName => 'اسم الشركة';
+
+  @override
+  String get modelName => 'اسم الموديل';
+
+  @override
+  String get year => 'سنة الصنع';
+
+  @override
+  String get plate => 'رقم اللوحة';
+
+  @override
+  String get add => 'إضافة';
+
+  @override
+  String get edit => 'تعديل';
+
+  @override
+  String get close => 'إغلاق';
+
+  @override
+  String get search => 'بحث';
+
+  @override
+  String get yes => 'نعم';
 }

@@ -73,6 +73,10 @@ class OfflineCache {
   OfflineCache(this._store);
 
   static const _prefix = 'cache.';
+  static const _index = 'cache_index';
+
+  /// Device storage is small, above all in browsers.
+  static const _maxEntries = 80;
   static const _personal = '${_prefix}me.';
 
   final KeyValueStore _store;
@@ -92,6 +96,7 @@ class OfflineCache {
       offline.value = false;
       try {
         await _store.setString(fullKey, jsonEncode(rows));
+        await _forgetOldest(fullKey);
       } on Exception catch (error) {
         // A full or blocked store only costs the offline copy.
         debugPrint('Offline copy of $key not saved: ${error.runtimeType}');
@@ -103,6 +108,21 @@ class OfflineCache {
       if (saved == null) rethrow;
       return (jsonDecode(saved) as List).cast<Json>();
     }
+  }
+
+  Future<void> _forgetOldest(String newest) async {
+    final keys = [
+      for (final key in jsonDecode(_store.getString(_index) ?? '[]') as List)
+        if (key != newest) key as String,
+      newest,
+    ];
+    final excess = keys.length - _maxEntries;
+    if (excess > 0) {
+      final old = keys.take(excess).toSet();
+      await _store.removeWhere(old.contains);
+      keys.removeRange(0, excess);
+    }
+    await _store.setString(_index, jsonEncode(keys));
   }
 
   /// Called on sign-out, so the next person on this device sees nothing.

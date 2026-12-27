@@ -44,5 +44,17 @@
   "subtotal": "Subtotal",
   "deliveryFee": "Delivery fee",
   "total": "Total",
-  "payInCash": "Pay in cash on hand-over"
+  "payInCash": "Pay in cash on hand-over",
+  "make": "Make",
+  "model": "Model",
+  "other": "Not in the list",
+  "makeName": "Make name",
+  "modelName": "Model name",
+  "year": "Year",
+  "plate": "Plate number",
+  "add": "Add",
+  "edit": "Edit",
+  "close": "Close",
+  "search": "Search",
+  "yes": "Yes"
 }

@@ -76,30 +76,37 @@ class CustomerRepository {
   ];
 
   Future<LoyaltyStatus> loyalty(String profileId) async {
-    final rows = await _cache.read('loyalty', () async {
-      final (account, rewards, settings) = await (
-        _client
-            .from('loyalty_accounts')
-            .select()
-            .eq('profile_id', profileId)
-            .single(),
-        _client
-            .from('loyalty_rewards')
-            .select()
-            .eq('profile_id', profileId)
-            .neq('status', 'voided')
-            .order('earned_at'),
-        _client.from('app_settings').select().single(),
-      ).wait;
-      return [
-        {
-          'punches': account['punches'],
-          'target': settings['loyalty_required_count'],
-          'rewards': rewards,
-        },
-      ];
-    }, personal: true);
+    final rows = await _cache.read(
+      'loyalty',
+      () async => [await fetchLoyalty(_client, profileId)],
+      personal: true,
+    );
     return LoyaltyStatus.fromJson(rows.single);
+  }
+
+  static Future<Json> fetchLoyalty(
+    SupabaseClient client,
+    String profileId,
+  ) async {
+    final (account, rewards, settings) = await (
+      client
+          .from('loyalty_accounts')
+          .select()
+          .eq('profile_id', profileId)
+          .single(),
+      client
+          .from('loyalty_rewards')
+          .select()
+          .eq('profile_id', profileId)
+          .neq('status', 'voided')
+          .order('earned_at'),
+      client.from('app_settings').select().single(),
+    ).wait;
+    return {
+      'punches': account['punches'],
+      'target': settings['loyalty_required_count'],
+      'rewards': rewards,
+    };
   }
 
   /// Null on success, otherwise the reason's code.

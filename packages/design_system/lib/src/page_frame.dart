@@ -41,15 +41,29 @@ class PageFrame extends StatelessWidget {
                   children: [
                     if (Navigator.canPop(context)) const BackButton(),
                     Expanded(
-                      child: Semantics(
-                        header: true,
-                        child: Text(
-                          title,
-                          style: Theme.of(context).textTheme.headlineSmall,
-                        ),
+                      // The actions move below a title they don't fit beside.
+                      child: OverflowBar(
+                        alignment: MainAxisAlignment.spaceBetween,
+                        spacing: Spacing.sm,
+                        overflowSpacing: Spacing.sm,
+                        children: [
+                          Semantics(
+                            header: true,
+                            child: Text(
+                              title,
+                              style: Theme.of(context).textTheme.headlineSmall,
+                            ),
+                          ),
+                          if (actions.isNotEmpty)
+                            Wrap(
+                              spacing: Spacing.sm,
+                              runSpacing: Spacing.sm,
+                              crossAxisAlignment: WrapCrossAlignment.center,
+                              children: actions,
+                            ),
+                        ],
                       ),
                     ),
-                    ...actions,
                   ],
                 ),
                 const SizedBox(height: Spacing.lg),

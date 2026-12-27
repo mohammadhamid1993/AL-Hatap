@@ -45,6 +45,8 @@ extension Formatting on BuildContext {
 
   String formatDay(DateTime local) => _dates('EEEE d MMMM', local);
 
+  String formatMonth(DateTime local) => _dates('MMMM y', local);
+
   String formatDate(DateTime instant) =>
       _dates('d MMMM y', baghdadTime(instant));
 
@@ -57,10 +59,11 @@ extension Formatting on BuildContext {
       );
 
   String _dates(String pattern, DateTime local) =>
-      _westernDigits(DateFormat(pattern, _english ? 'en' : 'ar').format(local));
+      westernDigits(DateFormat(pattern, _english ? 'en' : 'ar').format(local));
 }
 
-String _westernDigits(String text) => text.replaceAllMapped(
+/// Arabic digits as Western ones.
+String westernDigits(String text) => text.replaceAllMapped(
   RegExp('[٠-٩]'),
   (match) => '${match[0]!.codeUnitAt(0) - 0x0660}',
 );
@@ -80,3 +83,7 @@ String describeError(SharedL10n l10n, Object error) => switch (error) {
   RejectedFailure(:final code) => l10n.serverError(code),
   _ => l10n.errorUnexpected,
 };
+
+/// Whether the server refused with [code].
+bool isRejection(Object error, String code) =>
+    error is RejectedFailure && error.code == code;

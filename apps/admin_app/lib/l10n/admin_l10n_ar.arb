@@ -10,6 +10,360 @@
   "customers": "العملاء",
   "offers": "العروض",
   "reports": "التقارير",
-  "sectionEmptyTitle": "لا توجد بيانات لعرضها",
-  "sectionEmptyMessage": "ستظهر بيانات هذا القسم بعد ربط اللوحة بالخادم."
+  "reason": "السبب",
+  "numberBetween": "اكتب رقماً بين {min} و{max}",
+  "@numberBetween": {
+    "placeholders": {
+      "min": {},
+      "max": {}
+    }
+  },
+  "codeSendOnly": "أرسل الرمز إلى هذا الرقم فقط: {phone}",
+  "@codeSendOnly": {
+    "placeholders": {
+      "phone": {}
+    }
+  },
+  "validUntil": "صالح حتى {time}",
+  "@validUntil": {
+    "placeholders": {
+      "time": {}
+    }
+  },
+  "sendWhatsApp": "إرسال عبر واتساب",
+  "makeMainPicture": "اجعلها الصورة الرئيسية",
+  "addPicture": "إضافة صورة",
+  "rewardFound": "لدى العميل تبديل زيت مجاني",
+  "rewardFoundMessage": "هل يُستخدم التبديل المجاني الآن أم يُحفظ لزيارة أخرى؟",
+  "rewardKeep": "حفظه لزيارة أخرى",
+  "rewardUse": "استخدام التبديل المجاني",
+  "hidden": "مخفي",
+  "notFound": "هذا العنصر غير موجود أو حُذف.",
+  "deniedTitle": "هذا الحساب ليس حساب إدارة",
+  "deniedMessage": "يفعّل مالك النظام صلاحية الإدارة من قاعدة البيانات. سجّل الدخول بحساب آخر أو اطلب التفعيل.",
+  "codePrompt": "افتح تطبيق المصادقة واكتب الرمز الظاهر فيه.",
+  "authenticatorCode": "رمز المصادقة",
+  "sixDigits": "الرمز من 6 أرقام",
+  "confirm": "تأكيد",
+  "enrolIntro": "لوحة الإدارة تحتاج خطوة تحقق ثانية. ثبّت تطبيق مصادقة مثل Google Authenticator على هاتفك ثم ابدأ.",
+  "enrolStart": "بدء الإعداد",
+  "enrolQr": "امسح هذا الرمز بتطبيق المصادقة، ثم اكتب الرقم الذي يظهر.",
+  "enrolByHand": "أو أدخل هذا المفتاح يدوياً",
+  "today": "اليوم",
+  "last7Days": "آخر 7 أيام",
+  "last30Days": "آخر 30 يوماً",
+  "customPeriod": "فترة مخصصة",
+  "periodTooLong": "أقصى فترة سنة واحدة.",
+  "topProducts": "المنتجات الأكثر مبيعاً",
+  "topServices": "الخدمات الأكثر طلباً",
+  "waitingOrders": "طلبات بانتظار التأكيد",
+  "waitingBookings": "حجوزات بانتظار التأكيد",
+  "nothingWaiting": "لا شيء بانتظارك.",
+  "lowStock": "مخزون منخفض",
+  "low": "منخفض",
+  "passwordRequests": "طلبات كلمة المرور",
+  "revenue": "الإيرادات",
+  "revenueProducts": "المنتجات",
+  "revenueServices": "الخدمات",
+  "revenueNote": "الإيرادات هي المبالغ المستلمة من الطلبات والخدمات المكتملة، وليست الأرباح.",
+  "noneInPeriod": "لا توجد بيانات في هذه الفترة.",
+  "newCustomers": "عملاء جدد",
+  "totalCustomers": "كل العملاء",
+  "deletedCustomer": "عميل محذوف",
+  "waiting": "بانتظار التأكيد",
+  "day": "يوم",
+  "week": "أسبوع",
+  "month": "شهر",
+  "monthHint": "الرقم هو عدد الحجوزات. اضغط على اليوم لعرضها.",
+  "bookingCount": "{count, plural, =0{لا حجوزات} =1{حجز واحد} =2{حجزان} few{{count} حجوزات} other{{count} حجزاً}}",
+  "@bookingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noBookings": "لا توجد حجوزات",
+  "noBookingsMessage": "لا حجوزات في هذه الفترة.",
+  "bookingNumber": "حجز رقم {number}",
+  "@bookingNumber": {
+    "placeholders": {
+      "number": {}
+    }
+  },
+  "customerNote": "ملاحظة العميل",
+  "bookingMessage": "مرحباً، بخصوص حجزك رقم {number} في مركز الحطاب بتاريخ {time}. الحالة: {status}.",
+  "@bookingMessage": {
+    "placeholders": {
+      "number": {},
+      "time": {},
+      "status": {}
+    }
+  },
+  "priceFrom": "يبدأ من {price}",
+  "@priceFrom": {
+    "placeholders": {
+      "price": {}
+    }
+  },
+  "rewardRequested": "طلب استخدام التبديل المجاني",
+  "confirmBooking": "تأكيد الحجز",
+  "startWork": "بدء العمل",
+  "completeBooking": "إنهاء الحجز",
+  "completeIntro": "اكتب المبلغ المستلم عن كل خدمة.",
+  "cancelBooking": "إلغاء الحجز",
+  "history": "سجل الحالات",
+  "call": "اتصال",
+  "openCustomer": "فتح ملف العميل",
+  "orderNumber": "طلب رقم {number}",
+  "@orderNumber": {
+    "placeholders": {
+      "number": {}
+    }
+  },
+  "active": "قيد التنفيذ",
+  "ended": "منتهية",
+  "all": "الكل",
+  "noOrders": "لا توجد طلبات",
+  "noOrdersMessage": "لا طلبات ضمن هذا التصنيف.",
+  "invoice": "الفاتورة",
+  "notEnoughStock": "المخزون لا يكفي",
+  "notEnoughStockMessage": "لم يتغير الطلب. أضف الكمية الناقصة إلى المخزون أو ارفض الطلب.",
+  "neededOfAvailable": "المطلوب {needed}، المتوفر {available}",
+  "@neededOfAvailable": {
+    "placeholders": {
+      "needed": {},
+      "available": {}
+    }
+  },
+  "editDeliveryFee": "تعديل أجرة التوصيل",
+  "confirmOrder": "تأكيد الطلب",
+  "markReady": "جاهز للاستلام",
+  "markOut": "خرج للتوصيل",
+  "markCompleted": "تم التسليم",
+  "orderMessage": "مرحباً، بخصوص طلبك رقم {number} من مركز الحطاب بمبلغ {total}. الحالة: {status}.",
+  "@orderMessage": {
+    "placeholders": {
+      "number": {},
+      "total": {},
+      "status": {}
+    }
+  },
+  "rejectOrder": "رفض الطلب",
+  "cancelOrder": "إلغاء الطلب",
+  "locationRemoved": "حُذف موقع التوصيل بعد انتهاء مدة الاحتفاظ به.",
+  "openMap": "فتح الموقع في الخريطة",
+  "print": "طباعة",
+  "shareInvoice": "مشاركة الفاتورة",
+  "customer": "العميل",
+  "receiving": "الاستلام",
+  "category": "التصنيف",
+  "categories": "التصنيفات",
+  "nameAr": "الاسم بالعربية",
+  "nameEn": "الاسم بالإنجليزية (اختياري)",
+  "visible": "ظاهر للعملاء",
+  "categoryEmpty": "لا توجد خدمات في هذا التصنيف.",
+  "newService": "خدمة جديدة",
+  "editService": "تعديل الخدمة",
+  "deleteForever": "سيُحذف نهائياً ولا يمكن التراجع.",
+  "descriptionAr": "الوصف بالعربية",
+  "descriptionEn": "الوصف بالإنجليزية (اختياري)",
+  "price": "السعر (د.ع)",
+  "priceIsStarting": "السعر يبدأ من هذا المبلغ",
+  "durationMinutes": "المدة بالدقائق",
+  "sortOrder": "الترتيب",
+  "sortOrderHelp": "الرقم الأصغر يظهر أولاً",
+  "countsForLoyalty": "تُحسب ضمن برنامج الولاء (تبديل زيت)",
+  "bookable": "يمكن حجزها من التطبيق",
+  "noProducts": "لا توجد منتجات",
+  "noProductsMessage": "لا منتجات تطابق البحث، أو لم تُضف منتجات بعد.",
+  "featured": "منتج مميز",
+  "noCategories": "لا توجد تصنيفات بعد.",
+  "newProduct": "منتج جديد",
+  "editProduct": "تعديل المنتج",
+  "addSpec": "إضافة مواصفة",
+  "specLabelAr": "المواصفة بالعربية",
+  "specValueAr": "القيمة بالعربية",
+  "specLabelEn": "المواصفة بالإنجليزية (اختياري)",
+  "specValueEn": "القيمة بالإنجليزية (اختياري)",
+  "specs": "المواصفات",
+  "addFit": "إضافة سيارة متوافقة",
+  "allModels": "كل الموديلات",
+  "yearFrom": "من سنة (اختياري)",
+  "yearTo": "إلى سنة (اختياري)",
+  "fits": "السيارات المتوافقة",
+  "fitsAll": "يناسب كل السيارات",
+  "addCategoryFirst": "أضف تصنيفاً أولاً",
+  "initialQuantity": "الكمية الحالية في المخزن",
+  "noLowStock": "لا توجد منتجات بمخزون منخفض.",
+  "quantityIs": "الكمية: {count}",
+  "@quantityIs": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "pendingChanges": "تغييرات لم تصل إلى الخادم",
+  "waitingToSend": "بانتظار الاتصال",
+  "discard": "تجاهل التغيير",
+  "sendNow": "إرسال الآن",
+  "addStock": "إضافة كمية",
+  "removeStock": "خصم كمية",
+  "quantity": "الكمية",
+  "noteOptional": "ملاحظة (اختياري)",
+  "savedForLater": "لا يوجد اتصال. حُفظ التغيير وسيُرسل عند عودة الاتصال.",
+  "lowStockThreshold": "حد التنبيه",
+  "movements": "حركة المخزون",
+  "noMovements": "لا توجد حركات بعد.",
+  "stockReason": "{reason, select, initial{رصيد افتتاحي} restock{إضافة} adjustment{تعديل} order_confirmed{تأكيد طلب} order_cancelled{إلغاء طلب} other{{reason}}}",
+  "@stockReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "newCustomer": "عميل جديد",
+  "fullName": "الاسم الكامل",
+  "newCustomerNote": "للعميل الذي يزور المركز دون حساب. يمكنك لاحقاً دعوته لربط سجله بحسابه.",
+  "customerExists": "الرقم مسجل مسبقاً",
+  "accountExistsMessage": "يوجد حساب بهذا الرقم في التطبيق. الأرقام غير موثقة، فتأكد من هوية العميل قبل استخدامه.",
+  "customerExistsMessage": "يوجد سجل لعميل بهذا الرقم.",
+  "createAnyway": "إنشاء سجل منفصل",
+  "searchCustomers": "ابحث بالاسم أو رقم الهاتف",
+  "noCustomers": "لا يوجد عملاء",
+  "noCustomersMessage": "لا عملاء يطابقون البحث.",
+  "noName": "بدون اسم",
+  "withoutAccount": "بدون حساب",
+  "blocked": "موقوف",
+  "passwordRequestsNote": "تأكد من هوية صاحب الرقم قبل إصدار الرمز، ثم أرسله إلى رقمه نفسه.",
+  "noPasswordRequests": "لا توجد طلبات",
+  "codeAlreadyIssued": "صدر رمز لهذا الطلب. إصدار رمز جديد يلغي السابق.",
+  "issueCode": "إصدار رمز",
+  "passwordCode": "رمز كلمة المرور",
+  "passwordCodeMessage": "رمز تعيين كلمة مرور جديدة في تطبيق مركز الحطاب: {code}. لا تشاركه مع أحد.",
+  "@passwordCodeMessage": {
+    "placeholders": {
+      "code": {}
+    }
+  },
+  "reject": "رفض",
+  "recordVisit": "تسجيل زيارة",
+  "service": "الخدمة",
+  "vehicleOptional": "السيارة (اختياري)",
+  "none": "بدون",
+  "amountPaid": "المبلغ المستلم (د.ع)",
+  "addVehicle": "إضافة سيارة",
+  "invitation": "رمز الدعوة",
+  "invitationMessage": "رمز ربط سجلك بحسابك في تطبيق مركز الحطاب: {code}. لا تشاركه مع أحد.",
+  "@invitationMessage": {
+    "placeholders": {
+      "code": {}
+    }
+  },
+  "invite": "دعوة لربط الحساب",
+  "block": "إيقاف الحساب",
+  "unblock": "إلغاء الإيقاف",
+  "blockMessage": "لن يتمكن العميل من الحجز أو الطلب حتى تلغي الإيقاف.",
+  "greeting": "مرحباً {name}، معك مركز الحطاب لخدمة السيارات.",
+  "@greeting": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "loyalty": "برنامج الولاء",
+  "punches": "تبديلات الزيت المحسوبة",
+  "rewardsAvailable": "تبديلات مجانية متاحة",
+  "vehicles": "السيارات",
+  "noVehicles": "لا توجد سيارات مسجلة.",
+  "serviceHistory": "سجل الخدمات",
+  "noRecords": "لا توجد خدمات مسجلة.",
+  "voidRecord": "إبطال السجل",
+  "voided": "مُبطل",
+  "deleteCustomer": "حذف العميل",
+  "noOffers": "لا توجد عروض",
+  "noOffersMessage": "أضف عرضاً ليظهر في الصفحة الرئيسية للتطبيق.",
+  "stopped": "متوقف",
+  "expired": "انتهى",
+  "startsOn": "يبدأ {date}",
+  "@startsOn": {
+    "placeholders": {
+      "date": {}
+    }
+  },
+  "showingNow": "معروض الآن",
+  "newOffer": "عرض جديد",
+  "editOffer": "تعديل العرض",
+  "pictureRequired": "اختر صورة للعرض.",
+  "choosePicture": "اختيار صورة",
+  "titleAr": "العنوان بالعربية",
+  "titleEn": "العنوان بالإنجليزية (اختياري)",
+  "startsOnLabel": "أول يوم",
+  "endsOnLabel": "آخر يوم (اختياري)",
+  "opens": "عند الضغط يفتح",
+  "product": "المنتج",
+  "activeOffer": "العرض مفعّل",
+  "date": "التاريخ",
+  "ordersCompleted": "طلبات مكتملة",
+  "servicesDone": "خدمات منجزة",
+  "times": "المرات",
+  "count": "العدد",
+  "exportCsv": "تصدير CSV",
+  "centre": "معلومات المركز",
+  "bookingSettings": "الحجوزات وأوقات العمل",
+  "delivery": "التوصيل",
+  "vehicleNames": "أنواع السيارات",
+  "auditLog": "سجل التغييرات",
+  "whatsappNumber": "رقم واتساب المركز",
+  "addressAr": "العنوان بالعربية",
+  "addressEn": "العنوان بالإنجليزية",
+  "mapLocation": "موقع المركز",
+  "mapLocationHelp": "انسخ الإحداثيات من خرائط Google، مثل 33.3152, 44.3661",
+  "loyaltyCount": "عدد التبديلات للحصول على تبديل مجاني",
+  "retentionDays": "أيام الاحتفاظ بموقع التوصيل",
+  "retentionHelp": "تُحسب بعد انتهاء الطلب، ثم يُحذف الموقع",
+  "workingHours": "أوقات العمل",
+  "opensAt": "وقت الفتح",
+  "closesAt": "وقت الإغلاق",
+  "closed": "مغلق",
+  "holidays": "العطل",
+  "addHoliday": "إضافة عطلة",
+  "noHolidays": "لا توجد عطل قادمة.",
+  "holidayNote": "العطل وتغيير الأوقات لا تلغي الحجوزات الموجودة.",
+  "from": "من",
+  "to": "إلى",
+  "capacity": "عدد السيارات في الوقت نفسه",
+  "maxPerDay": "أقصى عدد حجوزات في اليوم (اختياري)",
+  "emptyMeansNoLimit": "اتركه فارغاً لعدم وضع حد",
+  "maxPerCustomer": "أقصى عدد حجوزات مفتوحة للعميل",
+  "slotInterval": "الفاصل بين المواعيد",
+  "minNotice": "أقل مدة قبل الموعد (بالدقائق)",
+  "maxDaysAhead": "أقصى عدد أيام للحجز المسبق",
+  "cancelCutoff": "آخر وقت للإلغاء قبل الموعد (بالدقائق)",
+  "defaultFee": "أجرة التوصيل العامة",
+  "deliverHere": "التوصيل متاح لهذه المحافظة",
+  "specialFee": "أجرة خاصة (اختياري)",
+  "emptyMeansDefault": "اتركه فارغاً لاستخدام الأجرة العامة",
+  "deliveryAvailable": "خدمة التوصيل متاحة",
+  "governorates": "المحافظات",
+  "noDeliveryHere": "لا يوجد توصيل",
+  "addMake": "إضافة شركة",
+  "addModel": "إضافة موديل",
+  "deleteMake": "حذف الشركة",
+  "deleteMakeMessage": "ستُحذف الشركة وكل موديلاتها نهائياً.",
+  "auditAction": "{action, select, insert{إضافة} update{تعديل} delete{حذف} set_booking_status{تغيير حالة} complete_booking{إنهاء} record_visit{تسجيل زيارة} void_service_record{إبطال} set_order_status{تغيير حالة} set_order_delivery_fee{تعديل أجرة التوصيل} create_walk_in_customer{إنشاء} set_customer_blocked{إيقاف أو تفعيل} create_invitation{إنشاء دعوة} redeem_invitation{ربط السجل} issue_password_reset{إصدار رمز} reject_password_reset{رفض} delete_customer{حذف} other{{action}}}",
+  "@auditAction": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "auditEntity": "{entity, select, app_settings{معلومات المركز} admin_users{المديرون} vehicle_makes{شركات السيارات} vehicle_models{موديلات السيارات} service_categories{تصنيفات الخدمات} services{الخدمات} service_images{صور الخدمات} product_categories{تصنيفات المنتجات} products{المنتجات} product_images{صور المنتجات} product_vehicle_compatibility{توافق المنتجات} banners{العروض} inventory{المخزون} booking_settings{إعدادات الحجز} business_hours{أوقات العمل} holidays{العطل} delivery_settings{إعدادات التوصيل} governorates{المحافظات} bookings{الحجوزات} orders{الطلبات} service_records{سجل الخدمات} profiles{العملاء} password_reset_requests{طلبات كلمة المرور} other{{entity}}}",
+  "@auditEntity": {
+    "placeholders": {
+      "entity": {
+        "type": "String"
+      }
+    }
+  }
 }

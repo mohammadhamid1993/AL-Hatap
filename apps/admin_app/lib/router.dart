@@ -1,28 +1,42 @@
+import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared/shared.dart';
 
+import 'features/access/access_gate.dart';
+import 'features/bookings/booking_screen.dart';
+import 'features/bookings/bookings_screen.dart';
+import 'features/customers/customer_screen.dart';
+import 'features/customers/customers_screen.dart';
 import 'features/dashboard/dashboard_screen.dart';
-import 'features/pending_section_screen.dart';
+import 'features/inventory/inventory_screen.dart';
+import 'features/offers/offers_screen.dart';
+import 'features/orders/invoice_screen.dart';
+import 'features/orders/orders_screen.dart';
+import 'features/products/product_editor.dart';
+import 'features/products/products_screen.dart';
+import 'features/reports/reports_screen.dart';
+import 'features/services/services_screen.dart';
+import 'features/settings/booking_settings_screen.dart';
+import 'features/settings/lists_settings.dart';
 import 'features/settings/settings_screen.dart';
+import 'routes.dart';
 import 'shell/admin_section.dart';
 import 'shell/admin_shell.dart';
 
+/// Paths match the ones [Routes] builds.
 GoRouter createRouter({String? initialLocation}) => GoRouter(
   initialLocation: initialLocation,
   routes: [
     StatefulShellRoute.indexedStack(
-      builder: (_, _, shell) => AdminShell(shell: shell),
+      builder: (_, _, shell) => AccessGate(child: AdminShell(shell: shell)),
       branches: [
         for (final section in AdminSection.values)
           StatefulShellBranch(
             routes: [
               GoRoute(
                 path: section.path,
-                builder: (_, _) => switch (section) {
-                  AdminSection.dashboard => const DashboardScreen(),
-                  AdminSection.settings => const SettingsScreen(),
-                  _ => PendingSectionScreen(section: section),
-                },
+                builder: (_, _) => _root(section),
+                routes: _pages(section),
               ),
             ],
           ),
@@ -30,4 +44,67 @@ GoRouter createRouter({String? initialLocation}) => GoRouter(
     ),
   ],
   errorBuilder: (_, _) => const NotFoundScreen(),
+);
+
+Widget _root(AdminSection section) => switch (section) {
+  AdminSection.dashboard => const DashboardScreen(),
+  AdminSection.bookings => const BookingsScreen(),
+  AdminSection.orders => const OrdersScreen(),
+  AdminSection.services => const ServicesScreen(),
+  AdminSection.products => const ProductsScreen(),
+  AdminSection.inventory => const InventoryScreen(),
+  AdminSection.customers => const CustomersScreen(),
+  AdminSection.offers => const OffersScreen(),
+  AdminSection.reports => const ReportsScreen(),
+  AdminSection.settings => const SettingsScreen(),
+};
+
+List<GoRoute> _pages(AdminSection section) => switch (section) {
+  AdminSection.dashboard || AdminSection.reports => const [],
+  AdminSection.bookings => [_item((id) => BookingScreen(id: id))],
+  AdminSection.orders => [
+    _item((id) => OrderScreen(id: id), [
+      GoRoute(
+        path: 'invoice',
+        builder: (_, state) => InvoiceScreen(id: state.pathParameters['id']!),
+      ),
+    ]),
+  ],
+  AdminSection.services => [
+    _page('new', const ServiceEditor()),
+    _item((id) => ServiceEditor(key: ValueKey(id), id: id)),
+  ],
+  AdminSection.products => [
+    _page('new', const ProductEditor()),
+    _page('categories', const ProductCategoriesScreen()),
+    _item((id) => ProductEditor(key: ValueKey(id), id: id)),
+  ],
+  AdminSection.inventory => [_item((id) => StockScreen(productId: id))],
+  AdminSection.customers => [
+    _page('password-requests', const PasswordRequestsScreen()),
+    _item((id) => CustomerScreen(id: id)),
+  ],
+  AdminSection.offers => [
+    _page('new', const OfferEditor()),
+    _item((id) => OfferEditor(key: ValueKey(id), id: id)),
+  ],
+  AdminSection.settings => [
+    _page('centre', const CentreSettingsScreen()),
+    _page('booking', const BookingSettingsScreen()),
+    _page('delivery', const DeliverySettingsScreen()),
+    _page('vehicles', const VehicleNamesScreen()),
+    _page('log', const AuditLogScreen()),
+  ],
+};
+
+GoRoute _page(String path, Widget screen) =>
+    GoRoute(path: path, builder: (_, _) => screen);
+
+GoRoute _item(
+  Widget Function(String id) build, [
+  List<RouteBase> children = const [],
+]) => GoRoute(
+  path: 'view/:id',
+  builder: (_, state) => build(state.pathParameters['id']!),
+  routes: children,
 );
