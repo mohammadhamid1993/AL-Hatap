@@ -493,4 +493,20 @@ class CustomerL10nAr extends CustomerL10n {
     );
     return '$_temp0';
   }
+
+  @override
+  String get pushOffer => 'فعّل الإشعارات لنخبرك فور تحديث حجوزاتك وطلباتك.';
+
+  @override
+  String get pushEnable => 'تفعيل الإشعارات';
+
+  @override
+  String get pushBlocked =>
+      'الإشعارات موقوفة من إعدادات جهازك أو متصفحك. فعّلها من هناك لتصلك التحديثات.';
+
+  @override
+  String get pushOn => 'الإشعارات مفعّلة على هذا الجهاز.';
+
+  @override
+  String get pushDisable => 'إيقافها';
 }

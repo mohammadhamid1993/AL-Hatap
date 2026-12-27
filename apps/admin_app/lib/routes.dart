@@ -25,5 +25,6 @@ abstract final class Routes {
   static const bookingSettings = '$settings/booking';
   static const deliverySettings = '$settings/delivery';
   static const vehicleSettings = '$settings/vehicles';
+  static const sentNotifications = '$settings/notifications';
   static const auditLog = '$settings/log';
 }

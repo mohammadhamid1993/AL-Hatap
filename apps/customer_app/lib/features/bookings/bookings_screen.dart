@@ -6,6 +6,7 @@ import 'package:models/models.dart';
 import 'package:shared/shared.dart';
 
 import '../../l10n/customer_l10n.dart';
+import '../../push/push_controller.dart';
 import '../../routes.dart';
 import '../../state.dart';
 import '../../widgets/common.dart';
@@ -173,6 +174,7 @@ class _Details extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: Spacing.md,
       children: [
+        const PushCard(),
         PaddedCard(
           children: [
             Align(

@@ -213,6 +213,24 @@ class _OfferFormState extends ConsumerState<_OfferForm> {
     _done();
   }
 
+  /// Sends what is saved, not what is typed.
+  Future<void> _announce() async {
+    final l10n = AdminL10n.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    if (!await confirm(
+      context,
+      title: l10n.announce,
+      message: l10n.announceMessage,
+      action: l10n.announce,
+    )) {
+      return;
+    }
+    final count = await ref
+        .read(operationsRepositoryProvider)
+        .announceOffer(_id);
+    messenger.showSnackBar(SnackBar(content: Text(l10n.announced('$count'))));
+  }
+
   void _done() {
     ref.invalidate(panelOffersProvider);
     if (mounted) context.go(Routes.offers);
@@ -337,7 +355,13 @@ class _OfferFormState extends ConsumerState<_OfferForm> {
             onChanged: (value) => setState(() => _active = value),
           ),
           ActionButton(label: shared.save, onPressed: _save),
-          if (_before != null)
+          if (_before != null) ...[
+            ActionButton(
+              label: l10n.announce,
+              icon: Icons.campaign_outlined,
+              style: ActionStyle.outlined,
+              onPressed: _announce,
+            ),
             ActionButton(
               label: shared.delete,
               style: ActionStyle.destructive,
@@ -356,6 +380,7 @@ class _OfferFormState extends ConsumerState<_OfferForm> {
                 _done();
               },
             ),
+          ],
         ],
       ),
     );

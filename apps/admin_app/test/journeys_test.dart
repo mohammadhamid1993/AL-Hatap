@@ -328,6 +328,23 @@ void main() {
     });
   });
 
+  testWidgets('sends a notification again', (tester) async {
+    await tester.pumpApp(server, location: '/settings/notifications');
+    expect(find.text('لم يصل'), findsOneWidget);
+    await tester.clickText('إعادة الإرسال');
+    expect(server.calls['resendNotification'], ['sent']);
+  });
+
+  testWidgets('announces an offer once confirmed', (tester) async {
+    await tester.pumpApp(server, location: '/offers/view/offer');
+    await tester.clickText('إرسال إشعار بالعرض');
+    expect(server.calls, isEmpty);
+    await tester.tap(inDialog('إرسال إشعار بالعرض').last);
+    await tester.settle();
+    expect(find.textContaining('7'), findsWidgets);
+    expect(server.calls['announceOffer'], ['offer']);
+  });
+
   testWidgets('exports the report', (tester) async {
     await tester.pumpApp(server, location: '/reports', device: device);
     await tester.clickText('تصدير CSV');

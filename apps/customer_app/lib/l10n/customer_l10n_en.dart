@@ -496,4 +496,21 @@ class CustomerL10nEn extends CustomerL10n {
     );
     return '$_temp0';
   }
+
+  @override
+  String get pushOffer =>
+      'Turn on notifications to hear as soon as your bookings and orders change.';
+
+  @override
+  String get pushEnable => 'Turn on notifications';
+
+  @override
+  String get pushBlocked =>
+      'Notifications are off in your device or browser settings. Turn them on there to get updates.';
+
+  @override
+  String get pushOn => 'Notifications are on for this device.';
+
+  @override
+  String get pushDisable => 'Turn off';
 }

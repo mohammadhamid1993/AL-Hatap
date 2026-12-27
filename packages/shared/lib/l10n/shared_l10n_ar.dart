@@ -104,6 +104,9 @@ class SharedL10nAr extends SharedL10n {
       'customer_exists': 'هذا الزبون مسجّل من قبل.',
       'customer_not_found': 'لم يعد هذا الزبون موجودًا.',
       'order_not_editable': 'لا يمكن تعديل هذا الطلب.',
+      'already_queued': 'الإشعار بانتظار الإرسال أصلاً.',
+      'offer_not_showing': 'العرض غير معروض الآن. فعّله وتأكد من تاريخه.',
+      'already_announced': 'أُرسل إشعار بهذا العرض من قبل.',
       'file_too_large': 'الصورة كبيرة. الحد 5 ميغابايت.',
       'other': 'تعذّر تنفيذ الطلب. ($code)',
     });

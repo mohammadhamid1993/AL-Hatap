@@ -1657,14 +1657,62 @@ abstract class AdminL10n {
   /// No description provided for @auditAction.
   ///
   /// In ar, this message translates to:
-  /// **'{action, select, insert{إضافة} update{تعديل} delete{حذف} set_booking_status{تغيير حالة} complete_booking{إنهاء} record_visit{تسجيل زيارة} void_service_record{إبطال} set_order_status{تغيير حالة} set_order_delivery_fee{تعديل أجرة التوصيل} create_walk_in_customer{إنشاء} set_customer_blocked{إيقاف أو تفعيل} create_invitation{إنشاء دعوة} redeem_invitation{ربط السجل} issue_password_reset{إصدار رمز} reject_password_reset{رفض} delete_customer{حذف} other{{action}}}'**
+  /// **'{action, select, insert{إضافة} update{تعديل} delete{حذف} set_booking_status{تغيير حالة} complete_booking{إنهاء} record_visit{تسجيل زيارة} void_service_record{إبطال} set_order_status{تغيير حالة} set_order_delivery_fee{تعديل أجرة التوصيل} create_walk_in_customer{إنشاء} set_customer_blocked{إيقاف أو تفعيل} create_invitation{إنشاء دعوة} redeem_invitation{ربط السجل} issue_password_reset{إصدار رمز} reject_password_reset{رفض} delete_customer{حذف} resend_notification{إعادة إرسال} announce_offer{إشعار بعرض} other{{action}}}'**
   String auditAction(String action);
 
   /// No description provided for @auditEntity.
   ///
   /// In ar, this message translates to:
-  /// **'{entity, select, app_settings{معلومات المركز} admin_users{المديرون} vehicle_makes{شركات السيارات} vehicle_models{موديلات السيارات} service_categories{تصنيفات الخدمات} services{الخدمات} service_images{صور الخدمات} product_categories{تصنيفات المنتجات} products{المنتجات} product_images{صور المنتجات} product_vehicle_compatibility{توافق المنتجات} banners{العروض} inventory{المخزون} booking_settings{إعدادات الحجز} business_hours{أوقات العمل} holidays{العطل} delivery_settings{إعدادات التوصيل} governorates{المحافظات} bookings{الحجوزات} orders{الطلبات} service_records{سجل الخدمات} profiles{العملاء} password_reset_requests{طلبات كلمة المرور} other{{entity}}}'**
+  /// **'{entity, select, app_settings{معلومات المركز} admin_users{المديرون} vehicle_makes{شركات السيارات} vehicle_models{موديلات السيارات} service_categories{تصنيفات الخدمات} services{الخدمات} service_images{صور الخدمات} product_categories{تصنيفات المنتجات} products{المنتجات} product_images{صور المنتجات} product_vehicle_compatibility{توافق المنتجات} banners{العروض} inventory{المخزون} booking_settings{إعدادات الحجز} business_hours{أوقات العمل} holidays{العطل} delivery_settings{إعدادات التوصيل} governorates{المحافظات} bookings{الحجوزات} orders{الطلبات} service_records{سجل الخدمات} profiles{العملاء} password_reset_requests{طلبات كلمة المرور} notifications{الإشعارات} other{{entity}}}'**
   String auditEntity(String entity);
+
+  /// No description provided for @sentNotifications.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجل الإشعارات'**
+  String get sentNotifications;
+
+  /// No description provided for @noNotifications.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تُرسل إشعارات بعد.'**
+  String get noNotifications;
+
+  /// No description provided for @resend.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة الإرسال'**
+  String get resend;
+
+  /// No description provided for @pushState.
+  ///
+  /// In ar, this message translates to:
+  /// **'{state, select, queued{بانتظار الإرسال} accepted{سُلّم لخدمة الإشعارات} delivered{وصل إلى الجهاز} failed{لم يصل} other{{state}}}'**
+  String pushState(String state);
+
+  /// No description provided for @pushError.
+  ///
+  /// In ar, this message translates to:
+  /// **'{code, select, not_subscribed{العميل لم يفعّل الإشعارات. يراها داخل التطبيق فقط.} expired{انتهى وقت الإشعار قبل إرساله.} no_account{لم يعد للعميل حساب.} unreachable{تعذر الوصول إلى خدمة الإشعارات.} other{رفضته خدمة الإشعارات. ({code})}}'**
+  String pushError(String code);
+
+  /// No description provided for @announce.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال إشعار بالعرض'**
+  String get announce;
+
+  /// No description provided for @announceMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'يصل الإشعار مرة واحدة إلى العملاء الذين وافقوا على استلام العروض.'**
+  String get announceMessage;
+
+  /// No description provided for @announced.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُرسل العرض إلى {count} من العملاء.'**
+  String announced(Object count);
 }
 
 class _AdminL10nDelegate extends LocalizationsDelegate<AdminL10n> {

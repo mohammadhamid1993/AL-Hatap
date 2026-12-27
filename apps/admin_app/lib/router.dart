@@ -18,6 +18,7 @@ import 'features/reports/reports_screen.dart';
 import 'features/services/services_screen.dart';
 import 'features/settings/booking_settings_screen.dart';
 import 'features/settings/lists_settings.dart';
+import 'features/settings/sent_notifications_screen.dart';
 import 'features/settings/settings_screen.dart';
 import 'routes.dart';
 import 'shell/admin_section.dart';
@@ -93,6 +94,7 @@ List<GoRoute> _pages(AdminSection section) => switch (section) {
     _page('booking', const BookingSettingsScreen()),
     _page('delivery', const DeliverySettingsScreen()),
     _page('vehicles', const VehicleNamesScreen()),
+    _page('notifications', const SentNotificationsScreen()),
     _page('log', const AuditLogScreen()),
   ],
 };

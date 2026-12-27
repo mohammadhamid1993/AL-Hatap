@@ -22,10 +22,12 @@ dependencies:
   latlong2: ^0.10.1
   material_ui: ^1.14.0
   models: any
+  onesignal_flutter: ^5.9.1
   repositories: any
   services: any
   shared: any
   validators: any
+  web: ^1.1.1
 
 dev_dependencies:
   flutter_test:

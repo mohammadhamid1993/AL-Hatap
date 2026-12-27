@@ -1,3 +1,5 @@
+import 'package:models/models.dart';
+
 abstract final class Routes {
   static const home = '/';
 
@@ -39,3 +41,15 @@ abstract final class Routes {
   static String afterSignIn(String? from) =>
       from != null && RegExp(r'^/(?![/\\])').hasMatch(from) ? from : account;
 }
+
+/// The page a notification is about.
+String? notificationRoute(NotificationType type, String? entityId) =>
+    switch (type) {
+      NotificationType.booking when entityId != null => Routes.booking(
+        entityId,
+      ),
+      NotificationType.order when entityId != null => Routes.order(entityId),
+      NotificationType.loyalty => Routes.loyalty,
+      NotificationType.offer => Routes.home,
+      _ => null,
+    };

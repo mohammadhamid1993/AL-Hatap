@@ -1,5 +1,6 @@
 import 'package:core/core.dart';
 import 'package:customer_app/features/store/cart_screen.dart';
+import 'package:customer_app/push/push_service.dart';
 import 'package:customer_app/routes.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -89,12 +90,17 @@ void main() {
   });
 
   testWidgets('a booking about to start cannot be cancelled', (tester) async {
+    final push = FakePush()..now = PushStatus.on;
     server
       ..userId = 'user'
       ..bookings = [
         booking(startsAt: DateTime.now().add(const Duration(hours: 1))),
       ];
-    await tester.pumpApp(server, location: '/bookings/view/booking');
+    await tester.pumpApp(
+      server,
+      location: '/bookings/view/booking',
+      push: push,
+    );
     await tester.drag(find.byType(ListView).last, const Offset(0, -2000));
     await tester.pumpAndSettle();
     expect(find.byType(ActionButton), findsNothing);
@@ -102,7 +108,11 @@ void main() {
     server.bookings = [
       booking(startsAt: DateTime.now().add(const Duration(hours: 5))),
     ];
-    await tester.pumpApp(server, location: '/bookings/view/booking');
+    await tester.pumpApp(
+      server,
+      location: '/bookings/view/booking',
+      push: push,
+    );
     await tester.scrollTo(find.byType(ActionButton));
     await tester.tap(find.byType(ActionButton));
     // The button keeps spinning while the question is open.
@@ -249,5 +259,36 @@ void main() {
     await tester.pumpApp(server, location: '/account/notifications');
     await tester.clickText('طلبك جاهز');
     expect(tester.heading, contains('5001'));
+  });
+
+  testWidgets('push follows the account and leads to the right page', (
+    tester,
+  ) async {
+    final push = FakePush();
+    server
+      ..userId = 'user'
+      ..orders = [order];
+    await tester.pumpApp(
+      server,
+      location: '/account/notifications',
+      push: push,
+    );
+    expect(push.accounts, ['user']);
+    expect(push.language, 'ar');
+
+    await tester.clickText('تفعيل الإشعارات');
+    expect(push.now, PushStatus.on);
+    expect(find.text('الإشعارات مفعّلة على هذا الجهاز.'), findsOneWidget);
+
+    push.tap('order', 'order');
+    await tester.pumpAndSettle();
+    expect(tester.heading, contains('5001'));
+    push.tap('something new', null);
+    await tester.pumpAndSettle();
+    expect(tester.heading, contains('5001'));
+
+    server.signIn(null);
+    await tester.pumpAndSettle();
+    expect(push.accounts, ['user', null]);
   });
 }

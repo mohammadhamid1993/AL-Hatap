@@ -6,6 +6,7 @@ import 'package:models/models.dart';
 import 'package:shared/shared.dart';
 
 import '../../l10n/customer_l10n.dart';
+import '../../push/push_controller.dart';
 import '../../routes.dart';
 import '../../state.dart';
 import '../../widgets/common.dart';
@@ -31,31 +32,37 @@ class NotificationsScreen extends ConsumerWidget {
       onRefresh: () => ref.refresh(notificationsProvider.future),
       children: [
         AccountOnly(
-          child: AsyncView(
-            value: ref.watch(notificationsProvider),
-            onRetry: () => ref.invalidate(notificationsProvider),
-            builder: (items) => items.isEmpty
-                ? EmptyState(
-                    icon: Icons.notifications_none,
-                    title: l10n.notificationsEmptyTitle,
-                    message: l10n.notificationsEmptyMessage,
-                  )
-                : Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    spacing: Spacing.sm,
-                    children: [
-                      if (items.any((n) => n.readAt == null))
-                        Align(
-                          alignment: AlignmentDirectional.centerEnd,
-                          child: ActionButton(
-                            label: l10n.markRead,
-                            style: ActionStyle.text,
-                            onPressed: () => _markRead(ref),
-                          ),
-                        ),
-                      for (final item in items) _Tile(item),
-                    ],
-                  ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const PushCard(always: true),
+              AsyncView(
+                value: ref.watch(notificationsProvider),
+                onRetry: () => ref.invalidate(notificationsProvider),
+                builder: (items) => items.isEmpty
+                    ? EmptyState(
+                        icon: Icons.notifications_none,
+                        title: l10n.notificationsEmptyTitle,
+                        message: l10n.notificationsEmptyMessage,
+                      )
+                    : Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        spacing: Spacing.sm,
+                        children: [
+                          if (items.any((n) => n.readAt == null))
+                            Align(
+                              alignment: AlignmentDirectional.centerEnd,
+                              child: ActionButton(
+                                label: l10n.markRead,
+                                style: ActionStyle.text,
+                                onPressed: () => _markRead(ref),
+                              ),
+                            ),
+                          for (final item in items) _Tile(item),
+                        ],
+                      ),
+              ),
+            ],
           ),
         ),
       ],
@@ -92,15 +99,3 @@ class _Tile extends StatelessWidget {
     );
   }
 }
-
-/// The page a notification is about.
-String? notificationRoute(NotificationType type, String? entityId) =>
-    switch (type) {
-      NotificationType.booking when entityId != null => Routes.booking(
-        entityId,
-      ),
-      NotificationType.order when entityId != null => Routes.order(entityId),
-      NotificationType.loyalty => Routes.loyalty,
-      NotificationType.offer => Routes.home,
-      _ => null,
-    };

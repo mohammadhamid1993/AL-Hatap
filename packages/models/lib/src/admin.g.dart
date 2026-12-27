@@ -199,3 +199,62 @@ Map<String, dynamic> _$AuditEntryToJson(_AuditEntry instance) =>
       'entity_type': instance.entityType,
       'created_at': instance.createdAt.toIso8601String(),
     };
+
+_PushAttempt _$PushAttemptFromJson(Map<String, dynamic> json) => _PushAttempt(
+  attempt: (json['attempt'] as num).toInt(),
+  status: $enumDecode(_$PushStateEnumMap, json['status']),
+  errorCode: json['error_code'] as String?,
+);
+
+Map<String, dynamic> _$PushAttemptToJson(_PushAttempt instance) =>
+    <String, dynamic>{
+      'attempt': instance.attempt,
+      'status': _$PushStateEnumMap[instance.status]!,
+      'error_code': instance.errorCode,
+    };
+
+const _$PushStateEnumMap = {
+  PushState.queued: 'queued',
+  PushState.accepted: 'accepted',
+  PushState.delivered: 'delivered',
+  PushState.failed: 'failed',
+};
+
+_SentNotification _$SentNotificationFromJson(Map<String, dynamic> json) =>
+    _SentNotification(
+      id: json['id'] as String,
+      type: $enumDecode(_$NotificationTypeEnumMap, json['type']),
+      titleAr: json['title_ar'] as String,
+      titleEn: json['title_en'] as String,
+      bodyAr: json['body_ar'] as String,
+      bodyEn: json['body_en'] as String,
+      createdAt: DateTime.parse(json['created_at'] as String),
+      customer: json['profiles'] == null
+          ? null
+          : Profile.fromJson(json['profiles'] as Map<String, dynamic>),
+      attempts:
+          (json['notification_logs'] as List<dynamic>?)
+              ?.map((e) => PushAttempt.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          const <PushAttempt>[],
+    );
+
+Map<String, dynamic> _$SentNotificationToJson(_SentNotification instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'type': _$NotificationTypeEnumMap[instance.type]!,
+      'title_ar': instance.titleAr,
+      'title_en': instance.titleEn,
+      'body_ar': instance.bodyAr,
+      'body_en': instance.bodyEn,
+      'created_at': instance.createdAt.toIso8601String(),
+      'profiles': instance.customer?.toJson(),
+      'notification_logs': instance.attempts.map((e) => e.toJson()).toList(),
+    };
+
+const _$NotificationTypeEnumMap = {
+  NotificationType.booking: 'booking',
+  NotificationType.order: 'order',
+  NotificationType.loyalty: 'loyalty',
+  NotificationType.offer: 'offer',
+};

@@ -41,6 +41,11 @@ class SettingsScreen extends ConsumerWidget {
                   l10n.vehicleNames,
                   Routes.vehicleSettings,
                 ),
+                (
+                  Icons.notifications_outlined,
+                  l10n.sentNotifications,
+                  Routes.sentNotifications,
+                ),
                 (Icons.history, l10n.auditLog, Routes.auditLog),
               ])
                 ListTile(

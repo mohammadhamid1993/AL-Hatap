@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:core/core.dart';
+import 'package:customer_app/push/push_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:models/models.dart';
 import 'package:repositories/repositories.dart';
@@ -11,7 +12,7 @@ final ready = ConfigReady(
     environment: AppEnvironment.development,
     supabaseUrl: Uri.parse('http://localhost'),
     supabasePublishableKey: 'test',
-    oneSignalAppId: null,
+    oneSignalAppId: 'app',
   ),
 );
 
@@ -453,3 +454,24 @@ final order = Order(
     ),
   ],
 );
+
+class FakePush implements PushService {
+  PushStatus now = PushStatus.off;
+  final accounts = <String?>[];
+  String? language;
+  late PushTapped tap;
+
+  @override
+  Future<void> start(String appId, {required PushTapped onTapped}) async =>
+      tap = onTapped;
+  @override
+  Future<void> identify(String? userId) async => accounts.add(userId);
+  @override
+  Future<void> setLanguage(String code) async => language = code;
+  @override
+  Future<PushStatus> status() async => now;
+  @override
+  Future<void> enable() async => now = PushStatus.on;
+  @override
+  Future<void> disable() async => now = PushStatus.off;
+}

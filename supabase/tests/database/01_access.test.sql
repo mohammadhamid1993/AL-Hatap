@@ -32,6 +32,13 @@ $$, array['is_admin', 'current_profile_id', 'valid_specs', 'escape_like'],
 select ok(not has_function_privilege('authenticated',
   'public.consume_password_reset(text, text)', 'execute'),
   'consuming a reset code is reserved for the server');
+select ok(not has_function_privilege('authenticated', name, 'execute'),
+  name || ' is reserved for the server') from unnest(array[
+    'public.claim_pushes(integer)',
+    'public.record_push(uuid, text, text, boolean)',
+    'public.pushes_to_check(integer)',
+    'public.record_push_delivery(text, boolean, text)',
+    'public.record_push_event(text, text, boolean, text)']) name;
 
 select is_empty($$
   select p.oid::regprocedure::text from pg_proc p
@@ -67,6 +74,8 @@ select is_empty($$
   lateral extensions.plpgsql_check_function_tb(p.oid,
     relid => coalesce((select tgrelid from pg_trigger
       where tgfoid = p.oid and not tgisinternal limit 1), 0),
+    newtable => (select tgnewtable from pg_trigger
+      where tgfoid = p.oid and not tgisinternal limit 1),
     fatal_errors => false) r
   where p.pronamespace in ('public'::regnamespace, 'private'::regnamespace)
     and r.level = 'error'
@@ -218,6 +227,8 @@ insert into admin_calls values
   ('create_invitation(gen_random_uuid())'),
   ('issue_password_reset(gen_random_uuid())'),
   ('reject_password_reset(gen_random_uuid())'),
+  ('resend_notification(gen_random_uuid())'),
+  ('announce_offer(gen_random_uuid())'),
   ('delete_customer(gen_random_uuid(), ''x'')'),
   ('report_daily(current_date, current_date)'),
   ('report_top_products(current_date, current_date)'),

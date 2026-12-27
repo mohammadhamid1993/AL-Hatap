@@ -1,6 +1,8 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import 'catalog.dart';
+import 'people.dart';
+import 'system.dart';
 
 part 'admin.freezed.dart';
 part 'admin.g.dart';
@@ -182,4 +184,41 @@ abstract class AuditEntry with _$AuditEntry {
 
   factory AuditEntry.fromJson(Map<String, dynamic> json) =>
       _$AuditEntryFromJson(json);
+}
+
+@JsonEnum()
+enum PushState { queued, accepted, delivered, failed }
+
+/// One try at pushing a notification.
+@freezed
+abstract class PushAttempt with _$PushAttempt {
+  const factory PushAttempt({
+    required int attempt,
+    required PushState status,
+    String? errorCode,
+  }) = _PushAttempt;
+
+  factory PushAttempt.fromJson(Map<String, dynamic> json) =>
+      _$PushAttemptFromJson(json);
+}
+
+/// A notification with how pushing it went, latest try first.
+@freezed
+abstract class SentNotification with _$SentNotification {
+  const factory SentNotification({
+    required String id,
+    required NotificationType type,
+    required String titleAr,
+    required String titleEn,
+    required String bodyAr,
+    required String bodyEn,
+    required DateTime createdAt,
+    @JsonKey(name: 'profiles') Profile? customer,
+    @JsonKey(name: 'notification_logs')
+    @Default(<PushAttempt>[])
+    List<PushAttempt> attempts,
+  }) = _SentNotification;
+
+  factory SentNotification.fromJson(Map<String, dynamic> json) =>
+      _$SentNotificationFromJson(json);
 }

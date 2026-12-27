@@ -360,4 +360,33 @@ class OperationsRepository {
       params: {'p_request_id': requestId},
     ),
   );
+
+  // Notifications -------------------------------------------------------------
+
+  /// Newest first.
+  Future<List<SentNotification>> sentNotifications({int page = 0}) =>
+      guard(() async {
+        final rows = await _client
+            .from('notifications')
+            .select(
+              '*, profiles(*), notification_logs(attempt, status, error_code)',
+            )
+            .order('created_at')
+            .order('id')
+            .order('attempt', referencedTable: 'notification_logs')
+            .range(page * pageSize, (page + 1) * pageSize - 1);
+        return rows.map(SentNotification.fromJson).toList();
+      });
+
+  Future<void> resendNotification(String id) => guard(
+    () => _client.rpc<void>(
+      'resend_notification',
+      params: {'p_notification_id': id},
+    ),
+  );
+
+  /// Returns how many customers were told: those who agreed to hear of offers.
+  Future<int> announceOffer(String id) => guard(
+    () => _client.rpc<int>('announce_offer', params: {'p_banner_id': id}),
+  );
 }

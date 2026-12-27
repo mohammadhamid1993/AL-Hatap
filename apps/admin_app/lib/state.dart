@@ -173,6 +173,22 @@ class CustomersController extends PagedController<Profile> {
       ref.read(operationsRepositoryProvider).customers(text: text, page: page);
 }
 
+final sentNotificationsProvider =
+    AsyncNotifierProvider.autoDispose<
+      SentNotificationsController,
+      Paged<SentNotification>
+    >(SentNotificationsController.new);
+
+class SentNotificationsController extends PagedController<SentNotification> {
+  @override
+  int get pageSize => OperationsRepository.pageSize;
+  @override
+  String id(SentNotification item) => item.id;
+  @override
+  Future<List<SentNotification>> load(int page) =>
+      ref.read(operationsRepositoryProvider).sentNotifications(page: page);
+}
+
 typedef ProductSearch = ({String text, String? categoryId});
 
 final panelProductsProvider = AsyncNotifierProvider.autoDispose

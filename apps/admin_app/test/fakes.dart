@@ -372,6 +372,32 @@ class FakeOperations extends Recorder implements OperationsRepository {
   }
 
   @override
+  Future<List<SentNotification>> sentNotifications({int page = 0}) async => [
+    SentNotification(
+      id: 'sent',
+      type: NotificationType.order,
+      titleAr: 'تحديث الطلب',
+      titleEn: 'Order update',
+      bodyAr: 'طلبك رقم 5001: جاهز للاستلام.',
+      bodyEn: 'Your order 5001 is ready.',
+      createdAt: DateTime.utc(2026, 3),
+      customer: ali,
+      attempts: const [
+        PushAttempt(
+          attempt: 1,
+          status: PushState.failed,
+          errorCode: 'not_subscribed',
+        ),
+      ],
+    ),
+  ];
+  @override
+  Future<int> announceOffer(String id) async {
+    server.write('announceOffer', [id]);
+    return 7;
+  }
+
+  @override
   Future<IssuedCode> invite(String profileId) async => _code('INVITE12');
   @override
   Future<List<ResetRequest>> resetRequests() async => [

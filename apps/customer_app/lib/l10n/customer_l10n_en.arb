@@ -141,5 +141,10 @@
   "featured": "Featured products",
   "seeAll": "See all",
   "visitUs": "Visit us",
-  "unread": "{count, plural, other{{count} unread}}"
+  "unread": "{count, plural, other{{count} unread}}",
+  "pushOffer": "Turn on notifications to hear as soon as your bookings and orders change.",
+  "pushEnable": "Turn on notifications",
+  "pushBlocked": "Notifications are off in your device or browser settings. Turn them on there to get updates.",
+  "pushOn": "Notifications are on for this device.",
+  "pushDisable": "Turn off"
 }

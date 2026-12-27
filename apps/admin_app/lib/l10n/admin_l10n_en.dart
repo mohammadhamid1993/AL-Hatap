@@ -877,6 +877,8 @@ class AdminL10nEn extends AdminL10n {
       'issue_password_reset': 'Code issued',
       'reject_password_reset': 'Declined',
       'delete_customer': 'Deleted',
+      'resend_notification': 'Sent again',
+      'announce_offer': 'Announced',
       'other': '$action',
     });
     return '$_temp0';
@@ -908,8 +910,55 @@ class AdminL10nEn extends AdminL10n {
       'service_records': 'Service history',
       'profiles': 'Customers',
       'password_reset_requests': 'Password requests',
+      'notifications': 'Notifications',
       'other': '$entity',
     });
     return '$_temp0';
+  }
+
+  @override
+  String get sentNotifications => 'Notification log';
+
+  @override
+  String get noNotifications => 'No notifications have been sent yet.';
+
+  @override
+  String get resend => 'Send again';
+
+  @override
+  String pushState(String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'queued': 'Waiting to be sent',
+      'accepted': 'Handed to the push service',
+      'delivered': 'Reached the device',
+      'failed': 'Not delivered',
+      'other': '$state',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String pushError(String code) {
+    String _temp0 = intl.Intl.selectLogic(code, {
+      'not_subscribed':
+          'The customer has notifications off and sees this only in the app.',
+      'expired': 'It became too old before it could be sent.',
+      'no_account': 'The customer no longer has an account.',
+      'unreachable': 'The push service could not be reached.',
+      'other': 'The push service refused it. ($code)',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get announce => 'Announce the offer';
+
+  @override
+  String get announceMessage =>
+      'Customers who agreed to hear about offers are told once.';
+
+  @override
+  String announced(Object count) {
+    return 'The offer was sent. Customers told: $count.';
   }
 }

@@ -946,6 +946,36 @@ abstract class CustomerL10n {
   /// In ar, this message translates to:
   /// **'{count, plural, other{{count} غير مقروء}}'**
   String unread(int count);
+
+  /// No description provided for @pushOffer.
+  ///
+  /// In ar, this message translates to:
+  /// **'فعّل الإشعارات لنخبرك فور تحديث حجوزاتك وطلباتك.'**
+  String get pushOffer;
+
+  /// No description provided for @pushEnable.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفعيل الإشعارات'**
+  String get pushEnable;
+
+  /// No description provided for @pushBlocked.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإشعارات موقوفة من إعدادات جهازك أو متصفحك. فعّلها من هناك لتصلك التحديثات.'**
+  String get pushBlocked;
+
+  /// No description provided for @pushOn.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإشعارات مفعّلة على هذا الجهاز.'**
+  String get pushOn;
+
+  /// No description provided for @pushDisable.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيقافها'**
+  String get pushDisable;
 }
 
 class _CustomerL10nDelegate extends LocalizationsDelegate<CustomerL10n> {

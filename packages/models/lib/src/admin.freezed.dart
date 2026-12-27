@@ -2893,4 +2893,604 @@ as DateTime,
 
 }
 
+
+/// @nodoc
+mixin _$PushAttempt {
+
+ int get attempt; PushState get status; String? get errorCode;
+/// Create a copy of PushAttempt
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$PushAttemptCopyWith<PushAttempt> get copyWith => _$PushAttemptCopyWithImpl<PushAttempt>(this as PushAttempt, _$identity);
+
+  /// Serializes this PushAttempt to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as PushAttempt;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PushAttempt&&(identical(other.attempt, _this.attempt) || other.attempt == _this.attempt)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.errorCode, _this.errorCode) || other.errorCode == _this.errorCode));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as PushAttempt;
+  return Object.hash(runtimeType,_this.attempt,_this.status,_this.errorCode);
+}
+
+@override
+String toString() {
+  final _this = this as PushAttempt;
+  return 'PushAttempt(attempt: ${_this.attempt}, status: ${_this.status}, errorCode: ${_this.errorCode})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $PushAttemptCopyWith<$Res>  {
+  factory $PushAttemptCopyWith(PushAttempt value, $Res Function(PushAttempt) _then) = _$PushAttemptCopyWithImpl;
+@useResult
+$Res call({
+ int attempt, PushState status, String? errorCode
+});
+
+
+
+
+}
+/// @nodoc
+class _$PushAttemptCopyWithImpl<$Res>
+    implements $PushAttemptCopyWith<$Res> {
+  _$PushAttemptCopyWithImpl(this._self, this._then);
+
+  final PushAttempt _self;
+  final $Res Function(PushAttempt) _then;
+
+/// Create a copy of PushAttempt
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? attempt = null,Object? status = null,Object? errorCode = freezed,}) {
+  return _then(PushAttempt(
+attempt: null == attempt ? _self.attempt : attempt // ignore: cast_nullable_to_non_nullable
+as int,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as PushState,errorCode: freezed == errorCode ? _self.errorCode : errorCode // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [PushAttempt].
+extension PushAttemptPatterns on PushAttempt {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _PushAttempt value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _PushAttempt() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _PushAttempt value)  $default,){
+final _that = this;
+switch (_that) {
+case _PushAttempt():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _PushAttempt value)?  $default,){
+final _that = this;
+switch (_that) {
+case _PushAttempt() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int attempt,  PushState status,  String? errorCode)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _PushAttempt() when $default != null:
+return $default(_that.attempt,_that.status,_that.errorCode);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int attempt,  PushState status,  String? errorCode)  $default,) {final _that = this;
+switch (_that) {
+case _PushAttempt():
+return $default(_that.attempt,_that.status,_that.errorCode);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int attempt,  PushState status,  String? errorCode)?  $default,) {final _that = this;
+switch (_that) {
+case _PushAttempt() when $default != null:
+return $default(_that.attempt,_that.status,_that.errorCode);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _PushAttempt implements PushAttempt {
+  const _PushAttempt({required this.attempt, required this.status, this.errorCode});
+  factory _PushAttempt.fromJson(Map<String, dynamic> json) => _$PushAttemptFromJson(json);
+
+@override final  int attempt;
+@override final  PushState status;
+@override final  String? errorCode;
+
+/// Create a copy of PushAttempt
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$PushAttemptCopyWith<_PushAttempt> get copyWith => __$PushAttemptCopyWithImpl<_PushAttempt>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$PushAttemptToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PushAttempt&&(identical(other.attempt, attempt) || other.attempt == attempt)&&(identical(other.status, status) || other.status == status)&&(identical(other.errorCode, errorCode) || other.errorCode == errorCode));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,attempt,status,errorCode);
+}
+
+@override
+String toString() {
+    return 'PushAttempt(attempt: $attempt, status: $status, errorCode: $errorCode)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$PushAttemptCopyWith<$Res> implements $PushAttemptCopyWith<$Res> {
+  factory _$PushAttemptCopyWith(_PushAttempt value, $Res Function(_PushAttempt) _then) = __$PushAttemptCopyWithImpl;
+@override @useResult
+$Res call({
+ int attempt, PushState status, String? errorCode
+});
+
+
+
+
+}
+/// @nodoc
+class __$PushAttemptCopyWithImpl<$Res>
+    implements _$PushAttemptCopyWith<$Res> {
+  __$PushAttemptCopyWithImpl(this._self, this._then);
+
+  final _PushAttempt _self;
+  final $Res Function(_PushAttempt) _then;
+
+/// Create a copy of PushAttempt
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? attempt = null,Object? status = null,Object? errorCode = freezed,}) {
+  return _then(_PushAttempt(
+attempt: null == attempt ? _self.attempt : attempt // ignore: cast_nullable_to_non_nullable
+as int,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as PushState,errorCode: freezed == errorCode ? _self.errorCode : errorCode // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$SentNotification {
+
+ String get id; NotificationType get type; String get titleAr; String get titleEn; String get bodyAr; String get bodyEn; DateTime get createdAt;@JsonKey(name: 'profiles') Profile? get customer;@JsonKey(name: 'notification_logs') List<PushAttempt> get attempts;
+/// Create a copy of SentNotification
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$SentNotificationCopyWith<SentNotification> get copyWith => _$SentNotificationCopyWithImpl<SentNotification>(this as SentNotification, _$identity);
+
+  /// Serializes this SentNotification to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as SentNotification;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SentNotification&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.type, _this.type) || other.type == _this.type)&&(identical(other.titleAr, _this.titleAr) || other.titleAr == _this.titleAr)&&(identical(other.titleEn, _this.titleEn) || other.titleEn == _this.titleEn)&&(identical(other.bodyAr, _this.bodyAr) || other.bodyAr == _this.bodyAr)&&(identical(other.bodyEn, _this.bodyEn) || other.bodyEn == _this.bodyEn)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.customer, _this.customer) || other.customer == _this.customer)&&const DeepCollectionEquality().equals(other.attempts, _this.attempts));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as SentNotification;
+  return Object.hash(runtimeType,_this.id,_this.type,_this.titleAr,_this.titleEn,_this.bodyAr,_this.bodyEn,_this.createdAt,_this.customer,const DeepCollectionEquality().hash(_this.attempts));
+}
+
+@override
+String toString() {
+  final _this = this as SentNotification;
+  return 'SentNotification(id: ${_this.id}, type: ${_this.type}, titleAr: ${_this.titleAr}, titleEn: ${_this.titleEn}, bodyAr: ${_this.bodyAr}, bodyEn: ${_this.bodyEn}, createdAt: ${_this.createdAt}, customer: ${_this.customer}, attempts: ${_this.attempts})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $SentNotificationCopyWith<$Res>  {
+  factory $SentNotificationCopyWith(SentNotification value, $Res Function(SentNotification) _then) = _$SentNotificationCopyWithImpl;
+@useResult
+$Res call({
+ String id, NotificationType type, String titleAr, String titleEn, String bodyAr, String bodyEn, DateTime createdAt,@JsonKey(name: 'profiles') Profile? customer,@JsonKey(name: 'notification_logs') List<PushAttempt> attempts
+});
+
+
+$ProfileCopyWith<$Res>? get customer;
+
+}
+/// @nodoc
+class _$SentNotificationCopyWithImpl<$Res>
+    implements $SentNotificationCopyWith<$Res> {
+  _$SentNotificationCopyWithImpl(this._self, this._then);
+
+  final SentNotification _self;
+  final $Res Function(SentNotification) _then;
+
+/// Create a copy of SentNotification
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? type = null,Object? titleAr = null,Object? titleEn = null,Object? bodyAr = null,Object? bodyEn = null,Object? createdAt = null,Object? customer = freezed,Object? attempts = null,}) {
+  return _then(SentNotification(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
+as NotificationType,titleAr: null == titleAr ? _self.titleAr : titleAr // ignore: cast_nullable_to_non_nullable
+as String,titleEn: null == titleEn ? _self.titleEn : titleEn // ignore: cast_nullable_to_non_nullable
+as String,bodyAr: null == bodyAr ? _self.bodyAr : bodyAr // ignore: cast_nullable_to_non_nullable
+as String,bodyEn: null == bodyEn ? _self.bodyEn : bodyEn // ignore: cast_nullable_to_non_nullable
+as String,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as DateTime,customer: freezed == customer ? _self.customer : customer // ignore: cast_nullable_to_non_nullable
+as Profile?,attempts: null == attempts ? _self.attempts : attempts // ignore: cast_nullable_to_non_nullable
+as List<PushAttempt>,
+  ));
+}
+/// Create a copy of SentNotification
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$ProfileCopyWith<$Res>? get customer {
+    if (_self.customer == null) {
+    return null;
+  }
+
+  return $ProfileCopyWith<$Res>(_self.customer!, (value) {
+    return _then(_self.copyWith(customer: value));
+  });
+}
+}
+
+
+/// Adds pattern-matching-related methods to [SentNotification].
+extension SentNotificationPatterns on SentNotification {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _SentNotification value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _SentNotification() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _SentNotification value)  $default,){
+final _that = this;
+switch (_that) {
+case _SentNotification():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _SentNotification value)?  $default,){
+final _that = this;
+switch (_that) {
+case _SentNotification() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  NotificationType type,  String titleAr,  String titleEn,  String bodyAr,  String bodyEn,  DateTime createdAt, @JsonKey(name: 'profiles')  Profile? customer, @JsonKey(name: 'notification_logs')  List<PushAttempt> attempts)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _SentNotification() when $default != null:
+return $default(_that.id,_that.type,_that.titleAr,_that.titleEn,_that.bodyAr,_that.bodyEn,_that.createdAt,_that.customer,_that.attempts);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  NotificationType type,  String titleAr,  String titleEn,  String bodyAr,  String bodyEn,  DateTime createdAt, @JsonKey(name: 'profiles')  Profile? customer, @JsonKey(name: 'notification_logs')  List<PushAttempt> attempts)  $default,) {final _that = this;
+switch (_that) {
+case _SentNotification():
+return $default(_that.id,_that.type,_that.titleAr,_that.titleEn,_that.bodyAr,_that.bodyEn,_that.createdAt,_that.customer,_that.attempts);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  NotificationType type,  String titleAr,  String titleEn,  String bodyAr,  String bodyEn,  DateTime createdAt, @JsonKey(name: 'profiles')  Profile? customer, @JsonKey(name: 'notification_logs')  List<PushAttempt> attempts)?  $default,) {final _that = this;
+switch (_that) {
+case _SentNotification() when $default != null:
+return $default(_that.id,_that.type,_that.titleAr,_that.titleEn,_that.bodyAr,_that.bodyEn,_that.createdAt,_that.customer,_that.attempts);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _SentNotification implements SentNotification {
+  const _SentNotification({required this.id, required this.type, required this.titleAr, required this.titleEn, required this.bodyAr, required this.bodyEn, required this.createdAt, @JsonKey(name: 'profiles') this.customer, @JsonKey(name: 'notification_logs')  List<PushAttempt> attempts = const <PushAttempt>[]}): _attempts = attempts;
+  factory _SentNotification.fromJson(Map<String, dynamic> json) => _$SentNotificationFromJson(json);
+
+@override final  String id;
+@override final  NotificationType type;
+@override final  String titleAr;
+@override final  String titleEn;
+@override final  String bodyAr;
+@override final  String bodyEn;
+@override final  DateTime createdAt;
+@override@JsonKey(name: 'profiles') final  Profile? customer;
+ final  List<PushAttempt> _attempts;
+@override@JsonKey(name: 'notification_logs') List<PushAttempt> get attempts {
+  if (_attempts is EqualUnmodifiableListView) return _attempts;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_attempts);
+}
+
+
+/// Create a copy of SentNotification
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$SentNotificationCopyWith<_SentNotification> get copyWith => __$SentNotificationCopyWithImpl<_SentNotification>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$SentNotificationToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SentNotification&&(identical(other.id, id) || other.id == id)&&(identical(other.type, type) || other.type == type)&&(identical(other.titleAr, titleAr) || other.titleAr == titleAr)&&(identical(other.titleEn, titleEn) || other.titleEn == titleEn)&&(identical(other.bodyAr, bodyAr) || other.bodyAr == bodyAr)&&(identical(other.bodyEn, bodyEn) || other.bodyEn == bodyEn)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.customer, customer) || other.customer == customer)&&const DeepCollectionEquality().equals(other.attempts, _attempts));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,id,type,titleAr,titleEn,bodyAr,bodyEn,createdAt,customer,const DeepCollectionEquality().hash(_attempts));
+}
+
+@override
+String toString() {
+    return 'SentNotification(id: $id, type: $type, titleAr: $titleAr, titleEn: $titleEn, bodyAr: $bodyAr, bodyEn: $bodyEn, createdAt: $createdAt, customer: $customer, attempts: $attempts)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$SentNotificationCopyWith<$Res> implements $SentNotificationCopyWith<$Res> {
+  factory _$SentNotificationCopyWith(_SentNotification value, $Res Function(_SentNotification) _then) = __$SentNotificationCopyWithImpl;
+@override @useResult
+$Res call({
+ String id, NotificationType type, String titleAr, String titleEn, String bodyAr, String bodyEn, DateTime createdAt,@JsonKey(name: 'profiles') Profile? customer,@JsonKey(name: 'notification_logs') List<PushAttempt> attempts
+});
+
+
+@override $ProfileCopyWith<$Res>? get customer;
+
+}
+/// @nodoc
+class __$SentNotificationCopyWithImpl<$Res>
+    implements _$SentNotificationCopyWith<$Res> {
+  __$SentNotificationCopyWithImpl(this._self, this._then);
+
+  final _SentNotification _self;
+  final $Res Function(_SentNotification) _then;
+
+/// Create a copy of SentNotification
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? type = null,Object? titleAr = null,Object? titleEn = null,Object? bodyAr = null,Object? bodyEn = null,Object? createdAt = null,Object? customer = freezed,Object? attempts = null,}) {
+  return _then(_SentNotification(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
+as NotificationType,titleAr: null == titleAr ? _self.titleAr : titleAr // ignore: cast_nullable_to_non_nullable
+as String,titleEn: null == titleEn ? _self.titleEn : titleEn // ignore: cast_nullable_to_non_nullable
+as String,bodyAr: null == bodyAr ? _self.bodyAr : bodyAr // ignore: cast_nullable_to_non_nullable
+as String,bodyEn: null == bodyEn ? _self.bodyEn : bodyEn // ignore: cast_nullable_to_non_nullable
+as String,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as DateTime,customer: freezed == customer ? _self.customer : customer // ignore: cast_nullable_to_non_nullable
+as Profile?,attempts: null == attempts ? _self._attempts : attempts // ignore: cast_nullable_to_non_nullable
+as List<PushAttempt>,
+  ));
+}
+
+/// Create a copy of SentNotification
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$ProfileCopyWith<$Res>? get customer {
+    if (_self.customer == null) {
+    return null;
+  }
+
+  return $ProfileCopyWith<$Res>(_self.customer!, (value) {
+    return _then(_self.copyWith(customer: value));
+  });
+}
+}
+
 // dart format on

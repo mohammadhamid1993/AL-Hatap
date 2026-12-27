@@ -871,6 +871,8 @@ class AdminL10nAr extends AdminL10n {
       'issue_password_reset': 'إصدار رمز',
       'reject_password_reset': 'رفض',
       'delete_customer': 'حذف',
+      'resend_notification': 'إعادة إرسال',
+      'announce_offer': 'إشعار بعرض',
       'other': '$action',
     });
     return '$_temp0';
@@ -902,8 +904,54 @@ class AdminL10nAr extends AdminL10n {
       'service_records': 'سجل الخدمات',
       'profiles': 'العملاء',
       'password_reset_requests': 'طلبات كلمة المرور',
+      'notifications': 'الإشعارات',
       'other': '$entity',
     });
     return '$_temp0';
+  }
+
+  @override
+  String get sentNotifications => 'سجل الإشعارات';
+
+  @override
+  String get noNotifications => 'لم تُرسل إشعارات بعد.';
+
+  @override
+  String get resend => 'إعادة الإرسال';
+
+  @override
+  String pushState(String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'queued': 'بانتظار الإرسال',
+      'accepted': 'سُلّم لخدمة الإشعارات',
+      'delivered': 'وصل إلى الجهاز',
+      'failed': 'لم يصل',
+      'other': '$state',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String pushError(String code) {
+    String _temp0 = intl.Intl.selectLogic(code, {
+      'not_subscribed': 'العميل لم يفعّل الإشعارات. يراها داخل التطبيق فقط.',
+      'expired': 'انتهى وقت الإشعار قبل إرساله.',
+      'no_account': 'لم يعد للعميل حساب.',
+      'unreachable': 'تعذر الوصول إلى خدمة الإشعارات.',
+      'other': 'رفضته خدمة الإشعارات. ($code)',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get announce => 'إرسال إشعار بالعرض';
+
+  @override
+  String get announceMessage =>
+      'يصل الإشعار مرة واحدة إلى العملاء الذين وافقوا على استلام العروض.';
+
+  @override
+  String announced(Object count) {
+    return 'أُرسل العرض إلى $count من العملاء.';
   }
 }

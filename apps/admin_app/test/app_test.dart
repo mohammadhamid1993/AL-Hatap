@@ -97,6 +97,7 @@ void main() {
     '/settings/booking',
     '/settings/delivery',
     '/settings/vehicles',
+    '/settings/notifications',
     '/settings/log',
     '/missing',
   ]) {

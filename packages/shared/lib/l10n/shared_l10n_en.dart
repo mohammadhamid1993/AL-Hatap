@@ -107,6 +107,10 @@ class SharedL10nEn extends SharedL10n {
       'customer_exists': 'This customer is already registered.',
       'customer_not_found': 'This customer no longer exists.',
       'order_not_editable': 'This order can no longer be changed.',
+      'already_queued': 'This is already waiting to be sent.',
+      'offer_not_showing':
+          'The offer is not showing now. Turn it on and check its dates.',
+      'already_announced': 'This offer was already announced.',
       'file_too_large': 'The picture is too large. The limit is 5 MB.',
       'other': 'The request could not be completed. ($code)',
     });

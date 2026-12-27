@@ -1,4 +1,5 @@
 import 'package:customer_app/app.dart';
+import 'package:customer_app/push/push_controller.dart';
 import 'package:customer_app/state.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -21,6 +22,7 @@ extension CustomerAppTester on WidgetTester {
     String language = 'ar',
     double textScale = 1,
     FakeDevice? device,
+    FakePush? push,
   }) async {
     view.devicePixelRatio = 1;
     view.physicalSize = size;
@@ -37,6 +39,7 @@ extension CustomerAppTester on WidgetTester {
           keyValueStoreProvider.overrideWithValue(store),
           configStatusProvider.overrideWithValue(ready),
           deviceServicesProvider.overrideWithValue(device ?? FakeDevice()),
+          pushServiceProvider.overrideWithValue(push ?? FakePush()),
           authRepositoryProvider.overrideWithValue(FakeAuth(server)),
           catalogRepositoryProvider.overrideWithValue(FakeCatalog(server)),
           customerRepositoryProvider.overrideWithValue(FakeCustomer(server)),
