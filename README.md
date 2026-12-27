@@ -62,6 +62,7 @@ supabase/              قاعدة البيانات والدوال (المرحل�
 ## التوثيق
 
 - [المعمارية](docs/ARCHITECTURE.md)
+- [مخطط قاعدة البيانات (بانتظار الاعتماد)](docs/DATABASE_SCHEMA.md)
 - [نظام التصميم](docs/DESIGN_SYSTEM.md)
 - [المكتبات والإصدارات](docs/DEPENDENCIES.md)
 - [خطة ربط الخدمات الخارجية](docs/INTEGRATION_PLAN.md)
