@@ -1069,4 +1069,8 @@ class AdminL10nAr extends AdminL10n {
   String ratingOf(Object count) {
     return '$count من 5';
   }
+
+  @override
+  String get descriptionHelp =>
+      'ابدأ السطر بشرطة - ليظهر ضمن قائمة «تشمل الخدمة».';
 }

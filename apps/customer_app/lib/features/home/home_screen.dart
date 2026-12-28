@@ -125,6 +125,8 @@ class _Welcome extends StatelessWidget {
             children: [
               Image.asset(
                 'images/hero.webp',
+                // The words stay clear of what is drawn.
+                matchTextDirection: true,
                 fit: BoxFit.cover,
                 excludeFromSemantics: true,
               ),

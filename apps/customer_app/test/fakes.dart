@@ -23,7 +23,7 @@ const oilChange = CarService(
   categoryId: 'maintenance',
   nameAr: 'تبديل الدهن',
   nameEn: 'Oil change',
-  descriptionAr: 'تبديل دهن المحرك مع الفلتر.',
+  descriptionAr: 'السعر بحسب نوع الدهن.\n- تبديل الدهن\n- تبديل الفلتر',
   price: 25000,
   durationMinutes: 30,
   countsForLoyalty: true,

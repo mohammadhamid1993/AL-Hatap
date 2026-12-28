@@ -31,7 +31,7 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/cli" supabase@3.8.0
           echo "$RUNNER_TEMP/cli/node_modules/.bin" >> "$GITHUB_PATH"
-      - run: supabase start -x studio,imgproxy,mailpit,postgres-meta,logflare,vector,realtime,supavisor
+      - run: supabase start -x studio,imgproxy,mailpit,postgres-meta,logflare,vector,supavisor
       - run: bash tool/test_backend.sh
 
   # Compiles only: signing needs the centre's Apple account.

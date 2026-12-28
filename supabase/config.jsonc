@@ -17,7 +17,7 @@
       "sql_paths": ["./seed/*.sql"]
     }
   },
-  "realtime": { "enabled": false },
+  "realtime": { "enabled": true },
   "analytics": { "enabled": false },
   "storage": { "file_size_limit": "5MiB" },
   "auth": {

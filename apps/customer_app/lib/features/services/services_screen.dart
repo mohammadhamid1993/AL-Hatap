@@ -195,8 +195,13 @@ class ServiceScreen extends ConsumerWidget {
                 .pick(service.descriptionAr, service.descriptionEn)
                 .split('\n')
                 .map((line) => line.trim())
-                .where((line) => line.isNotEmpty)
-                .toList();
+                .where((line) => line.isNotEmpty);
+            // Lines that start with a dash list what is included.
+            final items = [
+              for (final line in description)
+                if (line.startsWith('-')) line.substring(1).trim(),
+            ];
+            final text = description.where((line) => !line.startsWith('-'));
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               spacing: Spacing.md,
@@ -213,12 +218,10 @@ class ServiceScreen extends ConsumerWidget {
                 ),
                 if (service.discountEndsAt case final endsAt?)
                   Countdown(endsAt),
-                // One line is a sentence, several are a list.
-                if (description.length == 1)
-                  Text(description.single)
-                else if (description.isNotEmpty) ...[
+                if (text.isNotEmpty) Text(text.join('\n')),
+                if (items.isNotEmpty) ...[
                   Text(l10n.includes, style: theme.textTheme.titleLarge),
-                  for (final line in description)
+                  for (final line in items)
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       spacing: Spacing.sm,

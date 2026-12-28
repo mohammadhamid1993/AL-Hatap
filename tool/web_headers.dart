@@ -44,7 +44,7 @@ void main(List<String> arguments) {
       if (supabase != null && supabase.hasAuthority) ...[
         supabase.origin,
         // Live updates.
-        'wss://${supabase.authority}',
+        '${supabase.isScheme('https') ? 'wss' : 'ws'}://${supabase.authority}',
       ],
       if (isCustomer && tiles != null) tiles.origin,
       if (push) ...['https://onesignal.com', 'https://*.onesignal.com'],

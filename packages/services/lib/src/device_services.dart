@@ -2,8 +2,11 @@ import 'dart:typed_data';
 
 import 'package:geolocator/geolocator.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
+
+import 'share_native.dart'
+    if (dart.library.js_interop) 'share_web.dart'
+    as platform;
 
 final class Photo {
   const Photo(this.bytes, this.mimeType);
@@ -88,17 +91,11 @@ final class PluginDeviceServices implements DeviceServices {
   }
 
   @override
-  Future<void> share(String text) =>
-      SharePlus.instance.share(ShareParams(text: text));
+  Future<void> share(String text) => platform.shareText(text);
 
   @override
   Future<void> shareFile(String name, String mimeType, Uint8List bytes) =>
-      SharePlus.instance.share(
-        ShareParams(
-          files: [XFile.fromData(bytes, mimeType: mimeType, name: name)],
-          fileNameOverrides: [name],
-        ),
-      );
+      platform.shareFile(name, mimeType, bytes);
 }
 
 /// The type by content, since file names and declared types can lie. Only the

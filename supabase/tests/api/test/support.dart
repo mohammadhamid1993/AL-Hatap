@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
@@ -37,6 +38,54 @@ class Client {
       .._token = body['access_token'] as String
       ..userId = (body['user'] as Json)['id'] as String;
     return client;
+  }
+
+  /// Names of the tables with changes this client is told about, as they come.
+  /// Completes once the server listens.
+  Future<Stream<String>> watch(List<String> tables) async {
+    // Closed when nobody listens any more.
+    final address =
+        '${_url.replaceFirst('http', 'ws')}/realtime/v1/websocket'
+        '?apikey=$_key&vsn=1.0.0';
+    // ignore: close_sinks
+    final socket = await WebSocket.connect(address);
+    final ready = Completer<void>();
+    // ignore: close_sinks
+    final changes = StreamController<String>.broadcast(onCancel: socket.close);
+    socket
+      ..listen((message) {
+        final event = jsonDecode(message as String) as Json;
+        final payload = event['payload'] as Json;
+        switch (event['event']) {
+          // Sent when the database listens too, later than the first reply.
+          case 'system' when payload['extension'] == 'postgres_changes':
+            if (payload['status'] == 'ok') {
+              ready.complete();
+            } else {
+              ready.completeError(StateError(message));
+            }
+          case 'postgres_changes':
+            changes.add((payload['data'] as Json)['table'] as String);
+        }
+      })
+      ..add(
+        jsonEncode({
+          'topic': 'realtime:changes',
+          'event': 'phx_join',
+          'ref': '1',
+          'payload': {
+            'access_token': _token ?? _key,
+            'config': {
+              'postgres_changes': [
+                for (final table in tables)
+                  {'event': '*', 'schema': 'public', 'table': table},
+              ],
+            },
+          },
+        }),
+      );
+    await ready.future.timeout(const Duration(seconds: 30));
+    return changes.stream;
   }
 
   Future<Response> send(

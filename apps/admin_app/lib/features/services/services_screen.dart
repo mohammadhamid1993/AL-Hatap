@@ -292,11 +292,13 @@ class _ServiceFormState extends ConsumerState<_ServiceForm> {
           AppTextField(
             controller: _textAr,
             label: l10n.descriptionAr,
+            helper: l10n.descriptionHelp,
             maxLines: 4,
           ),
           AppTextField(
             controller: _textEn,
             label: l10n.descriptionEn,
+            helper: l10n.descriptionHelp,
             maxLines: 4,
             ltr: true,
           ),

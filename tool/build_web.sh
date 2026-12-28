@@ -26,6 +26,7 @@ flutter build web --release --wasm --no-web-resources-cdn \
   --dart-define-from-file="$config"
 engine="engine-$(sha256sum build/web/canvaskit/*.wasm | sha256sum | cut -c1-12)"
 rm -f build/web/canvaskit/*.symbols build/web/canvaskit/*/*.symbols
+rm -rf build/web/engine-*
 mv build/web/canvaskit "build/web/$engine"
 sed -i.bak "s/ENGINE_FOLDER/$engine/" build/web/flutter_bootstrap.js
 rm build/web/flutter_bootstrap.js.bak

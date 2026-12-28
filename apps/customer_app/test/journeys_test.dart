@@ -259,6 +259,13 @@ void main() {
     );
   });
 
+  testWidgets('a service lists what it includes', (tester) async {
+    await tester.pumpApp(server, location: '/services/item/oil');
+    expect(find.text('السعر بحسب نوع الدهن.'), findsOneWidget);
+    expect(find.text('تشمل الخدمة'), findsOneWidget);
+    expect(find.text('تبديل الفلتر'), findsOneWidget);
+  });
+
   testWidgets('guests learn what the loyalty card is for', (tester) async {
     await tester.pumpApp(server);
     await tester.scrollTo(find.textContaining('أنشئ حسابًا وستبدأ بطاقتك'));

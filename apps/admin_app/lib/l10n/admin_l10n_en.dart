@@ -1075,4 +1075,8 @@ class AdminL10nEn extends AdminL10n {
   String ratingOf(Object count) {
     return '$count out of 5';
   }
+
+  @override
+  String get descriptionHelp =>
+      'Start a line with a dash - to list it under “What is included”.';
 }

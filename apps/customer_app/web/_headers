@@ -2,6 +2,9 @@
 # The engine's folder has another name with each version.
 /engine-*
   Cache-Control: public, max-age=31536000, immutable
+# Browsers refuse a module that is not announced as JavaScript.
+/main.dart.mjs
+  Content-Type: text/javascript
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY

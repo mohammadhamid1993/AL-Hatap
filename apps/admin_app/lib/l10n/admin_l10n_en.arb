@@ -303,5 +303,6 @@
   "customerReview": "Customer review",
   "couponUses": "Used {count} of {max}",
   "couponUsesOpen": "Used {count}",
-  "ratingOf": "{count} out of 5"
+  "ratingOf": "{count} out of 5",
+  "descriptionHelp": "Start a line with a dash - to list it under “What is included”."
 }

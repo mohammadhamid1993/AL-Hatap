@@ -1917,6 +1917,12 @@ abstract class AdminL10n {
   /// In ar, this message translates to:
   /// **'{count} من 5'**
   String ratingOf(Object count);
+
+  /// No description provided for @descriptionHelp.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ السطر بشرطة - ليظهر ضمن قائمة «تشمل الخدمة».'**
+  String get descriptionHelp;
 }
 
 class _AdminL10nDelegate extends LocalizationsDelegate<AdminL10n> {
