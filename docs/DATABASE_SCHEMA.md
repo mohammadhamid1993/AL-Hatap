@@ -119,7 +119,7 @@ erDiagram
 
 **`service_categories`** — الاسم، و`sort_order`، و`is_active`. تُنشأ التصنيفات الأربعة في Seed.
 
-**`services`** — `category_id`، والاسم والوصف، و`price`، و`price_is_starting`، و`duration_minutes` (5 إلى 1440)، و`counts_for_loyalty` لتبديل الزيت، و`is_bookable`، و`is_active`.
+**`services`** — `category_id`، والاسم والوصف، و`price`، و`old_price` للسعر قبل التخفيض (اختياري وأعلى من `price`، للعرض فقط)، و`price_is_starting`، و`duration_minutes` (5 إلى 1440)، و`counts_for_loyalty` لتبديل الزيت، و`is_bookable`، و`is_active`.
 
 **`service_images`** — `service_id`، و`storage_path`، و`sort_order`.
 
@@ -159,7 +159,7 @@ erDiagram
 
 **`product_categories`** — مثل تصنيفات الخدمات.
 
-**`products`** — `category_id`، والاسم والوصف، و`price`، و`specs` ‏(JSON: قائمة اسم وقيمة)، و`fits_all_vehicles`، و`is_active`، و`is_featured`، و`is_in_stock`. يُحدَّث الأخير بـ Trigger من المخزون، فيرى الزبون "متوفر" أو "عند الطلب" دون أي كمية.
+**`products`** — `category_id`، والاسم والوصف، و`price`، و`old_price` كما في الخدمات، و`specs` ‏(JSON: قائمة اسم وقيمة)، و`fits_all_vehicles`، و`is_active`، و`is_featured`، و`is_in_stock`. يُحدَّث الأخير بـ Trigger من المخزون، فيرى الزبون "متوفر" أو "عند الطلب" دون أي كمية.
 
 **`product_images`** — `product_id`، و`storage_path`، و`sort_order`.
 
