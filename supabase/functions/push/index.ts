@@ -6,7 +6,11 @@
 const env = (name: string) => Deno.env.get(name) || null;
 
 const supabaseUrl = env("SUPABASE_URL")!;
-const serverKey = env("SUPABASE_SERVICE_ROLE_KEY")!;
+// The new secret key where the platform offers one, so that the legacy keys can
+// be switched off. The local stack still has only the legacy one.
+const serverKey: string =
+  JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") || "{}").default ??
+    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const appId = env("ONESIGNAL_APP_ID");
 const oneSignalKey = env("ONESIGNAL_REST_API_KEY");
 // Replaced only by the tests.

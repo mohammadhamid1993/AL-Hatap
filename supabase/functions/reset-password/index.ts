@@ -2,7 +2,11 @@
 // The code is checked, counted and used up by the database.
 
 const url = Deno.env.get("SUPABASE_URL")!;
-const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+// The new secret key where the platform offers one, so that the legacy keys can
+// be switched off. The local stack still has only the legacy one.
+const key: string =
+  JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") || "{}").default ??
+    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
