@@ -27,7 +27,7 @@ $$;
 -- Prices come from the server
 select tests.login(tests.id('alice'));
 select is(quote_order(tests.items(2, 1), 'pickup'),
-  '{"subtotal": 27500, "delivery_fee": 0, "total": 27500}'::jsonb);
+  '{"subtotal": 27500, "discount": 0, "delivery_fee": 0, "total": 27500}'::jsonb);
 select throws_ok('select tests.order(tests.items(2), 1)', 'P0001', 'price_changed',
   'a tampered total is refused');
 select throws_ok('select tests.order(tests.items(0), 0)', 'P0001', 'invalid_items');

@@ -246,7 +246,8 @@ select set_eq($$
 $$, array['my_admin_status', 'search_products', 'get_available_slots',
   'create_booking', 'cancel_booking', 'delete_vehicle', 'quote_order',
   'create_order', 'cancel_order', 'redeem_invitation', 'request_password_reset',
-  'delete_my_account'], 'every other callable function is meant for customers');
+  'delete_my_account', 'send_test_push', 'test_push_result', 'submit_review',
+  'set_oil_reminder'], 'every other callable function is meant for customers');
 
 -- Administrators ----------------------------------------------------------------
 

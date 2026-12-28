@@ -64,7 +64,14 @@ const oneSignal = (path: string, init: RequestInit = {}) =>
 type Push = {
   log_id: string;
   user_id: string;
-  type: "booking" | "order" | "loyalty" | "offer";
+  type:
+    | "booking"
+    | "order"
+    | "loyalty"
+    | "offer"
+    | "reminder"
+    | "product"
+    | "test";
   entity_id: string | null;
   title_ar: string;
   title_en: string;
@@ -77,6 +84,9 @@ const pages = {
   order: (id: string | null) => `/account/orders/view/${id}`,
   loyalty: () => "/account/loyalty",
   offer: () => "/",
+  reminder: () => "/",
+  product: (id: string | null) => `/store/product/${id}`,
+  test: () => "/account/notifications",
 };
 
 async function send(push: Push) {
