@@ -56,6 +56,7 @@
 | `PUSH_SECRET` | نص عشوائي طويل تختاره |
 | `ONESIGNAL_WEBHOOK_SECRET` | نص عشوائي آخر |
 | `CUSTOMER_APP_URL` | رابط موقع الزبائن |
+| `ADMIN_APP_URL` | رابط اللوحة، تفتحه إشعارات الموظفين |
 
 2. في SQL Editor، بنفس قيمة `PUSH_SECRET`:
 
@@ -74,6 +75,10 @@ select vault.create_secret('<PUSH_SECRET>', 'push_secret');
   "reason": "{{ event.data.failure_reason }}"
 }
 ```
+
+### إشعارات الموظفين
+
+تصل إشعارات الحجوزات والطلبات والتعليقات إلى حساب كل موظف بحسب صلاحياته، داخل اللوحة دائمًا. لتصل إلى الهاتف واللوحة مغلقة يسجّل الموظف الدخول بالحساب نفسه في موقع الزبائن أو تطبيقهم ويوافق على الإشعارات، لأن OneSignal يربط نطاق ويب واحدًا بكل تطبيق.
 
 ### معنى الحالات
 
@@ -100,7 +105,17 @@ select vault.create_secret('<PUSH_SECRET>', 'push_secret');
 - ترويسات الأمان في `web/_headers`، وتضيف `tool/web_headers.dart` سياسة Content-Security-Policy وقت البناء.
 - يمكن وضع Cloudflare Access أمام لوحة الإدارة كطبقة إضافية.
 
-## 4. متاجر التطبيقات — المرحلة 9
+## 4. Cloudflare Turnstile
+
+اختياري. يمنع البرامج الآلية من تجربة كلمات المرور وإنشاء الحسابات. الترتيب مهم: إن فُعّل في Supabase قبل نشر الموقعين بالمفتاح فلن يدخل أحد.
+
+1. من <https://dash.cloudflare.com> ← Turnstile ← Add widget، أضف النطاقين `al-hatap-customer.pages.dev` و`al-hatap-admin.pages.dev`، واختر Managed.
+2. ضع **Site Key** في GitHub كمتغير باسم `TURNSTILE_SITE_KEY`، ثم شغّل Deploy web.
+3. في Supabase ← Authentication ← Attack Protection، فعّل Captcha واختر Turnstile، وضع **Secret Key** هناك فقط.
+
+يعمل على الويب وحده. يرفض Supabase حينها الدخول من تطبيقي Android وiOS لأنهما لا يرسلان الرمز، فعطّله أو أضف التحقق إليهما قبل نشرهما في المتاجر.
+
+## 5. متاجر التطبيقات — المرحلة 9
 
 - Google Play Console وApple Developer Program: حسابان مدفوعان باسم المركز.
 - يلزم جهاز macOS أو Runner مناسب لبناء iOS.

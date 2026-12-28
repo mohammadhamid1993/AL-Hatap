@@ -102,10 +102,13 @@ erDiagram
 | `phone` | بصيغة `+9647XXXXXXXXX`. فريد بين الحسابات، وفريد بين السجلات الحضورية |
 | `marketing_opt_in` | موافقة على إشعارات العروض، والافتراضي لا |
 | `is_blocked` | يمنع الحجز والطلب |
+| `avatar_path` | صورة شخصية في الحاوية `avatars` |
+| `visits` | عدد الزيارات غير الملغاة، ويحدد المستوى |
+| `referral_code` | رمز دعوة الأصدقاء |
 | `merged_into` | السجل الذي دُمج فيه بعد قبول دعوة |
 | `deleted_at` | بعد حذف الحساب يُمحى الاسم والهاتف ويبقى السجل المالي مجهولًا |
 
-**`admin_users`** — `user_id` (مفتاح أساسي)، `is_active`. لا يُضاف إليه إلا من الخادم، ولا توجد عملية API تفعل ذلك.
+**`admin_users`** — `user_id` (مفتاح أساسي)، و`is_owner`، و`permissions`، و`is_active`. يُضاف المالك من SQL فقط عبر `private.grant_admin`. ويضيف المالك الموظفين عبر `save_staff`، ولا يستطيع أحد تقييد مالك أو إزالته من اللوحة. الصلاحيات: `bookings`, `orders`, `customers`, `catalog`, `offers`, `comments`, `reports`, `settings`.
 
 **`vehicles`** — `profile_id`، ثم `make_id` و`model_id`، أو `other_make` و`other_model` إن لم توجد السيارة في القائمة. `year` من 1950 إلى السنة القادمة، و`plate_number`، و`image_path` الاختياري، و`deleted_at`.
 
@@ -205,7 +208,7 @@ erDiagram
 
 **`banners`** — العنوان، و`image_path`، و`starts_at`، و`ends_at`، و`product_id` أو `service_id` وليس كلاهما، و`is_active`، و`sort_order`.
 
-**`notifications`** — `profile_id`، و`type`، والعنوان والنص، و`entity_type`، و`entity_id`، و`read_at`. تظهر في التطبيق حتى لو فشل الـ Push.
+**`notifications`** — `profile_id`، و`for_staff` لما يظهر في اللوحة لا في تطبيق الزبائن، و`type`، والعنوان والنص، و`entity_type`، و`entity_id`، و`read_at`. تظهر في التطبيق حتى لو فشل الـ Push.
 
 **`notification_logs`** — صف لكل محاولة إرسال: `notification_id`، و`attempt`، و`onesignal_id`، و`status` ‏(`queued`, `accepted`, `delivered`, `failed`)، و`error_code`، و`tries`، و`due_at` موعد المحاولة أو المتابعة التالية.
 
@@ -221,7 +224,29 @@ erDiagram
 
 **`discount_ends_at`** في `services` و`products`: تعيد المهمة `end-discounts` السعر السابق خلال دقيقة من انتهاء العرض.
 
-**`send_test_push` و`test_push_result`** — إشعار تجريبي للزبون نفسه ونتيجته.
+**`send_test_push` و`test_push_result`** — إشعار تجريبي للزبون نفسه ونتيجته. لا يستخدمه التطبيق الآن.
+
+### التعليقات والإعجاب
+
+**`comments`** — `product_id` أو `service_id` وليس كلاهما، و`parent_id` للرد (مستوى واحد)، و`by_staff`، و`body` حتى 500 حرف. يقرؤها الجميع عبر `get_comments` التي تعيد الاسم والصورة فقط. الكتابة عبر `add_comment` والحذف عبر `delete_comment`: لصاحب التعليق أو لموظف له صلاحية `comments`. يغلقها `set_comments_open` لمنتج أو خدمة (`comments_open`) أو للكل (`app_settings.comments_enabled`).
+
+**`service_likes`** للخدمات و**`favorites`** للمنتجات. العدد في `likes_count` و`comments_count` يحدّثه Trigger.
+
+### العمل الإضافي وتغيير الموعد
+
+**`booking_extras`** — عطل ظهر أثناء العمل: الاسم والسعر و`status` ‏(`waiting`, `accepted`, `declined`, `withdrawn`). يقترحه الموظف بـ `propose_extra` ويجيب الزبون بـ `answer_extra`. عند إنهاء الحجز يُسجَّل المقبول في `service_records` بسعره.
+
+`reschedule_booking` ينقل الحجز دون إلغائه. إن نقله الزبون عاد إلى `pending`، وإن نقله المركز بقي مؤكدًا ووصل الزبون إشعار.
+
+### المستويات ودعوة الأصدقاء
+
+**`customer_levels`** — `silver` و`gold` و`diamond`: عدد الزيارات المطلوب والمزايا. القيم الأولى 3 و8 و15.
+
+عند أول خدمة مسجّلة لصديق مدعو ينشئ الخادم كوبونًا لكل منهما، مربوطًا بصاحبه (`coupons.profile_id`). قيمته `app_settings.referral_amount`، والفارغ يعني أن الدعوات متوقفة.
+
+### حماية حسابات اللوحة
+
+كل دخول من جهاز جديد يرسل إشعارًا للمالكين ولصاحب الحساب. `my_sessions` و`end_my_sessions` لعرض الأجهزة وإنهاء جلساتها، ويرفض `private.can` أي جلسة أُنهيت فورًا دون انتظار انتهاء الرمز. `activity_log` يعرض للمالك ما فعله كل موظف والقيمة قبل التغيير وبعده.
 
 ### النظام
 
@@ -306,13 +331,14 @@ erDiagram
 | الولاء | لا | قراءة ما يخصه | قراءة، والتغيير عبر RPC |
 | `notifications` | لا | قراءة ما يخصه وتعليمه مقروءًا | قراءة |
 | المخزون وحركاته | لا | لا | قراءة، والتغيير عبر RPC |
-| الدعوات وطلبات كلمة المرور وسجلات الإرسال و`audit_logs` | لا | لا | قراءة دون `token_hash` |
-| `admin_users` | لا | لا | قراءة |
+| الدعوات وطلبات كلمة المرور وسجلات الإرسال | لا | لا | قراءة دون `token_hash` |
+| `admin_users` و`audit_logs` | لا | لا | للمالك فقط، عبر RPC |
+| `comments` | قراءة عبر RPC | كتابة، وحذف ما كتبه | قراءة ورد وحذف |
 
-- صلاحية المدير من `private.is_admin()` التي تقرأ `admin_users` في كل طلب، وتتحقق من التحقق الثنائي إن اعتُمد القرار 5. لا تُؤخذ أبدًا من بيانات يستطيع المستخدم تعديلها.
+- عمود المدير أعلاه يعني المالك، أو موظفًا له الصلاحية المناسبة. تقرأ `private.can('…')` الجدول `admin_users` في كل طلب، وتشترط التحقق الثنائي وجلسة لم تُنهَ. `private.is_admin()` للمالك وحده، وهو الافتراضي لكل ما لم تُفتح صلاحيته بالاسم.
 - دوال `SECURITY DEFINER` لها `search_path` فارغ، وصلاحية التنفيذ تُمنح بالاسم لا للجميع.
 
-**التخزين:** حاوية `catalog` عامة للقراءة ويكتب فيها المدير. حاوية `vehicles` خاصة، ولكل زبون مجلده. الأنواع JPEG وPNG وWebP حتى 5MB، ويفرضها الخادم.
+**التخزين:** حاوية `catalog` عامة للقراءة ويكتب فيها المدير. حاوية `vehicles` خاصة، ولكل زبون مجلده. حاوية `avatars` عامة للقراءة حتى 1MB، ويكتب كل زبون في مجلده. الأنواع JPEG وPNG وWebP حتى 5MB، ويفرضها الخادم.
 
 ## الفهارس الأساسية
 

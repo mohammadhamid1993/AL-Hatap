@@ -30,6 +30,8 @@ supabase functions deploy reset-password push
 select private.grant_admin('07XXXXXXXXX');
 ```
 
+هذا الحساب **مالك** يرى كل شيء. يضيف بقية الموظفين من اللوحة: الإعدادات ← الموظفون.
+
 ## 2. الموقعان على Cloudflare Pages
 
 1. لا تنشئ شيئًا في Cloudflare: ينشئ **Deploy web** المشروعين `al-hatap-customer` و`al-hatap-admin` عند أول تشغيل.
@@ -39,6 +41,7 @@ select private.grant_admin('07XXXXXXXXX');
 | --- | --- |
 | `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | Variable، اختياريان. القيم الافتراضية في `tool/write_config.sh` |
 | `ONESIGNAL_APP_ID`, `MAP_TILE_URL` | Variable، اختياريان |
+| `TURNSTILE_SITE_KEY` | Variable، اختياري. راجع [التحقق من الروبوتات](INTEGRATION_PLAN.md#4-cloudflare-turnstile) |
 | `CLOUDFLARE_ACCOUNT_ID` | Secret |
 | `CLOUDFLARE_API_TOKEN` بصلاحية Cloudflare Pages: Edit فقط | Secret |
 
@@ -67,7 +70,7 @@ keytool -genkeypair -v -keystore upload.jks -alias upload -keyalg RSA -keysize 4
 
 - سياسة الخصوصية: `https://<نطاق الزبائن>/account/privacy`
 - رابط حذف الحساب: `https://<نطاق الزبائن>/account/profile`
-- Data safety: الاسم، ورقم الهاتف، والعنوان، والموقع الدقيق (اختياري، عند طلب التوصيل)، والصور (اختيارية)، وسجل المشتريات، ومعرّف الجهاز للإشعارات. البيانات مشفّرة أثناء النقل، ويمكن حذفها. لا إعلانات ولا تتبع.
+- Data safety: الاسم، ورقم الهاتف، والعنوان، والموقع الدقيق (اختياري، عند طلب التوصيل)، والصور (اختيارية)، والتعليقات العامة، وسجل المشتريات، ومعرّف الجهاز للإشعارات. البيانات مشفّرة أثناء النقل، ويمكن حذفها. لا إعلانات ولا تتبع.
 
 ## 5. App Store
 
@@ -88,6 +91,7 @@ cd apps/customer_app && flutter build ipa --dart-define-from-file=config/product
 ## قبل الإطلاق
 
 - [ ] اضبط بيانات المركز وأوقات العمل ورسوم التوصيل من لوحة الإدارة، وأضف الخدمات والمنتجات.
+- [ ] اكتب نبذة المركز وقيمة كوبون الدعوة ومزايا المستويات. الدعوات متوقفة حتى تحدد قيمة الكوبون.
 - [ ] راجع نص سياسة الخصوصية مع المركز، ومع مختص قانوني إن أمكن.
 - [ ] تأكد من خطة النسخ الاحتياطي في Supabase.
 - [ ] جرّب حجزًا وطلبًا حقيقيين من هاتف، ثم أنهِهما من اللوحة.

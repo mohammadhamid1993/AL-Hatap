@@ -101,7 +101,8 @@ create table public.comments (
   -- Written in the panel, shown under the centre's name.
   by_staff boolean not null default false,
   body text not null check (char_length(btrim(body)) between 1 and 500),
-  created_at timestamptz not null default now(),
+  -- Replies are read in the order they were written.
+  created_at timestamptz not null default clock_timestamp(),
   check (num_nonnulls(product_id, service_id) = 1)
 );
 create index on public.comments (product_id, created_at desc) where parent_id is null;
