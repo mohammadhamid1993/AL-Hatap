@@ -158,5 +158,17 @@ select is((select count(*) from search_products('%')), 0::bigint,
 select is((select count(*) from search_products('مساح')), 1::bigint);
 select throws_ok('select quantity from inventory', '42501', null, 'guests never see counts');
 
+-- Discounts
+select tests.logout();
+select throws_ok(format('update products set old_price = price where id = %L',
+  tests.id('filter')), '23514', null, 'the price before a discount is higher');
+update products set old_price = price + 5000 where id = tests.id('filter');
+select tests.login(tests.id('alice'));
+select is(quote_order(tests.items(1), 'pickup') ->> 'subtotal', '10000',
+  'customers pay the current price');
+update products set old_price = null where id = tests.id('filter');
+select isnt((select old_price from products where id = tests.id('filter')), null,
+  'customers cannot change it');
+
 select * from finish();
 rollback;

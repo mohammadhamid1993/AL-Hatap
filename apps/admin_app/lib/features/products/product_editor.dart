@@ -68,6 +68,9 @@ class _ProductFormState extends ConsumerState<_ProductForm> {
   late final _textAr = TextEditingController(text: _before?.descriptionAr);
   late final _textEn = TextEditingController(text: _before?.descriptionEn);
   late final _price = TextEditingController(text: _before?.price.toString());
+  late final _oldPrice = TextEditingController(
+    text: _before?.oldPrice?.toString(),
+  );
   final _quantity = TextEditingController(text: '0');
   late String? _categoryId = _before?.categoryId;
   late bool _featured = _before?.isFeatured ?? false;
@@ -85,6 +88,7 @@ class _ProductFormState extends ConsumerState<_ProductForm> {
       _textAr,
       _textEn,
       _price,
+      _oldPrice,
       _quantity,
     ]) {
       controller.dispose();
@@ -105,6 +109,7 @@ class _ProductFormState extends ConsumerState<_ProductForm> {
         descriptionAr: _textAr.text.trim(),
         descriptionEn: optionalText(_textEn),
         price: int.parse(_price.text),
+        oldPrice: int.tryParse(_oldPrice.text),
         specs: _specs,
         fitsAllVehicles: _fitsAll,
         fits: _fits,
@@ -357,6 +362,7 @@ class _ProductFormState extends ConsumerState<_ProductForm> {
             validator: (id) => id == null ? shared.fieldRequired : null,
           ),
           NumberField(controller: _price, label: l10n.price),
+          OldPriceField(controller: _oldPrice, price: _price),
           if (_before == null)
             NumberField(
               controller: _quantity,

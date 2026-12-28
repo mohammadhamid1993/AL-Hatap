@@ -1,5 +1,7 @@
 import 'package:core/core.dart';
 import 'package:customer_app/features/store/cart_screen.dart';
+import 'package:customer_app/install/install_prompt.dart';
+import 'package:customer_app/install/install_service.dart';
 import 'package:customer_app/push/push_service.dart';
 import 'package:customer_app/routes.dart';
 import 'package:flutter_map/flutter_map.dart';
@@ -31,6 +33,92 @@ void main() {
     expect(server.calls['signIn']!['password'], 'password1');
     expect(tester.heading, 'حجوزاتي');
     expect(find.text('لا توجد حجوزات'), findsOneWidget);
+  });
+
+  testWidgets('offers move on by themselves until paused', (tester) async {
+    await tester.pumpApp(server);
+    expect(find.text('خصم على فلتر الهواء لجميع السيارات'), findsOneWidget);
+    expect(find.text('خصم 20٪').hitTestable(), findsOneWidget);
+
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+    expect(find.text('عرض تبديل الدهن').hitTestable(), findsOneWidget);
+
+    await tester.tap(find.byTooltip('إيقاف الحركة'));
+    await tester.pump(const Duration(seconds: 30));
+    await tester.pumpAndSettle();
+    expect(find.text('عرض تبديل الدهن').hitTestable(), findsOneWidget);
+
+    await tester.tap(find.byTooltip('العرض التالي'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('العرض التالي'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('خصم على فلتر الهواء لجميع السيارات'));
+    await tester.pumpAndSettle();
+    expect(tester.heading, 'فلتر هواء');
+  });
+
+  testWidgets('opening suggests installing, with the browser asking', (
+    tester,
+  ) async {
+    final install = FakeInstall(InstallWay.direct);
+    await tester.pumpApp(server, install: install, suggestions: true);
+    expect(find.text('لاحقاً'), findsNothing);
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ActionButton, 'تثبيت'));
+    await tester.pumpAndSettle();
+    expect(install.asked, 1);
+    expect(find.byType(InstallSheet), findsNothing);
+  });
+
+  for (final (way, step) in [
+    (InstallWay.ios, 'زر المشاركة'),
+    (InstallWay.android, 'قائمة المتصفح'),
+    (InstallWay.inApp, 'الفتح في المتصفح'),
+  ]) {
+    testWidgets('explains how to install: ${way.name}', (tester) async {
+      await tester.pumpApp(
+        server,
+        size: const Size(320, 568),
+        textScale: 2,
+        install: FakeInstall(way),
+        suggestions: true,
+      );
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pumpAndSettle();
+      expect(find.textContaining(step), findsOneWidget);
+      await tester.click(find.text('فهمت'));
+      expect(find.byType(InstallSheet), findsNothing);
+    });
+  }
+
+  testWidgets('opening suggests notifications where nothing to install', (
+    tester,
+  ) async {
+    final push = FakePush();
+    await tester.pumpApp(server, push: push, suggestions: true);
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(ActionButton).last);
+    await tester.pumpAndSettle();
+    expect(push.now, PushStatus.on);
+    expect(find.byType(PushSheet), findsNothing);
+  });
+
+  testWidgets('suggestions stay away from people who moved on', (tester) async {
+    await tester.pumpApp(
+      server,
+      install: FakeInstall(InstallWay.ios),
+      suggestions: true,
+    );
+    await tester.tap(find.text('حسابي').last);
+    await tester.pumpAndSettle();
+    await tester.pump(const Duration(seconds: 3));
+    await tester.pumpAndSettle();
+    expect(find.byType(InstallSheet), findsNothing);
+    await tester.clickText('تثبيت التطبيق');
+    expect(find.byType(InstallSheet), findsOneWidget);
   });
 
   test('sign-in never leads outside the app', () {

@@ -961,4 +961,11 @@ class AdminL10nEn extends AdminL10n {
   String announced(Object count) {
     return 'The offer was sent. Customers told: $count.';
   }
+
+  @override
+  String get oldPrice => 'Price before discount (IQD)';
+
+  @override
+  String get oldPriceHelp =>
+      'Optional. Shown crossed out with the discount. Customers pay the current price.';
 }

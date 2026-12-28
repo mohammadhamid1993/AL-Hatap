@@ -2,13 +2,14 @@ import 'package:design_system/design_system.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:models/models.dart';
 import 'package:shared/shared.dart';
 
+import '../../install/install_prompt.dart';
 import '../../l10n/customer_l10n.dart';
 import '../../routes.dart';
 import '../../state.dart';
 import '../../widgets/common.dart';
+import 'offer_slides.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -52,6 +53,11 @@ class HomeScreen extends ConsumerWidget {
         ),
       ],
       children: [
+        const OpeningSuggestion(),
+        if (offers.isNotEmpty) ...[
+          OfferSlides(offers),
+          const SizedBox(height: Spacing.md),
+        ],
         BrandHero(
           title: SharedL10n.of(context).centerName,
           message: l10n.homeMessage,
@@ -66,13 +72,6 @@ class HomeScreen extends ConsumerWidget {
             ),
           ],
         ),
-        if (offers.isNotEmpty) ...[
-          SectionTitle(l10n.offers),
-          ResponsiveGrid(
-            minItemWidth: 300,
-            children: [for (final offer in offers) _OfferCard(offer)],
-          ),
-        ],
         if (loyalty != null) ...[
           const SizedBox(height: Spacing.lg),
           LoyaltyCard(status: loyalty, onTap: () => context.go(Routes.loyalty)),
@@ -114,45 +113,6 @@ class HomeScreen extends ConsumerWidget {
         ],
         const _VisitUs(),
       ],
-    );
-  }
-}
-
-class _OfferCard extends StatelessWidget {
-  const _OfferCard(this.offer);
-
-  final Offer offer;
-
-  @override
-  Widget build(BuildContext context) {
-    final target = switch (offer) {
-      Offer(:final productId?) => Routes.product(productId),
-      Offer(:final serviceId?) => Routes.service(serviceId),
-      _ => null,
-    };
-    return Card(
-      child: InkWell(
-        onTap: target == null ? null : () => context.go(target),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            AspectRatio(
-              aspectRatio: 16 / 9,
-              child: CatalogPicture(
-                path: offer.imagePath,
-                icon: Icons.campaign_outlined,
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(Spacing.md),
-              child: Text(
-                context.pick(offer.titleAr, offer.titleEn),
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }

@@ -577,7 +577,8 @@ as bool,
 /// @nodoc
 mixin _$CarService {
 
- String get id; String get categoryId; String get nameAr; String? get nameEn; String get descriptionAr; String? get descriptionEn; int get price; bool get priceIsStarting; int get durationMinutes; bool get countsForLoyalty; bool get isBookable; bool get isActive; int get sortOrder;@JsonKey(name: 'service_images') List<CatalogImage> get images;
+ String get id; String get categoryId; String get nameAr; String? get nameEn; String get descriptionAr; String? get descriptionEn; int get price;/// What it cost before the discount, if there is one.
+ int? get oldPrice; bool get priceIsStarting; int get durationMinutes; bool get countsForLoyalty; bool get isBookable; bool get isActive; int get sortOrder;@JsonKey(name: 'service_images') List<CatalogImage> get images;
 /// Create a copy of CarService
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -591,20 +592,20 @@ $CarServiceCopyWith<CarService> get copyWith => _$CarServiceCopyWithImpl<CarServ
 @override
 bool operator ==(Object other) {
   final _this = this as CarService;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CarService&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.categoryId, _this.categoryId) || other.categoryId == _this.categoryId)&&(identical(other.nameAr, _this.nameAr) || other.nameAr == _this.nameAr)&&(identical(other.nameEn, _this.nameEn) || other.nameEn == _this.nameEn)&&(identical(other.descriptionAr, _this.descriptionAr) || other.descriptionAr == _this.descriptionAr)&&(identical(other.descriptionEn, _this.descriptionEn) || other.descriptionEn == _this.descriptionEn)&&(identical(other.price, _this.price) || other.price == _this.price)&&(identical(other.priceIsStarting, _this.priceIsStarting) || other.priceIsStarting == _this.priceIsStarting)&&(identical(other.durationMinutes, _this.durationMinutes) || other.durationMinutes == _this.durationMinutes)&&(identical(other.countsForLoyalty, _this.countsForLoyalty) || other.countsForLoyalty == _this.countsForLoyalty)&&(identical(other.isBookable, _this.isBookable) || other.isBookable == _this.isBookable)&&(identical(other.isActive, _this.isActive) || other.isActive == _this.isActive)&&(identical(other.sortOrder, _this.sortOrder) || other.sortOrder == _this.sortOrder)&&const DeepCollectionEquality().equals(other.images, _this.images));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CarService&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.categoryId, _this.categoryId) || other.categoryId == _this.categoryId)&&(identical(other.nameAr, _this.nameAr) || other.nameAr == _this.nameAr)&&(identical(other.nameEn, _this.nameEn) || other.nameEn == _this.nameEn)&&(identical(other.descriptionAr, _this.descriptionAr) || other.descriptionAr == _this.descriptionAr)&&(identical(other.descriptionEn, _this.descriptionEn) || other.descriptionEn == _this.descriptionEn)&&(identical(other.price, _this.price) || other.price == _this.price)&&(identical(other.oldPrice, _this.oldPrice) || other.oldPrice == _this.oldPrice)&&(identical(other.priceIsStarting, _this.priceIsStarting) || other.priceIsStarting == _this.priceIsStarting)&&(identical(other.durationMinutes, _this.durationMinutes) || other.durationMinutes == _this.durationMinutes)&&(identical(other.countsForLoyalty, _this.countsForLoyalty) || other.countsForLoyalty == _this.countsForLoyalty)&&(identical(other.isBookable, _this.isBookable) || other.isBookable == _this.isBookable)&&(identical(other.isActive, _this.isActive) || other.isActive == _this.isActive)&&(identical(other.sortOrder, _this.sortOrder) || other.sortOrder == _this.sortOrder)&&const DeepCollectionEquality().equals(other.images, _this.images));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as CarService;
-  return Object.hash(runtimeType,_this.id,_this.categoryId,_this.nameAr,_this.nameEn,_this.descriptionAr,_this.descriptionEn,_this.price,_this.priceIsStarting,_this.durationMinutes,_this.countsForLoyalty,_this.isBookable,_this.isActive,_this.sortOrder,const DeepCollectionEquality().hash(_this.images));
+  return Object.hash(runtimeType,_this.id,_this.categoryId,_this.nameAr,_this.nameEn,_this.descriptionAr,_this.descriptionEn,_this.price,_this.oldPrice,_this.priceIsStarting,_this.durationMinutes,_this.countsForLoyalty,_this.isBookable,_this.isActive,_this.sortOrder,const DeepCollectionEquality().hash(_this.images));
 }
 
 @override
 String toString() {
   final _this = this as CarService;
-  return 'CarService(id: ${_this.id}, categoryId: ${_this.categoryId}, nameAr: ${_this.nameAr}, nameEn: ${_this.nameEn}, descriptionAr: ${_this.descriptionAr}, descriptionEn: ${_this.descriptionEn}, price: ${_this.price}, priceIsStarting: ${_this.priceIsStarting}, durationMinutes: ${_this.durationMinutes}, countsForLoyalty: ${_this.countsForLoyalty}, isBookable: ${_this.isBookable}, isActive: ${_this.isActive}, sortOrder: ${_this.sortOrder}, images: ${_this.images})';
+  return 'CarService(id: ${_this.id}, categoryId: ${_this.categoryId}, nameAr: ${_this.nameAr}, nameEn: ${_this.nameEn}, descriptionAr: ${_this.descriptionAr}, descriptionEn: ${_this.descriptionEn}, price: ${_this.price}, oldPrice: ${_this.oldPrice}, priceIsStarting: ${_this.priceIsStarting}, durationMinutes: ${_this.durationMinutes}, countsForLoyalty: ${_this.countsForLoyalty}, isBookable: ${_this.isBookable}, isActive: ${_this.isActive}, sortOrder: ${_this.sortOrder}, images: ${_this.images})';
 }
 
 
@@ -615,7 +616,7 @@ abstract mixin class $CarServiceCopyWith<$Res>  {
   factory $CarServiceCopyWith(CarService value, $Res Function(CarService) _then) = _$CarServiceCopyWithImpl;
 @useResult
 $Res call({
- String id, String categoryId, String nameAr, String? nameEn, String descriptionAr, String? descriptionEn, int price, bool priceIsStarting, int durationMinutes, bool countsForLoyalty, bool isBookable, bool isActive, int sortOrder,@JsonKey(name: 'service_images') List<CatalogImage> images
+ String id, String categoryId, String nameAr, String? nameEn, String descriptionAr, String? descriptionEn, int price, int? oldPrice, bool priceIsStarting, int durationMinutes, bool countsForLoyalty, bool isBookable, bool isActive, int sortOrder,@JsonKey(name: 'service_images') List<CatalogImage> images
 });
 
 
@@ -632,7 +633,7 @@ class _$CarServiceCopyWithImpl<$Res>
 
 /// Create a copy of CarService
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? categoryId = null,Object? nameAr = null,Object? nameEn = freezed,Object? descriptionAr = null,Object? descriptionEn = freezed,Object? price = null,Object? priceIsStarting = null,Object? durationMinutes = null,Object? countsForLoyalty = null,Object? isBookable = null,Object? isActive = null,Object? sortOrder = null,Object? images = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? categoryId = null,Object? nameAr = null,Object? nameEn = freezed,Object? descriptionAr = null,Object? descriptionEn = freezed,Object? price = null,Object? oldPrice = freezed,Object? priceIsStarting = null,Object? durationMinutes = null,Object? countsForLoyalty = null,Object? isBookable = null,Object? isActive = null,Object? sortOrder = null,Object? images = null,}) {
   return _then(CarService(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,categoryId: null == categoryId ? _self.categoryId : categoryId // ignore: cast_nullable_to_non_nullable
@@ -641,7 +642,8 @@ as String,nameEn: freezed == nameEn ? _self.nameEn : nameEn // ignore: cast_null
 as String?,descriptionAr: null == descriptionAr ? _self.descriptionAr : descriptionAr // ignore: cast_nullable_to_non_nullable
 as String,descriptionEn: freezed == descriptionEn ? _self.descriptionEn : descriptionEn // ignore: cast_nullable_to_non_nullable
 as String?,price: null == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
-as int,priceIsStarting: null == priceIsStarting ? _self.priceIsStarting : priceIsStarting // ignore: cast_nullable_to_non_nullable
+as int,oldPrice: freezed == oldPrice ? _self.oldPrice : oldPrice // ignore: cast_nullable_to_non_nullable
+as int?,priceIsStarting: null == priceIsStarting ? _self.priceIsStarting : priceIsStarting // ignore: cast_nullable_to_non_nullable
 as bool,durationMinutes: null == durationMinutes ? _self.durationMinutes : durationMinutes // ignore: cast_nullable_to_non_nullable
 as int,countsForLoyalty: null == countsForLoyalty ? _self.countsForLoyalty : countsForLoyalty // ignore: cast_nullable_to_non_nullable
 as bool,isBookable: null == isBookable ? _self.isBookable : isBookable // ignore: cast_nullable_to_non_nullable
@@ -733,10 +735,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String categoryId,  String nameAr,  String? nameEn,  String descriptionAr,  String? descriptionEn,  int price,  bool priceIsStarting,  int durationMinutes,  bool countsForLoyalty,  bool isBookable,  bool isActive,  int sortOrder, @JsonKey(name: 'service_images')  List<CatalogImage> images)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String categoryId,  String nameAr,  String? nameEn,  String descriptionAr,  String? descriptionEn,  int price,  int? oldPrice,  bool priceIsStarting,  int durationMinutes,  bool countsForLoyalty,  bool isBookable,  bool isActive,  int sortOrder, @JsonKey(name: 'service_images')  List<CatalogImage> images)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CarService() when $default != null:
-return $default(_that.id,_that.categoryId,_that.nameAr,_that.nameEn,_that.descriptionAr,_that.descriptionEn,_that.price,_that.priceIsStarting,_that.durationMinutes,_that.countsForLoyalty,_that.isBookable,_that.isActive,_that.sortOrder,_that.images);case _:
+return $default(_that.id,_that.categoryId,_that.nameAr,_that.nameEn,_that.descriptionAr,_that.descriptionEn,_that.price,_that.oldPrice,_that.priceIsStarting,_that.durationMinutes,_that.countsForLoyalty,_that.isBookable,_that.isActive,_that.sortOrder,_that.images);case _:
   return orElse();
 
 }
@@ -754,10 +756,10 @@ return $default(_that.id,_that.categoryId,_that.nameAr,_that.nameEn,_that.descri
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String categoryId,  String nameAr,  String? nameEn,  String descriptionAr,  String? descriptionEn,  int price,  bool priceIsStarting,  int durationMinutes,  bool countsForLoyalty,  bool isBookable,  bool isActive,  int sortOrder, @JsonKey(name: 'service_images')  List<CatalogImage> images)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String categoryId,  String nameAr,  String? nameEn,  String descriptionAr,  String? descriptionEn,  int price,  int? oldPrice,  bool priceIsStarting,  int durationMinutes,  bool countsForLoyalty,  bool isBookable,  bool isActive,  int sortOrder, @JsonKey(name: 'service_images')  List<CatalogImage> images)  $default,) {final _that = this;
 switch (_that) {
 case _CarService():
-return $default(_that.id,_that.categoryId,_that.nameAr,_that.nameEn,_that.descriptionAr,_that.descriptionEn,_that.price,_that.priceIsStarting,_that.durationMinutes,_that.countsForLoyalty,_that.isBookable,_that.isActive,_that.sortOrder,_that.images);case _:
+return $default(_that.id,_that.categoryId,_that.nameAr,_that.nameEn,_that.descriptionAr,_that.descriptionEn,_that.price,_that.oldPrice,_that.priceIsStarting,_that.durationMinutes,_that.countsForLoyalty,_that.isBookable,_that.isActive,_that.sortOrder,_that.images);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -774,10 +776,10 @@ return $default(_that.id,_that.categoryId,_that.nameAr,_that.nameEn,_that.descri
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String categoryId,  String nameAr,  String? nameEn,  String descriptionAr,  String? descriptionEn,  int price,  bool priceIsStarting,  int durationMinutes,  bool countsForLoyalty,  bool isBookable,  bool isActive,  int sortOrder, @JsonKey(name: 'service_images')  List<CatalogImage> images)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String categoryId,  String nameAr,  String? nameEn,  String descriptionAr,  String? descriptionEn,  int price,  int? oldPrice,  bool priceIsStarting,  int durationMinutes,  bool countsForLoyalty,  bool isBookable,  bool isActive,  int sortOrder, @JsonKey(name: 'service_images')  List<CatalogImage> images)?  $default,) {final _that = this;
 switch (_that) {
 case _CarService() when $default != null:
-return $default(_that.id,_that.categoryId,_that.nameAr,_that.nameEn,_that.descriptionAr,_that.descriptionEn,_that.price,_that.priceIsStarting,_that.durationMinutes,_that.countsForLoyalty,_that.isBookable,_that.isActive,_that.sortOrder,_that.images);case _:
+return $default(_that.id,_that.categoryId,_that.nameAr,_that.nameEn,_that.descriptionAr,_that.descriptionEn,_that.price,_that.oldPrice,_that.priceIsStarting,_that.durationMinutes,_that.countsForLoyalty,_that.isBookable,_that.isActive,_that.sortOrder,_that.images);case _:
   return null;
 
 }
@@ -789,7 +791,7 @@ return $default(_that.id,_that.categoryId,_that.nameAr,_that.nameEn,_that.descri
 @JsonSerializable()
 
 class _CarService implements CarService {
-  const _CarService({required this.id, required this.categoryId, required this.nameAr, this.nameEn, this.descriptionAr = '', this.descriptionEn, required this.price, this.priceIsStarting = false, required this.durationMinutes, this.countsForLoyalty = false, this.isBookable = true, this.isActive = true, this.sortOrder = 0, @JsonKey(name: 'service_images')  List<CatalogImage> images = const <CatalogImage>[]}): _images = images;
+  const _CarService({required this.id, required this.categoryId, required this.nameAr, this.nameEn, this.descriptionAr = '', this.descriptionEn, required this.price, this.oldPrice, this.priceIsStarting = false, required this.durationMinutes, this.countsForLoyalty = false, this.isBookable = true, this.isActive = true, this.sortOrder = 0, @JsonKey(name: 'service_images')  List<CatalogImage> images = const <CatalogImage>[]}): _images = images;
   factory _CarService.fromJson(Map<String, dynamic> json) => _$CarServiceFromJson(json);
 
 @override final  String id;
@@ -799,6 +801,8 @@ class _CarService implements CarService {
 @override@JsonKey() final  String descriptionAr;
 @override final  String? descriptionEn;
 @override final  int price;
+/// What it cost before the discount, if there is one.
+@override final  int? oldPrice;
 @override@JsonKey() final  bool priceIsStarting;
 @override final  int durationMinutes;
 @override@JsonKey() final  bool countsForLoyalty;
@@ -826,18 +830,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CarService&&(identical(other.id, id) || other.id == id)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.nameAr, nameAr) || other.nameAr == nameAr)&&(identical(other.nameEn, nameEn) || other.nameEn == nameEn)&&(identical(other.descriptionAr, descriptionAr) || other.descriptionAr == descriptionAr)&&(identical(other.descriptionEn, descriptionEn) || other.descriptionEn == descriptionEn)&&(identical(other.price, price) || other.price == price)&&(identical(other.priceIsStarting, priceIsStarting) || other.priceIsStarting == priceIsStarting)&&(identical(other.durationMinutes, durationMinutes) || other.durationMinutes == durationMinutes)&&(identical(other.countsForLoyalty, countsForLoyalty) || other.countsForLoyalty == countsForLoyalty)&&(identical(other.isBookable, isBookable) || other.isBookable == isBookable)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&(identical(other.sortOrder, sortOrder) || other.sortOrder == sortOrder)&&const DeepCollectionEquality().equals(other.images, _images));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CarService&&(identical(other.id, id) || other.id == id)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.nameAr, nameAr) || other.nameAr == nameAr)&&(identical(other.nameEn, nameEn) || other.nameEn == nameEn)&&(identical(other.descriptionAr, descriptionAr) || other.descriptionAr == descriptionAr)&&(identical(other.descriptionEn, descriptionEn) || other.descriptionEn == descriptionEn)&&(identical(other.price, price) || other.price == price)&&(identical(other.oldPrice, oldPrice) || other.oldPrice == oldPrice)&&(identical(other.priceIsStarting, priceIsStarting) || other.priceIsStarting == priceIsStarting)&&(identical(other.durationMinutes, durationMinutes) || other.durationMinutes == durationMinutes)&&(identical(other.countsForLoyalty, countsForLoyalty) || other.countsForLoyalty == countsForLoyalty)&&(identical(other.isBookable, isBookable) || other.isBookable == isBookable)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&(identical(other.sortOrder, sortOrder) || other.sortOrder == sortOrder)&&const DeepCollectionEquality().equals(other.images, _images));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,categoryId,nameAr,nameEn,descriptionAr,descriptionEn,price,priceIsStarting,durationMinutes,countsForLoyalty,isBookable,isActive,sortOrder,const DeepCollectionEquality().hash(_images));
+    return Object.hash(runtimeType,id,categoryId,nameAr,nameEn,descriptionAr,descriptionEn,price,oldPrice,priceIsStarting,durationMinutes,countsForLoyalty,isBookable,isActive,sortOrder,const DeepCollectionEquality().hash(_images));
 }
 
 @override
 String toString() {
-    return 'CarService(id: $id, categoryId: $categoryId, nameAr: $nameAr, nameEn: $nameEn, descriptionAr: $descriptionAr, descriptionEn: $descriptionEn, price: $price, priceIsStarting: $priceIsStarting, durationMinutes: $durationMinutes, countsForLoyalty: $countsForLoyalty, isBookable: $isBookable, isActive: $isActive, sortOrder: $sortOrder, images: $images)';
+    return 'CarService(id: $id, categoryId: $categoryId, nameAr: $nameAr, nameEn: $nameEn, descriptionAr: $descriptionAr, descriptionEn: $descriptionEn, price: $price, oldPrice: $oldPrice, priceIsStarting: $priceIsStarting, durationMinutes: $durationMinutes, countsForLoyalty: $countsForLoyalty, isBookable: $isBookable, isActive: $isActive, sortOrder: $sortOrder, images: $images)';
 }
 
 
@@ -848,7 +852,7 @@ abstract mixin class _$CarServiceCopyWith<$Res> implements $CarServiceCopyWith<$
   factory _$CarServiceCopyWith(_CarService value, $Res Function(_CarService) _then) = __$CarServiceCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String categoryId, String nameAr, String? nameEn, String descriptionAr, String? descriptionEn, int price, bool priceIsStarting, int durationMinutes, bool countsForLoyalty, bool isBookable, bool isActive, int sortOrder,@JsonKey(name: 'service_images') List<CatalogImage> images
+ String id, String categoryId, String nameAr, String? nameEn, String descriptionAr, String? descriptionEn, int price, int? oldPrice, bool priceIsStarting, int durationMinutes, bool countsForLoyalty, bool isBookable, bool isActive, int sortOrder,@JsonKey(name: 'service_images') List<CatalogImage> images
 });
 
 
@@ -865,7 +869,7 @@ class __$CarServiceCopyWithImpl<$Res>
 
 /// Create a copy of CarService
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? categoryId = null,Object? nameAr = null,Object? nameEn = freezed,Object? descriptionAr = null,Object? descriptionEn = freezed,Object? price = null,Object? priceIsStarting = null,Object? durationMinutes = null,Object? countsForLoyalty = null,Object? isBookable = null,Object? isActive = null,Object? sortOrder = null,Object? images = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? categoryId = null,Object? nameAr = null,Object? nameEn = freezed,Object? descriptionAr = null,Object? descriptionEn = freezed,Object? price = null,Object? oldPrice = freezed,Object? priceIsStarting = null,Object? durationMinutes = null,Object? countsForLoyalty = null,Object? isBookable = null,Object? isActive = null,Object? sortOrder = null,Object? images = null,}) {
   return _then(_CarService(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,categoryId: null == categoryId ? _self.categoryId : categoryId // ignore: cast_nullable_to_non_nullable
@@ -874,7 +878,8 @@ as String,nameEn: freezed == nameEn ? _self.nameEn : nameEn // ignore: cast_null
 as String?,descriptionAr: null == descriptionAr ? _self.descriptionAr : descriptionAr // ignore: cast_nullable_to_non_nullable
 as String,descriptionEn: freezed == descriptionEn ? _self.descriptionEn : descriptionEn // ignore: cast_nullable_to_non_nullable
 as String?,price: null == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
-as int,priceIsStarting: null == priceIsStarting ? _self.priceIsStarting : priceIsStarting // ignore: cast_nullable_to_non_nullable
+as int,oldPrice: freezed == oldPrice ? _self.oldPrice : oldPrice // ignore: cast_nullable_to_non_nullable
+as int?,priceIsStarting: null == priceIsStarting ? _self.priceIsStarting : priceIsStarting // ignore: cast_nullable_to_non_nullable
 as bool,durationMinutes: null == durationMinutes ? _self.durationMinutes : durationMinutes // ignore: cast_nullable_to_non_nullable
 as int,countsForLoyalty: null == countsForLoyalty ? _self.countsForLoyalty : countsForLoyalty // ignore: cast_nullable_to_non_nullable
 as bool,isBookable: null == isBookable ? _self.isBookable : isBookable // ignore: cast_nullable_to_non_nullable
@@ -1732,7 +1737,8 @@ as int?,
 /// @nodoc
 mixin _$Product {
 
- String get id; String get categoryId; String get nameAr; String? get nameEn; String get descriptionAr; String? get descriptionEn; int get price; List<ProductSpec> get specs; bool get fitsAllVehicles; bool get isFeatured; bool get isActive; bool get isInStock;@JsonKey(name: 'product_images') List<CatalogImage> get images;@JsonKey(name: 'product_vehicle_compatibility') List<VehicleFit> get fits;
+ String get id; String get categoryId; String get nameAr; String? get nameEn; String get descriptionAr; String? get descriptionEn; int get price;/// What it cost before the discount, if there is one.
+ int? get oldPrice; List<ProductSpec> get specs; bool get fitsAllVehicles; bool get isFeatured; bool get isActive; bool get isInStock;@JsonKey(name: 'product_images') List<CatalogImage> get images;@JsonKey(name: 'product_vehicle_compatibility') List<VehicleFit> get fits;
 /// Create a copy of Product
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1746,20 +1752,20 @@ $ProductCopyWith<Product> get copyWith => _$ProductCopyWithImpl<Product>(this as
 @override
 bool operator ==(Object other) {
   final _this = this as Product;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Product&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.categoryId, _this.categoryId) || other.categoryId == _this.categoryId)&&(identical(other.nameAr, _this.nameAr) || other.nameAr == _this.nameAr)&&(identical(other.nameEn, _this.nameEn) || other.nameEn == _this.nameEn)&&(identical(other.descriptionAr, _this.descriptionAr) || other.descriptionAr == _this.descriptionAr)&&(identical(other.descriptionEn, _this.descriptionEn) || other.descriptionEn == _this.descriptionEn)&&(identical(other.price, _this.price) || other.price == _this.price)&&const DeepCollectionEquality().equals(other.specs, _this.specs)&&(identical(other.fitsAllVehicles, _this.fitsAllVehicles) || other.fitsAllVehicles == _this.fitsAllVehicles)&&(identical(other.isFeatured, _this.isFeatured) || other.isFeatured == _this.isFeatured)&&(identical(other.isActive, _this.isActive) || other.isActive == _this.isActive)&&(identical(other.isInStock, _this.isInStock) || other.isInStock == _this.isInStock)&&const DeepCollectionEquality().equals(other.images, _this.images)&&const DeepCollectionEquality().equals(other.fits, _this.fits));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Product&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.categoryId, _this.categoryId) || other.categoryId == _this.categoryId)&&(identical(other.nameAr, _this.nameAr) || other.nameAr == _this.nameAr)&&(identical(other.nameEn, _this.nameEn) || other.nameEn == _this.nameEn)&&(identical(other.descriptionAr, _this.descriptionAr) || other.descriptionAr == _this.descriptionAr)&&(identical(other.descriptionEn, _this.descriptionEn) || other.descriptionEn == _this.descriptionEn)&&(identical(other.price, _this.price) || other.price == _this.price)&&(identical(other.oldPrice, _this.oldPrice) || other.oldPrice == _this.oldPrice)&&const DeepCollectionEquality().equals(other.specs, _this.specs)&&(identical(other.fitsAllVehicles, _this.fitsAllVehicles) || other.fitsAllVehicles == _this.fitsAllVehicles)&&(identical(other.isFeatured, _this.isFeatured) || other.isFeatured == _this.isFeatured)&&(identical(other.isActive, _this.isActive) || other.isActive == _this.isActive)&&(identical(other.isInStock, _this.isInStock) || other.isInStock == _this.isInStock)&&const DeepCollectionEquality().equals(other.images, _this.images)&&const DeepCollectionEquality().equals(other.fits, _this.fits));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as Product;
-  return Object.hash(runtimeType,_this.id,_this.categoryId,_this.nameAr,_this.nameEn,_this.descriptionAr,_this.descriptionEn,_this.price,const DeepCollectionEquality().hash(_this.specs),_this.fitsAllVehicles,_this.isFeatured,_this.isActive,_this.isInStock,const DeepCollectionEquality().hash(_this.images),const DeepCollectionEquality().hash(_this.fits));
+  return Object.hash(runtimeType,_this.id,_this.categoryId,_this.nameAr,_this.nameEn,_this.descriptionAr,_this.descriptionEn,_this.price,_this.oldPrice,const DeepCollectionEquality().hash(_this.specs),_this.fitsAllVehicles,_this.isFeatured,_this.isActive,_this.isInStock,const DeepCollectionEquality().hash(_this.images),const DeepCollectionEquality().hash(_this.fits));
 }
 
 @override
 String toString() {
   final _this = this as Product;
-  return 'Product(id: ${_this.id}, categoryId: ${_this.categoryId}, nameAr: ${_this.nameAr}, nameEn: ${_this.nameEn}, descriptionAr: ${_this.descriptionAr}, descriptionEn: ${_this.descriptionEn}, price: ${_this.price}, specs: ${_this.specs}, fitsAllVehicles: ${_this.fitsAllVehicles}, isFeatured: ${_this.isFeatured}, isActive: ${_this.isActive}, isInStock: ${_this.isInStock}, images: ${_this.images}, fits: ${_this.fits})';
+  return 'Product(id: ${_this.id}, categoryId: ${_this.categoryId}, nameAr: ${_this.nameAr}, nameEn: ${_this.nameEn}, descriptionAr: ${_this.descriptionAr}, descriptionEn: ${_this.descriptionEn}, price: ${_this.price}, oldPrice: ${_this.oldPrice}, specs: ${_this.specs}, fitsAllVehicles: ${_this.fitsAllVehicles}, isFeatured: ${_this.isFeatured}, isActive: ${_this.isActive}, isInStock: ${_this.isInStock}, images: ${_this.images}, fits: ${_this.fits})';
 }
 
 
@@ -1770,7 +1776,7 @@ abstract mixin class $ProductCopyWith<$Res>  {
   factory $ProductCopyWith(Product value, $Res Function(Product) _then) = _$ProductCopyWithImpl;
 @useResult
 $Res call({
- String id, String categoryId, String nameAr, String? nameEn, String descriptionAr, String? descriptionEn, int price, List<ProductSpec> specs, bool fitsAllVehicles, bool isFeatured, bool isActive, bool isInStock,@JsonKey(name: 'product_images') List<CatalogImage> images,@JsonKey(name: 'product_vehicle_compatibility') List<VehicleFit> fits
+ String id, String categoryId, String nameAr, String? nameEn, String descriptionAr, String? descriptionEn, int price, int? oldPrice, List<ProductSpec> specs, bool fitsAllVehicles, bool isFeatured, bool isActive, bool isInStock,@JsonKey(name: 'product_images') List<CatalogImage> images,@JsonKey(name: 'product_vehicle_compatibility') List<VehicleFit> fits
 });
 
 
@@ -1787,7 +1793,7 @@ class _$ProductCopyWithImpl<$Res>
 
 /// Create a copy of Product
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? categoryId = null,Object? nameAr = null,Object? nameEn = freezed,Object? descriptionAr = null,Object? descriptionEn = freezed,Object? price = null,Object? specs = null,Object? fitsAllVehicles = null,Object? isFeatured = null,Object? isActive = null,Object? isInStock = null,Object? images = null,Object? fits = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? categoryId = null,Object? nameAr = null,Object? nameEn = freezed,Object? descriptionAr = null,Object? descriptionEn = freezed,Object? price = null,Object? oldPrice = freezed,Object? specs = null,Object? fitsAllVehicles = null,Object? isFeatured = null,Object? isActive = null,Object? isInStock = null,Object? images = null,Object? fits = null,}) {
   return _then(Product(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,categoryId: null == categoryId ? _self.categoryId : categoryId // ignore: cast_nullable_to_non_nullable
@@ -1796,7 +1802,8 @@ as String,nameEn: freezed == nameEn ? _self.nameEn : nameEn // ignore: cast_null
 as String?,descriptionAr: null == descriptionAr ? _self.descriptionAr : descriptionAr // ignore: cast_nullable_to_non_nullable
 as String,descriptionEn: freezed == descriptionEn ? _self.descriptionEn : descriptionEn // ignore: cast_nullable_to_non_nullable
 as String?,price: null == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
-as int,specs: null == specs ? _self.specs : specs // ignore: cast_nullable_to_non_nullable
+as int,oldPrice: freezed == oldPrice ? _self.oldPrice : oldPrice // ignore: cast_nullable_to_non_nullable
+as int?,specs: null == specs ? _self.specs : specs // ignore: cast_nullable_to_non_nullable
 as List<ProductSpec>,fitsAllVehicles: null == fitsAllVehicles ? _self.fitsAllVehicles : fitsAllVehicles // ignore: cast_nullable_to_non_nullable
 as bool,isFeatured: null == isFeatured ? _self.isFeatured : isFeatured // ignore: cast_nullable_to_non_nullable
 as bool,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
@@ -1888,10 +1895,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String categoryId,  String nameAr,  String? nameEn,  String descriptionAr,  String? descriptionEn,  int price,  List<ProductSpec> specs,  bool fitsAllVehicles,  bool isFeatured,  bool isActive,  bool isInStock, @JsonKey(name: 'product_images')  List<CatalogImage> images, @JsonKey(name: 'product_vehicle_compatibility')  List<VehicleFit> fits)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String categoryId,  String nameAr,  String? nameEn,  String descriptionAr,  String? descriptionEn,  int price,  int? oldPrice,  List<ProductSpec> specs,  bool fitsAllVehicles,  bool isFeatured,  bool isActive,  bool isInStock, @JsonKey(name: 'product_images')  List<CatalogImage> images, @JsonKey(name: 'product_vehicle_compatibility')  List<VehicleFit> fits)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Product() when $default != null:
-return $default(_that.id,_that.categoryId,_that.nameAr,_that.nameEn,_that.descriptionAr,_that.descriptionEn,_that.price,_that.specs,_that.fitsAllVehicles,_that.isFeatured,_that.isActive,_that.isInStock,_that.images,_that.fits);case _:
+return $default(_that.id,_that.categoryId,_that.nameAr,_that.nameEn,_that.descriptionAr,_that.descriptionEn,_that.price,_that.oldPrice,_that.specs,_that.fitsAllVehicles,_that.isFeatured,_that.isActive,_that.isInStock,_that.images,_that.fits);case _:
   return orElse();
 
 }
@@ -1909,10 +1916,10 @@ return $default(_that.id,_that.categoryId,_that.nameAr,_that.nameEn,_that.descri
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String categoryId,  String nameAr,  String? nameEn,  String descriptionAr,  String? descriptionEn,  int price,  List<ProductSpec> specs,  bool fitsAllVehicles,  bool isFeatured,  bool isActive,  bool isInStock, @JsonKey(name: 'product_images')  List<CatalogImage> images, @JsonKey(name: 'product_vehicle_compatibility')  List<VehicleFit> fits)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String categoryId,  String nameAr,  String? nameEn,  String descriptionAr,  String? descriptionEn,  int price,  int? oldPrice,  List<ProductSpec> specs,  bool fitsAllVehicles,  bool isFeatured,  bool isActive,  bool isInStock, @JsonKey(name: 'product_images')  List<CatalogImage> images, @JsonKey(name: 'product_vehicle_compatibility')  List<VehicleFit> fits)  $default,) {final _that = this;
 switch (_that) {
 case _Product():
-return $default(_that.id,_that.categoryId,_that.nameAr,_that.nameEn,_that.descriptionAr,_that.descriptionEn,_that.price,_that.specs,_that.fitsAllVehicles,_that.isFeatured,_that.isActive,_that.isInStock,_that.images,_that.fits);case _:
+return $default(_that.id,_that.categoryId,_that.nameAr,_that.nameEn,_that.descriptionAr,_that.descriptionEn,_that.price,_that.oldPrice,_that.specs,_that.fitsAllVehicles,_that.isFeatured,_that.isActive,_that.isInStock,_that.images,_that.fits);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1929,10 +1936,10 @@ return $default(_that.id,_that.categoryId,_that.nameAr,_that.nameEn,_that.descri
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String categoryId,  String nameAr,  String? nameEn,  String descriptionAr,  String? descriptionEn,  int price,  List<ProductSpec> specs,  bool fitsAllVehicles,  bool isFeatured,  bool isActive,  bool isInStock, @JsonKey(name: 'product_images')  List<CatalogImage> images, @JsonKey(name: 'product_vehicle_compatibility')  List<VehicleFit> fits)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String categoryId,  String nameAr,  String? nameEn,  String descriptionAr,  String? descriptionEn,  int price,  int? oldPrice,  List<ProductSpec> specs,  bool fitsAllVehicles,  bool isFeatured,  bool isActive,  bool isInStock, @JsonKey(name: 'product_images')  List<CatalogImage> images, @JsonKey(name: 'product_vehicle_compatibility')  List<VehicleFit> fits)?  $default,) {final _that = this;
 switch (_that) {
 case _Product() when $default != null:
-return $default(_that.id,_that.categoryId,_that.nameAr,_that.nameEn,_that.descriptionAr,_that.descriptionEn,_that.price,_that.specs,_that.fitsAllVehicles,_that.isFeatured,_that.isActive,_that.isInStock,_that.images,_that.fits);case _:
+return $default(_that.id,_that.categoryId,_that.nameAr,_that.nameEn,_that.descriptionAr,_that.descriptionEn,_that.price,_that.oldPrice,_that.specs,_that.fitsAllVehicles,_that.isFeatured,_that.isActive,_that.isInStock,_that.images,_that.fits);case _:
   return null;
 
 }
@@ -1944,7 +1951,7 @@ return $default(_that.id,_that.categoryId,_that.nameAr,_that.nameEn,_that.descri
 @JsonSerializable()
 
 class _Product implements Product {
-  const _Product({required this.id, required this.categoryId, required this.nameAr, this.nameEn, this.descriptionAr = '', this.descriptionEn, required this.price,  List<ProductSpec> specs = const <ProductSpec>[], this.fitsAllVehicles = false, this.isFeatured = false, this.isActive = true, this.isInStock = false, @JsonKey(name: 'product_images')  List<CatalogImage> images = const <CatalogImage>[], @JsonKey(name: 'product_vehicle_compatibility')  List<VehicleFit> fits = const <VehicleFit>[]}): _specs = specs,_images = images,_fits = fits;
+  const _Product({required this.id, required this.categoryId, required this.nameAr, this.nameEn, this.descriptionAr = '', this.descriptionEn, required this.price, this.oldPrice,  List<ProductSpec> specs = const <ProductSpec>[], this.fitsAllVehicles = false, this.isFeatured = false, this.isActive = true, this.isInStock = false, @JsonKey(name: 'product_images')  List<CatalogImage> images = const <CatalogImage>[], @JsonKey(name: 'product_vehicle_compatibility')  List<VehicleFit> fits = const <VehicleFit>[]}): _specs = specs,_images = images,_fits = fits;
   factory _Product.fromJson(Map<String, dynamic> json) => _$ProductFromJson(json);
 
 @override final  String id;
@@ -1954,6 +1961,8 @@ class _Product implements Product {
 @override@JsonKey() final  String descriptionAr;
 @override final  String? descriptionEn;
 @override final  int price;
+/// What it cost before the discount, if there is one.
+@override final  int? oldPrice;
  final  List<ProductSpec> _specs;
 @override@JsonKey() List<ProductSpec> get specs {
   if (_specs is EqualUnmodifiableListView) return _specs;
@@ -1993,18 +2002,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Product&&(identical(other.id, id) || other.id == id)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.nameAr, nameAr) || other.nameAr == nameAr)&&(identical(other.nameEn, nameEn) || other.nameEn == nameEn)&&(identical(other.descriptionAr, descriptionAr) || other.descriptionAr == descriptionAr)&&(identical(other.descriptionEn, descriptionEn) || other.descriptionEn == descriptionEn)&&(identical(other.price, price) || other.price == price)&&const DeepCollectionEquality().equals(other.specs, _specs)&&(identical(other.fitsAllVehicles, fitsAllVehicles) || other.fitsAllVehicles == fitsAllVehicles)&&(identical(other.isFeatured, isFeatured) || other.isFeatured == isFeatured)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&(identical(other.isInStock, isInStock) || other.isInStock == isInStock)&&const DeepCollectionEquality().equals(other.images, _images)&&const DeepCollectionEquality().equals(other.fits, _fits));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Product&&(identical(other.id, id) || other.id == id)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.nameAr, nameAr) || other.nameAr == nameAr)&&(identical(other.nameEn, nameEn) || other.nameEn == nameEn)&&(identical(other.descriptionAr, descriptionAr) || other.descriptionAr == descriptionAr)&&(identical(other.descriptionEn, descriptionEn) || other.descriptionEn == descriptionEn)&&(identical(other.price, price) || other.price == price)&&(identical(other.oldPrice, oldPrice) || other.oldPrice == oldPrice)&&const DeepCollectionEquality().equals(other.specs, _specs)&&(identical(other.fitsAllVehicles, fitsAllVehicles) || other.fitsAllVehicles == fitsAllVehicles)&&(identical(other.isFeatured, isFeatured) || other.isFeatured == isFeatured)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&(identical(other.isInStock, isInStock) || other.isInStock == isInStock)&&const DeepCollectionEquality().equals(other.images, _images)&&const DeepCollectionEquality().equals(other.fits, _fits));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,categoryId,nameAr,nameEn,descriptionAr,descriptionEn,price,const DeepCollectionEquality().hash(_specs),fitsAllVehicles,isFeatured,isActive,isInStock,const DeepCollectionEquality().hash(_images),const DeepCollectionEquality().hash(_fits));
+    return Object.hash(runtimeType,id,categoryId,nameAr,nameEn,descriptionAr,descriptionEn,price,oldPrice,const DeepCollectionEquality().hash(_specs),fitsAllVehicles,isFeatured,isActive,isInStock,const DeepCollectionEquality().hash(_images),const DeepCollectionEquality().hash(_fits));
 }
 
 @override
 String toString() {
-    return 'Product(id: $id, categoryId: $categoryId, nameAr: $nameAr, nameEn: $nameEn, descriptionAr: $descriptionAr, descriptionEn: $descriptionEn, price: $price, specs: $specs, fitsAllVehicles: $fitsAllVehicles, isFeatured: $isFeatured, isActive: $isActive, isInStock: $isInStock, images: $images, fits: $fits)';
+    return 'Product(id: $id, categoryId: $categoryId, nameAr: $nameAr, nameEn: $nameEn, descriptionAr: $descriptionAr, descriptionEn: $descriptionEn, price: $price, oldPrice: $oldPrice, specs: $specs, fitsAllVehicles: $fitsAllVehicles, isFeatured: $isFeatured, isActive: $isActive, isInStock: $isInStock, images: $images, fits: $fits)';
 }
 
 
@@ -2015,7 +2024,7 @@ abstract mixin class _$ProductCopyWith<$Res> implements $ProductCopyWith<$Res> {
   factory _$ProductCopyWith(_Product value, $Res Function(_Product) _then) = __$ProductCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String categoryId, String nameAr, String? nameEn, String descriptionAr, String? descriptionEn, int price, List<ProductSpec> specs, bool fitsAllVehicles, bool isFeatured, bool isActive, bool isInStock,@JsonKey(name: 'product_images') List<CatalogImage> images,@JsonKey(name: 'product_vehicle_compatibility') List<VehicleFit> fits
+ String id, String categoryId, String nameAr, String? nameEn, String descriptionAr, String? descriptionEn, int price, int? oldPrice, List<ProductSpec> specs, bool fitsAllVehicles, bool isFeatured, bool isActive, bool isInStock,@JsonKey(name: 'product_images') List<CatalogImage> images,@JsonKey(name: 'product_vehicle_compatibility') List<VehicleFit> fits
 });
 
 
@@ -2032,7 +2041,7 @@ class __$ProductCopyWithImpl<$Res>
 
 /// Create a copy of Product
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? categoryId = null,Object? nameAr = null,Object? nameEn = freezed,Object? descriptionAr = null,Object? descriptionEn = freezed,Object? price = null,Object? specs = null,Object? fitsAllVehicles = null,Object? isFeatured = null,Object? isActive = null,Object? isInStock = null,Object? images = null,Object? fits = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? categoryId = null,Object? nameAr = null,Object? nameEn = freezed,Object? descriptionAr = null,Object? descriptionEn = freezed,Object? price = null,Object? oldPrice = freezed,Object? specs = null,Object? fitsAllVehicles = null,Object? isFeatured = null,Object? isActive = null,Object? isInStock = null,Object? images = null,Object? fits = null,}) {
   return _then(_Product(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,categoryId: null == categoryId ? _self.categoryId : categoryId // ignore: cast_nullable_to_non_nullable
@@ -2041,7 +2050,8 @@ as String,nameEn: freezed == nameEn ? _self.nameEn : nameEn // ignore: cast_null
 as String?,descriptionAr: null == descriptionAr ? _self.descriptionAr : descriptionAr // ignore: cast_nullable_to_non_nullable
 as String,descriptionEn: freezed == descriptionEn ? _self.descriptionEn : descriptionEn // ignore: cast_nullable_to_non_nullable
 as String?,price: null == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
-as int,specs: null == specs ? _self._specs : specs // ignore: cast_nullable_to_non_nullable
+as int,oldPrice: freezed == oldPrice ? _self.oldPrice : oldPrice // ignore: cast_nullable_to_non_nullable
+as int?,specs: null == specs ? _self._specs : specs // ignore: cast_nullable_to_non_nullable
 as List<ProductSpec>,fitsAllVehicles: null == fitsAllVehicles ? _self.fitsAllVehicles : fitsAllVehicles // ignore: cast_nullable_to_non_nullable
 as bool,isFeatured: null == isFeatured ? _self.isFeatured : isFeatured // ignore: cast_nullable_to_non_nullable
 as bool,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable

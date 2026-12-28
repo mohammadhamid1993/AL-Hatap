@@ -48,6 +48,7 @@ _CarService _$CarServiceFromJson(Map<String, dynamic> json) => _CarService(
   descriptionAr: json['description_ar'] as String? ?? '',
   descriptionEn: json['description_en'] as String?,
   price: (json['price'] as num).toInt(),
+  oldPrice: (json['old_price'] as num?)?.toInt(),
   priceIsStarting: json['price_is_starting'] as bool? ?? false,
   durationMinutes: (json['duration_minutes'] as num).toInt(),
   countsForLoyalty: json['counts_for_loyalty'] as bool? ?? false,
@@ -70,6 +71,7 @@ Map<String, dynamic> _$CarServiceToJson(_CarService instance) =>
       'description_ar': instance.descriptionAr,
       'description_en': instance.descriptionEn,
       'price': instance.price,
+      'old_price': instance.oldPrice,
       'price_is_starting': instance.priceIsStarting,
       'duration_minutes': instance.durationMinutes,
       'counts_for_loyalty': instance.countsForLoyalty,
@@ -135,6 +137,7 @@ _Product _$ProductFromJson(Map<String, dynamic> json) => _Product(
   descriptionAr: json['description_ar'] as String? ?? '',
   descriptionEn: json['description_en'] as String?,
   price: (json['price'] as num).toInt(),
+  oldPrice: (json['old_price'] as num?)?.toInt(),
   specs:
       (json['specs'] as List<dynamic>?)
           ?.map((e) => ProductSpec.fromJson(e as Map<String, dynamic>))
@@ -164,6 +167,7 @@ Map<String, dynamic> _$ProductToJson(_Product instance) => <String, dynamic>{
   'description_ar': instance.descriptionAr,
   'description_en': instance.descriptionEn,
   'price': instance.price,
+  'old_price': instance.oldPrice,
   'specs': instance.specs.map((e) => e.toJson()).toList(),
   'fits_all_vehicles': instance.fitsAllVehicles,
   'is_featured': instance.isFeatured,

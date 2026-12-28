@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:core/core.dart';
+import 'package:customer_app/install/install_service.dart';
 import 'package:customer_app/push/push_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:models/models.dart';
@@ -41,6 +42,7 @@ const filter = Product(
   nameAr: 'فلتر هواء',
   nameEn: 'Air filter',
   price: 12000,
+  oldPrice: 15000,
   isFeatured: true,
   isInStock: true,
   specs: [ProductSpec(labelAr: 'النوع', valueAr: 'ورقي')],
@@ -187,7 +189,21 @@ class FakeCatalog extends Fake implements CatalogRepository {
       server.products.where((product) => product.id == id).firstOrNull;
 
   @override
-  Future<List<Offer>> offers() async => const [];
+  Future<List<Offer>> offers() async => [
+    for (final (id, title, product, service) in const [
+      ('a', 'خصم على فلتر الهواء لجميع السيارات', 'filter', null),
+      ('b', 'عرض تبديل الدهن', null, 'oil'),
+      ('c', 'أهلاً بكم في المركز', null, null),
+    ])
+      Offer(
+        id: id,
+        titleAr: title,
+        imagePath: id,
+        startsAt: DateTime(2020),
+        productId: product,
+        serviceId: service,
+      ),
+  ];
 
   @override
   Future<List<VehicleMake>> vehicleMakes() async => const [toyota];
@@ -474,4 +490,18 @@ class FakePush implements PushService {
   Future<void> enable() async => now = PushStatus.on;
   @override
   Future<void> disable() async => now = PushStatus.off;
+}
+
+class FakeInstall implements InstallService {
+  FakeInstall([this.way = InstallWay.none]);
+  @override
+  InstallWay way;
+  int asked = 0;
+
+  @override
+  Future<bool> install() async {
+    asked++;
+    way = InstallWay.none;
+    return true;
+  }
 }

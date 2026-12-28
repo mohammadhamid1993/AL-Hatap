@@ -85,8 +85,9 @@ class _DetailsState extends ConsumerState<_Details> {
       spacing: Spacing.md,
       children: [
         Gallery(images: product.images, icon: Icons.sell_outlined),
-        Text(
-          context.money(product.price),
+        PriceText(
+          product.price,
+          oldPrice: product.oldPrice,
           style: theme.textTheme.headlineSmall,
         ),
         Row(

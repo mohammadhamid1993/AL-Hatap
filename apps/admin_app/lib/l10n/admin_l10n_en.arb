@@ -269,5 +269,7 @@
   "pushError": "{code, select, not_subscribed{The customer has notifications off and sees this only in the app.} expired{It became too old before it could be sent.} no_account{The customer no longer has an account.} unreachable{The push service could not be reached.} other{The push service refused it. ({code})}}",
   "announce": "Announce the offer",
   "announceMessage": "Customers who agreed to hear about offers are told once.",
-  "announced": "The offer was sent. Customers told: {count}."
+  "announced": "The offer was sent. Customers told: {count}.",
+  "oldPrice": "Price before discount (IQD)",
+  "oldPriceHelp": "Optional. Shown crossed out with the discount. Customers pay the current price."
 }

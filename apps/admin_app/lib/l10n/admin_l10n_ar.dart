@@ -954,4 +954,11 @@ class AdminL10nAr extends AdminL10n {
   String announced(Object count) {
     return 'أُرسل العرض إلى $count من العملاء.';
   }
+
+  @override
+  String get oldPrice => 'السعر قبل التخفيض (د.ع)';
+
+  @override
+  String get oldPriceHelp =>
+      'اختياري. يظهر مشطوباً مع نسبة التخفيض. السعر الحالي هو ما يدفعه الزبون.';
 }

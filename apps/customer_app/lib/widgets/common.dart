@@ -64,7 +64,11 @@ class ServiceCard extends ConsumerWidget {
     imagePath: service.images.firstOrNull?.storagePath,
     icon: Icons.car_repair_outlined,
     title: context.pick(service.nameAr, service.nameEn),
-    price: servicePrice(context, service.price, service.priceIsStarting),
+    price: PriceText(
+      service.price,
+      oldPrice: service.oldPrice,
+      isStarting: service.priceIsStarting,
+    ),
     note: SharedL10n.of(context).minutes(service.durationMinutes),
   );
 }
@@ -73,6 +77,85 @@ String servicePrice(BuildContext context, int price, bool isStarting) =>
     isStarting
     ? CustomerL10n.of(context).priceFrom(context.money(price))
     : context.money(price);
+
+/// Whole percent off, or null without a discount.
+int? discountPercent(int price, int? oldPrice) {
+  if (oldPrice == null || oldPrice <= price) return null;
+  final percent = (oldPrice - price) * 100 ~/ oldPrice;
+  return percent == 0 ? null : percent;
+}
+
+/// What to pay, with the price before the discount crossed out.
+class PriceText extends StatelessWidget {
+  const PriceText(
+    this.price, {
+    this.oldPrice,
+    this.isStarting = false,
+    this.style,
+    super.key,
+  });
+
+  final int price;
+  final int? oldPrice;
+  final bool isStarting;
+  final TextStyle? style;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = CustomerL10n.of(context);
+    final theme = Theme.of(context);
+    final percent = discountPercent(price, oldPrice);
+    final now = Text(
+      servicePrice(context, price, isStarting),
+      style: style ?? theme.textTheme.titleSmall,
+    );
+    if (percent == null) return now;
+    final before = context.money(oldPrice!);
+    return Wrap(
+      spacing: Spacing.sm,
+      runSpacing: Spacing.xs,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        now,
+        Text(
+          before,
+          semanticsLabel: l10n.wasPrice(before),
+          style: theme.textTheme.bodySmall?.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+            decoration: TextDecoration.lineThrough,
+          ),
+        ),
+        DiscountBadge(percent),
+      ],
+    );
+  }
+}
+
+class DiscountBadge extends StatelessWidget {
+  const DiscountBadge(this.percent, {super.key});
+
+  final int percent;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: theme.colorScheme.primary,
+        borderRadius: Radii.control,
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: Spacing.sm),
+        child: Text(
+          CustomerL10n.of(context).discount(percent),
+          style: theme.textTheme.labelMedium?.copyWith(
+            color: theme.colorScheme.onPrimary,
+          ),
+        ),
+      ),
+    );
+  }
+}
 
 class ProductCard extends StatelessWidget {
   const ProductCard(this.product, {super.key});
@@ -85,7 +168,7 @@ class ProductCard extends StatelessWidget {
     imagePath: product.images.firstOrNull?.storagePath,
     icon: Icons.sell_outlined,
     title: context.pick(product.nameAr, product.nameEn),
-    price: context.money(product.price),
+    price: PriceText(product.price, oldPrice: product.oldPrice),
   );
 }
 
@@ -103,7 +186,7 @@ class _PictureCard extends ConsumerWidget {
   final String? imagePath;
   final IconData icon;
   final String title;
-  final String price;
+  final Widget price;
   final String? note;
 
   @override
@@ -126,7 +209,7 @@ class _PictureCard extends ConsumerWidget {
                 spacing: Spacing.xs,
                 children: [
                   Text(title, style: theme.textTheme.titleMedium),
-                  Text(price, style: theme.textTheme.titleSmall),
+                  price,
                   if (note case final note?)
                     Text(
                       note,

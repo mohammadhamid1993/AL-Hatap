@@ -1713,6 +1713,18 @@ abstract class AdminL10n {
   /// In ar, this message translates to:
   /// **'أُرسل العرض إلى {count} من العملاء.'**
   String announced(Object count);
+
+  /// No description provided for @oldPrice.
+  ///
+  /// In ar, this message translates to:
+  /// **'السعر قبل التخفيض (د.ع)'**
+  String get oldPrice;
+
+  /// No description provided for @oldPriceHelp.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختياري. يظهر مشطوباً مع نسبة التخفيض. السعر الحالي هو ما يدفعه الزبون.'**
+  String get oldPriceHelp;
 }
 
 class _AdminL10nDelegate extends LocalizationsDelegate<AdminL10n> {

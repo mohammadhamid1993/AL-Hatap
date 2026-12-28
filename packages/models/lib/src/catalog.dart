@@ -41,6 +41,9 @@ abstract class CarService with _$CarService {
     @Default('') String descriptionAr,
     String? descriptionEn,
     required int price,
+
+    /// What it cost before the discount, if there is one.
+    int? oldPrice,
     @Default(false) bool priceIsStarting,
     required int durationMinutes,
     @Default(false) bool countsForLoyalty,
@@ -107,6 +110,9 @@ abstract class Product with _$Product {
     @Default('') String descriptionAr,
     String? descriptionEn,
     required int price,
+
+    /// What it cost before the discount, if there is one.
+    int? oldPrice,
     @Default(<ProductSpec>[]) List<ProductSpec> specs,
     @Default(false) bool fitsAllVehicles,
     @Default(false) bool isFeatured,

@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 import 'package:validators/validators.dart';
 
+import '../../install/install_prompt.dart';
 import '../../l10n/customer_l10n.dart';
 import '../../routes.dart';
 import '../../state.dart';
@@ -72,6 +73,7 @@ class AccountScreen extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: Spacing.md),
+        const InstallCard(),
         links([
           (Icons.tune, shared.settings, Routes.settings),
           (Icons.privacy_tip_outlined, l10n.privacy, Routes.privacy),

@@ -175,6 +175,9 @@ class _ServiceFormState extends ConsumerState<_ServiceForm> {
   late final _textAr = TextEditingController(text: _before?.descriptionAr);
   late final _textEn = TextEditingController(text: _before?.descriptionEn);
   late final _price = TextEditingController(text: _before?.price.toString());
+  late final _oldPrice = TextEditingController(
+    text: _before?.oldPrice?.toString(),
+  );
   late final _minutes = TextEditingController(
     text: _before?.durationMinutes.toString(),
   );
@@ -194,6 +197,7 @@ class _ServiceFormState extends ConsumerState<_ServiceForm> {
       _textAr,
       _textEn,
       _price,
+      _oldPrice,
       _minutes,
       _order,
     ]) {
@@ -214,6 +218,7 @@ class _ServiceFormState extends ConsumerState<_ServiceForm> {
         descriptionAr: _textAr.text.trim(),
         descriptionEn: optionalText(_textEn),
         price: int.parse(_price.text),
+        oldPrice: int.tryParse(_oldPrice.text),
         priceIsStarting: _starting,
         durationMinutes: int.parse(_minutes.text),
         countsForLoyalty: _loyalty,
@@ -294,6 +299,7 @@ class _ServiceFormState extends ConsumerState<_ServiceForm> {
             ltr: true,
           ),
           NumberField(controller: _price, label: l10n.price),
+          OldPriceField(controller: _oldPrice, price: _price),
           Toggle(
             label: l10n.priceIsStarting,
             value: _starting,

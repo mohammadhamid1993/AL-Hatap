@@ -560,4 +560,84 @@ class CustomerL10nAr extends CustomerL10n {
 
   @override
   String get signUpPrivacy => 'بإنشاء الحساب أنت موافق على سياسة الخصوصية.';
+
+  @override
+  String wasPrice(String price) {
+    return 'السعر السابق $price';
+  }
+
+  @override
+  String discount(int percent) {
+    return 'خصم $percent٪';
+  }
+
+  @override
+  String get pauseSlides => 'إيقاف الحركة';
+
+  @override
+  String get playSlides => 'تشغيل الحركة';
+
+  @override
+  String get previousSlide => 'العرض السابق';
+
+  @override
+  String get nextSlide => 'العرض التالي';
+
+  @override
+  String get installApp => 'تثبيت التطبيق';
+
+  @override
+  String get installTitle => 'ثبّت تطبيق المركز على هاتفك';
+
+  @override
+  String get installMessage =>
+      'يفتح من الشاشة الرئيسية بلمسة واحدة، وتصلك إشعارات حجوزاتك وطلباتك.';
+
+  @override
+  String get install => 'تثبيت';
+
+  @override
+  String get installHow => 'طريقة التثبيت';
+
+  @override
+  String get later => 'لاحقاً';
+
+  @override
+  String get gotIt => 'فهمت';
+
+  @override
+  String get installIos1 =>
+      'اضغط زر المشاركة في المتصفح. قد تجده داخل زر النقاط الثلاث.';
+
+  @override
+  String get installIos2 => 'اختر «إضافة إلى الشاشة الرئيسية» ثم «إضافة».';
+
+  @override
+  String get installIos3 =>
+      'افتح التطبيق من أيقونته الجديدة ثم فعّل الإشعارات.';
+
+  @override
+  String get installAndroid1 =>
+      'افتح قائمة المتصفح (النقاط الثلاث أو الخطوط الثلاثة).';
+
+  @override
+  String get installAndroid2 =>
+      'اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».';
+
+  @override
+  String get installAndroid3 => 'افتح التطبيق من أيقونته الجديدة.';
+
+  @override
+  String get installInApp1 =>
+      'أنت تتصفح من داخل تطبيق آخر، ولا يمكن التثبيت من هنا.';
+
+  @override
+  String get installInApp2 =>
+      'افتح قائمة هذه الصفحة واختر الفتح في المتصفح، مثل Safari أو Chrome.';
+
+  @override
+  String get installInApp3 => 'سيظهر لك اقتراح التثبيت هناك.';
+
+  @override
+  String get pushTitle => 'فعّل الإشعارات';
 }

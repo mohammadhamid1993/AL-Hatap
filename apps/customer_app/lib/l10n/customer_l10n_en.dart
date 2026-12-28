@@ -565,4 +565,84 @@ class CustomerL10nEn extends CustomerL10n {
   @override
   String get signUpPrivacy =>
       'By creating an account you agree to the privacy policy.';
+
+  @override
+  String wasPrice(String price) {
+    return 'Was $price';
+  }
+
+  @override
+  String discount(int percent) {
+    return '$percent% off';
+  }
+
+  @override
+  String get pauseSlides => 'Pause slides';
+
+  @override
+  String get playSlides => 'Play slides';
+
+  @override
+  String get previousSlide => 'Previous offer';
+
+  @override
+  String get nextSlide => 'Next offer';
+
+  @override
+  String get installApp => 'Install the app';
+
+  @override
+  String get installTitle => 'Install our app on your phone';
+
+  @override
+  String get installMessage =>
+      'Opens from your home screen with one tap, and notifies you about bookings and orders.';
+
+  @override
+  String get install => 'Install';
+
+  @override
+  String get installHow => 'How to install';
+
+  @override
+  String get later => 'Later';
+
+  @override
+  String get gotIt => 'Got it';
+
+  @override
+  String get installIos1 =>
+      'Tap the Share button in your browser. It may be inside the three-dot button.';
+
+  @override
+  String get installIos2 => 'Choose \"Add to Home Screen\", then \"Add\".';
+
+  @override
+  String get installIos3 =>
+      'Open the app from its new icon, then turn on notifications.';
+
+  @override
+  String get installAndroid1 =>
+      'Open the browser menu (three dots or three lines).';
+
+  @override
+  String get installAndroid2 =>
+      'Choose \"Install app\" or \"Add to Home screen\".';
+
+  @override
+  String get installAndroid3 => 'Open the app from its new icon.';
+
+  @override
+  String get installInApp1 =>
+      'You are browsing inside another app, which cannot install this one.';
+
+  @override
+  String get installInApp2 =>
+      'Open this page\'s menu and choose to open it in a browser, such as Safari or Chrome.';
+
+  @override
+  String get installInApp3 => 'You will be offered the installation there.';
+
+  @override
+  String get pushTitle => 'Turn on notifications';
 }

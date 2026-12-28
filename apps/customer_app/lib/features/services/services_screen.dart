@@ -94,12 +94,10 @@ class ServiceScreen extends ConsumerWidget {
                   ),
                 PaddedCard(
                   children: [
-                    Text(
-                      servicePrice(
-                        context,
-                        service.price,
-                        service.priceIsStarting,
-                      ),
+                    PriceText(
+                      service.price,
+                      oldPrice: service.oldPrice,
+                      isStarting: service.priceIsStarting,
                       style: Theme.of(context).textTheme.headlineSmall,
                     ),
                     InfoRow(

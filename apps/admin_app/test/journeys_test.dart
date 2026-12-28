@@ -200,6 +200,7 @@ void main() {
 
       await tester.fill('الاسم بالعربية', 'بطارية');
       await tester.fill('السعر (د.ع)', '90000');
+      await tester.fill('السعر قبل التخفيض (د.ع)', '100000');
       await tester.fill('الكمية الحالية في المخزن', '4');
       await tester.click(find.byType(DropdownButtonFormField<String>));
       await tester.tap(find.text('فلاتر').last);
@@ -208,6 +209,7 @@ void main() {
 
       final product = server.calls['saveProduct']!.first! as Product;
       expect(product.price, 90000);
+      expect(product.oldPrice, 100000);
       expect(product.categoryId, 'filters');
       final stock = server.calls['changeStock']!.single! as PendingStockChange;
       expect((stock.productId, stock.delta), (product.id, 4));

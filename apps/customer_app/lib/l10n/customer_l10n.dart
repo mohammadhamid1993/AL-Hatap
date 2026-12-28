@@ -1066,6 +1066,144 @@ abstract class CustomerL10n {
   /// In ar, this message translates to:
   /// **'بإنشاء الحساب أنت موافق على سياسة الخصوصية.'**
   String get signUpPrivacy;
+
+  /// No description provided for @wasPrice.
+  ///
+  /// In ar, this message translates to:
+  /// **'السعر السابق {price}'**
+  String wasPrice(String price);
+
+  /// No description provided for @discount.
+  ///
+  /// In ar, this message translates to:
+  /// **'خصم {percent}٪'**
+  String discount(int percent);
+
+  /// No description provided for @pauseSlides.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيقاف الحركة'**
+  String get pauseSlides;
+
+  /// No description provided for @playSlides.
+  ///
+  /// In ar, this message translates to:
+  /// **'تشغيل الحركة'**
+  String get playSlides;
+
+  /// No description provided for @previousSlide.
+  ///
+  /// In ar, this message translates to:
+  /// **'العرض السابق'**
+  String get previousSlide;
+
+  /// No description provided for @nextSlide.
+  ///
+  /// In ar, this message translates to:
+  /// **'العرض التالي'**
+  String get nextSlide;
+
+  /// No description provided for @installApp.
+  ///
+  /// In ar, this message translates to:
+  /// **'تثبيت التطبيق'**
+  String get installApp;
+
+  /// No description provided for @installTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ثبّت تطبيق المركز على هاتفك'**
+  String get installTitle;
+
+  /// No description provided for @installMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'يفتح من الشاشة الرئيسية بلمسة واحدة، وتصلك إشعارات حجوزاتك وطلباتك.'**
+  String get installMessage;
+
+  /// No description provided for @install.
+  ///
+  /// In ar, this message translates to:
+  /// **'تثبيت'**
+  String get install;
+
+  /// No description provided for @installHow.
+  ///
+  /// In ar, this message translates to:
+  /// **'طريقة التثبيت'**
+  String get installHow;
+
+  /// No description provided for @later.
+  ///
+  /// In ar, this message translates to:
+  /// **'لاحقاً'**
+  String get later;
+
+  /// No description provided for @gotIt.
+  ///
+  /// In ar, this message translates to:
+  /// **'فهمت'**
+  String get gotIt;
+
+  /// No description provided for @installIos1.
+  ///
+  /// In ar, this message translates to:
+  /// **'اضغط زر المشاركة في المتصفح. قد تجده داخل زر النقاط الثلاث.'**
+  String get installIos1;
+
+  /// No description provided for @installIos2.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر «إضافة إلى الشاشة الرئيسية» ثم «إضافة».'**
+  String get installIos2;
+
+  /// No description provided for @installIos3.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح التطبيق من أيقونته الجديدة ثم فعّل الإشعارات.'**
+  String get installIos3;
+
+  /// No description provided for @installAndroid1.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح قائمة المتصفح (النقاط الثلاث أو الخطوط الثلاثة).'**
+  String get installAndroid1;
+
+  /// No description provided for @installAndroid2.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».'**
+  String get installAndroid2;
+
+  /// No description provided for @installAndroid3.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح التطبيق من أيقونته الجديدة.'**
+  String get installAndroid3;
+
+  /// No description provided for @installInApp1.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنت تتصفح من داخل تطبيق آخر، ولا يمكن التثبيت من هنا.'**
+  String get installInApp1;
+
+  /// No description provided for @installInApp2.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح قائمة هذه الصفحة واختر الفتح في المتصفح، مثل Safari أو Chrome.'**
+  String get installInApp2;
+
+  /// No description provided for @installInApp3.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيظهر لك اقتراح التثبيت هناك.'**
+  String get installInApp3;
+
+  /// No description provided for @pushTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'فعّل الإشعارات'**
+  String get pushTitle;
 }
 
 class _CustomerL10nDelegate extends LocalizationsDelegate<CustomerL10n> {

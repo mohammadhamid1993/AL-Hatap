@@ -146,6 +146,30 @@ class NumberField extends StatelessWidget {
   );
 }
 
+/// The price before a discount: empty, or above the current [price].
+class OldPriceField extends StatelessWidget {
+  const OldPriceField({
+    required this.controller,
+    required this.price,
+    super.key,
+  });
+
+  final TextEditingController controller;
+  final TextEditingController price;
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: price,
+    builder: (context, _) => NumberField(
+      controller: controller,
+      label: AdminL10n.of(context).oldPrice,
+      helper: AdminL10n.of(context).oldPriceHelp,
+      required: false,
+      min: (int.tryParse(price.text) ?? 0) + 1,
+    ),
+  );
+}
+
 class DateField extends StatelessWidget {
   const DateField({
     required this.label,

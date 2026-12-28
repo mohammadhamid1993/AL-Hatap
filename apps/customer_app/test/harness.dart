@@ -1,4 +1,5 @@
 import 'package:customer_app/app.dart';
+import 'package:customer_app/install/install_prompt.dart';
 import 'package:customer_app/push/push_controller.dart';
 import 'package:customer_app/state.dart';
 import 'package:design_system/design_system.dart';
@@ -23,6 +24,8 @@ extension CustomerAppTester on WidgetTester {
     double textScale = 1,
     FakeDevice? device,
     FakePush? push,
+    FakeInstall? install,
+    bool suggestions = false,
   }) async {
     view.devicePixelRatio = 1;
     view.physicalSize = size;
@@ -31,6 +34,12 @@ extension CustomerAppTester on WidgetTester {
     addTearDown(platformDispatcher.clearTextScaleFactorTestValue);
     final store = InMemoryStore();
     await store.setString('settings.language', language);
+    if (!suggestions) {
+      await store.setString(
+        OpeningSuggestion.pushKey,
+        DateTime.now().toIso8601String(),
+      );
+    }
     await pumpWidget(
       ProviderScope(
         key: UniqueKey(),
@@ -40,6 +49,7 @@ extension CustomerAppTester on WidgetTester {
           configStatusProvider.overrideWithValue(ready),
           deviceServicesProvider.overrideWithValue(device ?? FakeDevice()),
           pushServiceProvider.overrideWithValue(push ?? FakePush()),
+          installServiceProvider.overrideWithValue(install ?? FakeInstall()),
           authRepositoryProvider.overrideWithValue(FakeAuth(server)),
           catalogRepositoryProvider.overrideWithValue(FakeCatalog(server)),
           customerRepositoryProvider.overrideWithValue(FakeCustomer(server)),
