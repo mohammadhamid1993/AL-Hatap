@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared/shared.dart';
 
+import 'features/access/idle_lock.dart';
 import 'l10n/admin_l10n.dart';
 import 'router.dart';
 import 'state.dart';
@@ -35,6 +36,7 @@ class _AdminAppState extends State<AdminApp> {
       title: (context) => AdminL10n.of(context).appTitle,
       router: _router,
       localizationsDelegate: AdminL10n.delegate,
+      cover: (child) => IdleLock(child: child),
     ),
   );
 }

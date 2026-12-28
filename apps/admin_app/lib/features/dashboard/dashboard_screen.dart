@@ -11,6 +11,7 @@ import '../../state.dart';
 import '../../widgets/period_picker.dart';
 import '../bookings/booking_card.dart';
 import '../orders/order_card.dart';
+import 'alerts_screen.dart';
 
 class DashboardScreen extends ConsumerStatefulWidget {
   const DashboardScreen({super.key});
@@ -26,17 +27,21 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
   Widget build(BuildContext context) {
     final l10n = AdminL10n.of(context);
     final summary = dashboardProvider(_period);
-    final orders = ordersProvider(OrderFilter.waiting);
+    final reports = ref.may(StaffArea.reports);
     return PageFrame(
       title: l10n.dashboard,
+      actions: const [AlertsBell()],
       onRefresh: () async {
         ref
           ..invalidate(summary)
-          ..invalidate(orders)
+          ..invalidate(ordersProvider(OrderFilter.waiting))
           ..invalidate(waitingBookingsProvider);
         await ref.read(summary.future);
       },
       children: [
+        if (ref.may(StaffArea.bookings)) const _WaitingBookings(),
+        if (ref.may(StaffArea.orders)) const _WaitingOrders(),
+        const SizedBox(height: Spacing.md),
         AsyncView(
           value: ref.watch(summary),
           onRetry: () => ref.invalidate(summary),
@@ -55,49 +60,67 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
           ),
         ),
         const SizedBox(height: Spacing.md),
+        if (reports)
+          ResponsiveGrid(
+            minItemWidth: 320,
+            children: [
+              TopList(
+                title: l10n.topProducts,
+                value: ref.watch(topProductsProvider(_period)),
+                onRetry: () => ref.invalidate(topProductsProvider(_period)),
+                limit: 5,
+              ),
+              TopList(
+                title: l10n.topServices,
+                value: ref.watch(topServicesProvider(_period)),
+                onRetry: () => ref.invalidate(topServicesProvider(_period)),
+                limit: 5,
+              ),
+            ],
+          ),
+      ],
+    );
+  }
+}
+
+/// Left out while nothing waits: the figures below say so already.
+class _WaitingBookings extends ConsumerWidget {
+  const _WaitingBookings();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final bookings = ref.watch(waitingBookingsProvider).value ?? const [];
+    if (bookings.isEmpty) return const SizedBox.shrink();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SectionTitle(AdminL10n.of(context).waitingBookings),
         ResponsiveGrid(
           minItemWidth: 320,
           children: [
-            TopList(
-              title: l10n.topProducts,
-              value: ref.watch(topProductsProvider(_period)),
-              onRetry: () => ref.invalidate(topProductsProvider(_period)),
-              limit: 5,
-            ),
-            TopList(
-              title: l10n.topServices,
-              value: ref.watch(topServicesProvider(_period)),
-              onRetry: () => ref.invalidate(topServicesProvider(_period)),
-              limit: 5,
-            ),
+            for (final booking in bookings.take(6)) BookingCard(booking),
           ],
         ),
-        SectionTitle(l10n.waitingOrders),
-        AsyncView(
-          value: ref.watch(orders),
-          onRetry: () => ref.invalidate(orders),
-          builder: (page) => page.items.isEmpty
-              ? Text(l10n.nothingWaiting)
-              : ResponsiveGrid(
-                  minItemWidth: 320,
-                  children: [
-                    for (final order in page.items.take(6)) OrderCard(order),
-                  ],
-                ),
-        ),
-        SectionTitle(l10n.waitingBookings),
-        AsyncView(
-          value: ref.watch(waitingBookingsProvider),
-          onRetry: () => ref.invalidate(waitingBookingsProvider),
-          builder: (bookings) => bookings.isEmpty
-              ? Text(l10n.nothingWaiting)
-              : ResponsiveGrid(
-                  minItemWidth: 320,
-                  children: [
-                    for (final booking in bookings.take(6))
-                      BookingCard(booking),
-                  ],
-                ),
+      ],
+    );
+  }
+}
+
+class _WaitingOrders extends ConsumerWidget {
+  const _WaitingOrders();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final orders =
+        ref.watch(ordersProvider(OrderFilter.waiting)).value?.items ?? const [];
+    if (orders.isEmpty) return const SizedBox.shrink();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SectionTitle(AdminL10n.of(context).waitingOrders),
+        ResponsiveGrid(
+          minItemWidth: 320,
+          children: [for (final order in orders.take(6)) OrderCard(order)],
         ),
       ],
     );
@@ -105,41 +128,58 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
 }
 
 /// What needs someone now, whatever the period.
-class _Attention extends StatelessWidget {
+class _Attention extends ConsumerWidget {
   const _Attention(this.data);
 
   final Dashboard data;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AdminL10n.of(context);
     return ResponsiveGrid(
       minItemWidth: 150,
       children: [
-        for (final (label, count, route) in [
-          (l10n.waitingOrders, data.ordersWaiting, Routes.orders),
-          (l10n.waitingBookings, data.bookingsWaiting, Routes.bookings),
-          (l10n.lowStock, data.lowStockProducts, Routes.inventory),
+        for (final (area, label, count, route) in [
           (
+            StaffArea.orders,
+            l10n.waitingOrders,
+            data.ordersWaiting,
+            Routes.orders,
+          ),
+          (
+            StaffArea.bookings,
+            l10n.waitingBookings,
+            data.bookingsWaiting,
+            Routes.bookings,
+          ),
+          (
+            StaffArea.catalog,
+            l10n.lowStock,
+            data.lowStockProducts,
+            Routes.inventory,
+          ),
+          (
+            StaffArea.customers,
             l10n.passwordRequests,
             data.passwordRequestsWaiting,
             Routes.passwordRequests,
           ),
         ])
-          PaddedCard(
-            onTap: () => context.go(route),
-            children: [
-              Text(
-                '$count',
-                style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                  color: count > 0
-                      ? Theme.of(context).colorScheme.secondary
-                      : null,
+          if (ref.may(area))
+            PaddedCard(
+              onTap: () => context.go(route),
+              children: [
+                Text(
+                  '$count',
+                  style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                    color: count > 0
+                        ? Theme.of(context).colorScheme.secondary
+                        : null,
+                  ),
                 ),
-              ),
-              Text(label),
-            ],
-          ),
+                Text(label),
+              ],
+            ),
       ],
     );
   }
@@ -158,32 +198,33 @@ class _Figures extends StatelessWidget {
     return ResponsiveGrid(
       minItemWidth: 260,
       children: [
-        PaddedCard(
-          children: [
-            Text(l10n.revenue, style: titles),
-            InfoRow(
-              label: l10n.revenueProducts,
-              value: context.money(data.revenue.products),
-            ),
-            InfoRow(
-              label: shared.deliveryFee,
-              value: context.money(data.revenue.delivery),
-            ),
-            InfoRow(
-              label: l10n.revenueServices,
-              value: context.money(data.revenue.services),
-            ),
-            InfoRow(
-              label: shared.total,
-              value: context.money(data.revenue.total),
-              emphasized: true,
-            ),
-            Text(
-              l10n.revenueNote,
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
-          ],
-        ),
+        if (data.revenue case final revenue?)
+          PaddedCard(
+            children: [
+              Text(l10n.revenue, style: titles),
+              InfoRow(
+                label: l10n.revenueProducts,
+                value: context.money(revenue.products),
+              ),
+              InfoRow(
+                label: shared.deliveryFee,
+                value: context.money(revenue.delivery),
+              ),
+              InfoRow(
+                label: l10n.revenueServices,
+                value: context.money(revenue.services),
+              ),
+              InfoRow(
+                label: shared.total,
+                value: context.money(revenue.total),
+                emphasized: true,
+              ),
+              Text(
+                l10n.revenueNote,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ],
+          ),
         PaddedCard(
           children: [
             Text(l10n.orders, style: titles),

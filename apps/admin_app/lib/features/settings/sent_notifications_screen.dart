@@ -1,10 +1,12 @@
 import 'package:design_system/design_system.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:models/models.dart';
 import 'package:shared/shared.dart';
 
 import '../../l10n/admin_l10n.dart';
+import '../../routes.dart';
 import '../../state.dart';
 import '../../widgets/common.dart';
 
@@ -18,6 +20,13 @@ class SentNotificationsScreen extends ConsumerWidget {
       title: l10n.sentNotifications,
       maxWidth: 720,
       onRefresh: () => ref.refresh(sentNotificationsProvider.future),
+      actions: [
+        FilledButton.icon(
+          onPressed: () => context.go(Routes.message),
+          icon: const Icon(Icons.send_outlined),
+          label: Text(l10n.sendMessage),
+        ),
+      ],
       children: [
         AsyncView(
           value: ref.watch(sentNotificationsProvider),

@@ -19,12 +19,16 @@ class AlHatapApp extends ConsumerWidget {
     required this.title,
     required this.router,
     required this.localizationsDelegate,
+    this.cover,
     super.key,
   });
 
   final String Function(BuildContext context) title;
   final GoRouter router;
   final LocalizationsDelegate<Object> localizationsDelegate;
+
+  /// Wraps every page and dialog, to be able to hide them all.
+  final Widget Function(Widget child)? cover;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => MaterialApp.router(
@@ -36,7 +40,10 @@ class AlHatapApp extends ConsumerWidget {
         children: [
           const OfflineBanner(),
           Expanded(
-            child: BackTrail(router: router, child: child!),
+            child: BackTrail(
+              router: router,
+              child: cover?.call(child!) ?? child!,
+            ),
           ),
         ],
       ),

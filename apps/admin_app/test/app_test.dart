@@ -1,6 +1,11 @@
+import 'dart:io';
+
+import 'package:admin_app/version.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:models/models.dart';
+import 'package:repositories/repositories.dart';
 import 'package:shared/shared.dart';
 
 import 'fakes.dart';
@@ -17,6 +22,7 @@ void main() {
     '/products': 'المنتجات',
     '/inventory': 'المخزون',
     '/customers': 'العملاء',
+    '/comments': 'التعليقات',
     '/offers': 'العروض',
     '/reports': 'التقارير',
     '/settings': 'الإعدادات',
@@ -67,6 +73,31 @@ void main() {
     }
   });
 
+  test('the version shown is the one built', () {
+    expect(
+      File('pubspec.yaml').readAsStringSync(),
+      contains('version: $appVersion+'),
+    );
+  });
+
+  testWidgets('staff see only what they were let into', (tester) async {
+    server.rights = const StaffRights(
+      profileId: 'worker',
+      isOwner: false,
+      areas: {StaffArea.bookings},
+    );
+    await tester.pumpApp(server, size: desktop, location: '/orders');
+    expect(find.text('هذا القسم غير متاح لك'), findsOneWidget);
+    expect(find.text('المنتجات'), findsNothing);
+    await tester.tap(find.text('الحجوزات').first);
+    await tester.pumpAndSettle();
+    expect(tester.heading, 'الحجوزات');
+    await tester.tap(find.text('الإعدادات').first);
+    await tester.pumpAndSettle();
+    expect(find.text('الموظفون'), findsNothing);
+    expect(find.text('الأمان والأجهزة'), findsOneWidget);
+  });
+
   testWidgets('an unknown address offers a working way home', (tester) async {
     await tester.pumpApp(server, location: '/does-not-exist');
     expect(find.byType(NotFoundScreen), findsOneWidget);
@@ -91,7 +122,14 @@ void main() {
     '/inventory/view/filter',
     '/customers/view/ali',
     '/customers/password-requests',
-    '/customers/reviews',
+    '/comments/reviews',
+    '/customers/new',
+    '/alerts',
+    '/offers/message',
+    '/offers/message?to=ali',
+    '/settings/levels',
+    '/settings/staff',
+    '/settings/security',
     '/offers/coupons',
     '/offers/coupons/new',
     '/offers/coupons/view/coupon',

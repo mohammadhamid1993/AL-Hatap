@@ -23,6 +23,11 @@ class OffersScreen extends ConsumerWidget {
       onRefresh: () => ref.refresh(panelOffersProvider.future),
       actions: [
         OutlinedButton.icon(
+          onPressed: () => context.go(Routes.message),
+          icon: const Icon(Icons.send_outlined),
+          label: Text(l10n.sendMessage),
+        ),
+        OutlinedButton.icon(
           onPressed: () => context.go(Routes.coupons),
           icon: const Icon(Icons.confirmation_number_outlined),
           label: Text(l10n.coupons),
@@ -226,7 +231,7 @@ class _OfferFormState extends ConsumerState<_OfferForm> {
 
   void _done() {
     ref.invalidate(panelOffersProvider);
-    if (mounted) context.go(Routes.offers);
+    if (mounted) context.goInstead(Routes.offers);
   }
 
   @override

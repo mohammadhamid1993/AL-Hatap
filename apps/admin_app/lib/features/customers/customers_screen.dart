@@ -1,4 +1,3 @@
-import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -23,78 +22,6 @@ class CustomersScreen extends ConsumerStatefulWidget {
 class _CustomersScreenState extends ConsumerState<CustomersScreen> {
   String _text = '';
 
-  /// Someone who visits without an account. A phone that already has one is
-  /// only used again when the administrator insists.
-  Future<void> _add() async {
-    final l10n = AdminL10n.of(context);
-    final router = GoRouter.of(context);
-    final name = TextEditingController();
-    final phone = TextEditingController();
-    String? opened;
-    final saved = await showFormDialog(
-      context,
-      title: l10n.newCustomer,
-      fields: (_, _) => [
-        AppTextField(
-          controller: name,
-          label: l10n.fullName,
-          required: true,
-          maxLength: 80,
-        ),
-        PhoneField(controller: phone),
-        Text(l10n.newCustomerNote),
-      ],
-      onSave: () async {
-        final operations = ref.read(operationsRepositoryProvider);
-        try {
-          opened = await operations.createCustomer(
-            name: name.text.trim(),
-            phone: phone.text,
-          );
-        } on RejectedFailure catch (failure) {
-          final existing = switch (failure.detail) {
-            {'profile_id': final String id} => id,
-            _ => null,
-          };
-          if (existing == null || !mounted) rethrow;
-          final open = await showDialog<bool>(
-            context: context,
-            builder: (context) => AlertDialog(
-              title: Text(l10n.customerExists),
-              content: Text(
-                failure.code == 'account_exists'
-                    ? l10n.accountExistsMessage
-                    : l10n.customerExistsMessage,
-              ),
-              actions: [
-                if (failure.code == 'account_exists')
-                  TextButton(
-                    onPressed: () => Navigator.pop(context, false),
-                    child: Text(l10n.createAnyway),
-                  ),
-                FilledButton(
-                  onPressed: () => Navigator.pop(context, true),
-                  child: Text(l10n.openCustomer),
-                ),
-              ],
-            ),
-          );
-          if (open == null) rethrow;
-          opened = open
-              ? existing
-              : await operations.createCustomer(
-                  name: name.text.trim(),
-                  phone: phone.text,
-                  allowExisting: true,
-                );
-        }
-      },
-    );
-    if (!saved) return;
-    ref.invalidate(customersProvider);
-    router.go(Routes.customer(opened!));
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = AdminL10n.of(context);
@@ -104,19 +31,14 @@ class _CustomersScreenState extends ConsumerState<CustomersScreen> {
       onRefresh: () => ref.refresh(customers.future),
       actions: [
         IconButton(
-          onPressed: () => context.go(Routes.reviews),
-          tooltip: l10n.reviews,
-          icon: const Icon(Icons.star_outline),
-        ),
-        IconButton(
           onPressed: () => context.go(Routes.passwordRequests),
           tooltip: l10n.passwordRequests,
           icon: const Icon(Icons.lock_reset),
         ),
         FilledButton.icon(
-          onPressed: _add,
+          onPressed: () => context.go(Routes.newCustomer),
           icon: const Icon(Icons.add),
-          label: Text(SharedL10n.of(context).add),
+          label: Text(l10n.newCustomer),
         ),
       ],
       children: [

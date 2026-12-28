@@ -90,7 +90,7 @@ class AdminL10nEn extends AdminL10n {
 
   @override
   String get deniedMessage =>
-      'The system owner grants administrator access in the database. Sign in with another account, or ask for access.';
+      'Ask the owner to add you under Settings, Staff, or sign in with another account.';
 
   @override
   String get codePrompt =>
@@ -239,7 +239,7 @@ class AdminL10nEn extends AdminL10n {
   String get rewardRequested => 'Asked to use the free oil change';
 
   @override
-  String get confirmBooking => 'Confirm booking';
+  String get confirmBooking => 'Accept';
 
   @override
   String get startWork => 'Start work';
@@ -301,7 +301,7 @@ class AdminL10nEn extends AdminL10n {
   String get editDeliveryFee => 'Change delivery fee';
 
   @override
-  String get confirmOrder => 'Confirm order';
+  String get confirmOrder => 'Accept order';
 
   @override
   String get markReady => 'Ready for pickup';
@@ -516,14 +516,14 @@ class AdminL10nEn extends AdminL10n {
   }
 
   @override
-  String get newCustomer => 'New customer';
+  String get newCustomer => 'New customer account';
 
   @override
   String get fullName => 'Full name';
 
   @override
   String get newCustomerNote =>
-      'For someone who visits without an account. You can invite them later to link this record to their account.';
+      'Enter the customer and their car, then send them the link on WhatsApp. They choose a password and find their car, services and loyalty card ready.';
 
   @override
   String get customerExists => 'This number is already registered';
@@ -601,15 +601,15 @@ class AdminL10nEn extends AdminL10n {
   String get addVehicle => 'Add a car';
 
   @override
-  String get invitation => 'Invitation code';
+  String get invitation => 'Account link';
 
   @override
-  String invitationMessage(Object code) {
-    return 'Your code to link your record to your account in the Al-Hatap app: $code. Do not share it.';
+  String invitationMessage(String name, String link) {
+    return 'Hello $name, AL-HATAP Auto Service Center prepared an account for you with your cars and services. Open the link and choose a password:\n$link\nThe link is yours alone. Do not share it.';
   }
 
   @override
-  String get invite => 'Invite to link an account';
+  String get invite => 'Send account link';
 
   @override
   String get block => 'Suspend account';
@@ -741,7 +741,7 @@ class AdminL10nEn extends AdminL10n {
   String get vehicleNames => 'Car makes and models';
 
   @override
-  String get auditLog => 'Change log';
+  String get auditLog => 'Activity log';
 
   @override
   String get whatsappNumber => 'The centre\'s WhatsApp number';
@@ -879,6 +879,10 @@ class AdminL10nEn extends AdminL10n {
       'delete_customer': 'Deleted',
       'resend_notification': 'Sent again',
       'announce_offer': 'Announced',
+      'propose_extra': 'Extra work proposed',
+      'reschedule_booking': 'Time changed',
+      'send_message': 'Notification sent',
+      'delete_comment': 'Comment deleted',
       'other': '$action',
     });
     return '$_temp0';
@@ -911,6 +915,9 @@ class AdminL10nEn extends AdminL10n {
       'profiles': 'Customers',
       'password_reset_requests': 'Password requests',
       'notifications': 'Notifications',
+      'comments': 'Comments',
+      'customer_levels': 'Customer levels',
+      'coupons': 'Coupons',
       'other': '$entity',
     });
     return '$_temp0';
@@ -1079,4 +1086,395 @@ class AdminL10nEn extends AdminL10n {
   @override
   String get descriptionHelp =>
       'Start a line with a dash - to list it under “What is included”.';
+
+  @override
+  String version(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get open => 'Open';
+
+  @override
+  String get comments => 'Comments';
+
+  @override
+  String get closedTitle => 'This section is not open to you';
+
+  @override
+  String get closedMessage => 'Ask the owner to add it to your permissions.';
+
+  @override
+  String get alerts => 'Notifications';
+
+  @override
+  String alertsUnread(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Notifications: $count unread',
+      zero: 'Notifications',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noAlerts => 'No notifications';
+
+  @override
+  String get noAlertsMessage => 'New bookings, orders and comments show here.';
+
+  @override
+  String get alertsOnPhone =>
+      'To get these on your phone while the panel is closed: open the customer app, sign in with this same account and allow notifications.';
+
+  @override
+  String get lockedTitle => 'The panel is locked';
+
+  @override
+  String get lockedMessage =>
+      'The panel was not used for a while. Enter the code of your authenticator app to go on where you left off.';
+
+  @override
+  String get security => 'Security and devices';
+
+  @override
+  String get lockAfter => 'Automatic lock';
+
+  @override
+  String get lockHelp =>
+      'The panel locks on this device when it is not used for this long, and opens with the authenticator code.';
+
+  @override
+  String minutes(String count) {
+    return '$count minutes';
+  }
+
+  @override
+  String get devices => 'Devices signed in to your account';
+
+  @override
+  String get devicesHelp =>
+      'If you see a device you do not know, sign it out and change your password.';
+
+  @override
+  String get endOthers => 'Sign out of all other devices';
+
+  @override
+  String get endedOthers => 'Signed out of the other devices.';
+
+  @override
+  String get thisDevice => 'This device';
+
+  @override
+  String get endSession => 'Sign out';
+
+  @override
+  String signedInAt(String time) {
+    return 'Signed in: $time';
+  }
+
+  @override
+  String lastSeen(String time) {
+    return 'Last used: $time';
+  }
+
+  @override
+  String get commentsEverywhere =>
+      'Comments are open on all services and products';
+
+  @override
+  String get takesComments => 'Takes comments';
+
+  @override
+  String get noComments => 'No comments yet';
+
+  @override
+  String get noCommentsMessage =>
+      'What customers write on services and products shows here.';
+
+  @override
+  String get reply => 'Reply';
+
+  @override
+  String get replyText => 'Your reply, in the name of the centre';
+
+  @override
+  String get send => 'Send';
+
+  @override
+  String get deleteComment => 'Delete comment';
+
+  @override
+  String get deleteCommentMessage =>
+      'The comment and all replies to it will be deleted.';
+
+  @override
+  String get centreReply => 'Reply of the centre';
+
+  @override
+  String get closeComments => 'Close its comments';
+
+  @override
+  String get openComments => 'Open its comments';
+
+  @override
+  String get rejectBooking => 'Reject';
+
+  @override
+  String get moveBooking => 'Change time';
+
+  @override
+  String get moved => 'Time changed';
+
+  @override
+  String get reasonFull => 'That time is full';
+
+  @override
+  String get reasonClosed => 'The centre is closed then';
+
+  @override
+  String get reasonParts => 'The part is not available';
+
+  @override
+  String get reasonStock => 'Out of stock';
+
+  @override
+  String get reasonArea => 'We do not deliver there';
+
+  @override
+  String get reasonNoAnswer => 'We could not reach you';
+
+  @override
+  String get chooseTime => 'Choose a time';
+
+  @override
+  String get noFreeTimes => 'No free times on this day.';
+
+  @override
+  String get freeHour => 'Free';
+
+  @override
+  String get extras => 'Extra work';
+
+  @override
+  String get addExtra => 'Extra work the customer approves';
+
+  @override
+  String get askCustomer => 'Send to the customer';
+
+  @override
+  String get extraHelp =>
+      'The customer gets the price and accepts or declines on their phone. What they accepted is recorded when the booking is completed.';
+
+  @override
+  String get extraName => 'Work needed';
+
+  @override
+  String extraStatus(String status) {
+    String _temp0 = intl.Intl.selectLogic(status, {
+      'waiting': 'Waiting for the customer',
+      'accepted': 'Accepted',
+      'declined': 'Declined',
+      'withdrawn': 'Withdrawn',
+      'other': '$status',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get extraWaiting => 'Extra work waits for the customer';
+
+  @override
+  String get withdraw => 'Withdraw';
+
+  @override
+  String get customerCreated => 'The customer was created. Finish the rest.';
+
+  @override
+  String get withCar => 'Add their car';
+
+  @override
+  String get withService => 'Record a service done for them';
+
+  @override
+  String get createAndSend => 'Create and send the link';
+
+  @override
+  String get level => 'Level (visits)';
+
+  @override
+  String levelName(String level) {
+    String _temp0 = intl.Intl.selectLogic(level, {
+      'silver': 'Silver',
+      'gold': 'Gold',
+      'diamond': 'Diamond',
+      'other': '$level',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get levels => 'Customer levels';
+
+  @override
+  String get levelsHelp =>
+      'A customer rises by the number of visits, and sees the perks you write here.';
+
+  @override
+  String get levelVisits => 'Starts at this many visits';
+
+  @override
+  String get perksAr => 'Perks in Arabic (optional)';
+
+  @override
+  String get perksEn => 'Perks in English (optional)';
+
+  @override
+  String get sendMessage => 'Send a notification';
+
+  @override
+  String get messageTo => 'To';
+
+  @override
+  String get toEveryone => 'All customers';
+
+  @override
+  String get toOfferReaders => 'Only those who agreed to offers';
+
+  @override
+  String get messageTitle => 'Title';
+
+  @override
+  String get messageBody => 'Text';
+
+  @override
+  String get messageHelp =>
+      'It always shows inside the customer’s app, and reaches their phone if they allowed notifications.';
+
+  @override
+  String get sendAllConfirm => 'This goes to every registered customer.';
+
+  @override
+  String get sendOffersConfirm =>
+      'This goes to customers who agreed to receive offers.';
+
+  @override
+  String messageSent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Sent to $count customers.',
+      one: 'Sent to one customer.',
+      zero: 'Nobody to send it to.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get staff => 'Staff';
+
+  @override
+  String get newStaff => 'Add staff';
+
+  @override
+  String get newStaffHelp =>
+      'The person signs up in the customer app first; then add their number here. On their first sign-in to the panel they link an authenticator app.';
+
+  @override
+  String get staffMay => 'May use';
+
+  @override
+  String staffArea(String area) {
+    String _temp0 = intl.Intl.selectLogic(area, {
+      'bookings': 'Bookings',
+      'orders': 'Orders',
+      'customers': 'Customers',
+      'catalog': 'Services, products and stock',
+      'offers': 'Offers and notifications',
+      'comments': 'Comments and reviews',
+      'reports': 'Reports and revenue',
+      'settings': 'Centre settings',
+      'other': '$area',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get staffActive => 'May sign in';
+
+  @override
+  String get editStaff => 'Change permissions';
+
+  @override
+  String get removeStaff => 'Remove';
+
+  @override
+  String get removeStaffMessage =>
+      'They can no longer open the panel. Their customer account stays.';
+
+  @override
+  String get owner => 'Owner';
+
+  @override
+  String get ownerMay => 'All sections, staff and the activity log';
+
+  @override
+  String auditField(String field) {
+    String _temp0 = intl.Intl.selectLogic(field, {
+      'name_ar': 'Arabic name',
+      'name_en': 'English name',
+      'title_ar': 'Arabic title',
+      'title_en': 'English title',
+      'description_ar': 'Arabic description',
+      'description_en': 'English description',
+      'price': 'Price',
+      'old_price': 'Old price',
+      'discount_ends_at': 'End of discount',
+      'is_active': 'Active',
+      'is_featured': 'Featured',
+      'is_bookable': 'Bookable',
+      'status': 'Status',
+      'starts_at': 'Time',
+      'ends_at': 'End',
+      'quantity': 'Quantity',
+      'low_stock_threshold': 'Alert level',
+      'sort_order': 'Order',
+      'comments_open': 'Comments open',
+      'comments_enabled': 'Comments open everywhere',
+      'permissions': 'Permissions',
+      'delivery_fee': 'Delivery fee',
+      'whatsapp_phone': 'WhatsApp number',
+      'about_ar': 'About, Arabic',
+      'about_en': 'About, English',
+      'referral_amount': 'Referral coupon',
+      'min_visits': 'Visits',
+      'perks_ar': 'Perks, Arabic',
+      'perks_en': 'Perks, English',
+      'duration_minutes': 'Duration',
+      'category_id': 'Category',
+      'is_blocked': 'Blocked',
+      'other': '$field',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get aboutAr => 'About the centre, in Arabic';
+
+  @override
+  String get aboutEn => 'About the centre, in English';
+
+  @override
+  String get aboutHelp => 'Shown on the “About” page of the customer app.';
+
+  @override
+  String get referralAmount => 'Invite-a-friend coupon (IQD)';
+
+  @override
+  String get referralHelp =>
+      'The customer and their friend each get this discount after the friend’s first service. Leave it empty to turn invitations off.';
+
+  @override
+  String get referralDays => 'Days the coupon is valid';
 }

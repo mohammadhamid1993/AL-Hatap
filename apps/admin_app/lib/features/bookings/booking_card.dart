@@ -6,14 +6,21 @@ import 'package:shared/shared.dart';
 
 import '../../l10n/admin_l10n.dart';
 import '../../routes.dart';
+import 'booking_actions.dart';
 
 class BookingCard extends StatelessWidget {
-  const BookingCard(this.booking, {this.timeOnly = false, super.key});
+  const BookingCard(
+    this.booking, {
+    this.timeOnly = false,
+    this.showsButtons = true,
+    super.key,
+  });
 
   final Booking booking;
 
   /// When the day is already clear from around it.
   final bool timeOnly;
+  final bool showsButtons;
 
   @override
   Widget build(BuildContext context) => PaddedCard(
@@ -45,6 +52,15 @@ class BookingCard extends StatelessWidget {
           '${vehicle.title(context)} · ${vehicle.plateNumber}',
           style: Theme.of(context).textTheme.bodySmall,
         ),
+      if (booking.extras.any((e) => e.status == ExtraStatus.waiting))
+        Text(
+          AdminL10n.of(context).extraWaiting,
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
+      if (showsButtons) ...[
+        const SizedBox(height: Spacing.sm),
+        BookingButtons(booking),
+      ],
     ],
   );
 }

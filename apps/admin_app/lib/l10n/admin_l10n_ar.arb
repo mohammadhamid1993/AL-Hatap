@@ -40,7 +40,7 @@
   "hidden": "مخفي",
   "notFound": "هذا العنصر غير موجود أو حُذف.",
   "deniedTitle": "هذا الحساب ليس حساب إدارة",
-  "deniedMessage": "يفعّل مالك النظام صلاحية الإدارة من قاعدة البيانات. سجّل الدخول بحساب آخر أو اطلب التفعيل.",
+  "deniedMessage": "اطلب من مالك المركز إضافتك من الإعدادات ثم الموظفون، أو سجّل الدخول بحساب آخر.",
   "codePrompt": "افتح تطبيق المصادقة واكتب الرمز الظاهر فيه.",
   "authenticatorCode": "رمز المصادقة",
   "sixDigits": "الرمز من 6 أرقام",
@@ -107,7 +107,7 @@
     }
   },
   "rewardRequested": "طلب استخدام التبديل المجاني",
-  "confirmBooking": "تأكيد الحجز",
+  "confirmBooking": "قبول",
   "startWork": "بدء العمل",
   "completeBooking": "إنهاء الحجز",
   "completeIntro": "اكتب المبلغ المستلم عن كل خدمة.",
@@ -137,7 +137,7 @@
     }
   },
   "editDeliveryFee": "تعديل أجرة التوصيل",
-  "confirmOrder": "تأكيد الطلب",
+  "confirmOrder": "قبول الطلب",
   "markReady": "جاهز للاستلام",
   "markOut": "خرج للتوصيل",
   "markCompleted": "تم التسليم",
@@ -222,9 +222,9 @@
       }
     }
   },
-  "newCustomer": "عميل جديد",
+  "newCustomer": "إنشاء حساب لزبون",
   "fullName": "الاسم الكامل",
-  "newCustomerNote": "للعميل الذي يزور المركز دون حساب. يمكنك لاحقاً دعوته لربط سجله بحسابه.",
+  "newCustomerNote": "أدخل بيانات الزبون وسيارته، ثم أرسل له الرابط عبر واتساب. يختار كلمة مرور فيجد سيارته وخدماته ورصيده جاهزة.",
   "customerExists": "الرقم مسجل مسبقاً",
   "accountExistsMessage": "يوجد حساب بهذا الرقم في التطبيق. الأرقام غير موثقة، فتأكد من هوية العميل قبل استخدامه.",
   "customerExistsMessage": "يوجد سجل لعميل بهذا الرقم.",
@@ -253,14 +253,9 @@
   "none": "بدون",
   "amountPaid": "المبلغ المستلم (د.ع)",
   "addVehicle": "إضافة سيارة",
-  "invitation": "رمز الدعوة",
-  "invitationMessage": "رمز ربط سجلك بحسابك في تطبيق مركز الحطاب: {code}. لا تشاركه مع أحد.",
-  "@invitationMessage": {
-    "placeholders": {
-      "code": {}
-    }
-  },
-  "invite": "دعوة لربط الحساب",
+  "invitation": "رابط الحساب",
+  "invitationMessage": "مرحبًا {name}، جهّز لك مركز الحطاب لخدمة السيارات حسابًا فيه سياراتك وخدماتك. افتح الرابط واختر كلمة مرور:\n{link}\nالرابط لك وحدك، فلا تشاركه.",
+  "invite": "إرسال رابط الحساب",
   "block": "إيقاف الحساب",
   "unblock": "إلغاء الإيقاف",
   "blockMessage": "لن يتمكن العميل من الحجز أو الطلب حتى تلغي الإيقاف.",
@@ -312,7 +307,7 @@
   "bookingSettings": "الحجوزات وأوقات العمل",
   "delivery": "التوصيل",
   "vehicleNames": "أنواع السيارات",
-  "auditLog": "سجل التغييرات",
+  "auditLog": "سجل النشاط",
   "whatsappNumber": "رقم واتساب المركز",
   "addressAr": "العنوان بالعربية",
   "addressEn": "العنوان بالإنجليزية",
@@ -350,22 +345,8 @@
   "addModel": "إضافة موديل",
   "deleteMake": "حذف الشركة",
   "deleteMakeMessage": "ستُحذف الشركة وكل موديلاتها نهائياً.",
-  "auditAction": "{action, select, insert{إضافة} update{تعديل} delete{حذف} set_booking_status{تغيير حالة} complete_booking{إنهاء} record_visit{تسجيل زيارة} void_service_record{إبطال} set_order_status{تغيير حالة} set_order_delivery_fee{تعديل أجرة التوصيل} create_walk_in_customer{إنشاء} set_customer_blocked{إيقاف أو تفعيل} create_invitation{إنشاء دعوة} redeem_invitation{ربط السجل} issue_password_reset{إصدار رمز} reject_password_reset{رفض} delete_customer{حذف} resend_notification{إعادة إرسال} announce_offer{إشعار بعرض} other{{action}}}",
-  "@auditAction": {
-    "placeholders": {
-      "action": {
-        "type": "String"
-      }
-    }
-  },
-  "auditEntity": "{entity, select, app_settings{معلومات المركز} admin_users{المديرون} vehicle_makes{شركات السيارات} vehicle_models{موديلات السيارات} service_categories{تصنيفات الخدمات} services{الخدمات} service_images{صور الخدمات} product_categories{تصنيفات المنتجات} products{المنتجات} product_images{صور المنتجات} product_vehicle_compatibility{توافق المنتجات} banners{العروض} inventory{المخزون} booking_settings{إعدادات الحجز} business_hours{أوقات العمل} holidays{العطل} delivery_settings{إعدادات التوصيل} governorates{المحافظات} bookings{الحجوزات} orders{الطلبات} service_records{سجل الخدمات} profiles{العملاء} password_reset_requests{طلبات كلمة المرور} notifications{الإشعارات} other{{entity}}}",
-  "@auditEntity": {
-    "placeholders": {
-      "entity": {
-        "type": "String"
-      }
-    }
-  },
+  "auditAction": "{action, select, insert{إضافة} update{تعديل} delete{حذف} set_booking_status{تغيير حالة} complete_booking{إنهاء} record_visit{تسجيل زيارة} void_service_record{إبطال} set_order_status{تغيير حالة} set_order_delivery_fee{تعديل أجرة التوصيل} create_walk_in_customer{إنشاء} set_customer_blocked{إيقاف أو تفعيل} create_invitation{إنشاء دعوة} redeem_invitation{ربط السجل} issue_password_reset{إصدار رمز} reject_password_reset{رفض} delete_customer{حذف} resend_notification{إعادة إرسال} announce_offer{إشعار بعرض} propose_extra{اقتراح عمل إضافي} reschedule_booking{تغيير موعد} send_message{إرسال إشعار} delete_comment{حذف تعليق} other{{action}}}",
+  "auditEntity": "{entity, select, app_settings{معلومات المركز} admin_users{المديرون} vehicle_makes{شركات السيارات} vehicle_models{موديلات السيارات} service_categories{تصنيفات الخدمات} services{الخدمات} service_images{صور الخدمات} product_categories{تصنيفات المنتجات} products{المنتجات} product_images{صور المنتجات} product_vehicle_compatibility{توافق المنتجات} banners{العروض} inventory{المخزون} booking_settings{إعدادات الحجز} business_hours{أوقات العمل} holidays{العطل} delivery_settings{إعدادات التوصيل} governorates{المحافظات} bookings{الحجوزات} orders{الطلبات} service_records{سجل الخدمات} profiles{العملاء} password_reset_requests{طلبات كلمة المرور} notifications{الإشعارات} comments{التعليقات} customer_levels{مستويات الزبائن} coupons{الكوبونات} other{{entity}}}",
   "sentNotifications": "سجل الإشعارات",
   "noNotifications": "لم تُرسل إشعارات بعد.",
   "resend": "إعادة الإرسال",
@@ -443,5 +424,194 @@
       "count": {}
     }
   },
-  "descriptionHelp": "ابدأ السطر بشرطة - ليظهر ضمن قائمة «تشمل الخدمة»."
+  "descriptionHelp": "ابدأ السطر بشرطة - ليظهر ضمن قائمة «تشمل الخدمة».",
+  "version": "الإصدار {version}",
+  "@version": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "open": "فتح",
+  "comments": "التعليقات",
+  "closedTitle": "هذا القسم غير متاح لك",
+  "closedMessage": "اطلب من مالك المركز إضافته إلى صلاحياتك.",
+  "alerts": "الإشعارات",
+  "alertsUnread": "{count, plural, =0{الإشعارات} other{الإشعارات: {count} غير مقروء}}",
+  "@alertsUnread": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noAlerts": "لا توجد إشعارات",
+  "noAlertsMessage": "تظهر هنا الحجوزات والطلبات والتعليقات الجديدة.",
+  "alertsOnPhone": "لتصلك هذه الإشعارات على هاتفك واللوحة مغلقة: افتح تطبيق الزبائن، وسجّل الدخول بحسابك هذا نفسه، ووافق على الإشعارات.",
+  "lockedTitle": "اللوحة مقفلة",
+  "lockedMessage": "لم تُستخدم اللوحة منذ مدة. اكتب رمز تطبيق المصادقة للمتابعة من حيث توقفت.",
+  "security": "الأمان والأجهزة",
+  "lockAfter": "القفل التلقائي",
+  "lockHelp": "تُقفل اللوحة على هذا الجهاز إذا لم تُستخدم خلال هذه المدة، وتُفتح برمز المصادقة.",
+  "minutes": "{count} دقيقة",
+  "@minutes": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "devices": "الأجهزة المسجّل عليها حسابك",
+  "devicesHelp": "إن رأيت جهازًا لا تعرفه فأنهِ جلسته وغيّر كلمة المرور.",
+  "endOthers": "تسجيل الخروج من كل الأجهزة الأخرى",
+  "endedOthers": "سُجّل الخروج من الأجهزة الأخرى.",
+  "thisDevice": "هذا الجهاز",
+  "endSession": "تسجيل الخروج",
+  "signedInAt": "سجّل الدخول: {time}",
+  "@signedInAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "lastSeen": "آخر استخدام: {time}",
+  "@lastSeen": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "commentsEverywhere": "التعليقات مفتوحة في كل الخدمات والمنتجات",
+  "takesComments": "يستقبل التعليقات",
+  "noComments": "لا توجد تعليقات بعد",
+  "noCommentsMessage": "يظهر هنا ما يكتبه الزبائن على الخدمات والمنتجات.",
+  "reply": "رد",
+  "replyText": "ردك باسم المركز",
+  "send": "إرسال",
+  "deleteComment": "حذف التعليق",
+  "deleteCommentMessage": "سيُحذف التعليق وكل الردود عليه.",
+  "centreReply": "رد المركز",
+  "closeComments": "إغلاق تعليقاته",
+  "openComments": "فتح تعليقاته",
+  "rejectBooking": "رفض",
+  "moveBooking": "تغيير الموعد",
+  "moved": "تغيّر الموعد",
+  "reasonFull": "الموعد ممتلئ",
+  "reasonClosed": "المركز مغلق في هذا الوقت",
+  "reasonParts": "القطعة غير متوفرة",
+  "reasonStock": "المنتج نفد",
+  "reasonArea": "لا نوصل إلى هذه المنطقة",
+  "reasonNoAnswer": "لم نتمكن من التواصل معك",
+  "chooseTime": "اختر الوقت",
+  "noFreeTimes": "لا أوقات فارغة في هذا اليوم.",
+  "freeHour": "فارغ",
+  "extras": "أعمال إضافية",
+  "addExtra": "عمل إضافي بموافقة الزبون",
+  "askCustomer": "إرسال للزبون",
+  "extraHelp": "يصل السعر إلى الزبون فيوافق أو يرفض من هاتفه. عند إنهاء الحجز يُسجَّل ما وافق عليه.",
+  "extraName": "العمل المطلوب",
+  "extraStatus": "{status, select, waiting{بانتظار رد الزبون} accepted{وافق الزبون} declined{رفض الزبون} withdrawn{سُحب} other{{status}}}",
+  "@extraStatus": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "extraWaiting": "عمل إضافي بانتظار رد الزبون",
+  "withdraw": "سحب",
+  "customerCreated": "أُنشئ حساب الزبون. أكمل الباقي.",
+  "withCar": "إضافة سيارته",
+  "withService": "تسجيل خدمة تمت له",
+  "createAndSend": "إنشاء الحساب وإرسال الرابط",
+  "@invitationMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "link": {
+        "type": "String"
+      }
+    }
+  },
+  "level": "المستوى (الزيارات)",
+  "levelName": "{level, select, silver{فضي} gold{ذهبي} diamond{ماسي} other{{level}}}",
+  "@levelName": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "levels": "مستويات الزبائن",
+  "levelsHelp": "يرتفع مستوى الزبون بعدد زياراته، ويرى المزايا التي تكتبها هنا.",
+  "levelVisits": "يبدأ من عدد الزيارات",
+  "perksAr": "المزايا بالعربية (اختياري)",
+  "perksEn": "المزايا بالإنجليزية (اختياري)",
+  "sendMessage": "إرسال إشعار",
+  "messageTo": "إلى",
+  "toEveryone": "كل الزبائن",
+  "toOfferReaders": "من وافق على العروض فقط",
+  "messageTitle": "العنوان",
+  "messageBody": "النص",
+  "messageHelp": "يظهر داخل تطبيق الزبون دائمًا، ويصل إلى هاتفه إن كان قد فعّل الإشعارات.",
+  "sendAllConfirm": "سيصل هذا الإشعار إلى كل الزبائن المسجلين.",
+  "sendOffersConfirm": "سيصل هذا الإشعار إلى الزبائن الذين وافقوا على استلام العروض.",
+  "messageSent": "{count, plural, =0{لا يوجد زبائن يستلمونه.} =1{أُرسل إلى زبون واحد.} =2{أُرسل إلى زبونين.} few{أُرسل إلى {count} زبائن.} other{أُرسل إلى {count} زبونًا.}}",
+  "@messageSent": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "staff": "الموظفون",
+  "newStaff": "إضافة موظف",
+  "newStaffHelp": "يسجّل الموظف حسابًا في تطبيق الزبائن أولًا، ثم أضف رقمه هنا. عند أول دخول إلى اللوحة يربط تطبيق المصادقة.",
+  "staffMay": "يستطيع استخدام",
+  "staffArea": "{area, select, bookings{الحجوزات} orders{الطلبات} customers{العملاء} catalog{الخدمات والمنتجات والمخزون} offers{العروض والإشعارات} comments{التعليقات والتقييمات} reports{التقارير والإيرادات} settings{إعدادات المركز} other{{area}}}",
+  "@staffArea": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "staffActive": "يستطيع الدخول",
+  "editStaff": "تعديل الصلاحيات",
+  "removeStaff": "إزالة",
+  "removeStaffMessage": "لن يستطيع فتح اللوحة، ويبقى حسابه في تطبيق الزبائن.",
+  "owner": "مالك",
+  "ownerMay": "كل الأقسام، والموظفون، وسجل النشاط",
+  "auditField": "{field, select, name_ar{الاسم بالعربية} name_en{الاسم بالإنجليزية} title_ar{العنوان بالعربية} title_en{العنوان بالإنجليزية} description_ar{الوصف بالعربية} description_en{الوصف بالإنجليزية} price{السعر} old_price{السعر القديم} discount_ends_at{نهاية التخفيض} is_active{مفعّل} is_featured{مميز} is_bookable{قابل للحجز} status{الحالة} starts_at{الموعد} ends_at{النهاية} quantity{الكمية} low_stock_threshold{حد التنبيه} sort_order{الترتيب} comments_open{التعليقات مفتوحة} comments_enabled{التعليقات مفتوحة للكل} permissions{الصلاحيات} delivery_fee{أجرة التوصيل} whatsapp_phone{رقم واتساب} about_ar{عن المركز بالعربية} about_en{عن المركز بالإنجليزية} referral_amount{قيمة كوبون الدعوة} min_visits{عدد الزيارات} perks_ar{المزايا بالعربية} perks_en{المزايا بالإنجليزية} duration_minutes{المدة} category_id{التصنيف} is_blocked{موقوف} other{{field}}}",
+  "@auditField": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "@auditAction": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "@auditEntity": {
+    "placeholders": {
+      "entity": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutAr": "نبذة عن المركز بالعربية",
+  "aboutEn": "نبذة عن المركز بالإنجليزية",
+  "aboutHelp": "تظهر في صفحة «عن المركز» في تطبيق الزبائن.",
+  "referralAmount": "كوبون دعوة صديق (د.ع)",
+  "referralHelp": "يحصل الزبون وصديقه على هذا الخصم بعد أول خدمة للصديق. اتركه فارغًا لإيقاف الدعوات.",
+  "referralDays": "صلاحية كوبون الدعوة (أيام)"
 }

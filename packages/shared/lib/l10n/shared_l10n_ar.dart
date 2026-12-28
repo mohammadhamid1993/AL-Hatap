@@ -247,9 +247,6 @@ class SharedL10nAr extends SharedL10n {
   String get loadMore => 'عرض المزيد';
 
   @override
-  String get photoRejected => 'اختر صورة بصيغة JPEG أو PNG أو WebP.';
-
-  @override
   String get cannotOpen => 'تعذّر فتح هذا الرابط على جهازك.';
 
   @override
@@ -304,7 +301,4 @@ class SharedL10nAr extends SharedL10n {
 
   @override
   String get search => 'بحث';
-
-  @override
-  String get yes => 'نعم';
 }

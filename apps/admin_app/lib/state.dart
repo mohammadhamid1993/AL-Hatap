@@ -5,7 +5,10 @@ import 'package:repositories/repositories.dart';
 import 'package:shared/shared.dart';
 
 final adminAuthRepositoryProvider = Provider<AdminAuthRepository>(
-  (ref) => AdminAuthRepository(ref.watch(supabaseClientProvider)),
+  (ref) => AdminAuthRepository(
+    ref.watch(supabaseClientProvider),
+    ref.watch(offlineCacheProvider),
+  ),
 );
 final panelCatalogRepositoryProvider = Provider<PanelCatalogRepository>(
   (ref) => PanelCatalogRepository(
@@ -32,6 +35,33 @@ final accessProvider = FutureProvider<AdminAccess?>((ref) async {
   if (ref.watch(userIdProvider) == null) return null;
   return ref.watch(adminAuthRepositoryProvider).access();
 });
+
+/// What the signed-in person may do.
+final rightsProvider = FutureProvider<StaffRights>((ref) {
+  ref.watch(userIdProvider);
+  return ref.watch(adminAuthRepositoryProvider).rights();
+});
+
+extension StaffRightsOf on WidgetRef {
+  /// False until it is known.
+  bool may(StaffArea area) => watch(rightsProvider).value?.can(area) ?? false;
+
+  bool get isOwner => watch(rightsProvider).value?.isOwner ?? false;
+}
+
+/// What happened that this person should know of, newest first.
+final alertsProvider = FutureProvider<List<AppNotification>>((ref) async {
+  final id = (await ref.watch(rightsProvider.future)).profileId;
+  if (id == null) return const [];
+  return ref.watch(adminAuthRepositoryProvider).alerts(id);
+});
+
+final staffProvider = FutureProvider.autoDispose<List<StaffMember>>(
+  (ref) => ref.watch(adminAuthRepositoryProvider).staff(),
+);
+final sessionsProvider = FutureProvider.autoDispose<List<AccountSession>>(
+  (ref) => ref.watch(adminAuthRepositoryProvider).sessions(),
+);
 
 /// Two calendar days in Baghdad, both included.
 typedef Period = ({DateTime from, DateTime to});
@@ -68,6 +98,12 @@ final bookingsProvider = FutureProvider.autoDispose
               DateTime(period.to.year, period.to.month, period.to.day + 1),
             ),
           ),
+    );
+final freeTimesProvider = FutureProvider.autoDispose
+    .family<List<DateTime>, ({String bookingId, DateTime day})>(
+      (ref, of) => ref
+          .watch(bookingRepositoryProvider)
+          .rescheduleSlots(of.bookingId, of.day),
     );
 final waitingBookingsProvider = FutureProvider.autoDispose<List<Booking>>(
   (ref) => ref.watch(operationsRepositoryProvider).waitingBookings(),
@@ -210,6 +246,22 @@ class ReviewsController extends PagedController<Review> {
       ref.read(operationsRepositoryProvider).reviews(page: page);
 }
 
+final latestCommentsProvider =
+    AsyncNotifierProvider.autoDispose<
+      LatestCommentsController,
+      Paged<PanelComment>
+    >(LatestCommentsController.new);
+
+class LatestCommentsController extends PagedController<PanelComment> {
+  @override
+  int get pageSize => CommentRepository.pageSize;
+  @override
+  String id(PanelComment item) => item.id;
+  @override
+  Future<List<PanelComment>> load(int page) =>
+      ref.read(commentRepositoryProvider).latest(page: page);
+}
+
 /// What was said about one booking or order.
 final reviewOfProvider = FutureProvider.autoDispose
     .family<Review?, ({String? bookingId, String? orderId})>(
@@ -316,9 +368,30 @@ final deliverySettingsProvider = FutureProvider.autoDispose<DeliverySettings>(
 final panelGovernoratesProvider = FutureProvider.autoDispose<List<Governorate>>(
   (ref) => ref.watch(centreRepositoryProvider).governorates(),
 );
-final auditProvider = FutureProvider.autoDispose<List<AuditEntry>>(
-  (ref) => ref.watch(centreRepositoryProvider).audit(),
-);
+
+/// What one person did, or everybody for null.
+final auditProvider = AsyncNotifierProvider.autoDispose
+    .family<AuditController, Paged<AuditEntry>, String?>(AuditController.new);
+
+class AuditController extends PagedController<AuditEntry> {
+  AuditController(this.actorId);
+
+  final String? actorId;
+  int? _last;
+
+  @override
+  int get pageSize => CentreRepository.pageSize;
+  @override
+  String id(AuditEntry item) => '${item.id}';
+  @override
+  Future<List<AuditEntry>> load(int page) async {
+    final entries = await ref
+        .read(centreRepositoryProvider)
+        .audit(before: page == 0 ? null : _last, actorId: actorId);
+    _last = entries.lastOrNull?.id ?? _last;
+    return entries;
+  }
+}
 
 /// What to load again when a table changes on the server.
 final liveTables = <String, List<ProviderOrFamily>>{
@@ -336,6 +409,13 @@ final liveTables = <String, List<ProviderOrFamily>>{
     dashboardProvider,
     couponsProvider,
   ],
+  'booking_extras': [
+    bookingsProvider,
+    waitingBookingsProvider,
+    bookingProvider,
+  ],
+  'notifications': [alertsProvider],
+  'comments': [latestCommentsProvider],
   'service_records': [customerRecordsProvider, dashboardProvider],
   'loyalty_accounts': [customerLoyaltyProvider],
   'loyalty_rewards': [customerLoyaltyProvider],

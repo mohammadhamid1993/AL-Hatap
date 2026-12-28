@@ -249,9 +249,6 @@ class SharedL10nEn extends SharedL10n {
   String get loadMore => 'Show more';
 
   @override
-  String get photoRejected => 'Choose a JPEG, PNG or WebP picture.';
-
-  @override
   String get cannotOpen => 'Your device could not open this link.';
 
   @override
@@ -306,7 +303,4 @@ class SharedL10nEn extends SharedL10n {
 
   @override
   String get search => 'Search';
-
-  @override
-  String get yes => 'Yes';
 }

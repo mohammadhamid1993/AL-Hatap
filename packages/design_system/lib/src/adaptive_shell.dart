@@ -12,11 +12,15 @@ class ShellDestination {
     required this.label,
     required this.icon,
     required this.selectedIcon,
+    this.waiting = 0,
   });
 
   final String label;
   final IconData icon;
   final IconData selectedIcon;
+
+  /// How many things there need someone. Side navigation only.
+  final int waiting;
 }
 
 /// What replaces the side navigation on phones.
@@ -216,12 +220,19 @@ class _SideItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = selected ? BrandColors.black : BrandColors.silver;
-    final icon = Icon(selected ? item.selectedIcon : item.icon, color: color);
+    final icon = ExcludeSemantics(
+      child: Badge.count(
+        count: item.waiting,
+        isLabelVisible: item.waiting > 0,
+        child: Icon(selected ? item.selectedIcon : item.icon, color: color),
+      ),
+    );
 
     final content = Semantics(
       button: true,
       selected: selected,
       label: extended ? null : item.label,
+      value: item.waiting > 0 ? '${item.waiting}' : null,
       child: Material(
         color: selected ? BrandColors.amber : Colors.transparent,
         borderRadius: Radii.control,

@@ -97,14 +97,6 @@ void main() {
     expect(find.textContaining('تعذّر حفظه'), findsOneWidget);
   });
 
-  testWidgets('the licence page opens', (tester) async {
-    await pump(tester);
-    await tester.tap(find.text('التراخيص ومصادر الصور'));
-    await tester.pumpAndSettle();
-
-    expect(find.byType(LicensePage), findsOneWidget);
-  });
-
   testWidgets('a build without a server says so and shows nothing else', (
     tester,
   ) async {

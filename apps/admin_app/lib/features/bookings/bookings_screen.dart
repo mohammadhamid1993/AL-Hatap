@@ -127,12 +127,10 @@ class _BookingsScreenState extends ConsumerState<BookingsScreen> {
                   : l10n.noBookingsMessage,
             ),
             _View.week => _Week(from: period.from, bookings: bookings),
+            _View.day => _Day(day: _day, bookings: bookings),
             _ => ResponsiveGrid(
               minItemWidth: 300,
-              children: [
-                for (final booking in bookings)
-                  BookingCard(booking, timeOnly: _view == _View.day),
-              ],
+              children: [for (final booking in bookings) BookingCard(booking)],
             ),
           },
         ),
@@ -144,6 +142,82 @@ class _BookingsScreenState extends ConsumerState<BookingsScreen> {
 bool _isOn(Booking booking, DateTime day) {
   final starts = baghdadTime(booking.startsAt);
   return DateTime(starts.year, starts.month, starts.day) == day;
+}
+
+/// The day hour by hour, with the free hours between.
+class _Day extends ConsumerWidget {
+  const _Day({required this.day, required this.bookings});
+
+  final DateTime day;
+  final List<Booking> bookings;
+
+  static int _hourOf(Booking booking) => baghdadTime(booking.startsAt).hour;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AdminL10n.of(context);
+    final theme = Theme.of(context);
+    final hours = {
+      for (final booking in bookings) _hourOf(booking),
+      // "08:00:00"; one that closes at 18:00 takes nobody at 18.
+      for (final open
+          in ref.watch(businessHoursProvider).value ?? const <BusinessHours>[])
+        if (open.weekday == day.weekday % 7)
+          for (
+            var hour = int.parse(open.opensAt.substring(0, 2));
+            hour * 60 < _minutes(open.closesAt);
+            hour++
+          )
+            hour,
+    }.toList()..sort();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final hour in hours) ...[
+          const Divider(height: Spacing.md),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: Spacing.md,
+            children: [
+              SizedBox(
+                width: MediaQuery.textScalerOf(context).scale(56),
+                child: Text(
+                  context.formatTime(
+                    fromBaghdadTime(
+                      DateTime(day.year, day.month, day.day, hour),
+                    ),
+                  ),
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ),
+              Expanded(
+                child: bookings.any((b) => _hourOf(b) == hour)
+                    ? ResponsiveGrid(
+                        minItemWidth: 260,
+                        children: [
+                          for (final booking in bookings)
+                            if (_hourOf(booking) == hour)
+                              BookingCard(booking, timeOnly: true),
+                        ],
+                      )
+                    : Text(
+                        l10n.freeHour,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+              ),
+            ],
+          ),
+        ],
+      ],
+    );
+  }
+
+  static int _minutes(String time) =>
+      int.parse(time.substring(0, 2)) * 60 + int.parse(time.substring(3, 5));
 }
 
 class _Week extends StatelessWidget {

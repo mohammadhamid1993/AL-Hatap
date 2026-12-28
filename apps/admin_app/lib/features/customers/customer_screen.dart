@@ -14,6 +14,7 @@ import '../bookings/booking_card.dart';
 import '../bookings/booking_screen.dart' show CustomerCard;
 import '../orders/order_card.dart';
 import 'customers_screen.dart' show CustomerChips;
+import 'invite.dart';
 
 class CustomerScreen extends ConsumerWidget {
   const CustomerScreen({required this.id, super.key});
@@ -162,15 +163,13 @@ class _Details extends ConsumerWidget {
   }
 
   Future<void> _invite(BuildContext context, WidgetRef ref) async {
-    final l10n = AdminL10n.of(context);
     final code = await ref.read(operationsRepositoryProvider).invite(_id);
     if (!context.mounted) return;
-    await showIssuedCode(
+    await showInvitation(
       context,
       ref,
       code: code,
-      title: l10n.invitation,
-      message: l10n.invitationMessage(code.code),
+      name: customer.fullName ?? '',
     );
   }
 
@@ -254,6 +253,12 @@ class _Details extends ConsumerWidget {
                 icon: Icons.mark_email_read_outlined,
                 style: ActionStyle.outlined,
                 onPressed: () => _invite(context, ref),
+              )
+            else if (ref.may(StaffArea.offers))
+              OutlinedButton.icon(
+                onPressed: () => context.go(Routes.messageTo(_id)),
+                icon: const Icon(Icons.notifications_outlined),
+                label: Text(l10n.sendMessage),
               ),
           ],
         ),
@@ -263,6 +268,17 @@ class _Details extends ConsumerWidget {
           onRetry: () => ref.invalidate(loyalty),
           builder: (status) => PaddedCard(
             children: [
+              InfoRow(
+                label: l10n.level,
+                value: switch (levelAt(
+                  ref.watch(levelsProvider).value ?? const [],
+                  customer.visits,
+                ).now) {
+                  final level? =>
+                    '${l10n.levelName(level.id.name)} (${customer.visits})',
+                  null => '${customer.visits}',
+                },
+              ),
               InfoRow(
                 label: l10n.punches,
                 value: '\u2066${status.punches} / ${status.target}\u2069',
@@ -312,7 +328,12 @@ class _Details extends ConsumerWidget {
             },
           ),
         ),
-        section(l10n.bookings, bookings, l10n.noBookings, BookingCard.new),
+        section(
+          l10n.bookings,
+          bookings,
+          l10n.noBookings,
+          (booking) => BookingCard(booking, showsButtons: false),
+        ),
         section(l10n.orders, orders, l10n.noOrders, OrderCard.new),
         const SizedBox(height: Spacing.lg),
         Wrap(
@@ -330,7 +351,6 @@ class _Details extends ConsumerWidget {
                 foregroundColor: Theme.of(context).colorScheme.error,
               ),
               onPressed: () async {
-                final router = GoRouter.of(context);
                 if (await askReason(
                   context,
                   title: l10n.deleteCustomer,
@@ -339,7 +359,7 @@ class _Details extends ConsumerWidget {
                       .deleteCustomer(_id, reason),
                 )) {
                   ref.invalidate(customersProvider);
-                  router.go(Routes.customers);
+                  if (context.mounted) context.goInstead(Routes.customers);
                 }
               },
               child: Text(l10n.deleteCustomer),

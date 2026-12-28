@@ -21,13 +21,14 @@ extension AdminAppTester on WidgetTester {
     String language = 'ar',
     double textScale = 1,
     FakeDevice? device,
+    KeyValueStore? kept,
   }) async {
     view.devicePixelRatio = 1;
     view.physicalSize = size;
     platformDispatcher.textScaleFactorTestValue = textScale;
     addTearDown(view.reset);
     addTearDown(platformDispatcher.clearTextScaleFactorTestValue);
-    final store = InMemoryStore();
+    final store = kept ?? InMemoryStore();
     await store.setString('settings.language', language);
     await pumpWidget(
       ProviderScope(
@@ -39,14 +40,15 @@ extension AdminAppTester on WidgetTester {
           deviceServicesProvider.overrideWithValue(device ?? FakeDevice()),
           authRepositoryProvider.overrideWithValue(FakeAuth(server)),
           adminAuthRepositoryProvider.overrideWithValue(FakeAdminAuth(server)),
-          catalogRepositoryProvider.overrideWithValue(FakeCatalog()),
-          bookingRepositoryProvider.overrideWithValue(FakeBookings()),
+          catalogRepositoryProvider.overrideWithValue(FakeCatalog(server)),
+          bookingRepositoryProvider.overrideWithValue(FakeBookings(server)),
           panelCatalogRepositoryProvider.overrideWithValue(
             FakePanelCatalog(server),
           ),
           operationsRepositoryProvider.overrideWithValue(
             FakeOperations(server),
           ),
+          commentRepositoryProvider.overrideWithValue(FakeComments(server)),
           changesRepositoryProvider.overrideWithValue(FakeChanges(server)),
           centreRepositoryProvider.overrideWithValue(FakeCentre(server)),
         ],

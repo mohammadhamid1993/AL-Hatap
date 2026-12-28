@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:models/models.dart';
+import 'package:repositories/repositories.dart';
 import 'package:shared/shared.dart';
 
 import '../l10n/admin_l10n.dart';
@@ -12,6 +14,7 @@ enum AdminSection {
   products('/products', Icons.sell_outlined, Icons.sell),
   inventory('/inventory', Icons.inventory_2_outlined, Icons.inventory_2),
   customers('/customers', Icons.group_outlined, Icons.group),
+  comments('/comments', Icons.forum_outlined, Icons.forum),
   offers('/offers', Icons.campaign_outlined, Icons.campaign),
   reports('/reports', Icons.insert_chart_outlined, Icons.insert_chart),
   settings('/settings', Icons.settings_outlined, Icons.settings);
@@ -21,6 +24,23 @@ enum AdminSection {
   final String path;
   final IconData icon;
   final IconData selectedIcon;
+
+  /// Null for the pages everyone in the panel needs.
+  StaffArea? get area => switch (this) {
+    dashboard || settings => null,
+    bookings => StaffArea.bookings,
+    orders => StaffArea.orders,
+    services || products || inventory => StaffArea.catalog,
+    customers => StaffArea.customers,
+    comments => StaffArea.comments,
+    offers => StaffArea.offers,
+    reports => StaffArea.reports,
+  };
+
+  bool isOpenTo(StaffRights rights) => switch (area) {
+    null => true,
+    final area => rights.can(area),
+  };
 
   String label(BuildContext context) {
     final l10n = AdminL10n.of(context);
@@ -32,6 +52,7 @@ enum AdminSection {
       products => l10n.products,
       inventory => l10n.inventory,
       customers => l10n.customers,
+      comments => l10n.comments,
       offers => l10n.offers,
       reports => l10n.reports,
       settings => SharedL10n.of(context).settings,

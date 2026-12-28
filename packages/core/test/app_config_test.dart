@@ -37,6 +37,15 @@ void main() {
     expect((status as ConfigReady).config.oneSignalAppId, isNull);
   });
 
+  test('the robot check is off without a key', () {
+    String? key(Map<String, String> values) =>
+        (parseConfig({...valid, ...values}) as ConfigReady)
+            .config
+            .turnstileSiteKey;
+    expect(key(const {}), isNull);
+    expect(key({ConfigKeys.turnstileSiteKey: '0x4AAA'}), '0x4AAA');
+  });
+
   test('a build without backend values is reported as missing', () {
     expect(parseConfig(const {}), isA<ConfigMissing>());
     expect(

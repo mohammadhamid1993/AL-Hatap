@@ -10,6 +10,7 @@ import '../../l10n/admin_l10n.dart';
 import '../../routes.dart';
 import '../../state.dart';
 import '../../widgets/common.dart';
+import '../comments/comments_screen.dart' show CommentsToggle;
 
 class ServicesScreen extends ConsumerWidget {
   const ServicesScreen({super.key});
@@ -255,7 +256,7 @@ class _ServiceFormState extends ConsumerState<_ServiceForm> {
 
   void _done() {
     ref.invalidate(panelServicesProvider);
-    if (mounted) context.go(Routes.services);
+    if (mounted) context.goInstead(Routes.services);
   }
 
   @override
@@ -341,6 +342,11 @@ class _ServiceFormState extends ConsumerState<_ServiceForm> {
             value: _active,
             onChanged: (value) => setState(() => _active = value),
           ),
+          if (_before case final before?)
+            CommentsToggle(
+              target: (productId: null, serviceId: _id),
+              isOpen: before.commentsOpen,
+            ),
           PicturesEditor(
             pictures: _pictures,
             onChanged: (pictures) => setState(() => _pictures = pictures),

@@ -1,10 +1,12 @@
 import 'dart:convert';
 
 import 'package:core/core.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:models/models.dart';
 import 'package:repositories/repositories.dart';
+import 'package:services/services.dart';
 import 'package:shared/shared.dart';
 
 import 'fakes.dart';
@@ -64,14 +66,15 @@ void main() {
   group('bookings', () {
     testWidgets('confirms, then starts', (tester) async {
       await tester.pumpApp(server, location: '/bookings');
-      await tester.clickText('علي حسن');
-      await tester.clickText('تأكيد الحجز');
+      // Right from the day's list.
+      await tester.clickText('قبول');
       expect(server.calls['setBookingStatus'], [BookingStatus.confirmed, null]);
       await tester.clickText('بدء العمل');
       expect(server.calls['setBookingStatus']!.first, BookingStatus.inProgress);
     });
 
     testWidgets('cancelling needs a reason', (tester) async {
+      server.booking = bookingWith(BookingStatus.confirmed);
       await tester.pumpApp(server, location: '/bookings/view/booking');
       await tester.clickText('إلغاء الحجز');
       await tester.tap(inDialog('إلغاء الحجز').last);
@@ -107,6 +110,49 @@ void main() {
       expect(find.byType(AlertDialog), findsNothing);
     });
 
+    testWidgets('rejects with a ready reason', (tester) async {
+      await tester.pumpApp(server);
+      await tester.click(find.widgetWithText(OutlinedButton, 'رفض').first);
+      await tester.tap(inDialog('الموعد ممتلئ'));
+      await tester.tap(inDialog('رفض').last);
+      await tester.settle();
+      expect(server.calls['setBookingStatus'], [
+        BookingStatus.cancelled,
+        'الموعد ممتلئ',
+      ]);
+    });
+
+    testWidgets('moves a booking to a free time', (tester) async {
+      await tester.pumpApp(server, location: '/bookings/view/booking');
+      await tester.clickText('تغيير الموعد');
+      await tester.tap(inDialog('حفظ'));
+      await tester.settle();
+      expect(server.calls, isEmpty, reason: 'no time chosen');
+      await tester.tap(inDialog('2:00 م'));
+      await tester.settle();
+      await tester.tap(inDialog('حفظ'));
+      await tester.settle();
+      expect(server.calls['reschedule']!.first, 'booking');
+      expect(find.byType(AlertDialog), findsNothing);
+    });
+
+    testWidgets('asks the customer about extra work', (tester) async {
+      server.booking = bookingWith(BookingStatus.inProgress);
+      await tester.pumpApp(server, location: '/bookings/view/booking');
+      expect(find.text('بانتظار رد الزبون'), findsOneWidget);
+      await tester.clickText('سحب');
+      expect(server.calls['withdrawExtra'], ['extra']);
+      await tester.clickText('عمل إضافي بموافقة الزبون');
+      await tester.fill('العمل المطلوب', 'تبديل بطارية');
+      await tester.fill('السعر (د.ع)', '90000');
+      await tester.tap(inDialog('إرسال للزبون'));
+      await tester.settle();
+      expect(
+        server.calls['proposeExtra'],
+        containsAll(<Object>['booking', 'تبديل بطارية', 90000]),
+      );
+    });
+
     testWidgets('the month leads to the day', (tester) async {
       await tester.pumpApp(server, location: '/bookings');
       await tester.clickText('شهر');
@@ -123,7 +169,7 @@ void main() {
     testWidgets('confirms and hands over', (tester) async {
       await tester.pumpApp(server, location: '/orders');
       await tester.clickText('علي حسن');
-      await tester.clickText('تأكيد الطلب');
+      await tester.clickText('قبول الطلب');
       await tester.clickText('خرج للتوصيل');
       await tester.clickText('تم التسليم');
       expect(server.order.status, OrderStatus.completed);
@@ -142,7 +188,7 @@ void main() {
         ],
       );
       await tester.pumpApp(server, location: '/orders/view/order');
-      await tester.clickText('تأكيد الطلب');
+      await tester.clickText('قبول الطلب');
       expect(find.text('المطلوب 2، المتوفر 1'), findsOneWidget);
       expect(server.order.status, OrderStatus.pendingConfirmation);
     });
@@ -296,14 +342,63 @@ void main() {
         detail: {'profile_id': 'ali'},
       );
       await tester.pumpApp(server, location: '/customers');
-      await tester.clickText('إضافة');
+      await tester.clickText('إنشاء حساب لزبون');
       await tester.fill('الاسم الكامل', 'سعد');
       await tester.fill('رقم الهاتف', '07701234567');
-      await tester.tap(inDialog('حفظ'));
-      await tester.settle();
+      await tester.clickText('إضافة سيارته');
+      await tester.clickText('إنشاء الحساب وإرسال الرابط');
       await tester.tap(find.text('إنشاء سجل منفصل'));
       await tester.settle();
       expect(server.calls['createCustomer']!.last, isTrue);
+      expect(server.calls, isNot(contains('addVehicle')));
+      await tester.tap(inDialog('إغلاق'));
+      await tester.settle();
+      expect(tester.heading, 'سعد كريم');
+    });
+
+    testWidgets('makes an account with its car and service', (tester) async {
+      await tester.pumpApp(server, location: '/customers/new', device: device);
+      await tester.fill('الاسم الكامل', 'سعد');
+      await tester.fill('رقم الهاتف', '07709999999');
+      Future<void> choose(Finder field, String text) async {
+        await tester.click(field);
+        await tester.tap(find.text(text).last);
+        await tester.settle();
+      }
+
+      final lists = find.byType(DropdownButtonFormField<String>);
+      await choose(lists.first, 'تويوتا');
+      await choose(lists.last, 'كورولا');
+      await choose(
+        find.byType(DropdownButtonFormField<int>),
+        '${baghdadToday().year}',
+      );
+      await tester.fill('رقم اللوحة', '999');
+      await tester.clickText('تسجيل خدمة تمت له');
+      await choose(
+        find.byType(DropdownButtonFormField<CarService>),
+        'تبديل الدهن',
+      );
+
+      await tester.clickText('إنشاء الحساب وإرسال الرابط');
+      expect(
+        (server.calls['addVehicle']!.last! as VehicleDraft).modelId,
+        'corolla',
+      );
+      expect(
+        server.calls['recordVisit'],
+        containsAll(<Object>['walkin', 'oil', 25000, 'car']),
+      );
+      await tester.tap(inDialog('إرسال عبر واتساب'));
+      await tester.settle();
+      final link = device.opened.single;
+      expect(link.toString(), contains('9647'));
+      expect(
+        link.queryParameters['text'],
+        allOf(contains('سعد'), contains('/account/invite/INVITE12')),
+      );
+      await tester.tap(inDialog('إغلاق'));
+      await tester.settle();
       expect(tester.heading, 'سعد كريم');
     });
 
@@ -313,8 +408,8 @@ void main() {
         location: '/customers/view/walkin',
         device: device,
       );
-      await tester.clickText('دعوة لربط الحساب');
-      expect(find.text('INVITE12'), findsOneWidget);
+      await tester.clickText('إرسال رابط الحساب');
+      expect(find.textContaining('INVITE12'), findsOneWidget);
       await tester.tap(inDialog('إرسال عبر واتساب'));
       await tester.settle();
       expect(
@@ -365,6 +460,149 @@ void main() {
     final saved = server.calls['updateCentre']!.single! as CentreInfo;
     expect((saved.latitude, saved.longitude), (33.31, 44.36));
     expect(saved.whatsappPhone, '+9647800000000');
+    expect((saved.aboutAr, saved.referralAmount), ('مركز في بغداد', 5000));
+  });
+
+  testWidgets('the bell loses its number once opened', (tester) async {
+    await tester.pumpApp(server);
+    await tester.click(find.byTooltip('الإشعارات: 1 غير مقروء'));
+    expect(tester.heading, 'الإشعارات');
+    expect(server.calls['markAlertsRead'], ['admin']);
+    await tester.tap(find.byType(BackButton));
+    await tester.settle();
+    expect(find.byTooltip('الإشعارات'), findsOneWidget);
+  });
+
+  testWidgets('what happens is announced on any page', (tester) async {
+    await tester.pumpApp(server, location: '/reports');
+    expect(find.byType(SnackBar), findsNothing);
+    server
+      ..alerts = [alert('second'), ...server.alerts]
+      ..changes.add('notifications');
+    await tester.pump(const Duration(seconds: 1));
+    await tester.settle();
+    expect(find.textContaining('علي حسن · second'), findsOneWidget);
+    await tester.tap(find.text('فتح'));
+    await tester.settle();
+    expect(tester.heading, 'حجز رقم 1001');
+  });
+
+  testWidgets('comments are answered, deleted and closed', (tester) async {
+    await tester.pumpApp(server, location: '/comments');
+    await tester.clickText('رد');
+    await tester.fill('ردك باسم المركز', 'نعم يناسبها');
+    await tester.tap(inDialog('إرسال'));
+    await tester.settle();
+    expect(server.calls['comment'], ['filter', 'نعم يناسبها', 'first']);
+
+    await tester.clickText('إغلاق تعليقاته');
+    expect(server.calls['setOpen'], [false, 'filter']);
+    await tester.click(find.byType(Switch));
+    expect(server.calls['setOpen'], [false, null]);
+    expect(tester.widget<Switch>(find.byType(Switch)).value, isFalse);
+
+    await tester.clickText('حذف');
+    await tester.tap(inDialog('حذف'));
+    await tester.settle();
+    expect(server.calls['delete'], ['first']);
+  });
+
+  testWidgets('a message goes to everyone once confirmed', (tester) async {
+    await tester.pumpApp(server, location: '/offers/message');
+    await tester.fill('العنوان', 'دوام العيد');
+    await tester.fill('النص', 'نفتح من الثالثة عصرًا.');
+    await tester.clickText('إرسال');
+    expect(server.calls, isEmpty);
+    await tester.tap(inDialog('إرسال'));
+    await tester.settle();
+    expect(server.calls['sendMessage'], [
+      'دوام العيد',
+      'نفتح من الثالثة عصرًا.',
+      null,
+      false,
+    ]);
+    expect(find.textContaining('12'), findsWidgets);
+  });
+
+  testWidgets('staff are given parts of the panel', (tester) async {
+    await tester.pumpApp(server, location: '/settings/staff');
+    await tester.clickText('إضافة موظف');
+    await tester.fill('رقم الهاتف', '07722222222');
+    await tester.tap(inDialog('حفظ'));
+    await tester.settle();
+    expect(server.calls, isEmpty, reason: 'nothing allowed yet');
+    await tester.tap(inDialog('الطلبات'));
+    await tester.pump();
+    await tester.tap(inDialog('حفظ'));
+    await tester.settle();
+    expect(
+      server.calls['saveStaff'],
+      containsAll(<Object>[
+        '07722222222',
+        {StaffArea.orders},
+        true,
+      ]),
+    );
+  });
+
+  testWidgets('levels are saved together', (tester) async {
+    await tester.pumpApp(server, location: '/settings/levels');
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'المزايا بالعربية (اختياري)').first,
+      'غسيل مجاني',
+    );
+    await tester.settle();
+    await tester.clickText('حفظ');
+    final levels = server.calls['saveLevels']!.single! as List<CustomerLevel>;
+    expect(levels.map((l) => l.minVisits), [3, 8, 15]);
+  });
+
+  group('safety', () {
+    testWidgets('other devices are signed out', (tester) async {
+      await tester.pumpApp(server, location: '/settings/security');
+      expect(find.text('Safari · iOS'), findsOneWidget);
+      await tester.clickText('تسجيل الخروج من كل الأجهزة الأخرى');
+      expect(server.calls['endSessions'], [null]);
+      expect(find.text('Safari · iOS'), findsNothing);
+    });
+
+    testWidgets('locks after a while, dialogs included', (tester) async {
+      await tester.pumpApp(server, location: '/settings/staff');
+      await tester.clickText('إضافة موظف');
+      expect(find.byType(AlertDialog), findsOneWidget);
+      // Time in tests moves only for timers, so the last use is set back.
+      final container = ProviderScope.containerOf(
+        tester.element(find.byType(AlertDialog)),
+      );
+      await container
+          .read(keyValueStoreProvider)
+          .setString(
+            'lock.last_use',
+            DateTime.now()
+                .toUtc()
+                .subtract(const Duration(minutes: 31))
+                .toIso8601String(),
+          );
+      await tester.pump(const Duration(minutes: 31));
+      await tester.settle();
+      expect(find.text('اللوحة مقفلة'), findsOneWidget);
+      expect(find.byType(AlertDialog), findsNothing);
+
+      await tester.enterText(find.byType(TextFormField), '123456');
+      await tester.tap(find.text('تأكيد'));
+      await tester.settle();
+      expect(server.calls['verify'], ['123456', null]);
+      expect(find.text('اللوحة مقفلة'), findsNothing);
+      expect(find.byType(AlertDialog), findsOneWidget, reason: 'as it was');
+    });
+
+    testWidgets('opens locked when left long ago', (tester) async {
+      final store = InMemoryStore();
+      await store.setString('lock.last_use', '2026-01-01T00:00:00Z');
+      await tester.pumpApp(server, kept: store);
+      expect(find.text('اللوحة مقفلة'), findsOneWidget);
+      expect(find.text('علي حسن'), findsNothing);
+    });
   });
 
   test('digits typed in Arabic are understood', () {

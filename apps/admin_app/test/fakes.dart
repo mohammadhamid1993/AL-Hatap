@@ -91,6 +91,23 @@ class FakeServer {
   /// Thrown by the next write.
   AppFailure? failure;
   final calls = <String, List<Object?>>{};
+  StaffRights rights = const StaffRights(profileId: 'admin', isOwner: true);
+  bool commentsEnabled = true;
+  List<AccountSession> sessions = [
+    for (final (id, device) in [
+      ('now', 'Chrome · Windows'),
+      ('old', 'Safari · iOS'),
+    ])
+      AccountSession(
+        id: id,
+        device: device,
+        ip: '10.0.0.1',
+        startedAt: DateTime.utc(2026, 3),
+        lastSeenAt: DateTime.utc(2026, 3, 2),
+        isCurrent: id == 'now',
+      ),
+  ];
+  List<AppNotification> alerts = [alert('first')];
 
   void write(String name, List<Object?> arguments) {
     calls[name] = arguments;
@@ -99,6 +116,17 @@ class FakeServer {
     if (failure != null) throw failure;
   }
 }
+
+AppNotification alert(String id) => AppNotification(
+  id: id,
+  type: NotificationType.staffBooking,
+  titleAr: 'حجز جديد',
+  titleEn: 'New booking',
+  bodyAr: 'علي حسن · $id',
+  bodyEn: 'Ali Hasan · $id',
+  entityId: 'booking',
+  createdAt: DateTime.utc(2026, 3),
+);
 
 class FakeChanges implements ChangesRepository {
   FakeChanges(this.server);
@@ -134,7 +162,7 @@ class FakeAuth extends Fake implements AuthRepository {
   Stream<String?> watchUserId() => server.users.stream;
 
   @override
-  Future<void> signIn(String phone, String password) async {
+  Future<void> signIn(String phone, String password, {String? captcha}) async {
     server.write('signIn', [phone, password]);
     server
       ..userId = 'admin'
@@ -147,12 +175,53 @@ class FakeAuth extends Fake implements AuthRepository {
     ..users.add(null);
 }
 
-class FakeAdminAuth extends Fake implements AdminAuthRepository {
-  FakeAdminAuth(this.server);
-  final FakeServer server;
+class FakeAdminAuth extends Recorder implements AdminAuthRepository {
+  FakeAdminAuth(super.server);
 
   @override
   Future<AdminAccess> access() async => server.access;
+  @override
+  Future<StaffRights> rights() async => server.rights;
+  @override
+  Future<List<AppNotification>> alerts(String profileId) async => server.alerts;
+  @override
+  Future<void> markAlertsRead(String profileId) async {
+    server
+      ..write('markAlertsRead', [profileId])
+      ..alerts = [
+        for (final alert in server.alerts)
+          alert.copyWith(readAt: DateTime.utc(2026, 4)),
+      ];
+  }
+
+  @override
+  Future<List<AccountSession>> sessions() async => server.sessions;
+  @override
+  Future<void> endSessions([String? id]) async {
+    server
+      ..write('endSessions', [id])
+      ..sessions = [
+        for (final session in server.sessions)
+          if (session.isCurrent || (id != null && session.id != id)) session,
+      ];
+  }
+
+  @override
+  Future<List<StaffMember>> staff() async => [
+    const StaffMember(
+      userId: 'admin',
+      fullName: 'المالك',
+      phone: '+9647700000000',
+      isOwner: true,
+    ),
+    StaffMember(
+      userId: 'worker',
+      fullName: 'حسين',
+      phone: '+9647711111111',
+      permissions: const [StaffArea.bookings, StaffArea.orders],
+      lastSeenAt: DateTime.utc(2026, 3),
+    ),
+  ];
 
   @override
   Future<Enrolment> enrol() async => const Enrolment(
@@ -169,6 +238,17 @@ class FakeAdminAuth extends Fake implements AdminAuthRepository {
 }
 
 class FakeCatalog extends Fake implements CatalogRepository {
+  FakeCatalog(this.server);
+  final FakeServer server;
+
+  @override
+  String avatarUrl(String path) => 'http://localhost/$path';
+  @override
+  Future<List<CustomerLevel>> levels() async => const [
+    CustomerLevel(id: LevelId.silver, minVisits: 3, perksAr: 'فحص مجاني'),
+    CustomerLevel(id: LevelId.gold, minVisits: 8),
+    CustomerLevel(id: LevelId.diamond, minVisits: 15),
+  ];
   @override
   String imageUrl(String path) => 'http://localhost/$path';
   @override
@@ -176,17 +256,26 @@ class FakeCatalog extends Fake implements CatalogRepository {
   @override
   Future<List<VehicleModel>> vehicleModels() async => const [corolla];
   @override
-  Future<CentreInfo> centre() async => const CentreInfo(
+  Future<CentreInfo> centre() async => CentreInfo(
     whatsappPhone: '+9647800000000',
     addressAr: 'بغداد',
     latitude: 33.3,
     longitude: 44.3,
     loyaltyRequiredCount: 9,
     deliveryRetentionDays: 7,
+    aboutAr: 'مركز في بغداد',
+    referralAmount: 5000,
+    commentsEnabled: server.commentsEnabled,
   );
 }
 
-class FakeBookings extends Fake implements BookingRepository {
+class FakeBookings extends Recorder implements BookingRepository {
+  FakeBookings(super.server);
+
+  @override
+  Future<List<DateTime>> rescheduleSlots(String id, DateTime day) async => [
+    DateTime.utc(day.year, day.month, day.day, 11),
+  ];
   @override
   Future<BookingSettings> settings() async => const BookingSettings(
     capacity: 2,
@@ -447,8 +536,58 @@ class FakeOperations extends Recorder implements OperationsRepository {
   @override
   Future<IssuedCode> issueReset(String requestId) async => _code('RESET123');
 
+  @override
+  Future<int> sendMessage({
+    required String requestId,
+    required String title,
+    required String body,
+    String? profileId,
+    bool offersOnly = false,
+  }) async {
+    server.write('sendMessage', [title, body, profileId, offersOnly]);
+    return 12;
+  }
+
   static IssuedCode _code(String code) =>
       IssuedCode(code: code, phone: ali.phone!, expiresAt: DateTime.utc(2099));
+}
+
+class FakeComments extends Recorder implements CommentRepository {
+  FakeComments(super.server);
+
+  @override
+  Future<List<PanelComment>> latest({int page = 0}) async => [
+    PanelComment(
+      id: 'answer',
+      parentId: 'first',
+      productId: 'filter',
+      byStaff: true,
+      body: 'شكرًا لك',
+      createdAt: DateTime.utc(2026, 3, 2),
+      subject: const CommentSubject(nameAr: 'فلتر هواء'),
+    ),
+    PanelComment(
+      id: 'first',
+      productId: 'filter',
+      body: 'هل يناسب كورولا؟',
+      createdAt: DateTime.utc(2026, 3),
+      customer: ali,
+      subject: const CommentSubject(nameAr: 'فلتر هواء'),
+    ),
+  ];
+
+  @override
+  Future<void> setOpen({required bool open, CommentTarget? target}) async {
+    server.write('setOpen', [open, target?.productId]);
+    if (target == null) server.commentsEnabled = open;
+  }
+
+  @override
+  Future<void> add(
+    CommentTarget target,
+    String body, {
+    String? parentId,
+  }) async => server.write('comment', [target.productId, body, parentId]);
 }
 
 class FakeCentre extends Recorder implements CentreRepository {
@@ -508,9 +647,15 @@ class FakeCentre extends Recorder implements CentreRepository {
     TopItem(nameAr: 'تبديل الدهن', count: 1, revenue: 25000),
   ];
   @override
-  Future<List<AuditEntry>> audit() async => [
+  Future<List<AuditEntry>> audit({int? before, String? actorId}) async => [
     AuditEntry(
       id: 1,
+      actorName: 'علي حسن',
+      label: 'فلتر هواء',
+      changes: const {
+        'price': [10000, 12000],
+        'is_active': [false, true],
+      },
       action: 'update',
       entityType: 'products',
       createdAt: DateTime.utc(2026, 3),
@@ -547,6 +692,16 @@ Booking bookingWith(BookingStatus status, {bool useReward = false}) {
     vehicle: car,
     customer: ali,
     customerNote: 'الصوت من الأمام',
+    extras: [
+      if (status == BookingStatus.inProgress)
+        BookingExtra(
+          id: 'extra',
+          name: 'تبديل فلتر المكيف',
+          price: 15000,
+          status: ExtraStatus.waiting,
+          createdAt: DateTime.utc(2026, 3),
+        ),
+    ],
     services: const [
       BookedService(
         id: 'line',

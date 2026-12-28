@@ -11,6 +11,7 @@ import '../../l10n/admin_l10n.dart';
 import '../../routes.dart';
 import '../../state.dart';
 import '../../widgets/common.dart';
+import '../comments/comments_screen.dart' show CommentsToggle;
 
 class ProductEditor extends ConsumerWidget {
   const ProductEditor({this.id, super.key});
@@ -161,7 +162,7 @@ class _ProductFormState extends ConsumerState<_ProductForm> {
       ..invalidate(panelProductsProvider)
       ..invalidate(panelProductProvider(_id))
       ..invalidate(inventoryProvider);
-    if (mounted) context.go(Routes.products);
+    if (mounted) context.goInstead(Routes.products);
   }
 
   Future<void> _addSpec() async {
@@ -397,6 +398,11 @@ class _ProductFormState extends ConsumerState<_ProductForm> {
             value: _active,
             onChanged: (value) => setState(() => _active = value),
           ),
+          if (_before case final before?)
+            CommentsToggle(
+              target: (productId: _id, serviceId: null),
+              isOpen: before.commentsOpen,
+            ),
           PaddedCard(
             children: [
               Text(l10n.specs, style: Theme.of(context).textTheme.titleMedium),

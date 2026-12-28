@@ -90,7 +90,7 @@ class AdminL10nAr extends AdminL10n {
 
   @override
   String get deniedMessage =>
-      'يفعّل مالك النظام صلاحية الإدارة من قاعدة البيانات. سجّل الدخول بحساب آخر أو اطلب التفعيل.';
+      'اطلب من مالك المركز إضافتك من الإعدادات ثم الموظفون، أو سجّل الدخول بحساب آخر.';
 
   @override
   String get codePrompt => 'افتح تطبيق المصادقة واكتب الرمز الظاهر فيه.';
@@ -239,7 +239,7 @@ class AdminL10nAr extends AdminL10n {
   String get rewardRequested => 'طلب استخدام التبديل المجاني';
 
   @override
-  String get confirmBooking => 'تأكيد الحجز';
+  String get confirmBooking => 'قبول';
 
   @override
   String get startWork => 'بدء العمل';
@@ -301,7 +301,7 @@ class AdminL10nAr extends AdminL10n {
   String get editDeliveryFee => 'تعديل أجرة التوصيل';
 
   @override
-  String get confirmOrder => 'تأكيد الطلب';
+  String get confirmOrder => 'قبول الطلب';
 
   @override
   String get markReady => 'جاهز للاستلام';
@@ -515,14 +515,14 @@ class AdminL10nAr extends AdminL10n {
   }
 
   @override
-  String get newCustomer => 'عميل جديد';
+  String get newCustomer => 'إنشاء حساب لزبون';
 
   @override
   String get fullName => 'الاسم الكامل';
 
   @override
   String get newCustomerNote =>
-      'للعميل الذي يزور المركز دون حساب. يمكنك لاحقاً دعوته لربط سجله بحسابه.';
+      'أدخل بيانات الزبون وسيارته، ثم أرسل له الرابط عبر واتساب. يختار كلمة مرور فيجد سيارته وخدماته ورصيده جاهزة.';
 
   @override
   String get customerExists => 'الرقم مسجل مسبقاً';
@@ -599,15 +599,15 @@ class AdminL10nAr extends AdminL10n {
   String get addVehicle => 'إضافة سيارة';
 
   @override
-  String get invitation => 'رمز الدعوة';
+  String get invitation => 'رابط الحساب';
 
   @override
-  String invitationMessage(Object code) {
-    return 'رمز ربط سجلك بحسابك في تطبيق مركز الحطاب: $code. لا تشاركه مع أحد.';
+  String invitationMessage(String name, String link) {
+    return 'مرحبًا $name، جهّز لك مركز الحطاب لخدمة السيارات حسابًا فيه سياراتك وخدماتك. افتح الرابط واختر كلمة مرور:\n$link\nالرابط لك وحدك، فلا تشاركه.';
   }
 
   @override
-  String get invite => 'دعوة لربط الحساب';
+  String get invite => 'إرسال رابط الحساب';
 
   @override
   String get block => 'إيقاف الحساب';
@@ -738,7 +738,7 @@ class AdminL10nAr extends AdminL10n {
   String get vehicleNames => 'أنواع السيارات';
 
   @override
-  String get auditLog => 'سجل التغييرات';
+  String get auditLog => 'سجل النشاط';
 
   @override
   String get whatsappNumber => 'رقم واتساب المركز';
@@ -873,6 +873,10 @@ class AdminL10nAr extends AdminL10n {
       'delete_customer': 'حذف',
       'resend_notification': 'إعادة إرسال',
       'announce_offer': 'إشعار بعرض',
+      'propose_extra': 'اقتراح عمل إضافي',
+      'reschedule_booking': 'تغيير موعد',
+      'send_message': 'إرسال إشعار',
+      'delete_comment': 'حذف تعليق',
       'other': '$action',
     });
     return '$_temp0';
@@ -905,6 +909,9 @@ class AdminL10nAr extends AdminL10n {
       'profiles': 'العملاء',
       'password_reset_requests': 'طلبات كلمة المرور',
       'notifications': 'الإشعارات',
+      'comments': 'التعليقات',
+      'customer_levels': 'مستويات الزبائن',
+      'coupons': 'الكوبونات',
       'other': '$entity',
     });
     return '$_temp0';
@@ -1073,4 +1080,396 @@ class AdminL10nAr extends AdminL10n {
   @override
   String get descriptionHelp =>
       'ابدأ السطر بشرطة - ليظهر ضمن قائمة «تشمل الخدمة».';
+
+  @override
+  String version(String version) {
+    return 'الإصدار $version';
+  }
+
+  @override
+  String get open => 'فتح';
+
+  @override
+  String get comments => 'التعليقات';
+
+  @override
+  String get closedTitle => 'هذا القسم غير متاح لك';
+
+  @override
+  String get closedMessage => 'اطلب من مالك المركز إضافته إلى صلاحياتك.';
+
+  @override
+  String get alerts => 'الإشعارات';
+
+  @override
+  String alertsUnread(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'الإشعارات: $count غير مقروء',
+      zero: 'الإشعارات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noAlerts => 'لا توجد إشعارات';
+
+  @override
+  String get noAlertsMessage =>
+      'تظهر هنا الحجوزات والطلبات والتعليقات الجديدة.';
+
+  @override
+  String get alertsOnPhone =>
+      'لتصلك هذه الإشعارات على هاتفك واللوحة مغلقة: افتح تطبيق الزبائن، وسجّل الدخول بحسابك هذا نفسه، ووافق على الإشعارات.';
+
+  @override
+  String get lockedTitle => 'اللوحة مقفلة';
+
+  @override
+  String get lockedMessage =>
+      'لم تُستخدم اللوحة منذ مدة. اكتب رمز تطبيق المصادقة للمتابعة من حيث توقفت.';
+
+  @override
+  String get security => 'الأمان والأجهزة';
+
+  @override
+  String get lockAfter => 'القفل التلقائي';
+
+  @override
+  String get lockHelp =>
+      'تُقفل اللوحة على هذا الجهاز إذا لم تُستخدم خلال هذه المدة، وتُفتح برمز المصادقة.';
+
+  @override
+  String minutes(String count) {
+    return '$count دقيقة';
+  }
+
+  @override
+  String get devices => 'الأجهزة المسجّل عليها حسابك';
+
+  @override
+  String get devicesHelp =>
+      'إن رأيت جهازًا لا تعرفه فأنهِ جلسته وغيّر كلمة المرور.';
+
+  @override
+  String get endOthers => 'تسجيل الخروج من كل الأجهزة الأخرى';
+
+  @override
+  String get endedOthers => 'سُجّل الخروج من الأجهزة الأخرى.';
+
+  @override
+  String get thisDevice => 'هذا الجهاز';
+
+  @override
+  String get endSession => 'تسجيل الخروج';
+
+  @override
+  String signedInAt(String time) {
+    return 'سجّل الدخول: $time';
+  }
+
+  @override
+  String lastSeen(String time) {
+    return 'آخر استخدام: $time';
+  }
+
+  @override
+  String get commentsEverywhere => 'التعليقات مفتوحة في كل الخدمات والمنتجات';
+
+  @override
+  String get takesComments => 'يستقبل التعليقات';
+
+  @override
+  String get noComments => 'لا توجد تعليقات بعد';
+
+  @override
+  String get noCommentsMessage =>
+      'يظهر هنا ما يكتبه الزبائن على الخدمات والمنتجات.';
+
+  @override
+  String get reply => 'رد';
+
+  @override
+  String get replyText => 'ردك باسم المركز';
+
+  @override
+  String get send => 'إرسال';
+
+  @override
+  String get deleteComment => 'حذف التعليق';
+
+  @override
+  String get deleteCommentMessage => 'سيُحذف التعليق وكل الردود عليه.';
+
+  @override
+  String get centreReply => 'رد المركز';
+
+  @override
+  String get closeComments => 'إغلاق تعليقاته';
+
+  @override
+  String get openComments => 'فتح تعليقاته';
+
+  @override
+  String get rejectBooking => 'رفض';
+
+  @override
+  String get moveBooking => 'تغيير الموعد';
+
+  @override
+  String get moved => 'تغيّر الموعد';
+
+  @override
+  String get reasonFull => 'الموعد ممتلئ';
+
+  @override
+  String get reasonClosed => 'المركز مغلق في هذا الوقت';
+
+  @override
+  String get reasonParts => 'القطعة غير متوفرة';
+
+  @override
+  String get reasonStock => 'المنتج نفد';
+
+  @override
+  String get reasonArea => 'لا نوصل إلى هذه المنطقة';
+
+  @override
+  String get reasonNoAnswer => 'لم نتمكن من التواصل معك';
+
+  @override
+  String get chooseTime => 'اختر الوقت';
+
+  @override
+  String get noFreeTimes => 'لا أوقات فارغة في هذا اليوم.';
+
+  @override
+  String get freeHour => 'فارغ';
+
+  @override
+  String get extras => 'أعمال إضافية';
+
+  @override
+  String get addExtra => 'عمل إضافي بموافقة الزبون';
+
+  @override
+  String get askCustomer => 'إرسال للزبون';
+
+  @override
+  String get extraHelp =>
+      'يصل السعر إلى الزبون فيوافق أو يرفض من هاتفه. عند إنهاء الحجز يُسجَّل ما وافق عليه.';
+
+  @override
+  String get extraName => 'العمل المطلوب';
+
+  @override
+  String extraStatus(String status) {
+    String _temp0 = intl.Intl.selectLogic(status, {
+      'waiting': 'بانتظار رد الزبون',
+      'accepted': 'وافق الزبون',
+      'declined': 'رفض الزبون',
+      'withdrawn': 'سُحب',
+      'other': '$status',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get extraWaiting => 'عمل إضافي بانتظار رد الزبون';
+
+  @override
+  String get withdraw => 'سحب';
+
+  @override
+  String get customerCreated => 'أُنشئ حساب الزبون. أكمل الباقي.';
+
+  @override
+  String get withCar => 'إضافة سيارته';
+
+  @override
+  String get withService => 'تسجيل خدمة تمت له';
+
+  @override
+  String get createAndSend => 'إنشاء الحساب وإرسال الرابط';
+
+  @override
+  String get level => 'المستوى (الزيارات)';
+
+  @override
+  String levelName(String level) {
+    String _temp0 = intl.Intl.selectLogic(level, {
+      'silver': 'فضي',
+      'gold': 'ذهبي',
+      'diamond': 'ماسي',
+      'other': '$level',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get levels => 'مستويات الزبائن';
+
+  @override
+  String get levelsHelp =>
+      'يرتفع مستوى الزبون بعدد زياراته، ويرى المزايا التي تكتبها هنا.';
+
+  @override
+  String get levelVisits => 'يبدأ من عدد الزيارات';
+
+  @override
+  String get perksAr => 'المزايا بالعربية (اختياري)';
+
+  @override
+  String get perksEn => 'المزايا بالإنجليزية (اختياري)';
+
+  @override
+  String get sendMessage => 'إرسال إشعار';
+
+  @override
+  String get messageTo => 'إلى';
+
+  @override
+  String get toEveryone => 'كل الزبائن';
+
+  @override
+  String get toOfferReaders => 'من وافق على العروض فقط';
+
+  @override
+  String get messageTitle => 'العنوان';
+
+  @override
+  String get messageBody => 'النص';
+
+  @override
+  String get messageHelp =>
+      'يظهر داخل تطبيق الزبون دائمًا، ويصل إلى هاتفه إن كان قد فعّل الإشعارات.';
+
+  @override
+  String get sendAllConfirm => 'سيصل هذا الإشعار إلى كل الزبائن المسجلين.';
+
+  @override
+  String get sendOffersConfirm =>
+      'سيصل هذا الإشعار إلى الزبائن الذين وافقوا على استلام العروض.';
+
+  @override
+  String messageSent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'أُرسل إلى $count زبونًا.',
+      few: 'أُرسل إلى $count زبائن.',
+      two: 'أُرسل إلى زبونين.',
+      one: 'أُرسل إلى زبون واحد.',
+      zero: 'لا يوجد زبائن يستلمونه.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get staff => 'الموظفون';
+
+  @override
+  String get newStaff => 'إضافة موظف';
+
+  @override
+  String get newStaffHelp =>
+      'يسجّل الموظف حسابًا في تطبيق الزبائن أولًا، ثم أضف رقمه هنا. عند أول دخول إلى اللوحة يربط تطبيق المصادقة.';
+
+  @override
+  String get staffMay => 'يستطيع استخدام';
+
+  @override
+  String staffArea(String area) {
+    String _temp0 = intl.Intl.selectLogic(area, {
+      'bookings': 'الحجوزات',
+      'orders': 'الطلبات',
+      'customers': 'العملاء',
+      'catalog': 'الخدمات والمنتجات والمخزون',
+      'offers': 'العروض والإشعارات',
+      'comments': 'التعليقات والتقييمات',
+      'reports': 'التقارير والإيرادات',
+      'settings': 'إعدادات المركز',
+      'other': '$area',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get staffActive => 'يستطيع الدخول';
+
+  @override
+  String get editStaff => 'تعديل الصلاحيات';
+
+  @override
+  String get removeStaff => 'إزالة';
+
+  @override
+  String get removeStaffMessage =>
+      'لن يستطيع فتح اللوحة، ويبقى حسابه في تطبيق الزبائن.';
+
+  @override
+  String get owner => 'مالك';
+
+  @override
+  String get ownerMay => 'كل الأقسام، والموظفون، وسجل النشاط';
+
+  @override
+  String auditField(String field) {
+    String _temp0 = intl.Intl.selectLogic(field, {
+      'name_ar': 'الاسم بالعربية',
+      'name_en': 'الاسم بالإنجليزية',
+      'title_ar': 'العنوان بالعربية',
+      'title_en': 'العنوان بالإنجليزية',
+      'description_ar': 'الوصف بالعربية',
+      'description_en': 'الوصف بالإنجليزية',
+      'price': 'السعر',
+      'old_price': 'السعر القديم',
+      'discount_ends_at': 'نهاية التخفيض',
+      'is_active': 'مفعّل',
+      'is_featured': 'مميز',
+      'is_bookable': 'قابل للحجز',
+      'status': 'الحالة',
+      'starts_at': 'الموعد',
+      'ends_at': 'النهاية',
+      'quantity': 'الكمية',
+      'low_stock_threshold': 'حد التنبيه',
+      'sort_order': 'الترتيب',
+      'comments_open': 'التعليقات مفتوحة',
+      'comments_enabled': 'التعليقات مفتوحة للكل',
+      'permissions': 'الصلاحيات',
+      'delivery_fee': 'أجرة التوصيل',
+      'whatsapp_phone': 'رقم واتساب',
+      'about_ar': 'عن المركز بالعربية',
+      'about_en': 'عن المركز بالإنجليزية',
+      'referral_amount': 'قيمة كوبون الدعوة',
+      'min_visits': 'عدد الزيارات',
+      'perks_ar': 'المزايا بالعربية',
+      'perks_en': 'المزايا بالإنجليزية',
+      'duration_minutes': 'المدة',
+      'category_id': 'التصنيف',
+      'is_blocked': 'موقوف',
+      'other': '$field',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get aboutAr => 'نبذة عن المركز بالعربية';
+
+  @override
+  String get aboutEn => 'نبذة عن المركز بالإنجليزية';
+
+  @override
+  String get aboutHelp => 'تظهر في صفحة «عن المركز» في تطبيق الزبائن.';
+
+  @override
+  String get referralAmount => 'كوبون دعوة صديق (د.ع)';
+
+  @override
+  String get referralHelp =>
+      'يحصل الزبون وصديقه على هذا الخصم بعد أول خدمة للصديق. اتركه فارغًا لإيقاف الدعوات.';
+
+  @override
+  String get referralDays => 'صلاحية كوبون الدعوة (أيام)';
 }

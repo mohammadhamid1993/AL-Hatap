@@ -80,7 +80,6 @@
     }
   },
   "loadMore": "عرض المزيد",
-  "photoRejected": "اختر صورة بصيغة JPEG أو PNG أو WebP.",
   "cannotOpen": "تعذّر فتح هذا الرابط على جهازك.",
   "subtotal": "المجموع",
   "discount": "الخصم",
@@ -106,7 +105,6 @@
   "edit": "تعديل",
   "close": "إغلاق",
   "search": "بحث",
-  "yes": "نعم",
   "@serverError": {
     "placeholders": {
       "code": {

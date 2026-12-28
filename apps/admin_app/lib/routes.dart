@@ -1,4 +1,8 @@
+import 'package:models/models.dart';
+
 abstract final class Routes {
+  static const dashboard = '/';
+  static const alerts = '/alerts';
   static const bookings = '/bookings';
   static String booking(String id) => '$bookings/view/$id';
   static const orders = '/orders';
@@ -14,12 +18,16 @@ abstract final class Routes {
   static const inventory = '/inventory';
   static String stock(String productId) => '$inventory/view/$productId';
   static const customers = '/customers';
+  static const newCustomer = '$customers/new';
   static String customer(String id) => '$customers/view/$id';
   static const passwordRequests = '$customers/password-requests';
-  static const reviews = '$customers/reviews';
+  static const comments = '/comments';
+  static const reviews = '$comments/reviews';
   static const offers = '/offers';
   static const newOffer = '$offers/new';
   static String offer(String id) => '$offers/view/$id';
+  static const message = '$offers/message';
+  static String messageTo(String customerId) => '$message?to=$customerId';
   static const coupons = '$offers/coupons';
   static const newCoupon = '$coupons/new';
   static String coupon(String id) => '$coupons/view/$id';
@@ -30,5 +38,19 @@ abstract final class Routes {
   static const deliverySettings = '$settings/delivery';
   static const vehicleSettings = '$settings/vehicles';
   static const sentNotifications = '$settings/notifications';
+  static const levels = '$settings/levels';
+  static const staff = '$settings/staff';
+  static const security = '$settings/security';
   static const auditLog = '$settings/log';
 }
+
+/// Where an alert leads.
+String? alertRoute(NotificationType type, String? id) => switch (type) {
+  NotificationType.staffBooking when id != null => Routes.booking(id),
+  NotificationType.staffOrder when id != null => Routes.order(id),
+  NotificationType.staffComment => Routes.comments,
+  NotificationType.staffReview => Routes.reviews,
+  NotificationType.staffRequest => Routes.passwordRequests,
+  NotificationType.staffSecurity => Routes.security,
+  _ => null,
+};

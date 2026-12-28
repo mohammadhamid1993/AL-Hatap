@@ -323,12 +323,6 @@ abstract class SharedL10n {
   /// **'عرض المزيد'**
   String get loadMore;
 
-  /// No description provided for @photoRejected.
-  ///
-  /// In ar, this message translates to:
-  /// **'اختر صورة بصيغة JPEG أو PNG أو WebP.'**
-  String get photoRejected;
-
   /// No description provided for @cannotOpen.
   ///
   /// In ar, this message translates to:
@@ -436,12 +430,6 @@ abstract class SharedL10n {
   /// In ar, this message translates to:
   /// **'بحث'**
   String get search;
-
-  /// No description provided for @yes.
-  ///
-  /// In ar, this message translates to:
-  /// **'نعم'**
-  String get yes;
 }
 
 class _SharedL10nDelegate extends LocalizationsDelegate<SharedL10n> {

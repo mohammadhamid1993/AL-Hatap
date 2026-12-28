@@ -67,7 +67,7 @@ Future<bool> askReason(
   BuildContext context, {
   required String title,
   required Future<void> Function(String reason) onSubmit,
-  bool required = true,
+  List<String> suggestions = const [],
 }) async {
   final reason = TextEditingController();
   return showFormDialog(
@@ -78,10 +78,22 @@ Future<bool> askReason(
       AppTextField(
         controller: reason,
         label: AdminL10n.of(context).reason,
-        required: required,
+        required: true,
         maxLength: 300,
         maxLines: 2,
       ),
+      if (suggestions.isNotEmpty)
+        Wrap(
+          spacing: Spacing.sm,
+          runSpacing: Spacing.sm,
+          children: [
+            for (final text in suggestions)
+              ActionChip(
+                label: Text(text),
+                onPressed: () => reason.text = text,
+              ),
+          ],
+        ),
     ],
     onSave: () => onSubmit(reason.text.trim()),
   );
@@ -271,10 +283,12 @@ class DateField extends StatelessWidget {
 }
 
 /// Shows a code that cannot be read again, with a way to send it to its owner.
+/// [shown] is what to show in its place, such as a link that holds it.
 Future<void> showIssuedCode(
   BuildContext context,
   WidgetRef ref, {
   required IssuedCode code,
+  String? shown,
   required String title,
   required String message,
 }) => showDialog<void>(
@@ -291,10 +305,12 @@ Future<void> showIssuedCode(
         spacing: Spacing.md,
         children: [
           SelectableText(
-            code.code,
+            shown ?? code.code,
             textDirection: TextDirection.ltr,
             textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.headlineSmall,
+            style: shown == null
+                ? Theme.of(context).textTheme.headlineSmall
+                : null,
           ),
           Text(l10n.codeSendOnly(localIraqiPhone(code.phone))),
           Text(l10n.validUntil(context.formatDateTime(code.expiresAt))),

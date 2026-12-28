@@ -92,8 +92,8 @@ const pages = {
 const panelPages = {
   staff_booking: (id: string | null) => `/bookings/view/${id}`,
   staff_order: (id: string | null) => `/orders/view/${id}`,
-  staff_comment: () => "/customers/comments",
-  staff_review: () => "/customers/reviews",
+  staff_comment: () => "/comments",
+  staff_review: () => "/comments/reviews",
   staff_request: () => "/customers/password-requests",
   staff_security: () => "/settings/security",
 };

@@ -6,6 +6,7 @@ import 'package:shared/shared.dart';
 
 import '../../l10n/admin_l10n.dart';
 import '../../routes.dart';
+import 'order_actions.dart';
 
 class OrderCard extends StatelessWidget {
   const OrderCard(this.order, {super.key});
@@ -40,6 +41,8 @@ class OrderCard extends StatelessWidget {
           context.money(order.total),
           style: Theme.of(context).textTheme.titleSmall,
         ),
+        const SizedBox(height: Spacing.sm),
+        OrderButtons(order),
       ],
     );
   }

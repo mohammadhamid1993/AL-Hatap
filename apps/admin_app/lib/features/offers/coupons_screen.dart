@@ -204,7 +204,7 @@ class _CouponFormState extends ConsumerState<_CouponForm> {
 
   void _done() {
     ref.invalidate(couponsProvider);
-    if (mounted) context.go(Routes.coupons);
+    if (mounted) context.goInstead(Routes.coupons);
   }
 
   @override

@@ -8,6 +8,7 @@ import 'package:shared/shared.dart';
 
 import '../../l10n/admin_l10n.dart';
 import '../../state.dart';
+import 'idle_lock.dart';
 
 /// Lets only administrators who passed both steps reach [child]. This is for
 /// their convenience: the server refuses everyone else anyway.
@@ -84,7 +85,10 @@ class _SignInState extends ConsumerState<_SignIn> {
 
   Future<void> _submit() async {
     if (!_form.currentState!.validate()) return;
-    await ref.read(authRepositoryProvider).signIn(_phone.text, _password.text);
+    final captcha = await ref.read(captchaProvider)();
+    await ref
+        .read(authRepositoryProvider)
+        .signIn(_phone.text, _password.text, captcha: captcha);
     TextInput.finishAutofillContext();
   }
 
@@ -118,20 +122,20 @@ class _EnterCode extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     spacing: Spacing.md,
-    children: [Text(AdminL10n.of(context).codePrompt), const _CodeForm()],
+    children: [Text(AdminL10n.of(context).codePrompt), const CodeForm()],
   );
 }
 
-class _CodeForm extends ConsumerStatefulWidget {
-  const _CodeForm({this.factorId});
+class CodeForm extends ConsumerStatefulWidget {
+  const CodeForm({this.factorId, super.key});
 
   final String? factorId;
 
   @override
-  ConsumerState<_CodeForm> createState() => _CodeFormState();
+  ConsumerState<CodeForm> createState() => _CodeFormState();
 }
 
-class _CodeFormState extends ConsumerState<_CodeForm> {
+class _CodeFormState extends ConsumerState<CodeForm> {
   final _form = GlobalKey<FormState>();
   final _code = TextEditingController();
 
@@ -146,6 +150,7 @@ class _CodeFormState extends ConsumerState<_CodeForm> {
     await ref
         .read(adminAuthRepositoryProvider)
         .verify(westernDigits(_code.text), factorId: widget.factorId);
+    ref.read(idleLockProvider.notifier).open();
     ref.invalidate(accessProvider);
   }
 
@@ -218,7 +223,7 @@ class _EnrolState extends ConsumerState<_Enrol> {
             textDirection: TextDirection.ltr,
             textAlign: TextAlign.center,
           ),
-          _CodeForm(factorId: enrolment.factorId),
+          CodeForm(factorId: enrolment.factorId),
         ],
       ],
     );
