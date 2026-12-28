@@ -15,11 +15,18 @@ returns uuid language sql as $$
 $$;
 
 -- Acts as this user, exactly as the API would.
+create function tests.session(p_user uuid) returns uuid
+language sql security definer set search_path = '' as $$
+  insert into auth.sessions (id, user_id, created_at, user_agent)
+  values (gen_random_uuid(), p_user, now(), 'Mozilla/5.0 (Android 15) Chrome/140.0')
+  returning id
+$$;
 create function tests.login(p_user uuid, p_aal text default 'aal1')
 returns void language plpgsql as $$
 begin
   perform set_config('request.jwt.claims', json_build_object(
-    'sub', p_user, 'role', 'authenticated', 'aal', p_aal)::text, true);
+    'sub', p_user, 'role', 'authenticated', 'aal', p_aal,
+    'session_id', tests.session(p_user))::text, true);
   set local role authenticated;
 end $$;
 
@@ -47,7 +54,8 @@ $$;
 select tests.put('alice', tests.new_user('07701111111', 'Alice')::text);
 select tests.put('bob', tests.new_user('07702222222', 'Bob')::text);
 select tests.put('admin', tests.new_user('07703333333', 'Admin')::text);
-insert into public.admin_users (user_id) values (tests.id('admin'));
+insert into public.admin_users (user_id, is_owner) values (tests.id('admin'), true);
+insert into private.staff_devices values (tests.id('admin'), 'Chrome · Android');
 select tests.put('alice_profile', id::text) from profiles where user_id = tests.id('alice');
 select tests.put('bob_profile', id::text) from profiles where user_id = tests.id('bob');
 

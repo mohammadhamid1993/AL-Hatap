@@ -18,6 +18,9 @@ const oneSignalUrl = env("ONESIGNAL_API_URL") ?? "https://api.onesignal.com";
 // Where a click in a browser leads. Without it, clicks open the site's own URL
 // as set in OneSignal.
 const siteUrl = env("CUSTOMER_APP_URL")?.replace(/\/$/, "");
+// The same for what staff are told, which opens the panel. Staff receive it on
+// the devices where they are signed in to the customer app.
+const panelUrl = env("ADMIN_APP_URL")?.replace(/\/$/, "") ?? siteUrl;
 
 const batch = 50;
 const reply = (status: number, body: unknown = {}) =>
@@ -64,14 +67,7 @@ const oneSignal = (path: string, init: RequestInit = {}) =>
 type Push = {
   log_id: string;
   user_id: string;
-  type:
-    | "booking"
-    | "order"
-    | "loyalty"
-    | "offer"
-    | "reminder"
-    | "product"
-    | "test";
+  type: keyof typeof pages | keyof typeof panelPages;
   entity_id: string | null;
   title_ar: string;
   title_en: string;
@@ -87,7 +83,28 @@ const pages = {
   reminder: () => "/",
   product: (id: string | null) => `/store/product/${id}`,
   test: () => "/account/notifications",
+  message: () => "/account/notifications",
+  extra: (id: string | null) => `/bookings/view/${id}`,
+  product_comment: (id: string | null) => `/store/product/${id}`,
+  service_comment: (id: string | null) => `/services/item/${id}`,
+  referral: () => "/account/loyalty",
 };
+const panelPages = {
+  staff_booking: (id: string | null) => `/bookings/view/${id}`,
+  staff_order: (id: string | null) => `/orders/view/${id}`,
+  staff_comment: () => "/customers/comments",
+  staff_review: () => "/customers/reviews",
+  staff_request: () => "/customers/password-requests",
+  staff_security: () => "/settings/security",
+};
+
+function address(push: Push) {
+  if (push.type in panelPages) {
+    return panelUrl +
+      panelPages[push.type as keyof typeof panelPages](push.entity_id);
+  }
+  return siteUrl + pages[push.type as keyof typeof pages](push.entity_id);
+}
 
 async function send(push: Push) {
   let id: string | null = null;
@@ -106,10 +123,10 @@ async function send(push: Push) {
         contents: { ar: push.body_ar, en: push.body_en },
         data: { type: push.type, entity_id: push.entity_id },
         // Wakes a sleeping phone. Offers can wait until it is next used.
-        priority: push.type === "offer" ? 5 : 10,
+        priority: push.type === "offer" || push.type === "message" ? 5 : 10,
         ...(siteUrl
           ? {
-            web_url: siteUrl + pages[push.type](push.entity_id),
+            web_url: address(push),
             chrome_web_icon: `${siteUrl}/icons/Icon-192.png`,
             chrome_web_badge: `${siteUrl}/icons/badge.png`,
           }

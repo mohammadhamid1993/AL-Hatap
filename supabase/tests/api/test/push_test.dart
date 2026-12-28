@@ -71,10 +71,10 @@ void main() {
         {'x-webhook-secret': given ?? webhookSecret},
       );
 
-  Future<String> notify() async {
+  Future<String> notify([String type = 'order']) async {
     final row = await server.insert('notifications', {
       'profile_id': profile,
-      'type': 'order',
+      'type': type,
       'entity_id': uuid(),
       'title_ar': 'تحديث الطلب',
       'title_en': 'Order update',
@@ -116,6 +116,16 @@ void main() {
 
     expect((await report(messageId, 'message.push.received')).ok, isTrue);
     expect((await log(id))['status'], 'delivered');
+  });
+
+  test('what staff are told opens the panel', () async {
+    oneSignal.sent.clear();
+    await notify('staff_order');
+    await wake(secret);
+    expect(
+      oneSignal.sent.single['web_url'],
+      startsWith('https://panel.example.com/orders/view/'),
+    );
   });
 
   test('delivery is also asked for', () async {

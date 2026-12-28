@@ -19,14 +19,15 @@ select set_eq($$
   select p.proname::text from pg_proc p
   where p.pronamespace = 'public'::regnamespace
     and has_function_privilege('anon', p.oid, 'execute')
-$$, array['search_products', 'quote_order', 'request_password_reset'],
+$$, array['search_products', 'quote_order', 'request_password_reset',
+  'get_comments', 'invitation_info'],
   'guests can call only the functions meant for them');
 
 select set_eq($$
   select p.proname::text from pg_proc p
   where p.pronamespace = 'private'::regnamespace
     and has_function_privilege('authenticated', p.oid, 'execute')
-$$, array['is_admin', 'current_profile_id', 'valid_specs', 'escape_like'],
+$$, array['is_admin', 'current_profile_id', 'valid_specs', 'escape_like', 'can'],
   'signed-in users can run only the private helpers policies need');
 
 select ok(not has_function_privilege('authenticated',
@@ -190,6 +191,12 @@ from (values
   ('insert into audit_logs (action) values (''x'')'),
   ('delete from audit_logs'),
   ('select token_hash from invitations'),
+  ('update profiles set visits = 99'),
+  ('update profiles set referral_code = ''X'''),
+  ('insert into comments (body) values (''x'')'),
+  ('update booking_extras set status = ''accepted'''),
+  ('insert into referrals (friend_id) values (null)'),
+  ('update products set likes_count = 99'),
   ('select * from private.idempotency_keys'),
   ('select * from auth.users'),
   ('select private.fail(''x'')'),
@@ -233,7 +240,16 @@ insert into admin_calls values
   ('report_daily(current_date, current_date)'),
   ('report_top_products(current_date, current_date)'),
   ('report_top_services(current_date, current_date)'),
-  ('dashboard_summary(current_date, current_date)');
+  ('dashboard_summary(current_date, current_date)'),
+  ('list_staff()'),
+  ('save_staff(''07702222222'', ''{bookings}'', true)'),
+  ('remove_staff(gen_random_uuid())'),
+  ('activity_log()'),
+  ('propose_extra(gen_random_uuid(), ''xx'', 1)'),
+  ('withdraw_extra(gen_random_uuid())'),
+  ('set_comments_open(false)'),
+  ('send_message(gen_random_uuid(), ''xx'', ''xx'', ''all'')'),
+  ('save_customer_levels(''[]'')');
 select throws_ok('select ' || call, 'P0001', 'forbidden', 'customer denied: ' || call)
 from admin_calls;
 -- Any new function must be listed above or here.
@@ -247,12 +263,16 @@ $$, array['my_admin_status', 'search_products', 'get_available_slots',
   'create_booking', 'cancel_booking', 'delete_vehicle', 'quote_order',
   'create_order', 'cancel_order', 'redeem_invitation', 'request_password_reset',
   'delete_my_account', 'send_test_push', 'test_push_result', 'submit_review',
-  'set_oil_reminder'], 'every other callable function is meant for customers');
+  'set_oil_reminder', 'my_sessions', 'end_my_sessions', 'get_next_slots',
+  'get_reschedule_slots', 'reschedule_booking', 'answer_extra', 'add_comment',
+  'delete_comment', 'get_comments', 'invitation_info', 'my_coupons',
+  'use_referral_code'], 'every other callable function is meant for customers');
 
 -- Administrators ----------------------------------------------------------------
 
 select tests.login(tests.id('admin'), 'aal1');
-select is(my_admin_status(), '{"is_admin": true, "second_factor_passed": false}'::jsonb);
+select is(my_admin_status() - 'profile_id', '{"is_admin": true, "is_owner": true,
+  "permissions": [], "second_factor_passed": false}'::jsonb);
 select throws_ok('select dashboard_summary(current_date, current_date)',
   'P0001', 'forbidden', 'a password alone does not open the panel');
 select is(tests.count_rows('orders'), 0::bigint,

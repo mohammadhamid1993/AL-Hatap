@@ -28,8 +28,10 @@ void main() {
     return id;
   }
 
-  Future<void> grantAdmin(Client client) =>
-      server.insert('admin_users', {'user_id': client.userId});
+  Future<void> grantAdmin(Client client) => server.insert('admin_users', {
+    'user_id': client.userId,
+    'is_owner': true,
+  });
 
   Json orderArgs(String product, int quantity, {String? requestId}) => {
     'p_request_id': requestId ?? uuid(),
@@ -298,6 +300,18 @@ void main() {
     });
 
     test('only administrators change the catalogue', () async {
+      final picture = '${uuid()}.png';
+      expect((await customers.first.upload('avatars', picture)).ok, isTrue);
+      expect((await customers.first.upload('avatars', 'x.png')).ok, isFalse);
+      expect(
+        (await Client.guest().upload('avatars', '${uuid()}.png')).ok,
+        isFalse,
+      );
+      final stolen = await customers[1].send(
+        'DELETE',
+        '/storage/v1/object/avatars/$picture',
+      );
+      expect(stolen.ok, isFalse);
       expect((await customers.first.upload('catalog', 'a.png')).ok, isFalse);
       expect((await Client.guest().upload('catalog', 'b.png')).ok, isFalse);
       expect((await admin.upload('catalog', 'c.png')).ok, isTrue);
@@ -321,4 +335,23 @@ void main() {
       }
     });
   });
+
+  test('an ended session closes the panel at once', () async {
+    final staff = await Client.signUp('07800000077', 'Staff');
+    await server.insert('admin_users', {
+      'user_id': staff.userId,
+      'permissions': ['orders'],
+    });
+    await staff.passSecondFactor();
+    expect((await staff.rpc('dashboard_summary', _today)).ok, isTrue);
+    expect((await staff.rpc('report_daily', _today)).error, 'forbidden');
+    final session = (await staff.rpc('my_sessions')).json as List;
+    expect((session.single as Json)['is_current'], isTrue);
+    await staff.rpc('end_my_sessions', {
+      'p_id': (session.single as Json)['id'],
+    });
+    expect((await staff.rpc('dashboard_summary', _today)).error, 'forbidden');
+  });
 }
+
+final _today = {'p_from': '2026-12-01', 'p_to': '2026-12-01'};

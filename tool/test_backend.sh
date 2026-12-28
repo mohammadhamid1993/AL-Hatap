@@ -28,6 +28,7 @@ ONESIGNAL_APP_ID=test-app
 ONESIGNAL_REST_API_KEY=test-key
 ONESIGNAL_API_URL=http://host.docker.internal:$ONESIGNAL_PORT
 CUSTOMER_APP_URL=https://app.example.com
+ADMIN_APP_URL=https://panel.example.com
 EOF
 log="$(mktemp)"
 supabase functions serve --env-file "$settings" >"$log" 2>&1 &
