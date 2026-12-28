@@ -9,7 +9,9 @@ import '../../install/install_prompt.dart';
 import '../../l10n/customer_l10n.dart';
 import '../../routes.dart';
 import '../../state.dart';
+import '../../version.dart';
 import '../../widgets/common.dart';
+import '../loyalty/level.dart';
 
 class AccountScreen extends ConsumerWidget {
   const AccountScreen({super.key});
@@ -63,17 +65,10 @@ class AccountScreen extends ConsumerWidget {
                     Row(
                       spacing: Spacing.md,
                       children: [
-                        CircleAvatar(
+                        Avatar(
+                          name: profile.fullName,
+                          path: profile.avatarPath,
                           radius: 30,
-                          backgroundColor: BrandColors.amber,
-                          foregroundColor: BrandColors.black,
-                          child: Text(
-                            (profile.fullName ?? '').characters.firstOrNull ??
-                                '',
-                            textScaler: TextScaler.noScaling,
-                            style: Theme.of(context).textTheme.headlineSmall
-                                ?.copyWith(color: BrandColors.black),
-                          ),
                         ),
                         Expanded(
                           child: Column(
@@ -87,6 +82,7 @@ class AccountScreen extends ConsumerWidget {
                                 localIraqiPhone(profile.phone ?? ''),
                                 textDirection: TextDirection.ltr,
                               ),
+                              LevelBadge(visits: profile.visits),
                             ],
                           ),
                         ),
@@ -113,6 +109,7 @@ class AccountScreen extends ConsumerWidget {
         const SizedBox(height: Spacing.md),
         const InstallCard(),
         links([
+          (Icons.info_outline, l10n.about, Routes.about),
           (Icons.tune, shared.settings, Routes.settings),
           (Icons.privacy_tip_outlined, l10n.privacy, Routes.privacy),
         ]),
@@ -127,6 +124,13 @@ class AccountScreen extends ConsumerWidget {
             onPressed: () => ref.read(authRepositoryProvider).signOut(),
           ),
         ],
+        const SizedBox(height: Spacing.md),
+        Text(
+          l10n.version(appVersion),
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.bodySmall
+              ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+        ),
       ],
     );
   }

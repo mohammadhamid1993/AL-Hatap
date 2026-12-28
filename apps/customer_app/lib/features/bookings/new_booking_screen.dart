@@ -11,6 +11,7 @@ import '../../l10n/customer_l10n.dart';
 import '../../routes.dart';
 import '../../state.dart';
 import '../../widgets/common.dart';
+import 'time_picker.dart';
 
 class NewBookingScreen extends ConsumerWidget {
   const NewBookingScreen({
@@ -74,9 +75,15 @@ class _FormState extends ConsumerState<_Form> {
   final _note = TextEditingController();
   late final Set<String> _services = {...widget.serviceIds};
   late String? _vehicleId = widget.vehicleId;
-  int _step = 0;
-  DateTime? _day;
+
+  /// Null until the person picks one. The nearest is offered before that.
   DateTime? _slot;
+
+  /// Every service to choose from, instead of only the chosen ones.
+  late bool _choosing = _services.isEmpty;
+
+  /// Any day, instead of only the nearest times.
+  bool _otherTime = false;
   bool _useReward = false;
 
   @override
@@ -85,7 +92,7 @@ class _FormState extends ConsumerState<_Form> {
     super.dispose();
   }
 
-  Future<void> _send(String vehicleId, bool useReward) async {
+  Future<void> _send(String vehicleId, DateTime slot, bool useReward) async {
     final services = _services.toList()..sort();
     final note = _note.text.trim();
     final String id;
@@ -96,23 +103,22 @@ class _FormState extends ConsumerState<_Form> {
             requestId: _requestId.forContent([
               vehicleId,
               services,
-              _slot!.toIso8601String(),
+              slot.toIso8601String(),
               useReward,
               note,
             ]),
             vehicleId: vehicleId,
             serviceIds: services,
-            startsAt: _slot!,
+            startsAt: slot,
             useReward: useReward,
             note: note,
           );
     } on RejectedFailure catch (failure) {
       if (failure.code == 'slot_unavailable' && mounted) {
-        setState(() {
-          _slot = null;
-          _step = 1;
-        });
-        ref.invalidate(slotsProvider);
+        setState(() => _slot = null);
+        ref
+          ..invalidate(slotsProvider)
+          ..invalidate(nextSlotsProvider);
       }
       rethrow;
     }
@@ -121,8 +127,16 @@ class _FormState extends ConsumerState<_Form> {
       SnackBar(content: Text(CustomerL10n.of(context).bookingSent)),
     );
     ref.invalidate(bookingsProvider);
-    context.go(Routes.booking(id));
+    context.goInstead(Routes.booking(id));
   }
+
+  void _choose(String id, {required bool selected}) => setState(() {
+    selected ? _services.add(id) : _services.remove(id);
+    // What comes next moves up into view.
+    _choosing = _services.isEmpty;
+    // A different length may not fit the chosen time.
+    _slot = null;
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -133,317 +147,198 @@ class _FormState extends ConsumerState<_Form> {
         if (service.isBookable) service,
     ];
     final vehicles = ref.watch(vehiclesProvider).requireValue;
+    // One just added is the one to book for.
+    ref.listen(vehiclesProvider, (before, now) {
+      final known = {...?before?.value?.map((v) => v.id)};
+      final added = now.value?.where((v) => !known.contains(v.id)).firstOrNull;
+      if (before?.value != null && added != null) {
+        setState(() => _vehicleId = added.id);
+      }
+    });
     final settings = ref.watch(bookingSettingsProvider).requireValue;
-    final openDays = {
-      for (final hours in ref.watch(businessHoursProvider).requireValue)
-        hours.weekday,
-    };
+    final hours = ref.watch(businessHoursProvider).requireValue;
     final rewards = ref.watch(loyaltyProvider).value?.availableRewards ?? 0;
+    final lastVehicle = ref
+        .watch(bookingsProvider)
+        .value
+        ?.map((b) => b.vehicle?.id)
+        .nonNulls
+        .firstOrNull;
 
     final chosen = services.where((s) => _services.contains(s.id)).toList();
-    final vehicleId =
-        vehicles.any((v) => v.id == _vehicleId) || vehicles.isEmpty
-        ? _vehicleId
-        : vehicles.first.id;
+    final vehicleId = [
+      _vehicleId,
+      lastVehicle,
+      vehicles.firstOrNull?.id,
+    ].where((id) => vehicles.any((v) => v.id == id)).firstOrNull;
+    final key = (chosen.map((s) => s.id).toList()..sort()).join(',');
+    final nearest = nextSlotsProvider(key);
+    final slot =
+        _slot ??
+        (chosen.isEmpty || _otherTime
+            ? null
+            : ref.watch(nearest).value?.firstOrNull);
+
     final canUseReward = rewards > 0 && chosen.any((s) => s.countsForLoyalty);
     final useReward = canUseReward && _useReward;
-    final today = baghdadToday();
-    final days = [
-      for (var i = 0; i <= settings.maxDaysAhead; i++)
-        DateTime(today.year, today.month, today.day + i),
-    ].where((day) => openDays.contains(day.weekday % 7)).toList();
     final total = chosen.fold(
       0,
       (sum, s) => sum + (useReward && s.countsForLoyalty ? 0 : s.price),
     );
+    final missing = chosen.isEmpty
+        ? l10n.chooseServiceFirst
+        : vehicleId == null
+        ? l10n.chooseVehicleFirst
+        : slot == null
+        ? l10n.chooseTimeFirst
+        : null;
 
-    final missing = switch (_step) {
-      0 when chosen.isEmpty => l10n.chooseServiceFirst,
-      0 when vehicleId == null => l10n.chooseVehicleFirst,
-      1 when _slot == null => l10n.chooseTimeFirst,
-      _ => null,
-    };
-    final steps = [l10n.stepService, l10n.stepTime, l10n.stepConfirm];
-
-    return PopScope(
-      canPop: _step == 0,
-      onPopInvokedWithResult: (left, _) {
-        if (!left) setState(() => _step--);
-      },
-      child: PageFrame(
-        // Each step starts at its top.
-        key: ValueKey(_step),
-        title: l10n.newBooking,
-        maxWidth: 720,
-        bottom: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+    return PageFrame(
+      title: l10n.newBooking,
+      maxWidth: 720,
+      bottom: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: Spacing.sm,
+        children: [
+          Text(
+            missing ??
+                '${formatSoon(context, slot!)} · ${context.money(total)}',
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.titleSmall,
+          ),
+          ActionButton(
+            label: l10n.sendBooking,
+            icon: Icons.event_available,
+            onPressed: missing == null
+                ? () => _send(vehicleId!, slot!, useReward)
+                : null,
+          ),
+        ],
+      ),
+      children: [
+        SectionTitle(l10n.chooseServices),
+        if (services.isEmpty) Text(l10n.servicesEmptyMessage),
+        for (final service in _choosing ? services : chosen)
+          Padding(
+            padding: const EdgeInsets.only(bottom: Spacing.sm),
+            child: _ServiceChoice(
+              service,
+              chosen: _services.contains(service.id),
+              onChanged: (selected) => _choose(service.id, selected: selected),
+            ),
+          ),
+        if (!_choosing)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton.icon(
+              onPressed: () => setState(() => _choosing = true),
+              icon: const Icon(Icons.add),
+              label: Text(l10n.addService),
+            ),
+          ),
+        SectionTitle(l10n.chooseVehicle),
+        Wrap(
           spacing: Spacing.sm,
+          runSpacing: Spacing.sm,
           children: [
-            if (missing != null) Text(missing, textAlign: TextAlign.center),
-            if (_step < 2)
-              FilledButton(
-                onPressed: missing == null
-                    ? () => setState(() => _step++)
-                    : null,
-                child: Text(l10n.next),
-              )
-            else
-              ActionButton(
-                label: l10n.sendBooking,
-                icon: Icons.event_available,
-                onPressed: _slot == null || vehicleId == null || chosen.isEmpty
-                    ? null
-                    : () => _send(vehicleId, useReward),
+            for (final vehicle in vehicles)
+              ChoiceChip(
+                avatar: const Icon(Icons.directions_car_outlined),
+                label: Text(vehicle.title(context)),
+                selected: vehicle.id == vehicleId,
+                onSelected: (_) => setState(() => _vehicleId = vehicle.id),
               ),
+            ActionChip(
+              avatar: const Icon(Icons.add),
+              label: Text(l10n.addVehicle),
+              onPressed: () => context.go(Routes.newVehicle),
+            ),
           ],
         ),
-        children: [
-          _Steps(
-            names: steps,
-            current: _step,
-            onChosen: (step) => setState(() => _step = step),
-          ),
-          ...switch (_step) {
-            0 => [
-              SectionTitle(l10n.chooseServices),
-              if (services.isEmpty) Text(l10n.servicesEmptyMessage),
-              for (final service in services)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: Spacing.sm),
-                  child: _ServiceChoice(
-                    service,
-                    chosen: _services.contains(service.id),
-                    onChanged: (selected) => setState(() {
-                      selected
-                          ? _services.add(service.id)
-                          : _services.remove(service.id);
-                      // A different length may not fit the chosen time.
-                      _slot = null;
-                    }),
-                  ),
-                ),
-              SectionTitle(l10n.chooseVehicle),
-              Wrap(
-                spacing: Spacing.sm,
-                runSpacing: Spacing.sm,
-                children: [
-                  for (final vehicle in vehicles)
-                    ChoiceChip(
-                      avatar: const Icon(Icons.directions_car_outlined),
-                      label: Text(vehicle.title(context)),
-                      selected: vehicle.id == vehicleId,
-                      onSelected: (_) =>
-                          setState(() => _vehicleId = vehicle.id),
+        if (chosen.isNotEmpty) ...[
+          if (_otherTime)
+            DayAndTime(
+              settings: settings,
+              hours: hours,
+              slotsOf: (day) => slotsProvider((day: day, services: key)),
+              selected: slot,
+              onSelected: (slot) => setState(() => _slot = slot),
+            )
+          else ...[
+            SectionTitle(l10n.nearestTimes),
+            AsyncView(
+              value: ref.watch(nearest),
+              onRetry: () => ref.invalidate(nearest),
+              skeleton: SkeletonShape.lines,
+              builder: (times) => times.isEmpty
+                  ? Text(l10n.noNearest)
+                  : TimeChips(
+                      times: times,
+                      selected: slot,
+                      onSelected: (slot) => setState(() => _slot = slot),
+                      label: (time) => formatSoon(context, time),
                     ),
-                  ActionChip(
-                    avatar: const Icon(Icons.add),
-                    label: Text(l10n.addVehicle),
-                    onPressed: () => context.push(Routes.newVehicle),
-                  ),
-                ],
-              ),
-            ],
-            1 => [
-              SectionTitle(l10n.chooseDay),
-              if (days.isEmpty)
-                Text(l10n.noOpenDays)
-              else
-                SizedBox(
-                  height:
-                      MediaQuery.textScalerOf(context).scale(40) + Spacing.md,
-                  child: ListView.separated(
-                    scrollDirection: Axis.horizontal,
-                    itemCount: days.length,
-                    separatorBuilder: (_, _) =>
-                        const SizedBox(width: Spacing.sm),
-                    itemBuilder: (context, index) => ChoiceChip(
-                      label: Text(context.formatDay(days[index])),
-                      selected: _day == days[index],
-                      onSelected: (_) => setState(() {
-                        _day = days[index];
-                        _slot = null;
-                      }),
-                    ),
-                  ),
-                ),
-              if (_day case final day?) ...[
-                SectionTitle(l10n.chooseTime),
-                _Slots(
-                  slotKey: (
-                    day: day,
-                    services: (chosen.map((s) => s.id).toList()..sort()).join(
-                      ',',
-                    ),
-                  ),
-                  selected: _slot,
-                  onSelected: (slot) => setState(() => _slot = slot),
-                ),
-              ],
-            ],
-            _ => [
-              const SizedBox(height: Spacing.lg),
-              PaddedCard(
-                children: [
-                  if (_slot case final slot?)
-                    InfoRow(
-                      label: l10n.time,
-                      value: context.formatDateTime(slot),
-                    ),
-                  if (vehicles.where((v) => v.id == vehicleId).firstOrNull
-                      case final vehicle?)
-                    InfoRow(
-                      label: l10n.chooseVehicle,
-                      value: vehicle.title(context),
-                    ),
-                  InfoRow(
-                    label: l10n.duration,
-                    value: shared.minutes(
-                      chosen.fold(0, (sum, s) => sum + s.durationMinutes),
-                    ),
-                  ),
-                  const Divider(height: Spacing.lg),
-                  for (final service in chosen)
-                    InfoRow(
-                      label: context.pick(service.nameAr, service.nameEn),
-                      value: useReward && service.countsForLoyalty
-                          ? shared.free
-                          : servicePrice(
-                              context,
-                              service.price,
-                              service.priceIsStarting,
-                            ),
-                    ),
-                  const Divider(height: Spacing.lg),
-                  InfoRow(
-                    label: l10n.estimatedTotal,
-                    value: context.money(total),
-                    emphasized: true,
-                  ),
-                ],
-              ),
-              if (canUseReward)
-                SwitchListTile(
-                  contentPadding: EdgeInsets.zero,
-                  title: Text(l10n.useReward),
-                  value: _useReward,
-                  onChanged: (value) => setState(() => _useReward = value),
-                ),
-              const SizedBox(height: Spacing.lg),
-              AppTextField(
-                controller: _note,
-                label: l10n.noteOptional,
-                maxLength: 500,
-                maxLines: 3,
-              ),
-            ],
-          },
-        ],
-      ),
-    );
-  }
-}
-
-/// Where the person is in the three steps. Earlier ones can be opened again.
-class _Steps extends StatelessWidget {
-  const _Steps({
-    required this.names,
-    required this.current,
-    required this.onChosen,
-  });
-
-  final List<String> names;
-  final int current;
-  final ValueChanged<int> onChosen;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    return Semantics(
-      container: true,
-      label: CustomerL10n.of(context).stepOf('${current + 1}', names[current]),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          for (final (index, name) in names.indexed)
-            Expanded(
-              child: InkWell(
-                onTap: index < current ? () => onChosen(index) : null,
-                borderRadius: Radii.control,
-                child: Column(
-                  spacing: Spacing.xs,
-                  children: [
-                    Row(
-                      children: [
-                        _line(
-                          colors,
-                          shown: index > 0,
-                          passed: index <= current,
-                        ),
-                        AnimatedContainer(
-                          duration: const Duration(milliseconds: 250),
-                          width: 40,
-                          height: 40,
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: index <= current
-                                ? BrandColors.amber
-                                : colors.surfaceContainerHighest,
-                          ),
-                          child: index < current
-                              ? const Icon(
-                                  Icons.check,
-                                  color: BrandColors.black,
-                                )
-                              : Text(
-                                  '${index + 1}',
-                                  textScaler: TextScaler.noScaling,
-                                  style: theme.textTheme.titleMedium?.copyWith(
-                                    color: index == current
-                                        ? BrandColors.black
-                                        : colors.onSurfaceVariant,
-                                  ),
-                                ),
-                        ),
-                        _line(
-                          colors,
-                          shown: index < names.length - 1,
-                          passed: index < current,
-                        ),
-                      ],
-                    ),
-                    Text(
-                      name,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.labelMedium,
-                    ),
-                  ],
-                ),
+            ),
+            const SizedBox(height: Spacing.sm),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: OutlinedButton.icon(
+                onPressed: () => setState(() {
+                  _otherTime = true;
+                  _slot = null;
+                }),
+                icon: const Icon(Icons.calendar_month_outlined),
+                label: Text(l10n.otherTime),
               ),
             ),
+          ],
+          const SizedBox(height: Spacing.lg),
+          PaddedCard(
+            children: [
+              for (final service in chosen)
+                InfoRow(
+                  label: context.pick(service.nameAr, service.nameEn),
+                  value: useReward && service.countsForLoyalty
+                      ? shared.free
+                      : servicePrice(
+                          context,
+                          service.price,
+                          service.priceIsStarting,
+                        ),
+                ),
+              InfoRow(
+                label: l10n.duration,
+                value: shared.minutes(
+                  chosen.fold(0, (sum, s) => sum + s.durationMinutes),
+                ),
+              ),
+              const Divider(height: Spacing.lg),
+              InfoRow(
+                label: l10n.estimatedTotal,
+                value: context.money(total),
+                emphasized: true,
+              ),
+            ],
+          ),
+          if (canUseReward)
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(l10n.useReward),
+              value: _useReward,
+              onChanged: (value) => setState(() => _useReward = value),
+            ),
+          const SizedBox(height: Spacing.md),
+          AppTextField(
+            controller: _note,
+            label: l10n.noteOptional,
+            maxLength: 500,
+            maxLines: 3,
+          ),
         ],
-      ),
+      ],
     );
   }
-
-  Widget _line(
-    ColorScheme colors, {
-    required bool shown,
-    required bool passed,
-  }) => Expanded(
-    child: AnimatedContainer(
-      duration: const Duration(milliseconds: 250),
-      height: 2,
-      color: !shown
-          ? Colors.transparent
-          : passed
-          ? BrandColors.amber
-          : colors.outlineVariant,
-    ),
-  );
 }
 
 class _ServiceChoice extends StatelessWidget {
@@ -485,37 +380,5 @@ class _ServiceChoice extends StatelessWidget {
       ),
       onChanged: (value) => onChanged(value!),
     ),
-  );
-}
-
-class _Slots extends ConsumerWidget {
-  const _Slots({
-    required this.slotKey,
-    required this.selected,
-    required this.onSelected,
-  });
-
-  final ({DateTime day, String services}) slotKey;
-  final DateTime? selected;
-  final ValueChanged<DateTime> onSelected;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) => AsyncView(
-    value: ref.watch(slotsProvider(slotKey)),
-    onRetry: () => ref.invalidate(slotsProvider(slotKey)),
-    builder: (slots) => slots.isEmpty
-        ? Text(CustomerL10n.of(context).noSlots)
-        : Wrap(
-            spacing: Spacing.sm,
-            runSpacing: Spacing.sm,
-            children: [
-              for (final slot in slots)
-                ChoiceChip(
-                  label: Text(context.formatTime(slot)),
-                  selected: slot == selected,
-                  onSelected: (_) => onSelected(slot),
-                ),
-            ],
-          ),
   );
 }

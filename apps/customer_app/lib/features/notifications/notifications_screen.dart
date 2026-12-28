@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -11,20 +14,64 @@ import '../../routes.dart';
 import '../../state.dart';
 import '../../widgets/common.dart';
 
-class NotificationsScreen extends ConsumerWidget {
+/// Opening the page reads everything on it, so the number on the bell goes.
+class NotificationsScreen extends ConsumerStatefulWidget {
   const NotificationsScreen({super.key});
 
-  Future<void> _markRead(WidgetRef ref) async {
+  @override
+  ConsumerState<NotificationsScreen> createState() =>
+      _NotificationsScreenState();
+}
+
+class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
+  /// Still marked as new for as long as the page is open.
+  final _new = <String>{};
+  bool _marking = false;
+
+  bool _isOpen = false;
+
+  /// The page stays alive behind other tabs, where nobody sees it.
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final isOpen = TickerMode.valuesOf(context).enabled;
+    if (isOpen == _isOpen) return;
+    _isOpen = isOpen;
+    if (!isOpen) return _new.clear();
+    final items = ref.read(notificationsProvider).value;
+    // Not while the page is being built.
+    if (items != null) scheduleMicrotask(() => _read(items));
+  }
+
+  Future<void> _read(List<AppNotification> items) async {
+    final unread = {
+      for (final item in items)
+        if (item.readAt == null) item.id,
+    };
+    if (unread.isEmpty || _marking || !mounted) return;
+    setState(() => _new.addAll(unread));
     final profile = await ref.read(profileProvider.future);
-    if (profile == null) return;
-    await ref
-        .read(customerRepositoryProvider)
-        .markNotificationsRead(profile.id);
-    ref.invalidate(notificationsProvider);
+    if (profile == null || !mounted) return;
+    _marking = true;
+    try {
+      await ref
+          .read(customerRepositoryProvider)
+          .markNotificationsRead(profile.id);
+      if (mounted) ref.invalidate(notificationsProvider);
+    } on AppFailure {
+      // Out of reach: they stay unread until the page is opened again.
+    } finally {
+      _marking = false;
+    }
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
+    ref.listen(notificationsProvider, (_, items) {
+      if (items case AsyncData(:final value) when _isOpen) {
+        unawaited(_read(value));
+      }
+    });
     final l10n = CustomerL10n.of(context);
     return PageFrame(
       title: l10n.notifications,
@@ -49,16 +96,8 @@ class NotificationsScreen extends ConsumerWidget {
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         spacing: Spacing.sm,
                         children: [
-                          if (items.any((n) => n.readAt == null))
-                            Align(
-                              alignment: AlignmentDirectional.centerEnd,
-                              child: ActionButton(
-                                label: l10n.markRead,
-                                style: ActionStyle.text,
-                                onPressed: () => _markRead(ref),
-                              ),
-                            ),
-                          for (final item in items) _Tile(item),
+                          for (final item in items)
+                            _Tile(item, isNew: _new.contains(item.id)),
                         ],
                       ),
               ),
@@ -71,9 +110,10 @@ class NotificationsScreen extends ConsumerWidget {
 }
 
 class _Tile extends StatelessWidget {
-  const _Tile(this.item);
+  const _Tile(this.item, {required this.isNew});
 
   final AppNotification item;
+  final bool isNew;
 
   @override
   Widget build(BuildContext context) {
@@ -81,7 +121,7 @@ class _Tile extends StatelessWidget {
     return Card(
       child: ListTile(
         leading: Badge(
-          isLabelVisible: item.readAt == null,
+          isLabelVisible: isNew || item.readAt == null,
           child: Icon(switch (item.type) {
             NotificationType.booking => Icons.event_outlined,
             NotificationType.order => Icons.receipt_long_outlined,
@@ -89,8 +129,12 @@ class _Tile extends StatelessWidget {
             NotificationType.offer => Icons.campaign_outlined,
             NotificationType.reminder => Icons.oil_barrel_outlined,
             NotificationType.product => Icons.favorite_border,
-            NotificationType.test ||
-            NotificationType.other => Icons.notifications_outlined,
+            NotificationType.extra => Icons.build_outlined,
+            NotificationType.message => Icons.mail_outline,
+            NotificationType.productComment ||
+            NotificationType.serviceComment => Icons.chat_bubble_outline,
+            NotificationType.referral => Icons.group_add_outlined,
+            _ => Icons.notifications_outlined,
           }),
         ),
         title: Text(context.pick(item.titleAr, item.titleEn)),

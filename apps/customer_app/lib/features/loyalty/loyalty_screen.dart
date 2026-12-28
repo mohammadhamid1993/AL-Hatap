@@ -9,6 +9,7 @@ import '../../l10n/customer_l10n.dart';
 import '../../state.dart';
 import '../../widgets/common.dart';
 import '../vehicles/vehicles_screen.dart';
+import 'level.dart';
 
 class LoyaltyScreen extends ConsumerWidget {
   const LoyaltyScreen({super.key});
@@ -22,7 +23,10 @@ class LoyaltyScreen extends ConsumerWidget {
       maxWidth: 640,
       onRefresh: () async {
         ref.invalidate(records);
-        ref.invalidate(loyaltyProvider);
+        ref
+          ..invalidate(loyaltyProvider)
+          ..invalidate(couponsProvider)
+          ..invalidate(profileProvider);
         await ref.read(loyaltyProvider.future);
       },
       children: [
@@ -36,6 +40,9 @@ class LoyaltyScreen extends ConsumerWidget {
                 LoyaltyCard(status: status!),
                 const SizedBox(height: Spacing.md),
                 Text(l10n.loyaltyRule(status.target)),
+                const LevelCard(),
+                const MyCoupons(),
+                const InviteFriend(),
                 if (status.rewards.isNotEmpty) ...[
                   SectionTitle(l10n.rewards),
                   PaddedCard(

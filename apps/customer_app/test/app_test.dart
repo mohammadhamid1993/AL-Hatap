@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:customer_app/version.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -15,7 +18,7 @@ void main() {
 
   testWidgets('bottom bar opens every tab on phones', (tester) async {
     await tester.pumpApp(server);
-    expect(tester.heading, 'أهلًا بك');
+    expect(tester.heading, 'مركز الحطاب لخدمة السيارات');
 
     for (final tab in tabs) {
       await tester.tap(
@@ -67,11 +70,59 @@ void main() {
 
     await tester.tap(find.text('العودة إلى الرئيسية'));
     await tester.pumpAndSettle();
-    expect(tester.heading, 'أهلًا بك');
+    expect(tester.heading, 'مركز الحطاب لخدمة السيارات');
+  });
+
+  testWidgets('back returns to where one came from, in any tab', (
+    tester,
+  ) async {
+    server.userId = 'user';
+    Future<void> phoneBack() async {
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+    }
+
+    const home = 'مركز الحطاب لخدمة السيارات';
+    await tester.pumpApp(server);
+    await tester.click(find.byTooltip('الإشعارات: 1 غير مقروء'));
+    expect(tester.heading, 'الإشعارات');
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    expect(tester.heading, home);
+
+    // From the account to a tab, and on to a page below it.
+    await tester.clickText('حسابي');
+    expect(find.byType(BackButton), findsNothing);
+    await tester.click(find.widgetWithText(ListTile, 'حجوزاتي'));
+    expect(tester.heading, 'حجوزاتي');
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    expect(tester.heading, 'حسابي');
+    await tester.click(find.widgetWithText(ListTile, 'المفضلة'));
+    await phoneBack();
+    expect(tester.heading, 'حسابي');
+    await phoneBack();
+    expect(tester.heading, home);
+  });
+
+  testWidgets('back from a link goes up once and stays there', (tester) async {
+    await tester.pumpApp(server, location: '/services/item/oil');
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    expect(tester.heading, 'الخدمات');
+    expect(find.byType(BackButton), findsNothing);
+  });
+
+  test('the version shown is the one built', () {
+    expect(
+      File('pubspec.yaml').readAsStringSync(),
+      contains('version: $appVersion+'),
+    );
   });
 
   for (final location in [
     '/',
+    '/search',
     '/services',
     '/services/item/oil',
     '/services/category/maintenance',
@@ -82,8 +133,13 @@ void main() {
     '/bookings',
     '/bookings/new?service=oil&car=car',
     '/bookings/view/booking',
+    '/bookings/view/booking/time',
+    '/bookings/view/coming',
+    '/bookings/view/coming/time',
     '/account',
     '/account/settings',
+    '/account/about',
+    '/account/invite/CODE',
     '/account/privacy',
     '/account/profile',
     '/account/vehicles',
@@ -110,7 +166,23 @@ void main() {
             startsAt: DateTime.utc(2025, 1, 1, 9),
             status: BookingStatus.completed,
           ),
+          booking(startsAt: DateTime.now().add(const Duration(hours: 5)))
+              .copyWith(
+                id: 'coming',
+                extras: [
+                  BookingExtra(
+                    id: 'extra',
+                    name: 'تبديل فلتر المكيف',
+                    note: 'الفلتر الحالي مسدود.',
+                    price: 15000,
+                    status: ExtraStatus.waiting,
+                    createdAt: DateTime.utc(2026),
+                  ),
+                ],
+              ),
         ]
+        ..slots = [DateTime.utc(2099, 1, 1, 9)]
+        ..nextSlots = [DateTime.utc(2099, 1, 1, 9)]
         ..favorites = ['filter']
         ..reminders = [reminder(dueIn: 5)]
         ..orders = [order];

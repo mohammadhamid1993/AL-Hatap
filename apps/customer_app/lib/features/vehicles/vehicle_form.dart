@@ -1,13 +1,11 @@
 import 'package:design_system/design_system.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:models/models.dart';
 import 'package:services/services.dart';
 import 'package:shared/shared.dart';
 
 import '../../l10n/customer_l10n.dart';
-import '../../routes.dart';
 import '../../state.dart';
 
 class VehiclePhoto extends ConsumerWidget {
@@ -77,10 +75,8 @@ class _VehicleFormState extends ConsumerState<VehicleForm> {
     }
     ref.invalidate(vehiclesProvider);
     if (!mounted) return;
-    // Returns to the booking form when it was opened from there.
-    widget.vehicle == null && context.canPop()
-        ? context.pop()
-        : context.go(Routes.vehicles);
+    // Which may be the booking form.
+    context.goBack();
   }
 
   @override

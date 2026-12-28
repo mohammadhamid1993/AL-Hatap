@@ -37,6 +37,12 @@ abstract interface class PushService {
 
   Future<PushStatus> status();
 
+  /// Whether the system already lets this app show notifications.
+  bool get isAllowed;
+
+  /// Whether the system only asks as the answer to a tap.
+  bool get needsTap;
+
   /// Asks for permission when it was not given yet.
   Future<void> enable();
 

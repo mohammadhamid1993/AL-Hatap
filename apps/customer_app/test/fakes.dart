@@ -77,6 +77,8 @@ final profile = Profile(
   userId: 'user',
   fullName: 'علي حسن',
   phone: '+9647701234567',
+  referralCode: 'ALI123',
+  visits: 5,
   createdAt: DateTime.utc(2026),
 );
 
@@ -90,10 +92,39 @@ class FakeServer {
   List<Product> products = [filter, wiper];
   LoyaltyStatus loyalty = const LoyaltyStatus(punches: 4, target: 9);
   List<DateTime> slots = [];
+  List<DateTime> nextSlots = [];
   List<OilReminder> reminders = [];
   List<Review> reviews = [];
   List<String> favorites = [];
-  ({bool sent, String? error})? testPush;
+  List<String> likedServices = [];
+  Invitation? invitation;
+  List<Comment> comments = [
+    Comment(
+      id: 'first',
+      authorName: 'سارة',
+      body: 'خدمة سريعة',
+      createdAt: DateTime.utc(2026, 3, 2),
+    ),
+    Comment(
+      id: 'answer',
+      parentId: 'first',
+      byStaff: true,
+      body: 'شكرًا لك',
+      createdAt: DateTime.utc(2026, 3, 3),
+    ),
+  ];
+  List<AppNotification> notifications = [
+    AppNotification(
+      id: 'n',
+      type: NotificationType.order,
+      titleAr: 'طلبك جاهز',
+      titleEn: 'Your order is ready',
+      bodyAr: 'يمكنك استلامه.',
+      bodyEn: 'You can collect it.',
+      entityId: 'order',
+      createdAt: DateTime.utc(2026, 3, 1, 9),
+    ),
+  ];
 
   /// Tables changed by somebody else.
   // Lives as long as the test.
@@ -136,7 +167,7 @@ class FakeAuth extends Fake implements AuthRepository {
   Stream<String?> watchUserId() => server.users.stream;
 
   @override
-  Future<void> signIn(String phone, String password) async {
+  Future<void> signIn(String phone, String password, {String? captcha}) async {
     server
       ..write('signIn', {'phone': phone, 'password': password})
       ..signIn('user');
@@ -147,6 +178,7 @@ class FakeAuth extends Fake implements AuthRepository {
     required String name,
     required String phone,
     required String password,
+    String? captcha,
   }) async {
     server
       ..write('signUp', {'name': name, 'phone': phone})
@@ -155,6 +187,10 @@ class FakeAuth extends Fake implements AuthRepository {
 
   @override
   Future<void> signOut() async => server.signIn(null);
+
+  @override
+  Future<void> setAvatar(Photo? photo, {String? previous}) async =>
+      server.write('avatar', {'photo': photo, 'previous': previous});
 
   @override
   Future<void> requestPasswordReset(String phone) async =>
@@ -227,6 +263,16 @@ class FakeCatalog extends Fake implements CatalogRepository {
   ];
 
   @override
+  String avatarUrl(String path) => 'http://localhost/$path';
+
+  @override
+  Future<List<CustomerLevel>> levels() async => const [
+    CustomerLevel(id: LevelId.silver, minVisits: 3, perksAr: 'فحص مجاني'),
+    CustomerLevel(id: LevelId.gold, minVisits: 8),
+    CustomerLevel(id: LevelId.diamond, minVisits: 15),
+  ];
+
+  @override
   Future<List<VehicleMake>> vehicleMakes() async => const [toyota];
 
   @override
@@ -240,6 +286,7 @@ class FakeCatalog extends Fake implements CatalogRepository {
     longitude: 44.3,
     loyaltyRequiredCount: 9,
     deliveryRetentionDays: 7,
+    referralAmount: 5000,
   );
 }
 
@@ -341,14 +388,42 @@ class FakeCustomer extends Fake implements CustomerRepository {
   }
 
   @override
-  Future<String> sendTestPush() async {
-    server.write('testPush');
-    return 'test';
+  Future<List<String>> likedServices(String profileId) async =>
+      server.likedServices;
+
+  @override
+  Future<void> setServiceLike(
+    String profileId,
+    String serviceId, {
+    required bool liked,
+  }) async {
+    server
+      ..write('likeService', {'serviceId': serviceId, 'liked': liked})
+      ..likedServices = [if (liked) serviceId];
   }
 
   @override
-  Future<({bool sent, String? error})?> testPushResult(String id) async =>
-      server.testPush;
+  Future<List<PersonalCoupon>> coupons() async => const [
+    PersonalCoupon(code: 'FRIEND1', amount: 5000),
+  ];
+
+  @override
+  Future<String?> useReferralCode(String code) async {
+    server.write('referral', {'code': code});
+    return null;
+  }
+
+  @override
+  Future<Invitation?> invitation(String code) async => server.invitation;
+
+  @override
+  Future<void> markNotificationsRead(String profileId) async {
+    server.write('markRead');
+    server.notifications = [
+      for (final item in server.notifications)
+        item.copyWith(readAt: DateTime.utc(2026, 4)),
+    ];
+  }
 
   @override
   Future<LoyaltyStatus> loyalty(String profileId) async => server.loyalty;
@@ -360,18 +435,8 @@ class FakeCustomer extends Fake implements CustomerRepository {
   }
 
   @override
-  Future<List<AppNotification>> notifications(String profileId) async => [
-    AppNotification(
-      id: 'n',
-      type: NotificationType.order,
-      titleAr: 'طلبك جاهز',
-      titleEn: 'Your order is ready',
-      bodyAr: 'يمكنك استلامه.',
-      bodyEn: 'You can collect it.',
-      entityId: 'order',
-      createdAt: DateTime.utc(2026, 3, 1, 9),
-    ),
-  ];
+  Future<List<AppNotification>> notifications(String profileId) async =>
+      server.notifications;
 }
 
 final _profile = profile;
@@ -406,6 +471,27 @@ class FakeBookings extends Fake implements BookingRepository {
     DateTime day,
     List<String> serviceIds,
   ) async => server.slots;
+
+  @override
+  Future<List<DateTime>> nextSlots(
+    List<String> serviceIds, {
+    int limit = 3,
+  }) async => server.nextSlots;
+
+  @override
+  Future<List<DateTime>> rescheduleSlots(String id, DateTime day) async =>
+      server.slots;
+
+  @override
+  Future<void> reschedule(String id, DateTime startsAt) async {
+    server
+      ..write('reschedule', {'id': id, 'startsAt': startsAt})
+      ..bookings = [booking(startsAt: startsAt)];
+  }
+
+  @override
+  Future<void> answerExtra(String id, {required bool accept}) async =>
+      server.write('answerExtra', {'id': id, 'accept': accept});
 
   @override
   Future<String> create({
@@ -502,9 +588,54 @@ class FakeOrders extends Fake implements OrderRepository {
   Future<void> cancel(String id) async => server.write('cancelOrder');
 }
 
+class FakeComments extends Fake implements CommentRepository {
+  FakeComments(this.server);
+  final FakeServer server;
+
+  @override
+  Future<List<Comment>> page(CommentTarget target, {DateTime? before}) async =>
+      server.comments;
+
+  @override
+  Future<void> add(
+    CommentTarget target,
+    String body, {
+    String? parentId,
+  }) async {
+    server
+      ..write('comment', {
+        'productId': target.productId,
+        'body': body,
+        'parentId': parentId,
+      })
+      ..comments = [
+        Comment(
+          id: 'mine',
+          parentId: parentId,
+          authorName: 'علي حسن',
+          isMine: true,
+          body: body,
+          createdAt: DateTime.utc(2026, 5),
+        ),
+        ...server.comments,
+      ];
+  }
+
+  @override
+  Future<void> delete(String id) async {
+    server
+      ..write('deleteComment', {'id': id})
+      ..comments = [...server.comments.where((c) => c.id != id)];
+  }
+}
+
 class FakeDevice extends Fake implements DeviceServices {
   final opened = <Uri>[];
   GeoPoint? location;
+  Photo? photo;
+
+  @override
+  Future<Photo?> pickPhoto({double maxSide = 1600}) async => photo;
 
   @override
   Future<bool> open(Uri uri) async {
@@ -580,6 +711,11 @@ class FakePush implements PushService {
   Future<void> identify(String? userId) async => accounts.add(userId);
   @override
   Future<void> setLanguage(String code) async => language = code;
+  bool allowed = false;
+  @override
+  bool get isAllowed => allowed;
+  @override
+  bool needsTap = true;
   @override
   Future<PushStatus> status() async => now;
   @override

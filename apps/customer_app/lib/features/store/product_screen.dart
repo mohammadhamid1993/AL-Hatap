@@ -8,6 +8,7 @@ import 'package:shared/shared.dart';
 import '../../l10n/customer_l10n.dart';
 import '../../routes.dart';
 import '../../state.dart';
+import '../../widgets/comments.dart';
 import '../../widgets/common.dart';
 import '../../widgets/countdown.dart';
 import 'store_screen.dart';
@@ -62,7 +63,7 @@ class _ProductScreenState extends ConsumerState<ProductScreen> {
                 PositionedDirectional(
                   top: Spacing.sm,
                   start: Spacing.sm,
-                  child: FavoriteButton(product.id),
+                  child: LikeButton.product(product.id),
                 ),
               ],
             ),
@@ -128,6 +129,7 @@ class _Details extends StatelessWidget {
           style: theme.textTheme.headlineSmall,
         ),
         if (product.discountEndsAt case final endsAt?) Countdown(endsAt),
+        Reactions(likes: product.likesCount, comments: product.commentsCount),
         Row(
           spacing: Spacing.sm,
           children: [
@@ -155,6 +157,11 @@ class _Details extends StatelessWidget {
             ],
           ),
         _Fits(product),
+        CommentsSection(
+          target: (productId: product.id, serviceId: null),
+          count: product.commentsCount,
+          isOpen: product.commentsOpen,
+        ),
       ],
     );
   }

@@ -7,6 +7,7 @@ import 'package:shared/shared.dart';
 
 import '../../l10n/customer_l10n.dart';
 import '../../routes.dart';
+import '../../widgets/comments.dart';
 import '../../widgets/common.dart';
 import '../../widgets/countdown.dart';
 
@@ -28,6 +29,7 @@ class ServicesScreen extends ConsumerWidget {
         AsyncView(
           value: ref.watch(servicesProvider),
           onRetry: () => ref.invalidate(servicesProvider),
+          skeleton: SkeletonShape.cards,
           builder: (services) => services.isEmpty
               ? EmptyState(
                   icon: Icons.car_repair_outlined,
@@ -144,6 +146,10 @@ class _ServiceRow extends StatelessWidget {
                   ),
                   if (service.discountEndsAt case final endsAt?)
                     Countdown(endsAt),
+                  Reactions(
+                    likes: service.likesCount,
+                    comments: service.commentsCount,
+                  ),
                   Text(
                     SharedL10n.of(context).minutes(service.durationMinutes),
                     style: theme.textTheme.bodySmall,
@@ -177,7 +183,20 @@ class ServiceScreen extends ConsumerWidget {
       maxWidth: 720,
       hero: service == null || service.images.isEmpty
           ? null
-          : Gallery(images: service.images, icon: Icons.car_repair_outlined),
+          : Stack(
+              fit: StackFit.expand,
+              children: [
+                Gallery(
+                  images: service.images,
+                  icon: Icons.car_repair_outlined,
+                ),
+                PositionedDirectional(
+                  top: Spacing.sm,
+                  start: Spacing.sm,
+                  child: LikeButton.service(service.id),
+                ),
+              ],
+            ),
       bottom: service == null || !service.isBookable
           ? null
           : FilledButton.icon(
@@ -218,6 +237,10 @@ class ServiceScreen extends ConsumerWidget {
                 ),
                 if (service.discountEndsAt case final endsAt?)
                   Countdown(endsAt),
+                Reactions(
+                  likes: service.likesCount,
+                  comments: service.commentsCount,
+                ),
                 if (text.isNotEmpty) Text(text.join('\n')),
                 if (items.isNotEmpty) ...[
                   Text(l10n.includes, style: theme.textTheme.titleLarge),
@@ -263,6 +286,11 @@ class ServiceScreen extends ConsumerWidget {
                   Text(l10n.notBookable),
                   const WhatsAppButton(),
                 ],
+                CommentsSection(
+                  target: (productId: null, serviceId: service.id),
+                  count: service.commentsCount,
+                  isOpen: service.commentsOpen,
+                ),
               ],
             );
           },

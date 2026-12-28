@@ -1,7 +1,6 @@
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:models/models.dart';
 import 'package:repositories/repositories.dart';
@@ -143,7 +142,7 @@ class _CheckoutFormState extends ConsumerState<_CheckoutForm> {
     final l10n = CustomerL10n.of(context);
     ScaffoldMessenger.of(context)
         .showSnackBar(SnackBar(content: Text(l10n.orderSent)));
-    context.go(Routes.order(id));
+    context.goInstead(Routes.order(id));
     ref
       ..invalidate(ordersProvider)
       ..read(cartProvider.notifier).clear();

@@ -19,6 +19,7 @@ class PrivacyScreen extends StatelessWidget {
         Text(l10n.privacyIntro),
         for (final (title, text) in [
           (l10n.privacyDataTitle, l10n.privacyData),
+          (l10n.privacyPublicTitle, l10n.privacyPublic),
           (l10n.privacyDeliveryTitle, l10n.privacyDelivery),
           (l10n.privacyUseTitle, l10n.privacyUse),
           (l10n.privacySharingTitle, l10n.privacySharing),

@@ -1,6 +1,7 @@
 import 'package:customer_app/app.dart';
 import 'package:customer_app/install/install_prompt.dart';
 import 'package:customer_app/push/push_controller.dart';
+import 'package:customer_app/push/push_invitation.dart';
 import 'package:customer_app/state.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -36,7 +37,7 @@ extension CustomerAppTester on WidgetTester {
     await store.setString('settings.language', language);
     if (!suggestions) {
       await store.setString(
-        OpeningSuggestion.pushKey,
+        PushInvitation.storeKey,
         DateTime.now().toIso8601String(),
       );
     }
@@ -55,6 +56,7 @@ extension CustomerAppTester on WidgetTester {
           customerRepositoryProvider.overrideWithValue(FakeCustomer(server)),
           bookingRepositoryProvider.overrideWithValue(FakeBookings(server)),
           orderRepositoryProvider.overrideWithValue(FakeOrders(server)),
+          commentRepositoryProvider.overrideWithValue(FakeComments(server)),
           changesRepositoryProvider.overrideWithValue(FakeChanges(server)),
         ],
         child: CustomerApp(initialLocation: location),

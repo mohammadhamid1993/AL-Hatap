@@ -32,6 +32,12 @@ class OneSignalPushService implements PushService {
   }
 
   @override
+  bool get isAllowed => OneSignal.Notifications.permission;
+
+  @override
+  bool get needsTap => false;
+
+  @override
   Future<void> enable() async {
     await OneSignal.Notifications.requestPermission(false);
     await OneSignal.User.pushSubscription.optIn();

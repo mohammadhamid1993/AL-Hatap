@@ -5,6 +5,7 @@ import 'brand_colors.dart';
 import 'brand_logo.dart';
 import 'brand_theme.dart';
 import 'layout.dart';
+import 'page_back.dart';
 
 /// Gives every [PageFrame] below it a navy band with the title, and the
 /// content on a sheet that rises over it.
@@ -27,7 +28,7 @@ class PageFrame extends StatelessWidget {
     this.maxWidth = 1120,
     this.actions = const [],
     this.onRefresh,
-    this.subtitle,
+    this.showsEmblem = false,
     this.hero,
     this.bottom,
     super.key,
@@ -43,8 +44,8 @@ class PageFrame extends StatelessWidget {
   /// Adds pull-to-refresh.
   final Future<void> Function()? onRefresh;
 
-  /// A second line for the page that opens the app, next to the emblem.
-  final String? subtitle;
+  /// Puts the emblem next to the title, for the page that opens the app.
+  final bool showsEmblem;
 
   /// A picture between the heading and the content.
   final Widget? hero;
@@ -53,9 +54,11 @@ class PageFrame extends StatelessWidget {
   final Widget? bottom;
 
   @override
-  Widget build(BuildContext context) => BandedPages.of(context)
-      ? _banded(context)
-      : SafeArea(child: _body(context, [_heading(context), ...children]));
+  Widget build(BuildContext context) => PageBackScope(
+    child: BandedPages.of(context)
+        ? _banded(context)
+        : SafeArea(child: _body(context, [_heading(context), ...children])),
+  );
 
   Widget _banded(BuildContext context) {
     final dark = Theme.of(context).brightness == Brightness.dark;
@@ -79,7 +82,7 @@ class PageFrame extends StatelessWidget {
           bottom: false,
           child: Column(
             children: [
-              _Band(title: title, subtitle: subtitle, actions: actions),
+              _Band(title: title, showsEmblem: showsEmblem, actions: actions),
               Expanded(
                 child: Material(
                   color: sheet,
@@ -154,7 +157,8 @@ class PageFrame extends StatelessWidget {
     child: Row(
       spacing: Spacing.sm,
       children: [
-        if (Navigator.canPop(context)) const BackButton(),
+        if (PageBack.of(context) case (:final action?, showsArrow: true))
+          BackButton(onPressed: action),
         Expanded(
           // The actions move below a title they don't fit beside.
           child: OverflowBar(
@@ -187,20 +191,20 @@ class PageFrame extends StatelessWidget {
 class _Band extends StatelessWidget {
   const _Band({
     required this.title,
-    required this.subtitle,
+    required this.showsEmblem,
     required this.actions,
   });
 
   final String title;
-  final String? subtitle;
+  final bool showsEmblem;
   final List<Widget> actions;
 
   @override
   Widget build(BuildContext context) {
     final size = WindowSize.of(context);
-    final canPop = Navigator.canPop(context);
+    final (action: back, :showsArrow) = PageBack.of(context);
     // A title alone sits in the middle, as far from both edges.
-    final centred = size == WindowSize.compact && subtitle == null;
+    final centred = size == WindowSize.compact && !showsEmblem;
     return Theme(
       data: BrandTheme.dark,
       // The band stays a band: its text grows less than the page's.
@@ -221,9 +225,9 @@ class _Band extends StatelessWidget {
                 child: Row(
                   spacing: Spacing.sm,
                   children: [
-                    if (canPop)
-                      const BackButton()
-                    else if (subtitle != null)
+                    if (showsArrow)
+                      BackButton(onPressed: back)
+                    else if (showsEmblem)
                       const Padding(
                         padding: EdgeInsetsDirectional.only(start: Spacing.sm),
                         child: BrandLogo.emblem(width: 44),
@@ -248,19 +252,10 @@ class _Band extends StatelessWidget {
                               ),
                             ),
                           ),
-                          if (subtitle case final subtitle?)
-                            Text(
-                              subtitle,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: text.bodySmall?.copyWith(
-                                color: BrandColors.silver,
-                              ),
-                            ),
                         ],
                       ),
                     ),
-                    if (actions.isEmpty && canPop && centred)
+                    if (actions.isEmpty && showsArrow && centred)
                       const SizedBox(width: 48),
                     if (actions.isNotEmpty)
                       Row(mainAxisSize: MainAxisSize.min, children: actions),

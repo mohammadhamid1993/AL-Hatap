@@ -93,6 +93,12 @@ class OneSignalPushService implements PushService {
   }
 
   @override
+  bool get isAllowed => web.Notification.permission == 'granted';
+
+  @override
+  bool get needsTap => true;
+
+  @override
   Future<void> enable() async => _sdk?.user.subscription.optIn().toDart;
 
   @override

@@ -1,3 +1,4 @@
+import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -7,6 +8,7 @@ import 'package:shared/shared.dart';
 
 import '../../l10n/customer_l10n.dart';
 import '../../routes.dart';
+import '../../state.dart';
 
 class SignInScreen extends ConsumerStatefulWidget {
   const SignInScreen({this.from, super.key});
@@ -31,9 +33,12 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
 
   Future<void> _submit() async {
     if (!_form.currentState!.validate()) return;
-    await ref.read(authRepositoryProvider).signIn(_phone.text, _password.text);
+    final captcha = await ref.read(captchaProvider)();
+    await ref
+        .read(authRepositoryProvider)
+        .signIn(_phone.text, _password.text, captcha: captcha);
     TextInput.finishAutofillContext();
-    if (mounted) context.go(Routes.afterSignIn(widget.from));
+    if (mounted) context.goInstead(Routes.afterSignIn(widget.from));
   }
 
   @override
@@ -51,7 +56,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
         ),
         ActionButton(label: shared.signIn, onPressed: _submit),
         TextButton(
-          onPressed: () => context.go(Routes.signUp(widget.from)),
+          onPressed: () => context.goInstead(Routes.signUp(widget.from)),
           child: Text(l10n.noAccount),
         ),
         TextButton(
@@ -64,9 +69,12 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
 }
 
 class SignUpScreen extends ConsumerStatefulWidget {
-  const SignUpScreen({this.from, super.key});
+  const SignUpScreen({this.from, this.friendCode, super.key});
 
   final String? from;
+
+  /// Of the friend whose link was opened.
+  final String? friendCode;
 
   @override
   ConsumerState<SignUpScreen> createState() => _SignUpScreenState();
@@ -77,9 +85,11 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
   final _name = TextEditingController();
   final _phone = TextEditingController();
   final _password = TextEditingController();
+  late final _friend = TextEditingController(text: widget.friendCode);
 
   @override
   void dispose() {
+    _friend.dispose();
     _name.dispose();
     _phone.dispose();
     _password.dispose();
@@ -88,11 +98,27 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
 
   Future<void> _submit() async {
     if (!_form.currentState!.validate()) return;
+    final captcha = await ref.read(captchaProvider)();
     await ref
         .read(authRepositoryProvider)
-        .signUp(name: _name.text, phone: _phone.text, password: _password.text);
+        .signUp(
+          name: _name.text,
+          phone: _phone.text,
+          password: _password.text,
+          captcha: captcha,
+        );
     TextInput.finishAutofillContext();
-    if (mounted) context.go(Routes.afterSignIn(widget.from));
+    final friend = _friend.text.trim();
+    // The account exists by now, whatever becomes of the code.
+    if (friend.isNotEmpty && mounted) {
+      await runAction(context, () async {
+        final problem = await ref
+            .read(customerRepositoryProvider)
+            .useReferralCode(friend);
+        if (problem != null) throw RejectedFailure(problem);
+      });
+    }
+    if (mounted) context.goInstead(Routes.afterSignIn(widget.from));
   }
 
   @override
@@ -105,13 +131,20 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
         NameField(controller: _name),
         PhoneField(controller: _phone),
         PasswordField(controller: _password, isNew: true),
+        if (ref.watch(centreProvider).value?.referralAmount != null)
+          AppTextField(
+            controller: _friend,
+            label: l10n.friendCode,
+            ltr: true,
+            maxLength: 20,
+          ),
         ActionButton(label: l10n.signUp, onPressed: _submit),
         TextButton(
           onPressed: () => context.go(Routes.privacy),
           child: Text(l10n.signUpPrivacy, textAlign: TextAlign.center),
         ),
         TextButton(
-          onPressed: () => context.go(Routes.signIn(widget.from)),
+          onPressed: () => context.goInstead(Routes.signIn(widget.from)),
           child: Text(l10n.haveAccount),
         ),
       ],
@@ -161,8 +194,12 @@ class _ResetPasswordScreenState extends ConsumerState<ResetPasswordScreen> {
       code: _code.text,
       password: _password.text,
     );
-    await auth.signIn(_phone.text, _password.text);
-    if (mounted) context.go(Routes.account);
+    await auth.signIn(
+      _phone.text,
+      _password.text,
+      captcha: await ref.read(captchaProvider)(),
+    );
+    if (mounted) context.goInstead(Routes.account);
   }
 
   @override
@@ -285,12 +322,14 @@ class _ChangePasswordFormState extends ConsumerState<ChangePasswordForm> {
     if (!_form.currentState!.validate()) return;
     final messenger = ScaffoldMessenger.of(context);
     final l10n = CustomerL10n.of(context);
+    final captcha = await ref.read(captchaProvider)();
     await ref
         .read(authRepositoryProvider)
         .changePassword(
           phone: widget.phone,
           current: _current.text,
           replacement: _new.text,
+          captcha: captcha,
         );
     _form.currentState?.reset();
     _current.clear();

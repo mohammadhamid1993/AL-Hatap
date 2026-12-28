@@ -26,7 +26,8 @@ final class GeoPoint {
 abstract interface class DeviceServices {
   /// Lets the user choose a picture, already scaled down and compressed. Null
   /// when they change their mind or the file is not a supported picture.
-  Future<Photo?> pickPhoto();
+  /// Neither side of it is longer than [maxSide].
+  Future<Photo?> pickPhoto({double maxSide = 1600});
 
   /// Null when location is off or not allowed.
   Future<GeoPoint?> currentLocation();
@@ -44,11 +45,11 @@ final class PluginDeviceServices implements DeviceServices {
   const PluginDeviceServices();
 
   @override
-  Future<Photo?> pickPhoto() async {
+  Future<Photo?> pickPhoto({double maxSide = 1600}) async {
     final file = await ImagePicker().pickImage(
       source: ImageSource.gallery,
-      maxWidth: 1600,
-      maxHeight: 1600,
+      maxWidth: maxSide,
+      maxHeight: maxSide,
       imageQuality: 80,
       requestFullMetadata: false,
     );

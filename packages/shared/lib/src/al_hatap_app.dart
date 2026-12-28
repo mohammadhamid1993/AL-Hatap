@@ -7,6 +7,7 @@ import 'package:models/models.dart';
 
 import '../l10n/shared_l10n.dart';
 import 'async_widgets.dart';
+import 'back_trail.dart';
 import 'connection_notice.dart';
 import 'providers.dart';
 import 'settings_controllers.dart';
@@ -34,7 +35,9 @@ class AlHatapApp extends ConsumerWidget {
       ConfigReady() => Column(
         children: [
           const OfflineBanner(),
-          Expanded(child: child!),
+          Expanded(
+            child: BackTrail(router: router, child: child!),
+          ),
         ],
       ),
       final status => NotConfiguredScreen(status: status),

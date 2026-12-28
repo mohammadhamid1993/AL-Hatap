@@ -13,6 +13,7 @@ final class AppConfig {
     required this.supabasePublishableKey,
     required this.oneSignalAppId,
     this.mapTileUrl = defaultMapTileUrl,
+    this.turnstileSiteKey,
   });
 
   /// OpenStreetMap's own servers. Fine for light use, with no guarantee: see
@@ -29,6 +30,9 @@ final class AppConfig {
 
   /// Template with `{z}`, `{x}` and `{y}`.
   final String mapTileUrl;
+
+  /// Cloudflare's check against robots at sign-in. Null while it is off.
+  final String? turnstileSiteKey;
 }
 
 sealed class ConfigStatus {
@@ -61,6 +65,7 @@ abstract final class ConfigKeys {
   static const supabasePublishableKey = 'SUPABASE_PUBLISHABLE_KEY';
   static const oneSignalAppId = 'ONESIGNAL_APP_ID';
   static const mapTileUrl = 'MAP_TILE_URL';
+  static const turnstileSiteKey = 'TURNSTILE_SITE_KEY';
 }
 
 /// Reads the values compiled into this build.
@@ -72,6 +77,9 @@ ConfigStatus readBuildConfig() => parseConfig(const {
   ),
   ConfigKeys.oneSignalAppId: String.fromEnvironment(ConfigKeys.oneSignalAppId),
   ConfigKeys.mapTileUrl: String.fromEnvironment(ConfigKeys.mapTileUrl),
+  ConfigKeys.turnstileSiteKey: String.fromEnvironment(
+    ConfigKeys.turnstileSiteKey,
+  ),
 });
 
 ConfigStatus parseConfig(Map<String, String> values) {
@@ -81,6 +89,7 @@ ConfigStatus parseConfig(Map<String, String> values) {
   final key = read(ConfigKeys.supabasePublishableKey);
   final oneSignalAppId = read(ConfigKeys.oneSignalAppId);
   final mapTileUrl = read(ConfigKeys.mapTileUrl);
+  final turnstileSiteKey = read(ConfigKeys.turnstileSiteKey);
 
   if (urlText.isEmpty && key.isEmpty && oneSignalAppId.isEmpty) {
     return const ConfigMissing();
@@ -112,6 +121,7 @@ ConfigStatus parseConfig(Map<String, String> values) {
       supabasePublishableKey: key,
       oneSignalAppId: oneSignalAppId.isEmpty ? null : oneSignalAppId,
       mapTileUrl: mapTileUrl.isEmpty ? AppConfig.defaultMapTileUrl : mapTileUrl,
+      turnstileSiteKey: turnstileSiteKey.isEmpty ? null : turnstileSiteKey,
     ),
   );
 }

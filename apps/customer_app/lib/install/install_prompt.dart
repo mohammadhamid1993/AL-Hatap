@@ -6,23 +6,20 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
 import '../l10n/customer_l10n.dart';
-import '../push/push_controller.dart';
-import '../push/push_service.dart';
 import 'install_service.dart';
 
 final installServiceProvider = Provider<InstallService>(
   (ref) => DeviceInstallService(),
 );
 
-/// Suggests installing the app, or else turning notifications on, shortly
-/// after the home page opens. Takes no space itself.
+/// Suggests installing the app shortly after the home page opens. Takes no
+/// space itself.
 class OpeningSuggestion extends ConsumerStatefulWidget {
   const OpeningSuggestion({super.key});
 
   /// How long a "later" lasts.
   static const quiet = Duration(days: 1);
   static const installKey = 'suggested.install';
-  static const pushKey = 'suggested.push';
 
   @override
   ConsumerState<OpeningSuggestion> createState() => _OpeningSuggestionState();
@@ -43,45 +40,36 @@ class _OpeningSuggestionState extends ConsumerState<OpeningSuggestion> {
     super.dispose();
   }
 
-  bool _isDue(String key) {
-    final last = DateTime.tryParse(
-      ref.read(keyValueStoreProvider).getString(key) ?? '',
-    );
-    return last == null ||
-        DateTime.now().difference(last) >= OpeningSuggestion.quiet;
-  }
-
-  /// False when the person has moved on, so nothing jumps in front of them.
-  bool get _isInView =>
-      mounted &&
-      TickerMode.valuesOf(context).enabled &&
-      (ModalRoute.of(context)?.isCurrent ?? false);
-
-  Future<void> _show(String key, Widget sheet) async {
-    await ref
-        .read(keyValueStoreProvider)
-        .setString(key, DateTime.now().toIso8601String());
-    if (!mounted) return;
-    await showSuggestion(context, sheet);
-  }
-
   Future<void> _suggest() async {
-    if (!_isInView) return;
-    if (ref.read(installServiceProvider).way != InstallWay.none &&
-        _isDue(OpeningSuggestion.installKey)) {
-      await _show(OpeningSuggestion.installKey, const InstallSheet());
+    // Nothing jumps in front of someone who has moved on.
+    final isInView =
+        mounted &&
+        TickerMode.valuesOf(context).enabled &&
+        (ModalRoute.of(context)?.isCurrent ?? false);
+    if (!isInView ||
+        ref.read(installServiceProvider).way == InstallWay.none ||
+        !isDue(ref, OpeningSuggestion.installKey, OpeningSuggestion.quiet)) {
       return;
     }
-    if (!_isDue(OpeningSuggestion.pushKey)) return;
-    final status = await ref.read(pushProvider.future);
-    if (status == PushStatus.off && _isInView) {
-      await _show(OpeningSuggestion.pushKey, const PushSheet());
-    }
+    await markSuggested(ref, OpeningSuggestion.installKey);
+    if (mounted) await showSuggestion(context, const InstallSheet());
   }
 
   @override
   Widget build(BuildContext context) => const SizedBox.shrink();
 }
+
+/// Whether [quiet] has passed since the suggestion named [key].
+bool isDue(WidgetRef ref, String key, Duration quiet) {
+  final last = DateTime.tryParse(
+    ref.read(keyValueStoreProvider).getString(key) ?? '',
+  );
+  return last == null || DateTime.now().difference(last) >= quiet;
+}
+
+Future<void> markSuggested(WidgetRef ref, String key) => ref
+    .read(keyValueStoreProvider)
+    .setString(key, DateTime.now().toIso8601String());
 
 Future<void> showSuggestion(BuildContext context, Widget sheet) =>
     showModalBottomSheet<void>(
@@ -145,7 +133,7 @@ class _InstallSheetState extends ConsumerState<InstallSheet> {
       ],
       _ => const <(IconData, String)>[],
     };
-    return _Suggestion(
+    return SuggestionSheet(
       picture: const BrandLogo.emblem(width: 72),
       title: l10n.installTitle,
       message: l10n.installMessage,
@@ -172,38 +160,14 @@ class _InstallSheetState extends ConsumerState<InstallSheet> {
   }
 }
 
-class PushSheet extends ConsumerWidget {
-  const PushSheet({super.key});
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = CustomerL10n.of(context);
-    return _Suggestion(
-      picture: Icon(
-        Icons.notifications_active_outlined,
-        size: 56,
-        color: Theme.of(context).colorScheme.primary,
-      ),
-      title: l10n.pushTitle,
-      message: l10n.pushOffer,
-      action: ActionButton(
-        label: l10n.pushEnable,
-        onPressed: () async {
-          await ref.read(pushProvider.notifier).enable();
-          if (context.mounted) Navigator.pop(context);
-        },
-      ),
-    );
-  }
-}
-
-class _Suggestion extends StatelessWidget {
-  const _Suggestion({
+class SuggestionSheet extends StatelessWidget {
+  const SuggestionSheet({
     required this.picture,
     required this.title,
     required this.message,
     this.details = const [],
     this.action,
+    super.key,
   });
 
   final Widget picture;

@@ -111,7 +111,7 @@ class VehicleScreen extends ConsumerWidget {
       await ref.read(authRepositoryProvider).removeVehiclePhoto(path);
     }
     ref.invalidate(vehiclesProvider);
-    if (context.mounted) context.go(Routes.vehicles);
+    if (context.mounted) context.goBack();
   }
 
   @override

@@ -1,8 +1,8 @@
 import 'package:design_system/design_system.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:models/models.dart';
+import 'package:services/services.dart';
 import 'package:shared/shared.dart';
 
 import '../../l10n/customer_l10n.dart';
@@ -50,6 +50,21 @@ class _FormState extends ConsumerState<_Form> {
     super.dispose();
   }
 
+  /// Null removes it.
+  Future<void> _setPhoto(Photo? photo) async {
+    await ref
+        .read(authRepositoryProvider)
+        .setAvatar(photo, previous: widget.profile.avatarPath);
+    ref.invalidate(profileProvider);
+  }
+
+  Future<void> _choosePhoto() async {
+    final photo = await ref
+        .read(deviceServicesProvider)
+        .pickPhoto(maxSide: 512);
+    if (photo != null) await _setPhoto(photo);
+  }
+
   Future<void> _save() async {
     if (!_form.currentState!.validate()) return;
     final messenger = ScaffoldMessenger.of(context);
@@ -72,7 +87,7 @@ class _FormState extends ConsumerState<_Form> {
       return;
     }
     await ref.read(authRepositoryProvider).deleteAccount();
-    if (mounted) context.go(Routes.account);
+    if (mounted) context.goInstead(Routes.account);
   }
 
   @override
@@ -82,6 +97,31 @@ class _FormState extends ConsumerState<_Form> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: Spacing.md,
       children: [
+        Center(
+          child: Avatar(
+            name: widget.profile.fullName,
+            path: widget.profile.avatarPath,
+            radius: 56,
+          ),
+        ),
+        Wrap(
+          alignment: WrapAlignment.center,
+          spacing: Spacing.sm,
+          children: [
+            ActionButton(
+              label: l10n.avatarChoose,
+              icon: Icons.add_a_photo_outlined,
+              style: ActionStyle.outlined,
+              onPressed: _choosePhoto,
+            ),
+            if (widget.profile.avatarPath != null)
+              ActionButton(
+                label: l10n.avatarRemove,
+                style: ActionStyle.text,
+                onPressed: () => _setPhoto(null),
+              ),
+          ],
+        ),
         Form(
           key: _form,
           child: NameField(controller: _name),

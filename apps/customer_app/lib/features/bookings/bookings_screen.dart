@@ -12,6 +12,7 @@ import '../../state.dart';
 import '../../widgets/common.dart';
 import '../../widgets/progress_tabs.dart';
 import '../reviews/review_card.dart';
+import 'booking_actions.dart';
 
 class BookingsScreen extends ConsumerWidget {
   const BookingsScreen({super.key});
@@ -165,42 +166,19 @@ class _Details extends ConsumerWidget {
 
   final Booking booking;
 
-  Future<void> _cancel(BuildContext context, WidgetRef ref) async {
-    final l10n = CustomerL10n.of(context);
-    if (!await confirm(
-      context,
-      title: l10n.cancelBooking,
-      message: l10n.cancelBookingMessage,
-      action: l10n.cancelBooking,
-    )) {
-      return;
-    }
-    try {
-      await ref.read(bookingRepositoryProvider).cancel(booking.id);
-    } finally {
-      ref.invalidate(bookingsProvider);
-    }
-  }
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = CustomerL10n.of(context);
     final shared = SharedL10n.of(context);
     final settings = ref.watch(bookingSettingsProvider).value;
-    final open =
-        booking.status == BookingStatus.pending ||
-        booking.status == BookingStatus.confirmed;
-    final canCancel =
-        open &&
-        settings != null &&
-        DateTime.now().isBefore(
-          booking.startsAt.subtract(
-            Duration(minutes: settings.cancelCutoffMinutes),
-          ),
-        );
+    final open = isOpen(booking);
+    final canMove = settings != null && canChange(booking, settings);
     final estimate = booking.services.fold(
       0,
       (sum, s) => sum + (booking.useReward && s.countsForLoyalty ? 0 : s.price),
+    );
+    final agreed = booking.extras.where(
+      (extra) => extra.status == ExtraStatus.accepted,
     );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -224,6 +202,7 @@ class _Details extends ConsumerWidget {
               InfoRow(label: l10n.reason, value: reason),
           ],
         ),
+        for (final extra in booking.extras) _ExtraCard(extra),
         if (booking.status == BookingStatus.completed)
           ReviewCard(bookingId: booking.id),
         PaddedCard(
@@ -239,10 +218,14 @@ class _Details extends ConsumerWidget {
               ),
             if (booking.useReward)
               InfoRow(label: l10n.freeOilChange, value: shared.free),
+            for (final extra in agreed)
+              InfoRow(label: extra.name, value: context.money(extra.price)),
             const Divider(height: Spacing.lg),
             InfoRow(
               label: l10n.estimatedTotal,
-              value: context.money(estimate),
+              value: context.money(
+                agreed.fold(estimate, (sum, extra) => sum + extra.price),
+              ),
               emphasized: true,
             ),
           ],
@@ -280,12 +263,89 @@ class _Details extends ConsumerWidget {
             l10n.cancelUntil(shared.minutes(settings.cancelCutoffMinutes)),
             style: Theme.of(context).textTheme.bodySmall,
           ),
-        if (canCancel)
+        if (canMove) ...[
+          OutlinedButton.icon(
+            onPressed: () => context.go(Routes.bookingTime(booking.id)),
+            icon: const Icon(Icons.edit_calendar_outlined),
+            label: Text(l10n.changeTime),
+          ),
           ActionButton(
             label: l10n.cancelBooking,
             style: ActionStyle.destructive,
-            onPressed: () => _cancel(context, ref),
+            onPressed: () => cancelBooking(context, ref, booking),
           ),
+        ],
+      ],
+    );
+  }
+}
+
+/// More work the centre found, with its price. The customer decides.
+class _ExtraCard extends ConsumerWidget {
+  const _ExtraCard(this.extra);
+
+  final BookingExtra extra;
+
+  Future<void> _answer(WidgetRef ref, {required bool accept}) async {
+    try {
+      await ref
+          .read(bookingRepositoryProvider)
+          .answerExtra(extra.id, accept: accept);
+    } finally {
+      ref.invalidate(bookingsProvider);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = CustomerL10n.of(context);
+    final text = Theme.of(context).textTheme;
+    final colors = StatusColors.of(context);
+    final waiting = extra.status == ExtraStatus.waiting;
+    return PaddedCard(
+      children: [
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: Spacing.sm,
+          children: [
+            Text(l10n.extraTitle, style: text.titleMedium),
+            StatusChip(
+              label: l10n.extraStatus(extra.status.name),
+              color: switch (extra.status) {
+                ExtraStatus.waiting => colors.warning,
+                ExtraStatus.accepted => colors.success,
+                _ => Theme.of(context).colorScheme.onSurfaceVariant,
+              },
+            ),
+          ],
+        ),
+        InfoRow(
+          label: extra.name,
+          value: context.money(extra.price),
+          emphasized: waiting,
+        ),
+        if (extra.note case final note?) Text(note),
+        if (waiting) ...[
+          Text(l10n.extraMessage),
+          const SizedBox(height: Spacing.sm),
+          Wrap(
+            spacing: Spacing.sm,
+            runSpacing: Spacing.sm,
+            children: [
+              ActionButton(
+                label: l10n.extraAccept,
+                icon: Icons.check,
+                onPressed: () => _answer(ref, accept: true),
+              ),
+              ActionButton(
+                label: l10n.extraDecline,
+                style: ActionStyle.outlined,
+                onPressed: () => _answer(ref, accept: false),
+              ),
+            ],
+          ),
+        ],
       ],
     );
   }

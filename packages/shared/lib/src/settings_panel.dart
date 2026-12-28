@@ -38,20 +38,6 @@ class SettingsPanel extends ConsumerWidget {
             },
             onSelected: ref.read(themeControllerProvider.notifier).select,
           ),
-          const Divider(),
-          ListTile(
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: Spacing.md,
-              vertical: Spacing.xs,
-            ),
-            title: Text(l10n.openSourceLicenses),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => showLicensePage(
-              context: context,
-              applicationName: l10n.centerName,
-              useRootNavigator: true,
-            ),
-          ),
         ],
       ),
     );

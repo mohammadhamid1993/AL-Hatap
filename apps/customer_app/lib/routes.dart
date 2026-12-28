@@ -2,6 +2,7 @@ import 'package:models/models.dart';
 
 abstract final class Routes {
   static const home = '/';
+  static const search = '/search';
 
   static const services = '/services';
   static String service(String id) => '$services/item/$id';
@@ -27,9 +28,11 @@ abstract final class Routes {
           },
   ).toString();
   static String booking(String id) => '$bookings/view/$id';
+  static String bookingTime(String id) => '${booking(id)}/time';
 
   static const account = '/account';
   static const settings = '$account/settings';
+  static const about = '$account/about';
   static const privacy = '$account/privacy';
   static const profile = '$account/profile';
   static const vehicles = '$account/vehicles';
@@ -65,8 +68,16 @@ String? notificationRoute(
   NotificationType.booking when entityId != null => Routes.booking(entityId),
   NotificationType.order when entityId != null => Routes.order(entityId),
   NotificationType.loyalty => Routes.loyalty,
+  NotificationType.extra when entityId != null => Routes.booking(entityId),
+  NotificationType.referral => Routes.loyalty,
   NotificationType.offer || NotificationType.reminder => Routes.home,
   NotificationType.product when entityId != null => Routes.product(entityId),
-  NotificationType.test => Routes.notifications,
+  NotificationType.productComment when entityId != null => Routes.product(
+    entityId,
+  ),
+  NotificationType.serviceComment when entityId != null => Routes.service(
+    entityId,
+  ),
+  NotificationType.test || NotificationType.message => Routes.notifications,
   _ => null,
 };

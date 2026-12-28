@@ -9,7 +9,6 @@ import 'package:shared/shared.dart';
 
 import '../l10n/customer_l10n.dart';
 import '../routes.dart';
-import '../state.dart';
 import 'push_service.dart';
 
 final pushServiceProvider = Provider<PushService>((ref) => PushService());
@@ -40,8 +39,7 @@ class PushController extends AsyncNotifier<PushStatus> {
       await _service.start(
         appId,
         onTapped: (type, id) {
-          final known = NotificationType.values.asNameMap()[type];
-          final page = known == null ? null : notificationRoute(known, id);
+          final page = notificationRoute(NotificationType.of(type), id);
           if (page != null) openPage?.call(page);
         },
       );
@@ -76,13 +74,34 @@ class PushController extends AsyncNotifier<PushStatus> {
         ),
       );
 
-  Future<void> enable() => _change(_service.enable);
+  /// Set while the person wants no notifications on this device.
+  static const _refusedKey = 'push.refused';
 
-  Future<void> disable() => _change(_service.disable);
+  Future<void> enable() => _change(_service.enable, refused: false);
 
-  Future<void> _change(Future<void> Function() action) async {
+  Future<void> disable() => _change(_service.disable, refused: true);
+
+  Future<void> _change(
+    Future<void> Function() action, {
+    required bool refused,
+  }) async {
+    await ref
+        .read(keyValueStoreProvider)
+        .setString(_refusedKey, refused ? 'yes' : '');
     await action();
     state = AsyncData(await _service.status());
+  }
+
+  /// Turns notifications on without a word where the system allows it already,
+  /// or lets the system ask. True when only a tap can do it.
+  Future<bool> turnOnOrAsk() async {
+    if (await future != PushStatus.off ||
+        ref.read(keyValueStoreProvider).getString(_refusedKey) == 'yes') {
+      return false;
+    }
+    if (_service.needsTap && !_service.isAllowed) return true;
+    await enable();
+    return false;
   }
 
   /// The person may be back from the system's settings.
@@ -146,60 +165,8 @@ class PushCard extends ConsumerWidget {
                 onPressed: action!,
               ),
             ),
-          if (status == PushStatus.on) const _PushTest(),
         ],
       ),
     );
   }
-}
-
-/// Sends a notification to this person and says what became of it.
-class _PushTest extends ConsumerStatefulWidget {
-  const _PushTest();
-
-  @override
-  ConsumerState<_PushTest> createState() => _PushTestState();
-}
-
-class _PushTestState extends ConsumerState<_PushTest> {
-  static const _pause = Duration(seconds: 2);
-  static const _tries = 15;
-
-  String? _outcome;
-
-  Future<void> _send() async {
-    final l10n = CustomerL10n.of(context);
-    setState(() => _outcome = null);
-    final customers = ref.read(customerRepositoryProvider);
-    final id = await customers.sendTestPush();
-    var outcome = l10n.pushTestSlow;
-    for (var i = 0; i < _tries; i++) {
-      await Future<void>.delayed(_pause);
-      final result = await customers.testPushResult(id);
-      if (result == null) continue;
-      outcome = switch (result) {
-        (sent: true, error: _) => l10n.pushTestSent,
-        (sent: _, error: 'not_subscribed') => l10n.pushTestNotSubscribed,
-        (sent: _, :final error) => l10n.pushTestFailed(error ?? '-'),
-      };
-      break;
-    }
-    if (mounted) setState(() => _outcome = outcome);
-  }
-
-  @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    spacing: Spacing.sm,
-    children: [
-      ActionButton(
-        label: CustomerL10n.of(context).pushTest,
-        icon: Icons.send_outlined,
-        style: ActionStyle.outlined,
-        onPressed: _send,
-      ),
-      if (_outcome case final outcome?)
-        Semantics(liveRegion: true, child: Text(outcome)),
-    ],
-  );
 }

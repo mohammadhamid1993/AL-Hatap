@@ -57,34 +57,59 @@ final favoritesProvider =
       FavoritesController.new,
     );
 
-class FavoritesController extends AsyncNotifier<List<String>> {
+class FavoritesController extends _LikesController {
+  @override
+  Future<List<String>> load(String profileId) =>
+      ref.watch(customerRepositoryProvider).favorites(profileId);
+
+  @override
+  Future<void> save(String profileId, String id, {required bool liked}) => ref
+      .read(customerRepositoryProvider)
+      .setFavorite(profileId, id, saved: liked);
+}
+
+abstract class _LikesController extends AsyncNotifier<List<String>> {
+  Future<List<String>> load(String profileId);
+
+  Future<void> save(String profileId, String id, {required bool liked});
+
   @override
   Future<List<String>> build() async {
     final profile = await ref.watch(profileProvider.future);
-    return profile == null
-        ? const []
-        : ref.watch(customerRepositoryProvider).favorites(profile.id);
+    return profile == null ? const [] : load(profile.id);
   }
 
   /// Shows at once and goes back if the server refuses.
-  Future<void> toggle(String productId) async {
+  Future<void> toggle(String id) async {
     final profile = await ref.read(profileProvider.future);
     if (profile == null) return;
     final before = await future;
-    final saved = !before.contains(productId);
-    state = AsyncData([
-      if (saved) productId,
-      ...before.where((id) => id != productId),
-    ]);
+    final liked = !before.contains(id);
+    state = AsyncData([if (liked) id, ...before.where((other) => other != id)]);
     try {
-      await ref
-          .read(customerRepositoryProvider)
-          .setFavorite(profile.id, productId, saved: saved);
+      await save(profile.id, id, liked: liked);
     } on Object {
       state = AsyncData(before);
       rethrow;
     }
   }
+}
+
+/// Ids of the liked services.
+final likedServicesProvider =
+    AsyncNotifierProvider<LikedServicesController, List<String>>(
+      LikedServicesController.new,
+    );
+
+class LikedServicesController extends _LikesController {
+  @override
+  Future<List<String>> load(String profileId) =>
+      ref.watch(customerRepositoryProvider).likedServices(profileId);
+
+  @override
+  Future<void> save(String profileId, String id, {required bool liked}) => ref
+      .read(customerRepositoryProvider)
+      .setServiceLike(profileId, id, liked: liked);
 }
 
 final favoriteProductsProvider = FutureProvider<List<Product>>((ref) async {
@@ -207,6 +232,86 @@ final slotsProvider = FutureProvider.autoDispose
           .availableSlots(key.day, key.services.split(',')),
     );
 
+/// The nearest free times for a comma-separated list of service ids.
+final nextSlotsProvider = FutureProvider.autoDispose
+    .family<List<DateTime>, String>(
+      (ref, services) => ref
+          .watch(bookingRepositoryProvider)
+          .nextSlots(services.split(','), limit: 6),
+    );
+
+/// Free times to move a booking to.
+final rescheduleSlotsProvider = FutureProvider.autoDispose
+    .family<List<DateTime>, ({String id, DateTime day})>(
+      (ref, key) =>
+          ref.watch(bookingRepositoryProvider).rescheduleSlots(key.id, key.day),
+    );
+
+final couponsProvider = FutureProvider<List<PersonalCoupon>>((ref) async {
+  final profile = await ref.watch(profileProvider.future);
+  return profile == null
+      ? const []
+      : ref.watch(customerRepositoryProvider).coupons();
+});
+
+/// Who a link from the centre is for.
+final invitationProvider = FutureProvider.autoDispose
+    .family<Invitation?, String>(
+      (ref, code) => ref.watch(customerRepositoryProvider).invitation(code),
+    );
+
+class CommentPage {
+  const CommentPage(this.items, {required this.hasMore});
+
+  final List<Comment> items;
+  final bool hasMore;
+
+  /// Those that answer no other, newest first.
+  Iterable<Comment> get threads => items.where((c) => c.parentId == null);
+
+  Iterable<Comment> repliesTo(String id) =>
+      items.where((c) => c.parentId == id);
+}
+
+final commentsProvider = AsyncNotifierProvider.autoDispose
+    .family<CommentsController, CommentPage, CommentTarget>(
+      CommentsController.new,
+    );
+
+class CommentsController extends AsyncNotifier<CommentPage> {
+  CommentsController(this.target);
+
+  final CommentTarget target;
+  int _pages = 1;
+
+  /// Loading again brings back as many pages as were open.
+  @override
+  Future<CommentPage> build() async {
+    ref.watch(userIdProvider);
+    var loaded = const CommentPage([], hasMore: true);
+    for (var i = 0; i < _pages && loaded.hasMore; i++) {
+      loaded = await _load(loaded);
+    }
+    return loaded;
+  }
+
+  Future<CommentPage> _load(CommentPage before) async {
+    final next = await ref
+        .read(commentRepositoryProvider)
+        .page(target, before: before.threads.lastOrNull?.createdAt);
+    final threads = next.where((c) => c.parentId == null).length;
+    return CommentPage([
+      ...before.items,
+      ...next,
+    ], hasMore: threads == CommentRepository.pageSize);
+  }
+
+  Future<void> loadMore() async {
+    state = AsyncData(await _load(state.requireValue));
+    _pages++;
+  }
+}
+
 final cartProvider = NotifierProvider<CartController, List<CartLine>>(
   CartController.new,
 );
@@ -287,7 +392,14 @@ final quoteProvider = FutureProvider.autoDispose.family<Quote, QuoteKey>((
 
 /// What to load again when a table changes on the server.
 final liveTables = <String, List<ProviderOrFamily>>{
-  'bookings': [bookingsProvider, slotsProvider],
+  'bookings': [
+    bookingsProvider,
+    slotsProvider,
+    nextSlotsProvider,
+    rescheduleSlotsProvider,
+  ],
+  'booking_extras': [bookingsProvider],
+  'comments': [commentsProvider],
   'orders': [ordersProvider],
   'notifications': [notificationsProvider],
   'service_records': [serviceRecordsProvider],

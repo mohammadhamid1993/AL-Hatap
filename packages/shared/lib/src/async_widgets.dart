@@ -19,12 +19,16 @@ class AsyncView<T> extends StatelessWidget {
     required this.value,
     required this.onRetry,
     required this.builder,
+    this.skeleton = SkeletonShape.rows,
     super.key,
   });
 
   final AsyncValue<T> value;
   final VoidCallback onRetry;
   final Widget Function(T data) builder;
+
+  /// What the page looks like while it loads.
+  final SkeletonShape skeleton;
 
   @override
   Widget build(BuildContext context) => switch (value) {
@@ -45,10 +49,7 @@ class AsyncView<T> extends StatelessWidget {
     _ => _waiting,
   };
 
-  static const _waiting = Padding(
-    padding: EdgeInsets.all(Spacing.xl),
-    child: Center(child: CircularProgressIndicator()),
-  );
+  Widget get _waiting => Skeleton(shape: skeleton);
 }
 
 class ErrorNotice extends StatelessWidget {

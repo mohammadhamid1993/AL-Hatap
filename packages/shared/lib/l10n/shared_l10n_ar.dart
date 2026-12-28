@@ -31,9 +31,6 @@ class SharedL10nAr extends SharedL10n {
   String get settingNotSaved => 'طُبّق التغيير، لكن تعذّر حفظه على هذا الجهاز.';
 
   @override
-  String get openSourceLicenses => 'التراخيص ومصادر الصور';
-
-  @override
   String get notFoundTitle => 'هذه الصفحة غير موجودة';
 
   @override
@@ -62,7 +59,6 @@ class SharedL10nAr extends SharedL10n {
       'weak_password': 'كلمة المرور قصيرة. استخدم 8 أحرف على الأقل.',
       'same_password': 'كلمة المرور الجديدة مطابقة للحالية.',
       'over_request_rate_limit': 'محاولات كثيرة. انتظر قليلًا ثم حاول مجددًا.',
-      'too_many_attempts': 'محاولات كثيرة. حاول بعد ساعة.',
       'invalid_code': 'الرمز غير صحيح أو انتهت صلاحيته.',
       'mfa_verification_failed': 'رمز تطبيق المصادقة غير صحيح.',
       'account_blocked': 'حسابك موقوف. تواصل مع المركز.',
@@ -72,7 +68,8 @@ class SharedL10nAr extends SharedL10n {
       'slot_unavailable': 'لم يعد هذا الموعد متاحًا. اختر وقتًا آخر.',
       'service_unavailable': 'إحدى الخدمات المختارة لم تعد متاحة.',
       'too_many_bookings': 'بلغت الحد الأقصى للحجوزات المفتوحة.',
-      'too_late_to_cancel': 'انتهى وقت الإلغاء من التطبيق. تواصل مع المركز.',
+      'too_late_to_cancel':
+          'انتهى وقت تغيير الحجز أو إلغائه من التطبيق. تواصل مع المركز.',
       'vehicle_not_found': 'السيارة المختارة غير موجودة.',
       'vehicle_has_bookings': 'لهذه السيارة حجز مفتوح. ألغِ الحجز أولًا.',
       'too_many_vehicles': 'بلغت الحد الأقصى للسيارات.',
@@ -115,13 +112,25 @@ class SharedL10nAr extends SharedL10n {
       'coupon_used_up': 'نفد عدد استخدامات هذا الكوبون.',
       'already_reviewed': 'وصلنا تقييمك من قبل. شكرًا لك.',
       'invalid_date': 'اختر تاريخًا بعد اليوم.',
-      'other': 'تعذّر تنفيذ الطلب. ($code)',
+      'comments_closed': 'التعليقات مغلقة.',
+      'too_many_attempts': 'محاولات كثيرة. حاول بعد قليل.',
+      'booking_not_movable': 'لا يمكن تغيير موعد هذا الحجز الآن.',
+      'booking_not_open': 'انتهى هذا الحجز.',
+      'already_answered': 'وصلنا ردك من قبل.',
+      'not_a_new_customer': 'رمز الصديق للزبائن الجدد فقط.',
+      'already_invited': 'استخدمت رمز صديق من قبل.',
+      'captcha_failed': 'تعذّر التحقق من أنك لست برنامجًا آليًا. حاول مجددًا.',
+      'no_account': 'ليس لهذا الزبون حساب في التطبيق.',
+      'no_account_with_phone': 'لا يوجد حساب بهذا الرقم. يجب أن يسجّل الموظف في تطبيق الزبائن أولًا.',
+      'is_owner': 'لا يمكن تغيير صلاحيات المالك.',
+      'invalid_levels': 'يجب أن يحتاج كل مستوى زيارات أكثر من الذي قبله.',
+      'other': 'تعذّر تنفيذ الطلب. حاول مجددًا.',
     });
     return '$_temp0';
   }
 
   @override
-  String get errorNetwork => 'لا يوجد اتصال بالإنترنت، أو أن الخادم لا يستجيب.';
+  String get errorNetwork => 'لا يوجد اتصال بالإنترنت. حاول مجددًا.';
 
   @override
   String get errorSession => 'انتهت جلستك. سجّل الدخول من جديد.';

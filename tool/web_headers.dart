@@ -20,6 +20,9 @@ void main(List<String> arguments) {
   );
   final push = isCustomer && read('ONESIGNAL_APP_ID').isNotEmpty;
 
+  final captcha = read('TURNSTILE_SITE_KEY').isNotEmpty;
+  const turnstile = 'https://challenges.cloudflare.com';
+
   final policy = {
     'default-src': ["'none'"],
     // CanvasKit is WebAssembly.
@@ -27,6 +30,7 @@ void main(List<String> arguments) {
       "'self'",
       "'wasm-unsafe-eval'",
       if (push) ...['https://cdn.onesignal.com', 'https://api.onesignal.com'],
+      if (captcha) turnstile,
     ],
     // Flutter writes its own style elements.
     'style-src': [
@@ -61,7 +65,11 @@ void main(List<String> arguments) {
     'worker-src': ["'self'", 'blob:'],
     'manifest-src': ["'self'"],
     // Printing an invoice uses a hidden frame.
-    'frame-src': isCustomer ? ["'none'"] : ["'self'", 'blob:'],
+    'frame-src': [
+      if (!isCustomer) ...["'self'", 'blob:'],
+      if (captcha) turnstile,
+      if (isCustomer && !captcha) "'none'",
+    ],
     'base-uri': ["'self'"],
     'form-action': ["'none'"],
     'frame-ancestors': ["'none'"],

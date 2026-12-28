@@ -41,6 +41,13 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
     });
   }
 
+  /// The one that came to the centre last, or else the first one added.
+  Vehicle? _carToFit(List<Vehicle> vehicles) {
+    final last = ref.watch(bookingsProvider).value?.firstOrNull?.vehicle?.id;
+    return vehicles.where((v) => v.id == last).firstOrNull ??
+        vehicles.firstOrNull;
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = CustomerL10n.of(context);
@@ -50,6 +57,22 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
       for (final vehicle in ref.watch(vehiclesProvider).value ?? <Vehicle>[])
         if (vehicle.makeId != null) vehicle,
     ];
+    // Whoever has not asked for anything in particular first sees what was
+    // made for their car.
+    final mine = _text.isEmpty && _categoryId == null && _vehicleId == null
+        ? _carToFit(vehicles)
+        : null;
+    final fitting = mine == null
+        ? const <Product>[]
+        : [
+            for (final product
+                in ref
+                        .watch(productListProvider(ProductQuery(vehicle: mine)))
+                        .value
+                        ?.items ??
+                    <Product>[])
+              if (!product.fitsAllVehicles) product,
+          ];
     final vehicle = vehicles.where((v) => v.id == _vehicleId).firstOrNull;
     final query = ProductQuery(
       text: _text,
@@ -117,8 +140,19 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
             onChanged: (id) => setState(() => _vehicleId = id),
           ),
         ],
-        const SizedBox(height: Spacing.lg),
+        if (fitting.isNotEmpty) ...[
+          SectionTitle(l10n.fitsYourCar(mine!.title(context))),
+          ResponsiveGrid(
+            minItemWidth: 160,
+            children: [
+              for (final product in fitting.take(6)) ProductCard(product),
+            ],
+          ),
+          SectionTitle(l10n.allProducts),
+        ] else
+          const SizedBox(height: Spacing.lg),
         AsyncView(
+          skeleton: SkeletonShape.cards,
           value: ref.watch(list),
           onRetry: () => ref.invalidate(list),
           builder: (page) => page.items.isEmpty

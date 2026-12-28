@@ -28,13 +28,6 @@ class CustomerL10nAr extends CustomerL10n {
   String get account => 'حسابي';
 
   @override
-  String get homeTitle => 'أهلًا بك';
-
-  @override
-  String get homeMessage =>
-      'تبديل الزيت والصيانة والإطارات والإكسسوارات في مكان واحد.';
-
-  @override
   String get openStore => 'افتح المتجر';
 
   @override
@@ -470,9 +463,6 @@ class CustomerL10nAr extends CustomerL10n {
       'ستصلك هنا تحديثات الحجوزات والطلبات والولاء.';
 
   @override
-  String get markRead => 'تعليم الكل كمقروء';
-
-  @override
   String get offers => 'العروض';
 
   @override
@@ -495,7 +485,7 @@ class CustomerL10nAr extends CustomerL10n {
   }
 
   @override
-  String get pushOffer => 'فعّل الإشعارات لنخبرك فور تحديث حجوزاتك وطلباتك.';
+  String get pushOffer => 'ليصلك تأكيد حجوزاتك وطلباتك فورًا.';
 
   @override
   String get pushEnable => 'تفعيل الإشعارات';
@@ -522,7 +512,7 @@ class CustomerL10nAr extends CustomerL10n {
 
   @override
   String get privacyData =>
-      'اسمك ورقم هاتفك، وسياراتك وصورها إن أضفتها، وحجوزاتك وطلباتك وسجل الأعمال المنجزة لسياراتك وحالة الولاء ومواعيد تذكيرك، والمنتجات التي حفظتها، وتقييماتك التي يراها المركز. كلمة المرور تُحفظ مشفّرة ولا يستطيع أحد في المركز قراءتها.';
+      'اسمك ورقم هاتفك وصورتك الشخصية إن أضفتها، وسياراتك وصورها، وحجوزاتك وطلباتك وسجل الأعمال المنجزة لسياراتك وعدد زياراتك وحالة الولاء والكوبونات ومواعيد تذكيرك، ومن دعاك من أصدقائك، وإعجاباتك وتعليقاتك، وتقييماتك التي يراها المركز. كلمة المرور تُحفظ مشفّرة ولا يستطيع أحد في المركز قراءتها.';
 
   @override
   String get privacyDeliveryTitle => 'عنوان التوصيل والموقع';
@@ -543,14 +533,14 @@ class CustomerL10nAr extends CustomerL10n {
 
   @override
   String get privacySharing =>
-      'تُحفظ البيانات لدى Supabase، ويُنشر موقعنا عبر Cloudflare. عند تفعيل الإشعارات يستلم OneSignal وخدمات Google وApple والمتصفح نص الإشعار ومعرّفاً لجهازك. عند فتح الخريطة تُطلب صورها من مزوّد خرائط. وإذا فتحت واتساب تنطبق سياسته.';
+      'تُحفظ البيانات لدى Supabase، ويُنشر موقعنا عبر Cloudflare، وقد يتأكد Cloudflare عند تسجيل الدخول أنك لست برنامجًا آليًا. عند تفعيل الإشعارات يستلم OneSignal وخدمات Google وApple والمتصفح نص الإشعار ومعرّفاً لجهازك. عند فتح الخريطة تُطلب صورها من مزوّد خرائط. وإذا فتحت واتساب تنطبق سياسته.';
 
   @override
   String get privacyDeleteTitle => 'حذف حسابك';
 
   @override
   String get privacyDelete =>
-      'افتح حسابي ثم الملف الشخصي ثم حذف الحساب، من التطبيق أو الموقع. نحذف الاسم والهاتف والعناوين والصور وأرقام اللوحات فوراً. تبقى المبالغ والتواريخ دون ارتباط بك لأن حسابات المركز تعتمد عليها.';
+      'افتح حسابي ثم الملف الشخصي ثم حذف الحساب، من التطبيق أو الموقع. نحذف الاسم والهاتف والعناوين والصور والتعليقات والإعجابات وأرقام اللوحات فوراً. تبقى المبالغ والتواريخ دون ارتباط بك لأن حسابات المركز تعتمد عليها.';
 
   @override
   String get privacyContactTitle => 'للسؤال عن بياناتك';
@@ -642,28 +632,10 @@ class CustomerL10nAr extends CustomerL10n {
   String get pushTitle => 'فعّل الإشعارات';
 
   @override
-  String get heroTitle => 'تبديل زيوت بجودة عالية';
-
-  @override
-  String get heroMessage => 'لأداء أفضل لمحرك سيارتك';
-
-  @override
-  String get loyaltyJoin =>
-      'أنشئ حسابًا وستبدأ بطاقتك بالامتلاء مع كل تبديل زيت.';
-
-  @override
-  String get loyaltyStart =>
-      'تبدأ بطاقتك بعد أول تبديل زيت. زرتنا من قبل؟ اربط زياراتك برمز الدعوة.';
-
-  @override
   String get linkVisits => 'ربط زياراتي السابقة';
 
   @override
   String get oilTitle => 'موعد تبديل الزيت';
-
-  @override
-  String get oilNone =>
-      'بعد أول تبديل زيت في المركز يظهر هنا موعد التبديل القادم، ونذكّرك قبله.';
 
   @override
   String get oilOther => 'سيارة أخرى';
@@ -685,28 +657,10 @@ class CustomerL10nAr extends CustomerL10n {
   String get oilDate => 'موعد التبديل القادم';
 
   @override
-  String get chooseDate => 'اختر التاريخ';
-
-  @override
   String get includes => 'تشمل الخدمة';
 
   @override
   String get expectedDuration => 'المدة المتوقعة';
-
-  @override
-  String get stepService => 'الخدمة';
-
-  @override
-  String get stepTime => 'الوقت';
-
-  @override
-  String get stepConfirm => 'التأكيد';
-
-  @override
-  String get next => 'متابعة';
-
-  @override
-  String get back => 'رجوع';
 
   @override
   String get chooseServiceFirst => 'اختر خدمة واحدة على الأقل.';
@@ -715,10 +669,7 @@ class CustomerL10nAr extends CustomerL10n {
   String get chooseVehicleFirst => 'أضف سيارتك لتكمل الحجز.';
 
   @override
-  String get chooseTimeFirst => 'اختر اليوم والوقت.';
-
-  @override
-  String get time => 'الموعد';
+  String get chooseTimeFirst => 'اختر الوقت.';
 
   @override
   String get tabAll => 'الكل';
@@ -772,17 +723,17 @@ class CustomerL10nAr extends CustomerL10n {
   String get favorites => 'المفضلة';
 
   @override
-  String get favoriteAdd => 'أضف إلى المفضلة';
+  String get favoriteAdd => 'أعجبني';
 
   @override
-  String get favoriteRemove => 'إزالة من المفضلة';
+  String get favoriteRemove => 'إلغاء الإعجاب';
 
   @override
   String get favoritesEmptyTitle => 'لا توجد منتجات محفوظة';
 
   @override
   String get favoritesEmptyMessage =>
-      'اضغط القلب على أي منتج لتجده هنا. نخبرك عندما يتوفر أو ينخفض سعره.';
+      'المنتجات التي تضغط قلبها تجدها هنا. نخبرك عندما تتوفر أو ينخفض سعرها.';
 
   @override
   String get historyDocument => 'سجل الصيانة';
@@ -800,20 +751,6 @@ class CustomerL10nAr extends CustomerL10n {
   String get plate => 'رقم اللوحة';
 
   @override
-  String get pushTest => 'أرسل إشعارًا تجريبيًا';
-
-  @override
-  String get pushTestSent =>
-      'أُرسل الإشعار إلى هاتفك. إذا لم يظهر خلال دقيقة، اسمح بإشعارات التطبيق أو المتصفح من إعدادات الهاتف وأوقف توفير البطارية له.';
-
-  @override
-  String get pushTestNotSubscribed =>
-      'لا يوجد جهاز مشترك في الإشعارات على حسابك. اضغط «إيقافها» ثم «تفعيل الإشعارات» وجرّب مجددًا.';
-
-  @override
-  String get pushTestSlow => 'لم يصل رد من خدمة الإشعارات بعد. جرّب بعد قليل.';
-
-  @override
   String get pushFailed =>
       'تعذّر تشغيل الإشعارات الخارجية على هذا الجهاز الآن. تبقى كل الإشعارات في هذه الصفحة. أعد فتح التطبيق، وإن استمرت المشكلة فأخبر المركز.';
 
@@ -823,9 +760,6 @@ class CustomerL10nAr extends CustomerL10n {
 
   @override
   String get ourServices => 'خدماتنا';
-
-  @override
-  String get askUs => 'اسأل المركز';
 
   @override
   String oilDaysLeft(int count) {
@@ -880,16 +814,6 @@ class CustomerL10nAr extends CustomerL10n {
   }
 
   @override
-  String stepOf(String step, String name) {
-    return 'الخطوة $step من 3: $name';
-  }
-
-  @override
-  String pushTestFailed(String code) {
-    return 'رفضت خدمة الإشعارات الإرسال ($code). أخبر المركز بهذا الرمز.';
-  }
-
-  @override
   String stars(String count) {
     return '$count من 5';
   }
@@ -898,4 +822,315 @@ class CustomerL10nAr extends CustomerL10n {
   String historyMade(String date) {
     return 'أُنشئ في $date';
   }
+
+  @override
+  String get back => 'رجوع';
+
+  @override
+  String get searchAll => 'ابحث عن خدمة أو منتج';
+
+  @override
+  String get searchNothing => 'لا توجد نتائج لهذا البحث.';
+
+  @override
+  String get products => 'المنتجات';
+
+  @override
+  String get nextVisit => 'موعدك القادم';
+
+  @override
+  String get today => 'اليوم';
+
+  @override
+  String get tomorrow => 'غدًا';
+
+  @override
+  String inDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'بعد $count يومًا',
+      few: 'بعد $count أيام',
+      two: 'بعد يومين',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String inHours(String hours, String minutes) {
+    return 'بعد $hours س $minutes د';
+  }
+
+  @override
+  String inMinutes(String minutes) {
+    return 'بعد $minutes د';
+  }
+
+  @override
+  String get nowDue => 'حان الموعد';
+
+  @override
+  String get directions => 'الاتجاهات';
+
+  @override
+  String get changeTime => 'تغيير الموعد';
+
+  @override
+  String get timeChanged => 'تغيّر موعدك. سنخبرك عند تأكيده.';
+
+  @override
+  String currentTime(String time) {
+    return 'الموعد الحالي: $time';
+  }
+
+  @override
+  String get quickBooking => 'حجز سريع';
+
+  @override
+  String get nearestTimes => 'أقرب المواعيد';
+
+  @override
+  String get otherTime => 'وقت آخر';
+
+  @override
+  String get addService => 'إضافة خدمة أخرى';
+
+  @override
+  String get noNearest => 'لا توجد مواعيد قريبة. اختر يومًا آخر.';
+
+  @override
+  String get extraTitle => 'عمل إضافي مقترح';
+
+  @override
+  String get extraMessage => 'لن ننفّذه إلا بموافقتك.';
+
+  @override
+  String get extraAccept => 'موافق';
+
+  @override
+  String get extraDecline => 'لا أريده';
+
+  @override
+  String get extraWaiting => 'بانتظار موافقتك على عمل إضافي';
+
+  @override
+  String extraStatus(String status) {
+    String _temp0 = intl.Intl.selectLogic(status, {
+      'waiting': 'بانتظار ردك',
+      'accepted': 'وافقت عليه',
+      'declined': 'رفضته',
+      'withdrawn': 'سحبه المركز',
+      'other': '$status',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String likes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count إعجابًا',
+      few: '$count إعجابات',
+      two: 'إعجابان',
+      one: 'إعجاب واحد',
+      zero: 'لا إعجابات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get comments => 'التعليقات';
+
+  @override
+  String commentsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count تعليقًا',
+      few: '$count تعليقات',
+      two: 'تعليقان',
+      one: 'تعليق واحد',
+      zero: 'لا تعليقات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get commentsClosed => 'التعليقات مغلقة.';
+
+  @override
+  String get commentsEmpty => 'كن أول من يعلّق.';
+
+  @override
+  String get commentWrite => 'اكتب تعليقًا';
+
+  @override
+  String get commentSignIn => 'سجّل الدخول لتعلّق';
+
+  @override
+  String get commentSend => 'إرسال';
+
+  @override
+  String get reply => 'رد';
+
+  @override
+  String replyTo(String name) {
+    return 'الرد على $name';
+  }
+
+  @override
+  String get commentDelete => 'حذف التعليق';
+
+  @override
+  String get commentDeleteMessage => 'تُحذف الردود عليه معه.';
+
+  @override
+  String get centreBadge => 'المركز';
+
+  @override
+  String get someone => 'زبون';
+
+  @override
+  String get avatarChoose => 'اختيار صورة شخصية';
+
+  @override
+  String get avatarRemove => 'إزالة الصورة';
+
+  @override
+  String get about => 'عن المركز';
+
+  @override
+  String get aboutDefault =>
+      'مركز الحطاب لخدمة السيارات: تبديل الزيت والصيانة والإطارات والإكسسوارات في مكان واحد.';
+
+  @override
+  String get workingHours => 'أوقات العمل';
+
+  @override
+  String get closed => 'مغلق';
+
+  @override
+  String version(String number) {
+    return 'الإصدار $number';
+  }
+
+  @override
+  String photoCredits(String names) {
+    return 'صور: $names (CC BY 2.0، بعد التعديل)';
+  }
+
+  @override
+  String level(String level) {
+    String _temp0 = intl.Intl.selectLogic(level, {
+      'silver': 'فضي',
+      'gold': 'ذهبي',
+      'diamond': 'ماسي',
+      'other': 'جديد',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get levelTitle => 'مستواك';
+
+  @override
+  String visitsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count زيارة',
+      few: '$count زيارات',
+      two: 'زيارتان',
+      one: 'زيارة واحدة',
+      zero: 'لا زيارات بعد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String levelNext(int count, String level) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'بقيت $count زيارة إلى المستوى ال$level',
+      few: 'بقيت $count زيارات إلى المستوى ال$level',
+      two: 'بقيت زيارتان إلى المستوى ال$level',
+      one: 'بقيت زيارة واحدة إلى المستوى ال$level',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get myCoupons => 'كوبوناتي';
+
+  @override
+  String couponUntil(String date) {
+    return 'صالح حتى $date';
+  }
+
+  @override
+  String get couponUse => 'اكتبه عند إتمام الطلب من المتجر.';
+
+  @override
+  String get copy => 'نسخ';
+
+  @override
+  String get copied => 'نُسخ الرمز.';
+
+  @override
+  String get friendTitle => 'ادعُ صديقًا';
+
+  @override
+  String friendMessage(String amount) {
+    return 'عندما ينجز صديقك أول خدمة يحصل كل منكما على كوبون بقيمة $amount.';
+  }
+
+  @override
+  String get friendShare => 'مشاركة الدعوة';
+
+  @override
+  String friendText(String amount, String link) {
+    return 'سجّل في مركز الحطاب من هذا الرابط واحصل على كوبون بقيمة $amount بعد أول خدمة: $link';
+  }
+
+  @override
+  String get friendCode => 'رمز صديقك (اختياري)';
+
+  @override
+  String get invitedTitle => 'حسابك جاهز';
+
+  @override
+  String invitedMessage(String name) {
+    return 'أهلًا $name. اختر كلمة مرور لتفتح حسابك وتجد فيه سياراتك وخدماتك.';
+  }
+
+  @override
+  String get invitedSignIn =>
+      'لهذا الرقم حساب. اكتب كلمة مروره لتنتقل إليه سياراتك وخدماتك.';
+
+  @override
+  String get invitedOpen => 'فتح حسابي';
+
+  @override
+  String get invitedInvalid =>
+      'انتهت صلاحية رابط الدعوة أو استُخدم من قبل. إذا فتحت حسابك فسجّل الدخول، أو اطلب من المركز رابطًا جديدًا.';
+
+  @override
+  String fitsYourCar(String car) {
+    return 'يناسب سيارتك $car';
+  }
+
+  @override
+  String get fitsBadge => 'يناسب سيارتك';
+
+  @override
+  String get allProducts => 'كل المنتجات';
+
+  @override
+  String get privacyPublicTitle => 'ما يراه الجميع';
+
+  @override
+  String get privacyPublic =>
+      'إذا كتبت تعليقًا فسيظهر للجميع مع اسمك وصورتك الشخصية. يمكنك حذف تعليقك متى شئت. أما الإعجاب فيظهر عدده فقط دون اسمك.';
 }

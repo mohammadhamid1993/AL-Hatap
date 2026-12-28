@@ -73,6 +73,9 @@ class ServiceCard extends ConsumerWidget {
     ),
     endsAt: service.discountEndsAt,
     note: SharedL10n.of(context).minutes(service.durationMinutes),
+    corner: LikeButton.service(service.id),
+    likes: service.likesCount,
+    comments: service.commentsCount,
   );
 }
 
@@ -160,20 +163,27 @@ class DiscountBadge extends StatelessWidget {
   }
 }
 
-class ProductCard extends StatelessWidget {
+class ProductCard extends ConsumerWidget {
   const ProductCard(this.product, {super.key});
 
   final Product product;
 
   @override
-  Widget build(BuildContext context) => _PictureCard(
+  Widget build(BuildContext context, WidgetRef ref) => _PictureCard(
     onTap: () => context.go(Routes.product(product.id)),
     imagePath: product.images.firstOrNull?.storagePath,
     icon: Icons.sell_outlined,
     title: context.pick(product.nameAr, product.nameEn),
     price: PriceText(product.price, oldPrice: product.oldPrice),
     endsAt: product.discountEndsAt,
-    corner: FavoriteButton(product.id),
+    note:
+        !product.fitsAllVehicles &&
+            (ref.watch(vehiclesProvider).value ?? const []).any(product.fitsCar)
+        ? CustomerL10n.of(context).fitsBadge
+        : null,
+    corner: LikeButton.product(product.id),
+    likes: product.likesCount,
+    comments: product.commentsCount,
   );
 }
 
@@ -187,6 +197,8 @@ class _PictureCard extends ConsumerWidget {
     this.endsAt,
     this.note,
     this.corner,
+    required this.likes,
+    required this.comments,
   });
 
   final VoidCallback onTap;
@@ -199,6 +211,8 @@ class _PictureCard extends ConsumerWidget {
 
   /// Lies over the picture.
   final Widget? corner;
+  final int likes;
+  final int comments;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -236,12 +250,50 @@ class _PictureCard extends ConsumerWidget {
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
                     ),
+                  Reactions(likes: likes, comments: comments),
                 ],
               ),
             ),
           ],
         ),
       ),
+    );
+  }
+}
+
+/// How many liked something, and how many wrote about it.
+class Reactions extends StatelessWidget {
+  const Reactions({required this.likes, required this.comments, super.key});
+
+  final int likes;
+  final int comments;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = CustomerL10n.of(context);
+    final theme = Theme.of(context);
+    final color = theme.colorScheme.onSurfaceVariant;
+    Widget count(IconData icon, int number, String label) => Semantics(
+      label: label,
+      excludeSemantics: true,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        spacing: Spacing.xs,
+        children: [
+          Icon(icon, size: 18, color: color),
+          Text(
+            '$number',
+            style: theme.textTheme.labelMedium?.copyWith(color: color),
+          ),
+        ],
+      ),
+    );
+    return Wrap(
+      spacing: Spacing.md,
+      children: [
+        count(Icons.favorite, likes, l10n.likes(likes)),
+        count(Icons.chat_bubble, comments, l10n.commentsCount(comments)),
+      ],
     );
   }
 }
@@ -482,6 +534,31 @@ class LoyaltyCard extends StatelessWidget {
   }
 }
 
+/// Opens the way to the centre. Hidden until its place is set.
+class DirectionsButton extends ConsumerWidget {
+  const DirectionsButton({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final centre = ref.watch(centreProvider).value;
+    if (centre?.latitude == null || centre?.longitude == null) {
+      return const SizedBox.shrink();
+    }
+    return OutlinedButton.icon(
+      onPressed: () => openLink(
+        context,
+        ref,
+        Uri.https('www.google.com', '/maps/dir/', {
+          'api': '1',
+          'destination': '${centre!.latitude},${centre.longitude}',
+        }),
+      ),
+      icon: const Icon(Icons.directions_outlined),
+      label: Text(CustomerL10n.of(context).directions),
+    );
+  }
+}
+
 /// Opens a WhatsApp chat with the centre. Hidden until its number is set.
 class WhatsAppButton extends ConsumerWidget {
   const WhatsAppButton({this.message, super.key});
@@ -508,28 +585,42 @@ Future<void> openLink(BuildContext context, WidgetRef ref, Uri uri) async {
   }
 }
 
-/// Saves a product. Guests are asked to sign in.
-class FavoriteButton extends ConsumerWidget {
-  const FavoriteButton(this.productId, {super.key});
+/// Likes a product or service. Liked products are also kept in a list. Guests
+/// are asked to sign in.
+class LikeButton extends ConsumerWidget {
+  const LikeButton.product(this.id, {super.key}) : _isProduct = true;
+  const LikeButton.service(this.id, {super.key}) : _isProduct = false;
 
-  final String productId;
+  final String id;
+  final bool _isProduct;
+
+  void _toggle(BuildContext context, WidgetRef ref) {
+    if (ref.read(userIdProvider) == null) {
+      context.go(
+        Routes.signIn(_isProduct ? Routes.product(id) : Routes.service(id)),
+      );
+      return;
+    }
+    runAction(context, () async {
+      if (_isProduct) {
+        await ref.read(favoritesProvider.notifier).toggle(id);
+      } else {
+        await ref.read(likedServicesProvider.notifier).toggle(id);
+      }
+      // The number of likes comes from the server.
+      liveTables[_isProduct ? 'products' : 'services']!.forEach(ref.invalidate);
+    });
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = CustomerL10n.of(context);
-    final saved =
-        ref.watch(favoritesProvider).value?.contains(productId) ?? false;
+    final liked = _isProduct
+        ? ref.watch(favoritesProvider)
+        : ref.watch(likedServicesProvider);
+    final saved = liked.value?.contains(id) ?? false;
     return IconButton(
-      onPressed: () {
-        if (ref.read(userIdProvider) == null) {
-          context.go(Routes.signIn(Routes.product(productId)));
-          return;
-        }
-        runAction(
-          context,
-          () => ref.read(favoritesProvider.notifier).toggle(productId),
-        );
-      },
+      onPressed: () => _toggle(context, ref),
       tooltip: saved ? l10n.favoriteRemove : l10n.favoriteAdd,
       isSelected: saved,
       style: IconButton.styleFrom(

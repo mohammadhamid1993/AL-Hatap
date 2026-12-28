@@ -17,7 +17,7 @@ class OilBoard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final reminders = ref.watch(oilRemindersProvider).value;
-    if (reminders == null || ref.watch(userIdProvider) == null) {
+    if (reminders == null || reminders.isEmpty) {
       return const SizedBox.shrink();
     }
     final l10n = CustomerL10n.of(context);
@@ -25,23 +25,10 @@ class OilBoard extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SectionTitle(l10n.oilTitle),
-        if (reminders.isEmpty)
-          PaddedCard(
-            children: [
-              Row(
-                spacing: Spacing.md,
-                children: [
-                  const _Drop(),
-                  Expanded(child: Text(l10n.oilNone)),
-                ],
-              ),
-            ],
-          )
-        else
-          ResponsiveGrid(
-            minItemWidth: 300,
-            children: [for (final item in reminders) OilCard(item)],
-          ),
+        ResponsiveGrid(
+          minItemWidth: 300,
+          children: [for (final item in reminders) OilCard(item)],
+        ),
       ],
     );
   }

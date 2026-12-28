@@ -25,6 +25,7 @@ dependencies:
   services: any
   supabase: any
   validators: any
+  web: ^1.1.1
 
 dev_dependencies:
   flutter_test:

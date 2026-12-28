@@ -1,11 +1,15 @@
 export 'l10n/shared_l10n.dart';
 export 'src/al_hatap_app.dart';
 export 'src/async_widgets.dart';
+export 'src/avatar.dart';
+export 'src/back_trail.dart' hide BackTrailState;
 export 'src/bootstrap.dart';
+export 'src/captcha.dart';
 export 'src/connection_notice.dart';
 export 'src/csv.dart';
 export 'src/fields.dart';
 export 'src/formatting.dart';
+export 'src/links.dart';
 export 'src/live_updates.dart';
 export 'src/not_found_screen.dart';
 export 'src/providers.dart';

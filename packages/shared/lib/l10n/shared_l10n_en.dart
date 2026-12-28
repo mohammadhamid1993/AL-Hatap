@@ -32,9 +32,6 @@ class SharedL10nEn extends SharedL10n {
       'The change is applied, but it couldn\'t be saved on this device.';
 
   @override
-  String get openSourceLicenses => 'Licenses and photo credits';
-
-  @override
   String get notFoundTitle => 'This page doesn\'t exist';
 
   @override
@@ -63,7 +60,6 @@ class SharedL10nEn extends SharedL10n {
       'same_password': 'The new password is the same as the current one.',
       'over_request_rate_limit':
           'Too many attempts. Wait a little and try again.',
-      'too_many_attempts': 'Too many attempts. Try again in an hour.',
       'invalid_code': 'That code is wrong or has expired.',
       'mfa_verification_failed': 'The authenticator code is wrong.',
       'account_blocked': 'Your account is suspended. Contact the centre.',
@@ -75,7 +71,7 @@ class SharedL10nEn extends SharedL10n {
           'One of the chosen services is no longer available.',
       'too_many_bookings': 'You have reached the limit of open bookings.',
       'too_late_to_cancel':
-          'It is too late to cancel in the app. Contact the centre.',
+          'It is too late to change or cancel in the app. Contact the centre.',
       'vehicle_not_found': 'The chosen car was not found.',
       'vehicle_has_bookings': 'This car has an open booking. Cancel it first.',
       'too_many_vehicles': 'You have reached the limit of cars.',
@@ -119,14 +115,26 @@ class SharedL10nEn extends SharedL10n {
       'coupon_used_up': 'This coupon has been used up.',
       'already_reviewed': 'We already have your review. Thank you.',
       'invalid_date': 'Choose a date after today.',
-      'other': 'The request could not be completed. ($code)',
+      'comments_closed': 'Comments are closed.',
+      'too_many_attempts': 'Too many attempts. Try again later.',
+      'booking_not_movable': 'This booking cannot be moved now.',
+      'booking_not_open': 'This booking is closed.',
+      'already_answered': 'This was already answered.',
+      'not_a_new_customer': 'A friend’s code is for new customers only.',
+      'already_invited': 'You have already used a friend’s code.',
+      'captcha_failed':
+          'We could not check that you are not a robot. Try again.',
+      'no_account': 'This customer has no account in the app.',
+      'no_account_with_phone': 'No account has this number. The person must first sign up in the customer app.',
+      'is_owner': 'An owner’s rights cannot be changed.',
+      'invalid_levels': 'Each level needs more visits than the one before.',
+      'other': 'That did not work. Try again.',
     });
     return '$_temp0';
   }
 
   @override
-  String get errorNetwork =>
-      'There is no connection, or the server is not responding.';
+  String get errorNetwork => 'No internet connection. Try again.';
 
   @override
   String get errorSession => 'Your session has ended. Sign in again.';

@@ -6,8 +6,6 @@
   "store": "المتجر",
   "bookings": "حجوزاتي",
   "account": "حسابي",
-  "homeTitle": "أهلًا بك",
-  "homeMessage": "تبديل الزيت والصيانة والإطارات والإكسسوارات في مكان واحد.",
   "openStore": "افتح المتجر",
   "servicesEmptyTitle": "لا توجد خدمات لعرضها",
   "servicesEmptyMessage": "لم يضف المركز خدمات بعد.",
@@ -226,7 +224,6 @@
   "notifications": "الإشعارات",
   "notificationsEmptyTitle": "لا توجد إشعارات",
   "notificationsEmptyMessage": "ستصلك هنا تحديثات الحجوزات والطلبات والولاء.",
-  "markRead": "تعليم الكل كمقروء",
   "offers": "العروض",
   "featured": "منتجات مميزة",
   "seeAll": "عرض الكل",
@@ -239,7 +236,7 @@
       }
     }
   },
-  "pushOffer": "فعّل الإشعارات لنخبرك فور تحديث حجوزاتك وطلباتك.",
+  "pushOffer": "ليصلك تأكيد حجوزاتك وطلباتك فورًا.",
   "pushEnable": "تفعيل الإشعارات",
   "pushBlocked": "الإشعارات موقوفة من إعدادات جهازك أو متصفحك. فعّلها من هناك لتصلك التحديثات.",
   "pushOn": "الإشعارات مفعّلة على هذا الجهاز.",
@@ -247,15 +244,15 @@
   "privacy": "سياسة الخصوصية",
   "privacyIntro": "يوضح هذا النص ما يحفظه تطبيق مركز الحطاب عنك، ولماذا، وكيف تحذفه.",
   "privacyDataTitle": "ما نحفظه",
-  "privacyData": "اسمك ورقم هاتفك، وسياراتك وصورها إن أضفتها، وحجوزاتك وطلباتك وسجل الأعمال المنجزة لسياراتك وحالة الولاء ومواعيد تذكيرك، والمنتجات التي حفظتها، وتقييماتك التي يراها المركز. كلمة المرور تُحفظ مشفّرة ولا يستطيع أحد في المركز قراءتها.",
+  "privacyData": "اسمك ورقم هاتفك وصورتك الشخصية إن أضفتها، وسياراتك وصورها، وحجوزاتك وطلباتك وسجل الأعمال المنجزة لسياراتك وعدد زياراتك وحالة الولاء والكوبونات ومواعيد تذكيرك، ومن دعاك من أصدقائك، وإعجاباتك وتعليقاتك، وتقييماتك التي يراها المركز. كلمة المرور تُحفظ مشفّرة ولا يستطيع أحد في المركز قراءتها.",
   "privacyDeliveryTitle": "عنوان التوصيل والموقع",
   "privacyDelivery": "نطلب موقع جهازك فقط عندما تضغط زر تحديد الموقع لطلب توصيل. نحفظ العنوان والموقع مع الطلب، ثم نحذفهما تلقائياً بعد انتهائه بمدة. لا نتتبع موقعك.",
   "privacyUseTitle": "كيف نستخدمها",
   "privacyUse": "لتنفيذ حجوزاتك وطلباتك، ومتابعة صيانة سياراتك، وإخبارك بالتحديثات. لا نرسل العروض إلا إذا وافقت. لا نبيع بياناتك، ولا نعرض إعلانات.",
   "privacySharingTitle": "من يعالجها معنا",
-  "privacySharing": "تُحفظ البيانات لدى Supabase، ويُنشر موقعنا عبر Cloudflare. عند تفعيل الإشعارات يستلم OneSignal وخدمات Google وApple والمتصفح نص الإشعار ومعرّفاً لجهازك. عند فتح الخريطة تُطلب صورها من مزوّد خرائط. وإذا فتحت واتساب تنطبق سياسته.",
+  "privacySharing": "تُحفظ البيانات لدى Supabase، ويُنشر موقعنا عبر Cloudflare، وقد يتأكد Cloudflare عند تسجيل الدخول أنك لست برنامجًا آليًا. عند تفعيل الإشعارات يستلم OneSignal وخدمات Google وApple والمتصفح نص الإشعار ومعرّفاً لجهازك. عند فتح الخريطة تُطلب صورها من مزوّد خرائط. وإذا فتحت واتساب تنطبق سياسته.",
   "privacyDeleteTitle": "حذف حسابك",
-  "privacyDelete": "افتح حسابي ثم الملف الشخصي ثم حذف الحساب، من التطبيق أو الموقع. نحذف الاسم والهاتف والعناوين والصور وأرقام اللوحات فوراً. تبقى المبالغ والتواريخ دون ارتباط بك لأن حسابات المركز تعتمد عليها.",
+  "privacyDelete": "افتح حسابي ثم الملف الشخصي ثم حذف الحساب، من التطبيق أو الموقع. نحذف الاسم والهاتف والعناوين والصور والتعليقات والإعجابات وأرقام اللوحات فوراً. تبقى المبالغ والتواريخ دون ارتباط بك لأن حسابات المركز تعتمد عليها.",
   "privacyContactTitle": "للسؤال عن بياناتك",
   "privacyContact": "تواصل مع المركز عبر واتساب أو زره في موقعه.",
   "signUpPrivacy": "بإنشاء الحساب أنت موافق على سياسة الخصوصية.",
@@ -296,31 +293,19 @@
       }
     }
   },
-  "heroTitle": "تبديل زيوت بجودة عالية",
-  "heroMessage": "لأداء أفضل لمحرك سيارتك",
-  "loyaltyJoin": "أنشئ حسابًا وستبدأ بطاقتك بالامتلاء مع كل تبديل زيت.",
-  "loyaltyStart": "تبدأ بطاقتك بعد أول تبديل زيت. زرتنا من قبل؟ اربط زياراتك برمز الدعوة.",
   "linkVisits": "ربط زياراتي السابقة",
   "oilTitle": "موعد تبديل الزيت",
-  "oilNone": "بعد أول تبديل زيت في المركز يظهر هنا موعد التبديل القادم، ونذكّرك قبله.",
   "oilOther": "سيارة أخرى",
   "oilOff": "التذكير متوقف",
   "oilRemind": "ذكّرني قبل الموعد",
   "oilRemindHelp": "إشعار قبل 7 أيام، وقبل يوم واحد، وفي يوم الموعد.",
   "oilEdit": "تغيير الموعد",
   "oilDate": "موعد التبديل القادم",
-  "chooseDate": "اختر التاريخ",
   "includes": "تشمل الخدمة",
   "expectedDuration": "المدة المتوقعة",
-  "stepService": "الخدمة",
-  "stepTime": "الوقت",
-  "stepConfirm": "التأكيد",
-  "next": "متابعة",
-  "back": "رجوع",
   "chooseServiceFirst": "اختر خدمة واحدة على الأقل.",
   "chooseVehicleFirst": "أضف سيارتك لتكمل الحجز.",
-  "chooseTimeFirst": "اختر اليوم والوقت.",
-  "time": "الموعد",
+  "chooseTimeFirst": "اختر الوقت.",
   "tabAll": "الكل",
   "tabActive": "قيد التنفيذ",
   "tabDone": "مكتملة",
@@ -338,23 +323,18 @@
   "couponApply": "تطبيق",
   "couponRemove": "إزالة الكوبون",
   "favorites": "المفضلة",
-  "favoriteAdd": "أضف إلى المفضلة",
-  "favoriteRemove": "إزالة من المفضلة",
+  "favoriteAdd": "أعجبني",
+  "favoriteRemove": "إلغاء الإعجاب",
   "favoritesEmptyTitle": "لا توجد منتجات محفوظة",
-  "favoritesEmptyMessage": "اضغط القلب على أي منتج لتجده هنا. نخبرك عندما يتوفر أو ينخفض سعره.",
+  "favoritesEmptyMessage": "المنتجات التي تضغط قلبها تجدها هنا. نخبرك عندما تتوفر أو ينخفض سعرها.",
   "historyDocument": "سجل الصيانة",
   "historyShare": "حفظ أو مشاركة PDF",
   "historyOpen": "عرض السجل وتنزيله",
   "historyTotal": "مجموع المدفوع",
   "plate": "رقم اللوحة",
-  "pushTest": "أرسل إشعارًا تجريبيًا",
-  "pushTestSent": "أُرسل الإشعار إلى هاتفك. إذا لم يظهر خلال دقيقة، اسمح بإشعارات التطبيق أو المتصفح من إعدادات الهاتف وأوقف توفير البطارية له.",
-  "pushTestNotSubscribed": "لا يوجد جهاز مشترك في الإشعارات على حسابك. اضغط «إيقافها» ثم «تفعيل الإشعارات» وجرّب مجددًا.",
-  "pushTestSlow": "لم يصل رد من خدمة الإشعارات بعد. جرّب بعد قليل.",
   "pushFailed": "تعذّر تشغيل الإشعارات الخارجية على هذا الجهاز الآن. تبقى كل الإشعارات في هذه الصفحة. أعد فتح التطبيق، وإن استمرت المشكلة فأخبر المركز.",
   "pushUnsupported": "هذا المتصفح لا يدعم الإشعارات الخارجية. ثبّت التطبيق على هاتفك أو افتحه من Chrome.",
   "ourServices": "خدماتنا",
-  "askUs": "اسأل المركز",
   "oilDaysLeft": "{count, plural, =0{موعد التبديل اليوم} =1{بقي يوم واحد} =2{بقي يومان} few{بقيت {count} أيام} other{بقي {count} يومًا}}",
   "@oilDaysLeft": {
     "placeholders": {
@@ -417,25 +397,6 @@
       }
     }
   },
-  "stepOf": "الخطوة {step} من 3: {name}",
-  "@stepOf": {
-    "placeholders": {
-      "step": {
-        "type": "String"
-      },
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "pushTestFailed": "رفضت خدمة الإشعارات الإرسال ({code}). أخبر المركز بهذا الرمز.",
-  "@pushTestFailed": {
-    "placeholders": {
-      "code": {
-        "type": "String"
-      }
-    }
-  },
   "stars": "{count} من 5",
   "@stars": {
     "placeholders": {
@@ -451,5 +412,212 @@
         "type": "String"
       }
     }
-  }
+  },
+  "back": "رجوع",
+  "searchAll": "ابحث عن خدمة أو منتج",
+  "searchNothing": "لا توجد نتائج لهذا البحث.",
+  "products": "المنتجات",
+  "nextVisit": "موعدك القادم",
+  "today": "اليوم",
+  "tomorrow": "غدًا",
+  "inDays": "{count, plural, =2{بعد يومين} few{بعد {count} أيام} other{بعد {count} يومًا}}",
+  "@inDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "inHours": "بعد {hours} س {minutes} د",
+  "@inHours": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "inMinutes": "بعد {minutes} د",
+  "@inMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "nowDue": "حان الموعد",
+  "directions": "الاتجاهات",
+  "changeTime": "تغيير الموعد",
+  "timeChanged": "تغيّر موعدك. سنخبرك عند تأكيده.",
+  "currentTime": "الموعد الحالي: {time}",
+  "@currentTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "quickBooking": "حجز سريع",
+  "nearestTimes": "أقرب المواعيد",
+  "otherTime": "وقت آخر",
+  "addService": "إضافة خدمة أخرى",
+  "noNearest": "لا توجد مواعيد قريبة. اختر يومًا آخر.",
+  "extraTitle": "عمل إضافي مقترح",
+  "extraMessage": "لن ننفّذه إلا بموافقتك.",
+  "extraAccept": "موافق",
+  "extraDecline": "لا أريده",
+  "extraWaiting": "بانتظار موافقتك على عمل إضافي",
+  "extraStatus": "{status, select, waiting{بانتظار ردك} accepted{وافقت عليه} declined{رفضته} withdrawn{سحبه المركز} other{{status}}}",
+  "@extraStatus": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "likes": "{count, plural, =0{لا إعجابات} =1{إعجاب واحد} =2{إعجابان} few{{count} إعجابات} other{{count} إعجابًا}}",
+  "@likes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "comments": "التعليقات",
+  "commentsCount": "{count, plural, =0{لا تعليقات} =1{تعليق واحد} =2{تعليقان} few{{count} تعليقات} other{{count} تعليقًا}}",
+  "@commentsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "commentsClosed": "التعليقات مغلقة.",
+  "commentsEmpty": "كن أول من يعلّق.",
+  "commentWrite": "اكتب تعليقًا",
+  "commentSignIn": "سجّل الدخول لتعلّق",
+  "commentSend": "إرسال",
+  "reply": "رد",
+  "replyTo": "الرد على {name}",
+  "@replyTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "commentDelete": "حذف التعليق",
+  "commentDeleteMessage": "تُحذف الردود عليه معه.",
+  "centreBadge": "المركز",
+  "someone": "زبون",
+  "avatarChoose": "اختيار صورة شخصية",
+  "avatarRemove": "إزالة الصورة",
+  "about": "عن المركز",
+  "aboutDefault": "مركز الحطاب لخدمة السيارات: تبديل الزيت والصيانة والإطارات والإكسسوارات في مكان واحد.",
+  "workingHours": "أوقات العمل",
+  "closed": "مغلق",
+  "version": "الإصدار {number}",
+  "@version": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "photoCredits": "صور: {names} (CC BY 2.0، بعد التعديل)",
+  "@photoCredits": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "level": "{level, select, silver{فضي} gold{ذهبي} diamond{ماسي} other{جديد}}",
+  "@level": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "levelTitle": "مستواك",
+  "visitsCount": "{count, plural, =0{لا زيارات بعد} =1{زيارة واحدة} =2{زيارتان} few{{count} زيارات} other{{count} زيارة}}",
+  "@visitsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "levelNext": "{count, plural, =1{بقيت زيارة واحدة إلى المستوى ال{level}} =2{بقيت زيارتان إلى المستوى ال{level}} few{بقيت {count} زيارات إلى المستوى ال{level}} other{بقيت {count} زيارة إلى المستوى ال{level}}}",
+  "@levelNext": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "myCoupons": "كوبوناتي",
+  "couponUntil": "صالح حتى {date}",
+  "@couponUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "couponUse": "اكتبه عند إتمام الطلب من المتجر.",
+  "copy": "نسخ",
+  "copied": "نُسخ الرمز.",
+  "friendTitle": "ادعُ صديقًا",
+  "friendMessage": "عندما ينجز صديقك أول خدمة يحصل كل منكما على كوبون بقيمة {amount}.",
+  "@friendMessage": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "friendShare": "مشاركة الدعوة",
+  "friendText": "سجّل في مركز الحطاب من هذا الرابط واحصل على كوبون بقيمة {amount} بعد أول خدمة: {link}",
+  "@friendText": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "link": {
+        "type": "String"
+      }
+    }
+  },
+  "friendCode": "رمز صديقك (اختياري)",
+  "invitedTitle": "حسابك جاهز",
+  "invitedMessage": "أهلًا {name}. اختر كلمة مرور لتفتح حسابك وتجد فيه سياراتك وخدماتك.",
+  "@invitedMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "invitedSignIn": "لهذا الرقم حساب. اكتب كلمة مروره لتنتقل إليه سياراتك وخدماتك.",
+  "invitedOpen": "فتح حسابي",
+  "invitedInvalid": "انتهت صلاحية رابط الدعوة أو استُخدم من قبل. إذا فتحت حسابك فسجّل الدخول، أو اطلب من المركز رابطًا جديدًا.",
+  "fitsYourCar": "يناسب سيارتك {car}",
+  "@fitsYourCar": {
+    "placeholders": {
+      "car": {
+        "type": "String"
+      }
+    }
+  },
+  "fitsBadge": "يناسب سيارتك",
+  "allProducts": "كل المنتجات",
+  "privacyPublicTitle": "ما يراه الجميع",
+  "privacyPublic": "إذا كتبت تعليقًا فسيظهر للجميع مع اسمك وصورتك الشخصية. يمكنك حذف تعليقك متى شئت. أما الإعجاب فيظهر عدده فقط دون اسمك."
 }

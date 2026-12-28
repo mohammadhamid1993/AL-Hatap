@@ -28,13 +28,6 @@ class CustomerL10nEn extends CustomerL10n {
   String get account => 'Account';
 
   @override
-  String get homeTitle => 'Welcome';
-
-  @override
-  String get homeMessage =>
-      'Oil changes, maintenance, tires and accessories in one place.';
-
-  @override
   String get openStore => 'Open the store';
 
   @override
@@ -473,9 +466,6 @@ class CustomerL10nEn extends CustomerL10n {
       'Updates on bookings, orders and loyalty will appear here.';
 
   @override
-  String get markRead => 'Mark all as read';
-
-  @override
   String get offers => 'Offers';
 
   @override
@@ -499,7 +489,7 @@ class CustomerL10nEn extends CustomerL10n {
 
   @override
   String get pushOffer =>
-      'Turn on notifications to hear as soon as your bookings and orders change.';
+      'So you hear at once when bookings and orders are confirmed.';
 
   @override
   String get pushEnable => 'Turn on notifications';
@@ -526,7 +516,7 @@ class CustomerL10nEn extends CustomerL10n {
 
   @override
   String get privacyData =>
-      'Your name and phone number, your cars and their photos if you add them, your bookings, orders, the work done on your cars and your loyalty status and reminder dates, the products you saved, and your reviews, which the center can read. Your password is stored encrypted, and nobody at the center can read it.';
+      'Your name, phone number and picture if you add one, your cars and their photos, your bookings and orders, the work done on your cars, your visits, loyalty, coupons and reminders, which friend invited you, your likes and comments, and your reviews, which the centre reads. Your password is stored encrypted and nobody at the centre can read it.';
 
   @override
   String get privacyDeliveryTitle => 'Delivery address and location';
@@ -547,20 +537,20 @@ class CustomerL10nEn extends CustomerL10n {
 
   @override
   String get privacySharing =>
-      'Data is stored with Supabase, and our website is served by Cloudflare. If you turn on notifications, OneSignal and the services of Google, Apple and your browser receive their text and an identifier for your device. Opening the map requests its images from a map provider. If you open WhatsApp, its own policy applies.';
+      'Supabase stores the data and Cloudflare serves our website; when you sign in, Cloudflare may check that you are not a robot. If you turn notifications on, OneSignal and the services of Google, Apple and the browser receive their text and an identifier of your device. Opening the map requests its pictures from a map provider. If you open WhatsApp, its own policy applies.';
 
   @override
   String get privacyDeleteTitle => 'Deleting your account';
 
   @override
   String get privacyDelete =>
-      'Open My account, then Profile, then Delete account, in the app or on the website. Your name, phone, addresses, photos and plate numbers are deleted at once. Amounts and dates stay, tied to nobody, because the center\'s accounts depend on them.';
+      'Open My account, then Profile, then Delete account, in the app or on the website. We delete your name, phone, addresses, pictures, comments, likes and plate numbers at once. Amounts and dates remain without any link to you, because the centre\'s accounts depend on them.';
 
   @override
   String get privacyContactTitle => 'Questions about your data';
 
   @override
-  String get privacyContact => 'Contact the center on WhatsApp or visit it.';
+  String get privacyContact => 'Contact the centre on WhatsApp or visit it.';
 
   @override
   String get signUpPrivacy =>
@@ -647,28 +637,10 @@ class CustomerL10nEn extends CustomerL10n {
   String get pushTitle => 'Turn on notifications';
 
   @override
-  String get heroTitle => 'Quality oil changes';
-
-  @override
-  String get heroMessage => 'Better performance for your engine';
-
-  @override
-  String get loyaltyJoin =>
-      'Create an account and your card fills up with every oil change.';
-
-  @override
-  String get loyaltyStart =>
-      'Your card starts with your first oil change. Been here before? Link your visits with an invitation code.';
-
-  @override
   String get linkVisits => 'Link earlier visits';
 
   @override
   String get oilTitle => 'Next oil change';
-
-  @override
-  String get oilNone =>
-      'After your first oil change here, the next one shows up in this place and we remind you in time.';
 
   @override
   String get oilOther => 'Another car';
@@ -690,28 +662,10 @@ class CustomerL10nEn extends CustomerL10n {
   String get oilDate => 'Next change';
 
   @override
-  String get chooseDate => 'Choose a date';
-
-  @override
   String get includes => 'What is included';
 
   @override
   String get expectedDuration => 'Expected duration';
-
-  @override
-  String get stepService => 'Service';
-
-  @override
-  String get stepTime => 'Time';
-
-  @override
-  String get stepConfirm => 'Confirm';
-
-  @override
-  String get next => 'Continue';
-
-  @override
-  String get back => 'Back';
 
   @override
   String get chooseServiceFirst => 'Choose at least one service.';
@@ -720,10 +674,7 @@ class CustomerL10nEn extends CustomerL10n {
   String get chooseVehicleFirst => 'Add your car to continue.';
 
   @override
-  String get chooseTimeFirst => 'Choose a day and a time.';
-
-  @override
-  String get time => 'Appointment';
+  String get chooseTimeFirst => 'Choose a time.';
 
   @override
   String get tabAll => 'All';
@@ -778,17 +729,17 @@ class CustomerL10nEn extends CustomerL10n {
   String get favorites => 'Favorites';
 
   @override
-  String get favoriteAdd => 'Add to favorites';
+  String get favoriteAdd => 'Like';
 
   @override
-  String get favoriteRemove => 'Remove from favorites';
+  String get favoriteRemove => 'Unlike';
 
   @override
   String get favoritesEmptyTitle => 'No saved products';
 
   @override
   String get favoritesEmptyMessage =>
-      'Tap the heart on a product to keep it here. We tell you when it is back or costs less.';
+      'Products you like are kept here. We tell you when they are back or cost less.';
 
   @override
   String get historyDocument => 'Service record';
@@ -806,21 +757,6 @@ class CustomerL10nEn extends CustomerL10n {
   String get plate => 'Plate';
 
   @override
-  String get pushTest => 'Send a test notification';
-
-  @override
-  String get pushTestSent =>
-      'It is on its way to this phone. If it does not show within a minute, allow notifications for the app or browser in the phone settings and turn battery saving off for it.';
-
-  @override
-  String get pushTestNotSubscribed =>
-      'No device of yours is subscribed. Turn notifications off and on again, then retry.';
-
-  @override
-  String get pushTestSlow =>
-      'The notification service has not answered yet. Try again shortly.';
-
-  @override
   String get pushFailed =>
       'Notifications outside the app could not start on this device. Everything still shows on this page. Reopen the app, and tell the centre if it goes on.';
 
@@ -830,9 +766,6 @@ class CustomerL10nEn extends CustomerL10n {
 
   @override
   String get ourServices => 'Our services';
-
-  @override
-  String get askUs => 'Ask the centre';
 
   @override
   String oilDaysLeft(int count) {
@@ -883,16 +816,6 @@ class CustomerL10nEn extends CustomerL10n {
   }
 
   @override
-  String stepOf(String step, String name) {
-    return 'Step $step of 3: $name';
-  }
-
-  @override
-  String pushTestFailed(String code) {
-    return 'The notification service refused it ($code). Tell the centre this code.';
-  }
-
-  @override
   String stars(String count) {
     return '$count out of 5';
   }
@@ -901,4 +824,298 @@ class CustomerL10nEn extends CustomerL10n {
   String historyMade(String date) {
     return 'Made on $date';
   }
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get searchAll => 'Search services and products';
+
+  @override
+  String get searchNothing => 'Nothing matches this search.';
+
+  @override
+  String get products => 'Products';
+
+  @override
+  String get nextVisit => 'Your next visit';
+
+  @override
+  String get today => 'Today';
+
+  @override
+  String get tomorrow => 'Tomorrow';
+
+  @override
+  String inDays(int count) {
+    return 'In $count days';
+  }
+
+  @override
+  String inHours(String hours, String minutes) {
+    return 'In $hours h $minutes min';
+  }
+
+  @override
+  String inMinutes(String minutes) {
+    return 'In $minutes min';
+  }
+
+  @override
+  String get nowDue => 'It is time';
+
+  @override
+  String get directions => 'Directions';
+
+  @override
+  String get changeTime => 'Change the time';
+
+  @override
+  String get timeChanged =>
+      'Your time has changed. We will tell you once it is confirmed.';
+
+  @override
+  String currentTime(String time) {
+    return 'Now: $time';
+  }
+
+  @override
+  String get quickBooking => 'Quick booking';
+
+  @override
+  String get nearestTimes => 'Nearest times';
+
+  @override
+  String get otherTime => 'Another time';
+
+  @override
+  String get addService => 'Add another service';
+
+  @override
+  String get noNearest => 'No times soon. Choose another day.';
+
+  @override
+  String get extraTitle => 'Suggested extra work';
+
+  @override
+  String get extraMessage => 'We do it only if you agree.';
+
+  @override
+  String get extraAccept => 'Agree';
+
+  @override
+  String get extraDecline => 'No, thanks';
+
+  @override
+  String get extraWaiting => 'An extra is waiting for your answer';
+
+  @override
+  String extraStatus(String status) {
+    String _temp0 = intl.Intl.selectLogic(status, {
+      'waiting': 'Waiting for you',
+      'accepted': 'You agreed',
+      'declined': 'You declined',
+      'withdrawn': 'Withdrawn',
+      'other': '$status',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String likes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count likes',
+      one: '1 like',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get comments => 'Comments';
+
+  @override
+  String commentsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count comments',
+      one: '1 comment',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get commentsClosed => 'Comments are closed.';
+
+  @override
+  String get commentsEmpty => 'Be the first to comment.';
+
+  @override
+  String get commentWrite => 'Write a comment';
+
+  @override
+  String get commentSignIn => 'Sign in to comment';
+
+  @override
+  String get commentSend => 'Send';
+
+  @override
+  String get reply => 'Reply';
+
+  @override
+  String replyTo(String name) {
+    return 'Reply to $name';
+  }
+
+  @override
+  String get commentDelete => 'Delete the comment';
+
+  @override
+  String get commentDeleteMessage => 'Its replies go with it.';
+
+  @override
+  String get centreBadge => 'The centre';
+
+  @override
+  String get someone => 'A customer';
+
+  @override
+  String get avatarChoose => 'Choose a picture';
+
+  @override
+  String get avatarRemove => 'Remove the picture';
+
+  @override
+  String get about => 'About us';
+
+  @override
+  String get aboutDefault =>
+      'Al-Hatap Auto Service Center: oil changes, maintenance, tires and accessories in one place.';
+
+  @override
+  String get workingHours => 'Opening hours';
+
+  @override
+  String get closed => 'Closed';
+
+  @override
+  String version(String number) {
+    return 'Version $number';
+  }
+
+  @override
+  String photoCredits(String names) {
+    return 'Photos: $names (CC BY 2.0, edited)';
+  }
+
+  @override
+  String level(String level) {
+    String _temp0 = intl.Intl.selectLogic(level, {
+      'silver': 'Silver',
+      'gold': 'Gold',
+      'diamond': 'Diamond',
+      'other': 'New',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get levelTitle => 'Your level';
+
+  @override
+  String visitsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count visits',
+      one: '1 visit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String levelNext(int count, String level) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more visits to $level',
+      one: '1 more visit to $level',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get myCoupons => 'My coupons';
+
+  @override
+  String couponUntil(String date) {
+    return 'Valid until $date';
+  }
+
+  @override
+  String get couponUse => 'Enter it when you check out in the store.';
+
+  @override
+  String get copy => 'Copy';
+
+  @override
+  String get copied => 'The code is copied.';
+
+  @override
+  String get friendTitle => 'Invite a friend';
+
+  @override
+  String friendMessage(String amount) {
+    return 'After your friend\'s first service, you both get a coupon worth $amount.';
+  }
+
+  @override
+  String get friendShare => 'Share the invitation';
+
+  @override
+  String friendText(String amount, String link) {
+    return 'Join Al-Hatap Center with this link and get a coupon worth $amount after your first service: $link';
+  }
+
+  @override
+  String get friendCode => 'Friend\'s code (optional)';
+
+  @override
+  String get invitedTitle => 'Your account is ready';
+
+  @override
+  String invitedMessage(String name) {
+    return 'Hello $name. Choose a password to open your account and find your cars and services in it.';
+  }
+
+  @override
+  String get invitedSignIn =>
+      'This number has an account. Enter its password to bring your cars and services into it.';
+
+  @override
+  String get invitedOpen => 'Open my account';
+
+  @override
+  String get invitedInvalid =>
+      'This invitation has expired or was already used. Sign in if you opened your account, or ask the centre for a new link.';
+
+  @override
+  String fitsYourCar(String car) {
+    return 'Fits your $car';
+  }
+
+  @override
+  String get fitsBadge => 'Fits your car';
+
+  @override
+  String get allProducts => 'All products';
+
+  @override
+  String get privacyPublicTitle => 'What everyone sees';
+
+  @override
+  String get privacyPublic =>
+      'A comment you write is shown to everyone with your name and picture. You can delete it at any time. Likes are only counted, without your name.';
 }

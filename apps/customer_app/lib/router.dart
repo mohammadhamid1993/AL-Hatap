@@ -2,14 +2,18 @@ import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared/shared.dart';
 
+import 'features/account/about_screen.dart';
 import 'features/account/account_screen.dart';
 import 'features/account/privacy_screen.dart';
 import 'features/account/profile_screen.dart';
 import 'features/account/settings_screen.dart';
 import 'features/auth/auth_screens.dart';
+import 'features/auth/invitation_screen.dart';
 import 'features/bookings/bookings_screen.dart';
 import 'features/bookings/new_booking_screen.dart';
+import 'features/bookings/reschedule_screen.dart';
 import 'features/home/home_screen.dart';
+import 'features/home/search_screen.dart';
 import 'features/loyalty/loyalty_screen.dart';
 import 'features/notifications/notifications_screen.dart';
 import 'features/orders/orders_screen.dart';
@@ -32,7 +36,9 @@ GoRouter createRouter({String? initialLocation}) => GoRouter(
     StatefulShellRoute.indexedStack(
       builder: (_, _, shell) => CustomerShell(shell: shell),
       branches: [
-        _branch(Routes.home, const HomeScreen()),
+        _branch(Routes.home, const HomeScreen(), [
+          _page('search', (_) => const SearchScreen()),
+        ]),
         _branch(Routes.services, const ServicesScreen(), [
           _page('category/:id', (state) => CategoryScreen(id: _id(state))),
           _page('item/:id', (state) => ServiceScreen(id: _id(state))),
@@ -55,10 +61,13 @@ GoRouter createRouter({String? initialLocation}) => GoRouter(
               vehicleId: state.uri.queryParameters['car'],
             ),
           ),
-          _page('view/:id', (state) => BookingScreen(id: _id(state))),
+          _page('view/:id', (state) => BookingScreen(id: _id(state)), [
+            _page('time', (state) => RescheduleScreen(id: _id(state))),
+          ]),
         ]),
         _branch(Routes.account, const AccountScreen(), [
           _page('settings', (_) => const SettingsScreen()),
+          _page('about', (_) => const AboutScreen()),
           _page('privacy', (_) => const PrivacyScreen()),
           _page('profile', (_) => const ProfileScreen()),
           _page('vehicles', (_) => const VehiclesScreen(), [
@@ -79,7 +88,14 @@ GoRouter createRouter({String? initialLocation}) => GoRouter(
           ),
           _page(
             'sign-up',
-            (state) => SignUpScreen(from: state.uri.queryParameters['from']),
+            (state) => SignUpScreen(
+              from: state.uri.queryParameters['from'],
+              friendCode: state.uri.queryParameters['friend'],
+            ),
+          ),
+          _page(
+            'invite/:code',
+            (state) => InvitationScreen(code: state.pathParameters['code']!),
           ),
           _page('reset-password', (_) => const ResetPasswordScreen()),
         ]),

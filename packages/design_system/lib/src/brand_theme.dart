@@ -73,6 +73,15 @@ abstract final class BrandTheme {
       scaffoldBackgroundColor: scheme.surface,
       textTheme: text,
       extensions: [status],
+      // iPhones keep their own, which follows the finger.
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: {
+          TargetPlatform.android: FadeForwardsPageTransitionsBuilder(),
+          TargetPlatform.windows: FadeForwardsPageTransitionsBuilder(),
+          TargetPlatform.linux: FadeForwardsPageTransitionsBuilder(),
+          TargetPlatform.macOS: FadeForwardsPageTransitionsBuilder(),
+        },
+      ),
       appBarTheme: AppBarThemeData(
         backgroundColor: scheme.surface,
         scrolledUnderElevation: 0,

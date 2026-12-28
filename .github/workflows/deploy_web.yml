@@ -35,6 +35,7 @@ jobs:
           SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
           ONESIGNAL_APP_ID: ${{ vars.ONESIGNAL_APP_ID }}
           MAP_TILE_URL: ${{ vars.MAP_TILE_URL }}
+          TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
         run: bash tool/write_config.sh ${{ matrix.app }}
       - run: bash tool/build_web.sh ${{ matrix.app }}
       - name: Create the Cloudflare project the first time

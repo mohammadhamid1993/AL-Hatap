@@ -1,8 +1,10 @@
 import 'package:design_system/design_system.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/shared.dart';
 
 import '../l10n/customer_l10n.dart';
+import '../push/push_invitation.dart';
 
 class CustomerShell extends StatelessWidget {
   const CustomerShell({required this.shell, super.key});
@@ -16,9 +18,12 @@ class CustomerShell extends StatelessWidget {
       brandName: l10n.appTitle,
       compactNavigation: CompactNavigation.bottomBar,
       selectedIndex: shell.currentIndex,
-      // Choosing the open tab again returns to its first page.
-      onSelected: (index) =>
-          shell.goBranch(index, initialLocation: index == shell.currentIndex),
+      // Always the tab's first page: what was open below it may have been
+      // reached from elsewhere.
+      onSelected: (index) {
+        context.markTabChosen();
+        shell.goBranch(index, initialLocation: true);
+      },
       destinations: [
         ShellDestination(
           label: l10n.home,
@@ -46,7 +51,7 @@ class CustomerShell extends StatelessWidget {
           selectedIcon: Icons.person,
         ),
       ],
-      child: shell,
+      child: PushInvitation(child: shell),
     );
   }
 }
