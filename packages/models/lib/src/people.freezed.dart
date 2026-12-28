@@ -18,7 +18,10 @@ mixin _$Profile {
 
  String get id;/// Null for customers without an account.
  String? get userId;/// Null once the account is deleted.
- String? get fullName; String? get phone; bool get marketingOptIn; bool get isBlocked; DateTime get createdAt;
+ String? get fullName; String? get phone; bool get marketingOptIn; bool get isBlocked;/// In the public `avatars` bucket.
+ String? get avatarPath;/// What friends enter to say who invited them.
+ String? get referralCode;/// Days on which work was done.
+ int get visits; DateTime get createdAt;
 /// Create a copy of Profile
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -32,20 +35,20 @@ $ProfileCopyWith<Profile> get copyWith => _$ProfileCopyWithImpl<Profile>(this as
 @override
 bool operator ==(Object other) {
   final _this = this as Profile;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Profile&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.userId, _this.userId) || other.userId == _this.userId)&&(identical(other.fullName, _this.fullName) || other.fullName == _this.fullName)&&(identical(other.phone, _this.phone) || other.phone == _this.phone)&&(identical(other.marketingOptIn, _this.marketingOptIn) || other.marketingOptIn == _this.marketingOptIn)&&(identical(other.isBlocked, _this.isBlocked) || other.isBlocked == _this.isBlocked)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Profile&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.userId, _this.userId) || other.userId == _this.userId)&&(identical(other.fullName, _this.fullName) || other.fullName == _this.fullName)&&(identical(other.phone, _this.phone) || other.phone == _this.phone)&&(identical(other.marketingOptIn, _this.marketingOptIn) || other.marketingOptIn == _this.marketingOptIn)&&(identical(other.isBlocked, _this.isBlocked) || other.isBlocked == _this.isBlocked)&&(identical(other.avatarPath, _this.avatarPath) || other.avatarPath == _this.avatarPath)&&(identical(other.referralCode, _this.referralCode) || other.referralCode == _this.referralCode)&&(identical(other.visits, _this.visits) || other.visits == _this.visits)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as Profile;
-  return Object.hash(runtimeType,_this.id,_this.userId,_this.fullName,_this.phone,_this.marketingOptIn,_this.isBlocked,_this.createdAt);
+  return Object.hash(runtimeType,_this.id,_this.userId,_this.fullName,_this.phone,_this.marketingOptIn,_this.isBlocked,_this.avatarPath,_this.referralCode,_this.visits,_this.createdAt);
 }
 
 @override
 String toString() {
   final _this = this as Profile;
-  return 'Profile(id: ${_this.id}, userId: ${_this.userId}, fullName: ${_this.fullName}, phone: ${_this.phone}, marketingOptIn: ${_this.marketingOptIn}, isBlocked: ${_this.isBlocked}, createdAt: ${_this.createdAt})';
+  return 'Profile(id: ${_this.id}, userId: ${_this.userId}, fullName: ${_this.fullName}, phone: ${_this.phone}, marketingOptIn: ${_this.marketingOptIn}, isBlocked: ${_this.isBlocked}, avatarPath: ${_this.avatarPath}, referralCode: ${_this.referralCode}, visits: ${_this.visits}, createdAt: ${_this.createdAt})';
 }
 
 
@@ -56,7 +59,7 @@ abstract mixin class $ProfileCopyWith<$Res>  {
   factory $ProfileCopyWith(Profile value, $Res Function(Profile) _then) = _$ProfileCopyWithImpl;
 @useResult
 $Res call({
- String id, String? userId, String? fullName, String? phone, bool marketingOptIn, bool isBlocked, DateTime createdAt
+ String id, String? userId, String? fullName, String? phone, bool marketingOptIn, bool isBlocked, String? avatarPath, String? referralCode, int visits, DateTime createdAt
 });
 
 
@@ -73,7 +76,7 @@ class _$ProfileCopyWithImpl<$Res>
 
 /// Create a copy of Profile
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? userId = freezed,Object? fullName = freezed,Object? phone = freezed,Object? marketingOptIn = null,Object? isBlocked = null,Object? createdAt = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? userId = freezed,Object? fullName = freezed,Object? phone = freezed,Object? marketingOptIn = null,Object? isBlocked = null,Object? avatarPath = freezed,Object? referralCode = freezed,Object? visits = null,Object? createdAt = null,}) {
   return _then(Profile(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,userId: freezed == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
@@ -81,7 +84,10 @@ as String?,fullName: freezed == fullName ? _self.fullName : fullName // ignore: 
 as String?,phone: freezed == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
 as String?,marketingOptIn: null == marketingOptIn ? _self.marketingOptIn : marketingOptIn // ignore: cast_nullable_to_non_nullable
 as bool,isBlocked: null == isBlocked ? _self.isBlocked : isBlocked // ignore: cast_nullable_to_non_nullable
-as bool,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as bool,avatarPath: freezed == avatarPath ? _self.avatarPath : avatarPath // ignore: cast_nullable_to_non_nullable
+as String?,referralCode: freezed == referralCode ? _self.referralCode : referralCode // ignore: cast_nullable_to_non_nullable
+as String?,visits: null == visits ? _self.visits : visits // ignore: cast_nullable_to_non_nullable
+as int,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime,
   ));
 }
@@ -167,10 +173,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String? userId,  String? fullName,  String? phone,  bool marketingOptIn,  bool isBlocked,  DateTime createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String? userId,  String? fullName,  String? phone,  bool marketingOptIn,  bool isBlocked,  String? avatarPath,  String? referralCode,  int visits,  DateTime createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Profile() when $default != null:
-return $default(_that.id,_that.userId,_that.fullName,_that.phone,_that.marketingOptIn,_that.isBlocked,_that.createdAt);case _:
+return $default(_that.id,_that.userId,_that.fullName,_that.phone,_that.marketingOptIn,_that.isBlocked,_that.avatarPath,_that.referralCode,_that.visits,_that.createdAt);case _:
   return orElse();
 
 }
@@ -188,10 +194,10 @@ return $default(_that.id,_that.userId,_that.fullName,_that.phone,_that.marketing
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String? userId,  String? fullName,  String? phone,  bool marketingOptIn,  bool isBlocked,  DateTime createdAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String? userId,  String? fullName,  String? phone,  bool marketingOptIn,  bool isBlocked,  String? avatarPath,  String? referralCode,  int visits,  DateTime createdAt)  $default,) {final _that = this;
 switch (_that) {
 case _Profile():
-return $default(_that.id,_that.userId,_that.fullName,_that.phone,_that.marketingOptIn,_that.isBlocked,_that.createdAt);case _:
+return $default(_that.id,_that.userId,_that.fullName,_that.phone,_that.marketingOptIn,_that.isBlocked,_that.avatarPath,_that.referralCode,_that.visits,_that.createdAt);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -208,10 +214,10 @@ return $default(_that.id,_that.userId,_that.fullName,_that.phone,_that.marketing
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String? userId,  String? fullName,  String? phone,  bool marketingOptIn,  bool isBlocked,  DateTime createdAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String? userId,  String? fullName,  String? phone,  bool marketingOptIn,  bool isBlocked,  String? avatarPath,  String? referralCode,  int visits,  DateTime createdAt)?  $default,) {final _that = this;
 switch (_that) {
 case _Profile() when $default != null:
-return $default(_that.id,_that.userId,_that.fullName,_that.phone,_that.marketingOptIn,_that.isBlocked,_that.createdAt);case _:
+return $default(_that.id,_that.userId,_that.fullName,_that.phone,_that.marketingOptIn,_that.isBlocked,_that.avatarPath,_that.referralCode,_that.visits,_that.createdAt);case _:
   return null;
 
 }
@@ -223,7 +229,7 @@ return $default(_that.id,_that.userId,_that.fullName,_that.phone,_that.marketing
 @JsonSerializable()
 
 class _Profile implements Profile {
-  const _Profile({required this.id, this.userId, this.fullName, this.phone, this.marketingOptIn = false, this.isBlocked = false, required this.createdAt});
+  const _Profile({required this.id, this.userId, this.fullName, this.phone, this.marketingOptIn = false, this.isBlocked = false, this.avatarPath, this.referralCode, this.visits = 0, required this.createdAt});
   factory _Profile.fromJson(Map<String, dynamic> json) => _$ProfileFromJson(json);
 
 @override final  String id;
@@ -234,6 +240,12 @@ class _Profile implements Profile {
 @override final  String? phone;
 @override@JsonKey() final  bool marketingOptIn;
 @override@JsonKey() final  bool isBlocked;
+/// In the public `avatars` bucket.
+@override final  String? avatarPath;
+/// What friends enter to say who invited them.
+@override final  String? referralCode;
+/// Days on which work was done.
+@override@JsonKey() final  int visits;
 @override final  DateTime createdAt;
 
 /// Create a copy of Profile
@@ -249,18 +261,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Profile&&(identical(other.id, id) || other.id == id)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.fullName, fullName) || other.fullName == fullName)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.marketingOptIn, marketingOptIn) || other.marketingOptIn == marketingOptIn)&&(identical(other.isBlocked, isBlocked) || other.isBlocked == isBlocked)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Profile&&(identical(other.id, id) || other.id == id)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.fullName, fullName) || other.fullName == fullName)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.marketingOptIn, marketingOptIn) || other.marketingOptIn == marketingOptIn)&&(identical(other.isBlocked, isBlocked) || other.isBlocked == isBlocked)&&(identical(other.avatarPath, avatarPath) || other.avatarPath == avatarPath)&&(identical(other.referralCode, referralCode) || other.referralCode == referralCode)&&(identical(other.visits, visits) || other.visits == visits)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,userId,fullName,phone,marketingOptIn,isBlocked,createdAt);
+    return Object.hash(runtimeType,id,userId,fullName,phone,marketingOptIn,isBlocked,avatarPath,referralCode,visits,createdAt);
 }
 
 @override
 String toString() {
-    return 'Profile(id: $id, userId: $userId, fullName: $fullName, phone: $phone, marketingOptIn: $marketingOptIn, isBlocked: $isBlocked, createdAt: $createdAt)';
+    return 'Profile(id: $id, userId: $userId, fullName: $fullName, phone: $phone, marketingOptIn: $marketingOptIn, isBlocked: $isBlocked, avatarPath: $avatarPath, referralCode: $referralCode, visits: $visits, createdAt: $createdAt)';
 }
 
 
@@ -271,7 +283,7 @@ abstract mixin class _$ProfileCopyWith<$Res> implements $ProfileCopyWith<$Res> {
   factory _$ProfileCopyWith(_Profile value, $Res Function(_Profile) _then) = __$ProfileCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String? userId, String? fullName, String? phone, bool marketingOptIn, bool isBlocked, DateTime createdAt
+ String id, String? userId, String? fullName, String? phone, bool marketingOptIn, bool isBlocked, String? avatarPath, String? referralCode, int visits, DateTime createdAt
 });
 
 
@@ -288,7 +300,7 @@ class __$ProfileCopyWithImpl<$Res>
 
 /// Create a copy of Profile
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? userId = freezed,Object? fullName = freezed,Object? phone = freezed,Object? marketingOptIn = null,Object? isBlocked = null,Object? createdAt = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? userId = freezed,Object? fullName = freezed,Object? phone = freezed,Object? marketingOptIn = null,Object? isBlocked = null,Object? avatarPath = freezed,Object? referralCode = freezed,Object? visits = null,Object? createdAt = null,}) {
   return _then(_Profile(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,userId: freezed == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
@@ -296,7 +308,10 @@ as String?,fullName: freezed == fullName ? _self.fullName : fullName // ignore: 
 as String?,phone: freezed == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
 as String?,marketingOptIn: null == marketingOptIn ? _self.marketingOptIn : marketingOptIn // ignore: cast_nullable_to_non_nullable
 as bool,isBlocked: null == isBlocked ? _self.isBlocked : isBlocked // ignore: cast_nullable_to_non_nullable
-as bool,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as bool,avatarPath: freezed == avatarPath ? _self.avatarPath : avatarPath // ignore: cast_nullable_to_non_nullable
+as String?,referralCode: freezed == referralCode ? _self.referralCode : referralCode // ignore: cast_nullable_to_non_nullable
+as String?,visits: null == visits ? _self.visits : visits // ignore: cast_nullable_to_non_nullable
+as int,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime,
   ));
 }

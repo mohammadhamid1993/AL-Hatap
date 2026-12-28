@@ -1727,7 +1727,8 @@ as int,
 /// @nodoc
 mixin _$Dashboard {
 
- Revenue get revenue;/// Keyed by the statuses' wire values.
+/// Null for staff who may not see reports.
+ Revenue? get revenue;/// Keyed by the statuses' wire values.
  Map<String, int> get ordersByStatus; Map<String, int> get bookingsByStatus; int get newCustomers; int get totalCustomers; int get ordersWaiting; int get bookingsWaiting; int get passwordRequestsWaiting; int get lowStockProducts;
 /// Create a copy of Dashboard
 /// with the given fields replaced by the non-null parameter values.
@@ -1766,11 +1767,11 @@ abstract mixin class $DashboardCopyWith<$Res>  {
   factory $DashboardCopyWith(Dashboard value, $Res Function(Dashboard) _then) = _$DashboardCopyWithImpl;
 @useResult
 $Res call({
- Revenue revenue, Map<String, int> ordersByStatus, Map<String, int> bookingsByStatus, int newCustomers, int totalCustomers, int ordersWaiting, int bookingsWaiting, int passwordRequestsWaiting, int lowStockProducts
+ Revenue? revenue, Map<String, int> ordersByStatus, Map<String, int> bookingsByStatus, int newCustomers, int totalCustomers, int ordersWaiting, int bookingsWaiting, int passwordRequestsWaiting, int lowStockProducts
 });
 
 
-$RevenueCopyWith<$Res> get revenue;
+$RevenueCopyWith<$Res>? get revenue;
 
 }
 /// @nodoc
@@ -1783,10 +1784,10 @@ class _$DashboardCopyWithImpl<$Res>
 
 /// Create a copy of Dashboard
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? revenue = null,Object? ordersByStatus = null,Object? bookingsByStatus = null,Object? newCustomers = null,Object? totalCustomers = null,Object? ordersWaiting = null,Object? bookingsWaiting = null,Object? passwordRequestsWaiting = null,Object? lowStockProducts = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? revenue = freezed,Object? ordersByStatus = null,Object? bookingsByStatus = null,Object? newCustomers = null,Object? totalCustomers = null,Object? ordersWaiting = null,Object? bookingsWaiting = null,Object? passwordRequestsWaiting = null,Object? lowStockProducts = null,}) {
   return _then(Dashboard(
-revenue: null == revenue ? _self.revenue : revenue // ignore: cast_nullable_to_non_nullable
-as Revenue,ordersByStatus: null == ordersByStatus ? _self.ordersByStatus : ordersByStatus // ignore: cast_nullable_to_non_nullable
+revenue: freezed == revenue ? _self.revenue : revenue // ignore: cast_nullable_to_non_nullable
+as Revenue?,ordersByStatus: null == ordersByStatus ? _self.ordersByStatus : ordersByStatus // ignore: cast_nullable_to_non_nullable
 as Map<String, int>,bookingsByStatus: null == bookingsByStatus ? _self.bookingsByStatus : bookingsByStatus // ignore: cast_nullable_to_non_nullable
 as Map<String, int>,newCustomers: null == newCustomers ? _self.newCustomers : newCustomers // ignore: cast_nullable_to_non_nullable
 as int,totalCustomers: null == totalCustomers ? _self.totalCustomers : totalCustomers // ignore: cast_nullable_to_non_nullable
@@ -1801,9 +1802,12 @@ as int,
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$RevenueCopyWith<$Res> get revenue {
-  
-  return $RevenueCopyWith<$Res>(_self.revenue, (value) {
+$RevenueCopyWith<$Res>? get revenue {
+    if (_self.revenue == null) {
+    return null;
+  }
+
+  return $RevenueCopyWith<$Res>(_self.revenue!, (value) {
     return _then(_self.copyWith(revenue: value));
   });
 }
@@ -1888,7 +1892,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Revenue revenue,  Map<String, int> ordersByStatus,  Map<String, int> bookingsByStatus,  int newCustomers,  int totalCustomers,  int ordersWaiting,  int bookingsWaiting,  int passwordRequestsWaiting,  int lowStockProducts)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Revenue? revenue,  Map<String, int> ordersByStatus,  Map<String, int> bookingsByStatus,  int newCustomers,  int totalCustomers,  int ordersWaiting,  int bookingsWaiting,  int passwordRequestsWaiting,  int lowStockProducts)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Dashboard() when $default != null:
 return $default(_that.revenue,_that.ordersByStatus,_that.bookingsByStatus,_that.newCustomers,_that.totalCustomers,_that.ordersWaiting,_that.bookingsWaiting,_that.passwordRequestsWaiting,_that.lowStockProducts);case _:
@@ -1909,7 +1913,7 @@ return $default(_that.revenue,_that.ordersByStatus,_that.bookingsByStatus,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Revenue revenue,  Map<String, int> ordersByStatus,  Map<String, int> bookingsByStatus,  int newCustomers,  int totalCustomers,  int ordersWaiting,  int bookingsWaiting,  int passwordRequestsWaiting,  int lowStockProducts)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Revenue? revenue,  Map<String, int> ordersByStatus,  Map<String, int> bookingsByStatus,  int newCustomers,  int totalCustomers,  int ordersWaiting,  int bookingsWaiting,  int passwordRequestsWaiting,  int lowStockProducts)  $default,) {final _that = this;
 switch (_that) {
 case _Dashboard():
 return $default(_that.revenue,_that.ordersByStatus,_that.bookingsByStatus,_that.newCustomers,_that.totalCustomers,_that.ordersWaiting,_that.bookingsWaiting,_that.passwordRequestsWaiting,_that.lowStockProducts);case _:
@@ -1929,7 +1933,7 @@ return $default(_that.revenue,_that.ordersByStatus,_that.bookingsByStatus,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Revenue revenue,  Map<String, int> ordersByStatus,  Map<String, int> bookingsByStatus,  int newCustomers,  int totalCustomers,  int ordersWaiting,  int bookingsWaiting,  int passwordRequestsWaiting,  int lowStockProducts)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Revenue? revenue,  Map<String, int> ordersByStatus,  Map<String, int> bookingsByStatus,  int newCustomers,  int totalCustomers,  int ordersWaiting,  int bookingsWaiting,  int passwordRequestsWaiting,  int lowStockProducts)?  $default,) {final _that = this;
 switch (_that) {
 case _Dashboard() when $default != null:
 return $default(_that.revenue,_that.ordersByStatus,_that.bookingsByStatus,_that.newCustomers,_that.totalCustomers,_that.ordersWaiting,_that.bookingsWaiting,_that.passwordRequestsWaiting,_that.lowStockProducts);case _:
@@ -1944,10 +1948,11 @@ return $default(_that.revenue,_that.ordersByStatus,_that.bookingsByStatus,_that.
 @JsonSerializable()
 
 class _Dashboard implements Dashboard {
-  const _Dashboard({required this.revenue, required  Map<String, int> ordersByStatus, required  Map<String, int> bookingsByStatus, required this.newCustomers, required this.totalCustomers, required this.ordersWaiting, required this.bookingsWaiting, required this.passwordRequestsWaiting, required this.lowStockProducts}): _ordersByStatus = ordersByStatus,_bookingsByStatus = bookingsByStatus;
+  const _Dashboard({this.revenue, required  Map<String, int> ordersByStatus, required  Map<String, int> bookingsByStatus, required this.newCustomers, required this.totalCustomers, required this.ordersWaiting, required this.bookingsWaiting, required this.passwordRequestsWaiting, required this.lowStockProducts}): _ordersByStatus = ordersByStatus,_bookingsByStatus = bookingsByStatus;
   factory _Dashboard.fromJson(Map<String, dynamic> json) => _$DashboardFromJson(json);
 
-@override final  Revenue revenue;
+/// Null for staff who may not see reports.
+@override final  Revenue? revenue;
 /// Keyed by the statuses' wire values.
  final  Map<String, int> _ordersByStatus;
 /// Keyed by the statuses' wire values.
@@ -2006,11 +2011,11 @@ abstract mixin class _$DashboardCopyWith<$Res> implements $DashboardCopyWith<$Re
   factory _$DashboardCopyWith(_Dashboard value, $Res Function(_Dashboard) _then) = __$DashboardCopyWithImpl;
 @override @useResult
 $Res call({
- Revenue revenue, Map<String, int> ordersByStatus, Map<String, int> bookingsByStatus, int newCustomers, int totalCustomers, int ordersWaiting, int bookingsWaiting, int passwordRequestsWaiting, int lowStockProducts
+ Revenue? revenue, Map<String, int> ordersByStatus, Map<String, int> bookingsByStatus, int newCustomers, int totalCustomers, int ordersWaiting, int bookingsWaiting, int passwordRequestsWaiting, int lowStockProducts
 });
 
 
-@override $RevenueCopyWith<$Res> get revenue;
+@override $RevenueCopyWith<$Res>? get revenue;
 
 }
 /// @nodoc
@@ -2023,10 +2028,10 @@ class __$DashboardCopyWithImpl<$Res>
 
 /// Create a copy of Dashboard
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? revenue = null,Object? ordersByStatus = null,Object? bookingsByStatus = null,Object? newCustomers = null,Object? totalCustomers = null,Object? ordersWaiting = null,Object? bookingsWaiting = null,Object? passwordRequestsWaiting = null,Object? lowStockProducts = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? revenue = freezed,Object? ordersByStatus = null,Object? bookingsByStatus = null,Object? newCustomers = null,Object? totalCustomers = null,Object? ordersWaiting = null,Object? bookingsWaiting = null,Object? passwordRequestsWaiting = null,Object? lowStockProducts = null,}) {
   return _then(_Dashboard(
-revenue: null == revenue ? _self.revenue : revenue // ignore: cast_nullable_to_non_nullable
-as Revenue,ordersByStatus: null == ordersByStatus ? _self._ordersByStatus : ordersByStatus // ignore: cast_nullable_to_non_nullable
+revenue: freezed == revenue ? _self.revenue : revenue // ignore: cast_nullable_to_non_nullable
+as Revenue?,ordersByStatus: null == ordersByStatus ? _self._ordersByStatus : ordersByStatus // ignore: cast_nullable_to_non_nullable
 as Map<String, int>,bookingsByStatus: null == bookingsByStatus ? _self._bookingsByStatus : bookingsByStatus // ignore: cast_nullable_to_non_nullable
 as Map<String, int>,newCustomers: null == newCustomers ? _self.newCustomers : newCustomers // ignore: cast_nullable_to_non_nullable
 as int,totalCustomers: null == totalCustomers ? _self.totalCustomers : totalCustomers // ignore: cast_nullable_to_non_nullable
@@ -2042,9 +2047,12 @@ as int,
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$RevenueCopyWith<$Res> get revenue {
-  
-  return $RevenueCopyWith<$Res>(_self.revenue, (value) {
+$RevenueCopyWith<$Res>? get revenue {
+    if (_self.revenue == null) {
+    return null;
+  }
+
+  return $RevenueCopyWith<$Res>(_self.revenue!, (value) {
     return _then(_self.copyWith(revenue: value));
   });
 }
@@ -2618,7 +2626,10 @@ as int,
 /// @nodoc
 mixin _$AuditEntry {
 
- int get id; String get action; String get entityType; DateTime get createdAt;
+ int get id; String get action; String get entityType; String? get entityId; String? get actorId;/// Null once that account is deleted.
+ String? get actorName;/// The name of what it was done to, where it has one.
+ String? get label;/// The old and the new value of each changed field.
+ Map<String, List<Object?>> get changes; DateTime get createdAt;
 /// Create a copy of AuditEntry
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -2632,20 +2643,20 @@ $AuditEntryCopyWith<AuditEntry> get copyWith => _$AuditEntryCopyWithImpl<AuditEn
 @override
 bool operator ==(Object other) {
   final _this = this as AuditEntry;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuditEntry&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.action, _this.action) || other.action == _this.action)&&(identical(other.entityType, _this.entityType) || other.entityType == _this.entityType)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuditEntry&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.action, _this.action) || other.action == _this.action)&&(identical(other.entityType, _this.entityType) || other.entityType == _this.entityType)&&(identical(other.entityId, _this.entityId) || other.entityId == _this.entityId)&&(identical(other.actorId, _this.actorId) || other.actorId == _this.actorId)&&(identical(other.actorName, _this.actorName) || other.actorName == _this.actorName)&&(identical(other.label, _this.label) || other.label == _this.label)&&const DeepCollectionEquality().equals(other.changes, _this.changes)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as AuditEntry;
-  return Object.hash(runtimeType,_this.id,_this.action,_this.entityType,_this.createdAt);
+  return Object.hash(runtimeType,_this.id,_this.action,_this.entityType,_this.entityId,_this.actorId,_this.actorName,_this.label,const DeepCollectionEquality().hash(_this.changes),_this.createdAt);
 }
 
 @override
 String toString() {
   final _this = this as AuditEntry;
-  return 'AuditEntry(id: ${_this.id}, action: ${_this.action}, entityType: ${_this.entityType}, createdAt: ${_this.createdAt})';
+  return 'AuditEntry(id: ${_this.id}, action: ${_this.action}, entityType: ${_this.entityType}, entityId: ${_this.entityId}, actorId: ${_this.actorId}, actorName: ${_this.actorName}, label: ${_this.label}, changes: ${_this.changes}, createdAt: ${_this.createdAt})';
 }
 
 
@@ -2656,7 +2667,7 @@ abstract mixin class $AuditEntryCopyWith<$Res>  {
   factory $AuditEntryCopyWith(AuditEntry value, $Res Function(AuditEntry) _then) = _$AuditEntryCopyWithImpl;
 @useResult
 $Res call({
- int id, String action, String entityType, DateTime createdAt
+ int id, String action, String entityType, String? entityId, String? actorId, String? actorName, String? label, Map<String, List<Object?>> changes, DateTime createdAt
 });
 
 
@@ -2673,12 +2684,17 @@ class _$AuditEntryCopyWithImpl<$Res>
 
 /// Create a copy of AuditEntry
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? action = null,Object? entityType = null,Object? createdAt = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? action = null,Object? entityType = null,Object? entityId = freezed,Object? actorId = freezed,Object? actorName = freezed,Object? label = freezed,Object? changes = null,Object? createdAt = null,}) {
   return _then(AuditEntry(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,action: null == action ? _self.action : action // ignore: cast_nullable_to_non_nullable
 as String,entityType: null == entityType ? _self.entityType : entityType // ignore: cast_nullable_to_non_nullable
-as String,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as String,entityId: freezed == entityId ? _self.entityId : entityId // ignore: cast_nullable_to_non_nullable
+as String?,actorId: freezed == actorId ? _self.actorId : actorId // ignore: cast_nullable_to_non_nullable
+as String?,actorName: freezed == actorName ? _self.actorName : actorName // ignore: cast_nullable_to_non_nullable
+as String?,label: freezed == label ? _self.label : label // ignore: cast_nullable_to_non_nullable
+as String?,changes: null == changes ? _self.changes : changes // ignore: cast_nullable_to_non_nullable
+as Map<String, List<Object?>>,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime,
   ));
 }
@@ -2764,10 +2780,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String action,  String entityType,  DateTime createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String action,  String entityType,  String? entityId,  String? actorId,  String? actorName,  String? label,  Map<String, List<Object?>> changes,  DateTime createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AuditEntry() when $default != null:
-return $default(_that.id,_that.action,_that.entityType,_that.createdAt);case _:
+return $default(_that.id,_that.action,_that.entityType,_that.entityId,_that.actorId,_that.actorName,_that.label,_that.changes,_that.createdAt);case _:
   return orElse();
 
 }
@@ -2785,10 +2801,10 @@ return $default(_that.id,_that.action,_that.entityType,_that.createdAt);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String action,  String entityType,  DateTime createdAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String action,  String entityType,  String? entityId,  String? actorId,  String? actorName,  String? label,  Map<String, List<Object?>> changes,  DateTime createdAt)  $default,) {final _that = this;
 switch (_that) {
 case _AuditEntry():
-return $default(_that.id,_that.action,_that.entityType,_that.createdAt);case _:
+return $default(_that.id,_that.action,_that.entityType,_that.entityId,_that.actorId,_that.actorName,_that.label,_that.changes,_that.createdAt);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -2805,10 +2821,10 @@ return $default(_that.id,_that.action,_that.entityType,_that.createdAt);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String action,  String entityType,  DateTime createdAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String action,  String entityType,  String? entityId,  String? actorId,  String? actorName,  String? label,  Map<String, List<Object?>> changes,  DateTime createdAt)?  $default,) {final _that = this;
 switch (_that) {
 case _AuditEntry() when $default != null:
-return $default(_that.id,_that.action,_that.entityType,_that.createdAt);case _:
+return $default(_that.id,_that.action,_that.entityType,_that.entityId,_that.actorId,_that.actorName,_that.label,_that.changes,_that.createdAt);case _:
   return null;
 
 }
@@ -2820,12 +2836,27 @@ return $default(_that.id,_that.action,_that.entityType,_that.createdAt);case _:
 @JsonSerializable()
 
 class _AuditEntry implements AuditEntry {
-  const _AuditEntry({required this.id, required this.action, required this.entityType, required this.createdAt});
+  const _AuditEntry({required this.id, required this.action, required this.entityType, this.entityId, this.actorId, this.actorName, this.label,  Map<String, List<Object?>> changes = const <String, List<Object?>>{}, required this.createdAt}): _changes = changes;
   factory _AuditEntry.fromJson(Map<String, dynamic> json) => _$AuditEntryFromJson(json);
 
 @override final  int id;
 @override final  String action;
 @override final  String entityType;
+@override final  String? entityId;
+@override final  String? actorId;
+/// Null once that account is deleted.
+@override final  String? actorName;
+/// The name of what it was done to, where it has one.
+@override final  String? label;
+/// The old and the new value of each changed field.
+ final  Map<String, List<Object?>> _changes;
+/// The old and the new value of each changed field.
+@override@JsonKey() Map<String, List<Object?>> get changes {
+  if (_changes is EqualUnmodifiableMapView) return _changes;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_changes);
+}
+
 @override final  DateTime createdAt;
 
 /// Create a copy of AuditEntry
@@ -2841,18 +2872,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuditEntry&&(identical(other.id, id) || other.id == id)&&(identical(other.action, action) || other.action == action)&&(identical(other.entityType, entityType) || other.entityType == entityType)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuditEntry&&(identical(other.id, id) || other.id == id)&&(identical(other.action, action) || other.action == action)&&(identical(other.entityType, entityType) || other.entityType == entityType)&&(identical(other.entityId, entityId) || other.entityId == entityId)&&(identical(other.actorId, actorId) || other.actorId == actorId)&&(identical(other.actorName, actorName) || other.actorName == actorName)&&(identical(other.label, label) || other.label == label)&&const DeepCollectionEquality().equals(other.changes, _changes)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,action,entityType,createdAt);
+    return Object.hash(runtimeType,id,action,entityType,entityId,actorId,actorName,label,const DeepCollectionEquality().hash(_changes),createdAt);
 }
 
 @override
 String toString() {
-    return 'AuditEntry(id: $id, action: $action, entityType: $entityType, createdAt: $createdAt)';
+    return 'AuditEntry(id: $id, action: $action, entityType: $entityType, entityId: $entityId, actorId: $actorId, actorName: $actorName, label: $label, changes: $changes, createdAt: $createdAt)';
 }
 
 
@@ -2863,7 +2894,7 @@ abstract mixin class _$AuditEntryCopyWith<$Res> implements $AuditEntryCopyWith<$
   factory _$AuditEntryCopyWith(_AuditEntry value, $Res Function(_AuditEntry) _then) = __$AuditEntryCopyWithImpl;
 @override @useResult
 $Res call({
- int id, String action, String entityType, DateTime createdAt
+ int id, String action, String entityType, String? entityId, String? actorId, String? actorName, String? label, Map<String, List<Object?>> changes, DateTime createdAt
 });
 
 
@@ -2880,13 +2911,597 @@ class __$AuditEntryCopyWithImpl<$Res>
 
 /// Create a copy of AuditEntry
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? action = null,Object? entityType = null,Object? createdAt = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? action = null,Object? entityType = null,Object? entityId = freezed,Object? actorId = freezed,Object? actorName = freezed,Object? label = freezed,Object? changes = null,Object? createdAt = null,}) {
   return _then(_AuditEntry(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,action: null == action ? _self.action : action // ignore: cast_nullable_to_non_nullable
 as String,entityType: null == entityType ? _self.entityType : entityType // ignore: cast_nullable_to_non_nullable
-as String,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as String,entityId: freezed == entityId ? _self.entityId : entityId // ignore: cast_nullable_to_non_nullable
+as String?,actorId: freezed == actorId ? _self.actorId : actorId // ignore: cast_nullable_to_non_nullable
+as String?,actorName: freezed == actorName ? _self.actorName : actorName // ignore: cast_nullable_to_non_nullable
+as String?,label: freezed == label ? _self.label : label // ignore: cast_nullable_to_non_nullable
+as String?,changes: null == changes ? _self._changes : changes // ignore: cast_nullable_to_non_nullable
+as Map<String, List<Object?>>,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$StaffMember {
+
+ String get userId; String? get fullName; String? get phone; bool get isOwner; bool get isActive; List<StaffArea> get permissions; DateTime? get lastSeenAt;
+/// Create a copy of StaffMember
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$StaffMemberCopyWith<StaffMember> get copyWith => _$StaffMemberCopyWithImpl<StaffMember>(this as StaffMember, _$identity);
+
+  /// Serializes this StaffMember to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as StaffMember;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is StaffMember&&(identical(other.userId, _this.userId) || other.userId == _this.userId)&&(identical(other.fullName, _this.fullName) || other.fullName == _this.fullName)&&(identical(other.phone, _this.phone) || other.phone == _this.phone)&&(identical(other.isOwner, _this.isOwner) || other.isOwner == _this.isOwner)&&(identical(other.isActive, _this.isActive) || other.isActive == _this.isActive)&&const DeepCollectionEquality().equals(other.permissions, _this.permissions)&&(identical(other.lastSeenAt, _this.lastSeenAt) || other.lastSeenAt == _this.lastSeenAt));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as StaffMember;
+  return Object.hash(runtimeType,_this.userId,_this.fullName,_this.phone,_this.isOwner,_this.isActive,const DeepCollectionEquality().hash(_this.permissions),_this.lastSeenAt);
+}
+
+@override
+String toString() {
+  final _this = this as StaffMember;
+  return 'StaffMember(userId: ${_this.userId}, fullName: ${_this.fullName}, phone: ${_this.phone}, isOwner: ${_this.isOwner}, isActive: ${_this.isActive}, permissions: ${_this.permissions}, lastSeenAt: ${_this.lastSeenAt})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $StaffMemberCopyWith<$Res>  {
+  factory $StaffMemberCopyWith(StaffMember value, $Res Function(StaffMember) _then) = _$StaffMemberCopyWithImpl;
+@useResult
+$Res call({
+ String userId, String? fullName, String? phone, bool isOwner, bool isActive, List<StaffArea> permissions, DateTime? lastSeenAt
+});
+
+
+
+
+}
+/// @nodoc
+class _$StaffMemberCopyWithImpl<$Res>
+    implements $StaffMemberCopyWith<$Res> {
+  _$StaffMemberCopyWithImpl(this._self, this._then);
+
+  final StaffMember _self;
+  final $Res Function(StaffMember) _then;
+
+/// Create a copy of StaffMember
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? userId = null,Object? fullName = freezed,Object? phone = freezed,Object? isOwner = null,Object? isActive = null,Object? permissions = null,Object? lastSeenAt = freezed,}) {
+  return _then(StaffMember(
+userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
+as String,fullName: freezed == fullName ? _self.fullName : fullName // ignore: cast_nullable_to_non_nullable
+as String?,phone: freezed == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
+as String?,isOwner: null == isOwner ? _self.isOwner : isOwner // ignore: cast_nullable_to_non_nullable
+as bool,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
+as bool,permissions: null == permissions ? _self.permissions : permissions // ignore: cast_nullable_to_non_nullable
+as List<StaffArea>,lastSeenAt: freezed == lastSeenAt ? _self.lastSeenAt : lastSeenAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [StaffMember].
+extension StaffMemberPatterns on StaffMember {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _StaffMember value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _StaffMember() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _StaffMember value)  $default,){
+final _that = this;
+switch (_that) {
+case _StaffMember():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _StaffMember value)?  $default,){
+final _that = this;
+switch (_that) {
+case _StaffMember() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String userId,  String? fullName,  String? phone,  bool isOwner,  bool isActive,  List<StaffArea> permissions,  DateTime? lastSeenAt)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _StaffMember() when $default != null:
+return $default(_that.userId,_that.fullName,_that.phone,_that.isOwner,_that.isActive,_that.permissions,_that.lastSeenAt);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String userId,  String? fullName,  String? phone,  bool isOwner,  bool isActive,  List<StaffArea> permissions,  DateTime? lastSeenAt)  $default,) {final _that = this;
+switch (_that) {
+case _StaffMember():
+return $default(_that.userId,_that.fullName,_that.phone,_that.isOwner,_that.isActive,_that.permissions,_that.lastSeenAt);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String userId,  String? fullName,  String? phone,  bool isOwner,  bool isActive,  List<StaffArea> permissions,  DateTime? lastSeenAt)?  $default,) {final _that = this;
+switch (_that) {
+case _StaffMember() when $default != null:
+return $default(_that.userId,_that.fullName,_that.phone,_that.isOwner,_that.isActive,_that.permissions,_that.lastSeenAt);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _StaffMember implements StaffMember {
+  const _StaffMember({required this.userId, this.fullName, this.phone, this.isOwner = false, this.isActive = true,  List<StaffArea> permissions = const <StaffArea>[], this.lastSeenAt}): _permissions = permissions;
+  factory _StaffMember.fromJson(Map<String, dynamic> json) => _$StaffMemberFromJson(json);
+
+@override final  String userId;
+@override final  String? fullName;
+@override final  String? phone;
+@override@JsonKey() final  bool isOwner;
+@override@JsonKey() final  bool isActive;
+ final  List<StaffArea> _permissions;
+@override@JsonKey() List<StaffArea> get permissions {
+  if (_permissions is EqualUnmodifiableListView) return _permissions;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_permissions);
+}
+
+@override final  DateTime? lastSeenAt;
+
+/// Create a copy of StaffMember
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$StaffMemberCopyWith<_StaffMember> get copyWith => __$StaffMemberCopyWithImpl<_StaffMember>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$StaffMemberToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _StaffMember&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.fullName, fullName) || other.fullName == fullName)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.isOwner, isOwner) || other.isOwner == isOwner)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&const DeepCollectionEquality().equals(other.permissions, _permissions)&&(identical(other.lastSeenAt, lastSeenAt) || other.lastSeenAt == lastSeenAt));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,userId,fullName,phone,isOwner,isActive,const DeepCollectionEquality().hash(_permissions),lastSeenAt);
+}
+
+@override
+String toString() {
+    return 'StaffMember(userId: $userId, fullName: $fullName, phone: $phone, isOwner: $isOwner, isActive: $isActive, permissions: $permissions, lastSeenAt: $lastSeenAt)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$StaffMemberCopyWith<$Res> implements $StaffMemberCopyWith<$Res> {
+  factory _$StaffMemberCopyWith(_StaffMember value, $Res Function(_StaffMember) _then) = __$StaffMemberCopyWithImpl;
+@override @useResult
+$Res call({
+ String userId, String? fullName, String? phone, bool isOwner, bool isActive, List<StaffArea> permissions, DateTime? lastSeenAt
+});
+
+
+
+
+}
+/// @nodoc
+class __$StaffMemberCopyWithImpl<$Res>
+    implements _$StaffMemberCopyWith<$Res> {
+  __$StaffMemberCopyWithImpl(this._self, this._then);
+
+  final _StaffMember _self;
+  final $Res Function(_StaffMember) _then;
+
+/// Create a copy of StaffMember
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? userId = null,Object? fullName = freezed,Object? phone = freezed,Object? isOwner = null,Object? isActive = null,Object? permissions = null,Object? lastSeenAt = freezed,}) {
+  return _then(_StaffMember(
+userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
+as String,fullName: freezed == fullName ? _self.fullName : fullName // ignore: cast_nullable_to_non_nullable
+as String?,phone: freezed == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
+as String?,isOwner: null == isOwner ? _self.isOwner : isOwner // ignore: cast_nullable_to_non_nullable
+as bool,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
+as bool,permissions: null == permissions ? _self._permissions : permissions // ignore: cast_nullable_to_non_nullable
+as List<StaffArea>,lastSeenAt: freezed == lastSeenAt ? _self.lastSeenAt : lastSeenAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$AccountSession {
+
+ String get id; String get device; String? get ip; DateTime get startedAt; DateTime get lastSeenAt; bool get isCurrent;
+/// Create a copy of AccountSession
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$AccountSessionCopyWith<AccountSession> get copyWith => _$AccountSessionCopyWithImpl<AccountSession>(this as AccountSession, _$identity);
+
+  /// Serializes this AccountSession to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as AccountSession;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AccountSession&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.device, _this.device) || other.device == _this.device)&&(identical(other.ip, _this.ip) || other.ip == _this.ip)&&(identical(other.startedAt, _this.startedAt) || other.startedAt == _this.startedAt)&&(identical(other.lastSeenAt, _this.lastSeenAt) || other.lastSeenAt == _this.lastSeenAt)&&(identical(other.isCurrent, _this.isCurrent) || other.isCurrent == _this.isCurrent));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as AccountSession;
+  return Object.hash(runtimeType,_this.id,_this.device,_this.ip,_this.startedAt,_this.lastSeenAt,_this.isCurrent);
+}
+
+@override
+String toString() {
+  final _this = this as AccountSession;
+  return 'AccountSession(id: ${_this.id}, device: ${_this.device}, ip: ${_this.ip}, startedAt: ${_this.startedAt}, lastSeenAt: ${_this.lastSeenAt}, isCurrent: ${_this.isCurrent})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $AccountSessionCopyWith<$Res>  {
+  factory $AccountSessionCopyWith(AccountSession value, $Res Function(AccountSession) _then) = _$AccountSessionCopyWithImpl;
+@useResult
+$Res call({
+ String id, String device, String? ip, DateTime startedAt, DateTime lastSeenAt, bool isCurrent
+});
+
+
+
+
+}
+/// @nodoc
+class _$AccountSessionCopyWithImpl<$Res>
+    implements $AccountSessionCopyWith<$Res> {
+  _$AccountSessionCopyWithImpl(this._self, this._then);
+
+  final AccountSession _self;
+  final $Res Function(AccountSession) _then;
+
+/// Create a copy of AccountSession
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? device = null,Object? ip = freezed,Object? startedAt = null,Object? lastSeenAt = null,Object? isCurrent = null,}) {
+  return _then(AccountSession(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,device: null == device ? _self.device : device // ignore: cast_nullable_to_non_nullable
+as String,ip: freezed == ip ? _self.ip : ip // ignore: cast_nullable_to_non_nullable
+as String?,startedAt: null == startedAt ? _self.startedAt : startedAt // ignore: cast_nullable_to_non_nullable
+as DateTime,lastSeenAt: null == lastSeenAt ? _self.lastSeenAt : lastSeenAt // ignore: cast_nullable_to_non_nullable
+as DateTime,isCurrent: null == isCurrent ? _self.isCurrent : isCurrent // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [AccountSession].
+extension AccountSessionPatterns on AccountSession {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _AccountSession value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _AccountSession() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _AccountSession value)  $default,){
+final _that = this;
+switch (_that) {
+case _AccountSession():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _AccountSession value)?  $default,){
+final _that = this;
+switch (_that) {
+case _AccountSession() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String device,  String? ip,  DateTime startedAt,  DateTime lastSeenAt,  bool isCurrent)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _AccountSession() when $default != null:
+return $default(_that.id,_that.device,_that.ip,_that.startedAt,_that.lastSeenAt,_that.isCurrent);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String device,  String? ip,  DateTime startedAt,  DateTime lastSeenAt,  bool isCurrent)  $default,) {final _that = this;
+switch (_that) {
+case _AccountSession():
+return $default(_that.id,_that.device,_that.ip,_that.startedAt,_that.lastSeenAt,_that.isCurrent);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String device,  String? ip,  DateTime startedAt,  DateTime lastSeenAt,  bool isCurrent)?  $default,) {final _that = this;
+switch (_that) {
+case _AccountSession() when $default != null:
+return $default(_that.id,_that.device,_that.ip,_that.startedAt,_that.lastSeenAt,_that.isCurrent);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _AccountSession implements AccountSession {
+  const _AccountSession({required this.id, required this.device, this.ip, required this.startedAt, required this.lastSeenAt, this.isCurrent = false});
+  factory _AccountSession.fromJson(Map<String, dynamic> json) => _$AccountSessionFromJson(json);
+
+@override final  String id;
+@override final  String device;
+@override final  String? ip;
+@override final  DateTime startedAt;
+@override final  DateTime lastSeenAt;
+@override@JsonKey() final  bool isCurrent;
+
+/// Create a copy of AccountSession
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$AccountSessionCopyWith<_AccountSession> get copyWith => __$AccountSessionCopyWithImpl<_AccountSession>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$AccountSessionToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AccountSession&&(identical(other.id, id) || other.id == id)&&(identical(other.device, device) || other.device == device)&&(identical(other.ip, ip) || other.ip == ip)&&(identical(other.startedAt, startedAt) || other.startedAt == startedAt)&&(identical(other.lastSeenAt, lastSeenAt) || other.lastSeenAt == lastSeenAt)&&(identical(other.isCurrent, isCurrent) || other.isCurrent == isCurrent));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,id,device,ip,startedAt,lastSeenAt,isCurrent);
+}
+
+@override
+String toString() {
+    return 'AccountSession(id: $id, device: $device, ip: $ip, startedAt: $startedAt, lastSeenAt: $lastSeenAt, isCurrent: $isCurrent)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$AccountSessionCopyWith<$Res> implements $AccountSessionCopyWith<$Res> {
+  factory _$AccountSessionCopyWith(_AccountSession value, $Res Function(_AccountSession) _then) = __$AccountSessionCopyWithImpl;
+@override @useResult
+$Res call({
+ String id, String device, String? ip, DateTime startedAt, DateTime lastSeenAt, bool isCurrent
+});
+
+
+
+
+}
+/// @nodoc
+class __$AccountSessionCopyWithImpl<$Res>
+    implements _$AccountSessionCopyWith<$Res> {
+  __$AccountSessionCopyWithImpl(this._self, this._then);
+
+  final _AccountSession _self;
+  final $Res Function(_AccountSession) _then;
+
+/// Create a copy of AccountSession
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? device = null,Object? ip = freezed,Object? startedAt = null,Object? lastSeenAt = null,Object? isCurrent = null,}) {
+  return _then(_AccountSession(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,device: null == device ? _self.device : device // ignore: cast_nullable_to_non_nullable
+as String,ip: freezed == ip ? _self.ip : ip // ignore: cast_nullable_to_non_nullable
+as String?,startedAt: null == startedAt ? _self.startedAt : startedAt // ignore: cast_nullable_to_non_nullable
+as DateTime,lastSeenAt: null == lastSeenAt ? _self.lastSeenAt : lastSeenAt // ignore: cast_nullable_to_non_nullable
+as DateTime,isCurrent: null == isCurrent ? _self.isCurrent : isCurrent // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

@@ -53,6 +53,33 @@ const _$BookingStatusEnumMap = {
   BookingStatus.cancelled: 'cancelled',
 };
 
+_BookingExtra _$BookingExtraFromJson(Map<String, dynamic> json) =>
+    _BookingExtra(
+      id: json['id'] as String,
+      name: json['name'] as String,
+      note: json['note'] as String?,
+      price: (json['price'] as num).toInt(),
+      status: $enumDecode(_$ExtraStatusEnumMap, json['status']),
+      createdAt: DateTime.parse(json['created_at'] as String),
+    );
+
+Map<String, dynamic> _$BookingExtraToJson(_BookingExtra instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'name': instance.name,
+      'note': instance.note,
+      'price': instance.price,
+      'status': _$ExtraStatusEnumMap[instance.status]!,
+      'created_at': instance.createdAt.toIso8601String(),
+    };
+
+const _$ExtraStatusEnumMap = {
+  ExtraStatus.waiting: 'waiting',
+  ExtraStatus.accepted: 'accepted',
+  ExtraStatus.declined: 'declined',
+  ExtraStatus.withdrawn: 'withdrawn',
+};
+
 _Booking _$BookingFromJson(Map<String, dynamic> json) => _Booking(
   id: json['id'] as String,
   bookingNumber: (json['booking_number'] as num).toInt(),
@@ -78,6 +105,11 @@ _Booking _$BookingFromJson(Map<String, dynamic> json) => _Booking(
           ?.map((e) => BookingEvent.fromJson(e as Map<String, dynamic>))
           .toList() ??
       const <BookingEvent>[],
+  extras:
+      (json['booking_extras'] as List<dynamic>?)
+          ?.map((e) => BookingExtra.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const <BookingExtra>[],
 );
 
 Map<String, dynamic> _$BookingToJson(_Booking instance) => <String, dynamic>{
@@ -93,6 +125,7 @@ Map<String, dynamic> _$BookingToJson(_Booking instance) => <String, dynamic>{
   'profiles': instance.customer?.toJson(),
   'booking_services': instance.services.map((e) => e.toJson()).toList(),
   'booking_status_history': instance.history.map((e) => e.toJson()).toList(),
+  'booking_extras': instance.extras.map((e) => e.toJson()).toList(),
 };
 
 _BookingSettings _$BookingSettingsFromJson(Map<String, dynamic> json) =>

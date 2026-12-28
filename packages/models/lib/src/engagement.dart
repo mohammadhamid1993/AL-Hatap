@@ -57,6 +57,77 @@ abstract class Review with _$Review {
   factory Review.fromJson(Map<String, dynamic> json) => _$ReviewFromJson(json);
 }
 
+/// What someone wrote under a product or service.
+@freezed
+abstract class Comment with _$Comment {
+  const factory Comment({
+    required String id,
+
+    /// The comment this answers.
+    String? parentId,
+
+    /// Null when the centre wrote it.
+    String? authorName,
+    String? avatarPath,
+    @Default(false) bool byStaff,
+    @Default(false) bool isMine,
+    required String body,
+    required DateTime createdAt,
+  }) = _Comment;
+
+  factory Comment.fromJson(Map<String, dynamic> json) =>
+      _$CommentFromJson(json);
+}
+
+/// A comment as the panel lists it, with what it is about.
+@freezed
+abstract class PanelComment with _$PanelComment {
+  const factory PanelComment({
+    required String id,
+    String? parentId,
+    String? productId,
+    String? serviceId,
+    @Default(false) bool byStaff,
+    required String body,
+    required DateTime createdAt,
+    @JsonKey(name: 'profiles') Profile? customer,
+    @JsonKey(readValue: _subject) required CommentSubject subject,
+  }) = _PanelComment;
+
+  factory PanelComment.fromJson(Map<String, dynamic> json) =>
+      _$PanelCommentFromJson(json);
+}
+
+Object? _subject(Map<dynamic, dynamic> row, String _) =>
+    row['products'] ?? row['services'];
+
+/// The product or service a comment is under.
+@freezed
+abstract class CommentSubject with _$CommentSubject {
+  const factory CommentSubject({
+    required String nameAr,
+    String? nameEn,
+    @Default(true) bool commentsOpen,
+  }) = _CommentSubject;
+
+  factory CommentSubject.fromJson(Map<String, dynamic> json) =>
+      _$CommentSubjectFromJson(json);
+}
+
+/// One of the customer's own coupons, still unused.
+@freezed
+abstract class PersonalCoupon with _$PersonalCoupon {
+  const factory PersonalCoupon({
+    required String code,
+    int? amount,
+    int? percent,
+    DateTime? endsAt,
+  }) = _PersonalCoupon;
+
+  factory PersonalCoupon.fromJson(Map<String, dynamic> json) =>
+      _$PersonalCouponFromJson(json);
+}
+
 /// A discount code for store orders: [percent] off, or [amount] off.
 @freezed
 abstract class Coupon with _$Coupon {

@@ -13,6 +13,9 @@ _Profile _$ProfileFromJson(Map<String, dynamic> json) => _Profile(
   phone: json['phone'] as String?,
   marketingOptIn: json['marketing_opt_in'] as bool? ?? false,
   isBlocked: json['is_blocked'] as bool? ?? false,
+  avatarPath: json['avatar_path'] as String?,
+  referralCode: json['referral_code'] as String?,
+  visits: (json['visits'] as num?)?.toInt() ?? 0,
   createdAt: DateTime.parse(json['created_at'] as String),
 );
 
@@ -23,6 +26,9 @@ Map<String, dynamic> _$ProfileToJson(_Profile instance) => <String, dynamic>{
   'phone': instance.phone,
   'marketing_opt_in': instance.marketingOptIn,
   'is_blocked': instance.isBlocked,
+  'avatar_path': instance.avatarPath,
+  'referral_code': instance.referralCode,
+  'visits': instance.visits,
   'created_at': instance.createdAt.toIso8601String(),
 };
 

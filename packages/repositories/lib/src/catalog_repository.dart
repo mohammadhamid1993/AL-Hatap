@@ -44,6 +44,9 @@ class CatalogRepository {
   String imageUrl(String path) =>
       _client.storage.from('catalog').getPublicUrl(path);
 
+  String avatarUrl(String path) =>
+      _client.storage.from('avatars').getPublicUrl(path);
+
   Future<List<ServiceCategory>> serviceCategories() async => [
     for (final row in await _cache.read(
       'service_categories',
@@ -207,6 +210,17 @@ class CatalogRepository {
           .order('name_en', ascending: true),
     ))
       VehicleModel.fromJson(row),
+  ];
+
+  Future<List<CustomerLevel>> levels() async => [
+    for (final row in await _cache.read(
+      'customer_levels',
+      () => _client
+          .from('customer_levels')
+          .select()
+          .order('min_visits', ascending: true),
+    ))
+      CustomerLevel.fromJson(row),
   ];
 
   Future<CentreInfo> centre() async {

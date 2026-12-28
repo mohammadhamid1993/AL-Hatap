@@ -49,6 +49,90 @@ Map<String, dynamic> _$ReviewToJson(_Review instance) => <String, dynamic>{
   'profiles': instance.customer?.toJson(),
 };
 
+_Comment _$CommentFromJson(Map<String, dynamic> json) => _Comment(
+  id: json['id'] as String,
+  parentId: json['parent_id'] as String?,
+  authorName: json['author_name'] as String?,
+  avatarPath: json['avatar_path'] as String?,
+  byStaff: json['by_staff'] as bool? ?? false,
+  isMine: json['is_mine'] as bool? ?? false,
+  body: json['body'] as String,
+  createdAt: DateTime.parse(json['created_at'] as String),
+);
+
+Map<String, dynamic> _$CommentToJson(_Comment instance) => <String, dynamic>{
+  'id': instance.id,
+  'parent_id': instance.parentId,
+  'author_name': instance.authorName,
+  'avatar_path': instance.avatarPath,
+  'by_staff': instance.byStaff,
+  'is_mine': instance.isMine,
+  'body': instance.body,
+  'created_at': instance.createdAt.toIso8601String(),
+};
+
+_PanelComment _$PanelCommentFromJson(Map<String, dynamic> json) =>
+    _PanelComment(
+      id: json['id'] as String,
+      parentId: json['parent_id'] as String?,
+      productId: json['product_id'] as String?,
+      serviceId: json['service_id'] as String?,
+      byStaff: json['by_staff'] as bool? ?? false,
+      body: json['body'] as String,
+      createdAt: DateTime.parse(json['created_at'] as String),
+      customer: json['profiles'] == null
+          ? null
+          : Profile.fromJson(json['profiles'] as Map<String, dynamic>),
+      subject: CommentSubject.fromJson(
+        _subject(json, 'subject') as Map<String, dynamic>,
+      ),
+    );
+
+Map<String, dynamic> _$PanelCommentToJson(_PanelComment instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'parent_id': instance.parentId,
+      'product_id': instance.productId,
+      'service_id': instance.serviceId,
+      'by_staff': instance.byStaff,
+      'body': instance.body,
+      'created_at': instance.createdAt.toIso8601String(),
+      'profiles': instance.customer?.toJson(),
+      'subject': instance.subject.toJson(),
+    };
+
+_CommentSubject _$CommentSubjectFromJson(Map<String, dynamic> json) =>
+    _CommentSubject(
+      nameAr: json['name_ar'] as String,
+      nameEn: json['name_en'] as String?,
+      commentsOpen: json['comments_open'] as bool? ?? true,
+    );
+
+Map<String, dynamic> _$CommentSubjectToJson(_CommentSubject instance) =>
+    <String, dynamic>{
+      'name_ar': instance.nameAr,
+      'name_en': instance.nameEn,
+      'comments_open': instance.commentsOpen,
+    };
+
+_PersonalCoupon _$PersonalCouponFromJson(Map<String, dynamic> json) =>
+    _PersonalCoupon(
+      code: json['code'] as String,
+      amount: (json['amount'] as num?)?.toInt(),
+      percent: (json['percent'] as num?)?.toInt(),
+      endsAt: json['ends_at'] == null
+          ? null
+          : DateTime.parse(json['ends_at'] as String),
+    );
+
+Map<String, dynamic> _$PersonalCouponToJson(_PersonalCoupon instance) =>
+    <String, dynamic>{
+      'code': instance.code,
+      'amount': instance.amount,
+      'percent': instance.percent,
+      'ends_at': instance.endsAt?.toIso8601String(),
+    };
+
 _Coupon _$CouponFromJson(Map<String, dynamic> json) => _Coupon(
   id: json['id'] as String,
   code: json['code'] as String,

@@ -16,6 +16,15 @@ abstract class Profile with _$Profile {
     String? phone,
     @Default(false) bool marketingOptIn,
     @Default(false) bool isBlocked,
+
+    /// In the public `avatars` bucket.
+    String? avatarPath,
+
+    /// What friends enter to say who invited them.
+    String? referralCode,
+
+    /// Days on which work was done.
+    @Default(0) int visits,
     required DateTime createdAt,
   }) = _Profile;
 

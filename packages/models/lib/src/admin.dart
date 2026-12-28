@@ -120,7 +120,8 @@ abstract class Revenue with _$Revenue {
 @freezed
 abstract class Dashboard with _$Dashboard {
   const factory Dashboard({
-    required Revenue revenue,
+    /// Null for staff who may not see reports.
+    Revenue? revenue,
 
     /// Keyed by the statuses' wire values.
     required Map<String, int> ordersByStatus,
@@ -173,17 +174,75 @@ abstract class TopItem with _$TopItem {
 Object? _count(Map<dynamic, dynamic> json, String _) =>
     json['quantity'] ?? json['times'];
 
+/// Something a person did, as the activity log keeps it.
 @freezed
 abstract class AuditEntry with _$AuditEntry {
   const factory AuditEntry({
     required int id,
     required String action,
     required String entityType,
+    String? entityId,
+    String? actorId,
+
+    /// Null once that account is deleted.
+    String? actorName,
+
+    /// The name of what it was done to, where it has one.
+    String? label,
+
+    /// The old and the new value of each changed field.
+    @Default(<String, List<Object?>>{}) Map<String, List<Object?>> changes,
     required DateTime createdAt,
   }) = _AuditEntry;
 
   factory AuditEntry.fromJson(Map<String, dynamic> json) =>
       _$AuditEntryFromJson(json);
+}
+
+/// Parts of the panel that staff can be let into. Owners see all of them.
+@JsonEnum()
+enum StaffArea {
+  bookings,
+  orders,
+  customers,
+  catalog,
+  offers,
+  comments,
+  reports,
+  settings,
+}
+
+/// Someone who may open the panel.
+@freezed
+abstract class StaffMember with _$StaffMember {
+  const factory StaffMember({
+    required String userId,
+    String? fullName,
+    String? phone,
+    @Default(false) bool isOwner,
+    @Default(true) bool isActive,
+    @Default(<StaffArea>[]) List<StaffArea> permissions,
+    DateTime? lastSeenAt,
+  }) = _StaffMember;
+
+  factory StaffMember.fromJson(Map<String, dynamic> json) =>
+      _$StaffMemberFromJson(json);
+}
+
+/// A device where this account is signed in.
+@freezed
+abstract class AccountSession with _$AccountSession {
+  const factory AccountSession({
+    required String id,
+    required String device,
+    String? ip,
+    required DateTime startedAt,
+    required DateTime lastSeenAt,
+    @Default(false) bool isCurrent,
+  }) = _AccountSession;
+
+  factory AccountSession.fromJson(Map<String, dynamic> json) =>
+      _$AccountSessionFromJson(json);
 }
 
 @JsonEnum()

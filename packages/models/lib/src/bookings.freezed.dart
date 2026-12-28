@@ -586,10 +586,295 @@ as DateTime,
 
 
 /// @nodoc
+mixin _$BookingExtra {
+
+ String get id; String get name; String? get note; int get price; ExtraStatus get status; DateTime get createdAt;
+/// Create a copy of BookingExtra
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$BookingExtraCopyWith<BookingExtra> get copyWith => _$BookingExtraCopyWithImpl<BookingExtra>(this as BookingExtra, _$identity);
+
+  /// Serializes this BookingExtra to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as BookingExtra;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BookingExtra&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.note, _this.note) || other.note == _this.note)&&(identical(other.price, _this.price) || other.price == _this.price)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as BookingExtra;
+  return Object.hash(runtimeType,_this.id,_this.name,_this.note,_this.price,_this.status,_this.createdAt);
+}
+
+@override
+String toString() {
+  final _this = this as BookingExtra;
+  return 'BookingExtra(id: ${_this.id}, name: ${_this.name}, note: ${_this.note}, price: ${_this.price}, status: ${_this.status}, createdAt: ${_this.createdAt})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $BookingExtraCopyWith<$Res>  {
+  factory $BookingExtraCopyWith(BookingExtra value, $Res Function(BookingExtra) _then) = _$BookingExtraCopyWithImpl;
+@useResult
+$Res call({
+ String id, String name, String? note, int price, ExtraStatus status, DateTime createdAt
+});
+
+
+
+
+}
+/// @nodoc
+class _$BookingExtraCopyWithImpl<$Res>
+    implements $BookingExtraCopyWith<$Res> {
+  _$BookingExtraCopyWithImpl(this._self, this._then);
+
+  final BookingExtra _self;
+  final $Res Function(BookingExtra) _then;
+
+/// Create a copy of BookingExtra
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? note = freezed,Object? price = null,Object? status = null,Object? createdAt = null,}) {
+  return _then(BookingExtra(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,note: freezed == note ? _self.note : note // ignore: cast_nullable_to_non_nullable
+as String?,price: null == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
+as int,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as ExtraStatus,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as DateTime,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [BookingExtra].
+extension BookingExtraPatterns on BookingExtra {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _BookingExtra value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _BookingExtra() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _BookingExtra value)  $default,){
+final _that = this;
+switch (_that) {
+case _BookingExtra():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _BookingExtra value)?  $default,){
+final _that = this;
+switch (_that) {
+case _BookingExtra() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  String? note,  int price,  ExtraStatus status,  DateTime createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _BookingExtra() when $default != null:
+return $default(_that.id,_that.name,_that.note,_that.price,_that.status,_that.createdAt);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  String? note,  int price,  ExtraStatus status,  DateTime createdAt)  $default,) {final _that = this;
+switch (_that) {
+case _BookingExtra():
+return $default(_that.id,_that.name,_that.note,_that.price,_that.status,_that.createdAt);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  String? note,  int price,  ExtraStatus status,  DateTime createdAt)?  $default,) {final _that = this;
+switch (_that) {
+case _BookingExtra() when $default != null:
+return $default(_that.id,_that.name,_that.note,_that.price,_that.status,_that.createdAt);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _BookingExtra implements BookingExtra {
+  const _BookingExtra({required this.id, required this.name, this.note, required this.price, required this.status, required this.createdAt});
+  factory _BookingExtra.fromJson(Map<String, dynamic> json) => _$BookingExtraFromJson(json);
+
+@override final  String id;
+@override final  String name;
+@override final  String? note;
+@override final  int price;
+@override final  ExtraStatus status;
+@override final  DateTime createdAt;
+
+/// Create a copy of BookingExtra
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$BookingExtraCopyWith<_BookingExtra> get copyWith => __$BookingExtraCopyWithImpl<_BookingExtra>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$BookingExtraToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BookingExtra&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.note, note) || other.note == note)&&(identical(other.price, price) || other.price == price)&&(identical(other.status, status) || other.status == status)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,id,name,note,price,status,createdAt);
+}
+
+@override
+String toString() {
+    return 'BookingExtra(id: $id, name: $name, note: $note, price: $price, status: $status, createdAt: $createdAt)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$BookingExtraCopyWith<$Res> implements $BookingExtraCopyWith<$Res> {
+  factory _$BookingExtraCopyWith(_BookingExtra value, $Res Function(_BookingExtra) _then) = __$BookingExtraCopyWithImpl;
+@override @useResult
+$Res call({
+ String id, String name, String? note, int price, ExtraStatus status, DateTime createdAt
+});
+
+
+
+
+}
+/// @nodoc
+class __$BookingExtraCopyWithImpl<$Res>
+    implements _$BookingExtraCopyWith<$Res> {
+  __$BookingExtraCopyWithImpl(this._self, this._then);
+
+  final _BookingExtra _self;
+  final $Res Function(_BookingExtra) _then;
+
+/// Create a copy of BookingExtra
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? note = freezed,Object? price = null,Object? status = null,Object? createdAt = null,}) {
+  return _then(_BookingExtra(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,note: freezed == note ? _self.note : note // ignore: cast_nullable_to_non_nullable
+as String?,price: null == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
+as int,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as ExtraStatus,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as DateTime,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
 mixin _$Booking {
 
  String get id; int get bookingNumber; DateTime get startsAt; DateTime get endsAt; BookingStatus get status; bool get useReward; String? get customerNote; String? get cancelReason;@JsonKey(name: 'vehicles') Vehicle? get vehicle;/// Loaded for the panel only.
-@JsonKey(name: 'profiles') Profile? get customer;@JsonKey(name: 'booking_services') List<BookedService> get services;@JsonKey(name: 'booking_status_history') List<BookingEvent> get history;
+@JsonKey(name: 'profiles') Profile? get customer;@JsonKey(name: 'booking_services') List<BookedService> get services;@JsonKey(name: 'booking_status_history') List<BookingEvent> get history;@JsonKey(name: 'booking_extras') List<BookingExtra> get extras;
 /// Create a copy of Booking
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -603,20 +888,20 @@ $BookingCopyWith<Booking> get copyWith => _$BookingCopyWithImpl<Booking>(this as
 @override
 bool operator ==(Object other) {
   final _this = this as Booking;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Booking&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.bookingNumber, _this.bookingNumber) || other.bookingNumber == _this.bookingNumber)&&(identical(other.startsAt, _this.startsAt) || other.startsAt == _this.startsAt)&&(identical(other.endsAt, _this.endsAt) || other.endsAt == _this.endsAt)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.useReward, _this.useReward) || other.useReward == _this.useReward)&&(identical(other.customerNote, _this.customerNote) || other.customerNote == _this.customerNote)&&(identical(other.cancelReason, _this.cancelReason) || other.cancelReason == _this.cancelReason)&&(identical(other.vehicle, _this.vehicle) || other.vehicle == _this.vehicle)&&(identical(other.customer, _this.customer) || other.customer == _this.customer)&&const DeepCollectionEquality().equals(other.services, _this.services)&&const DeepCollectionEquality().equals(other.history, _this.history));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Booking&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.bookingNumber, _this.bookingNumber) || other.bookingNumber == _this.bookingNumber)&&(identical(other.startsAt, _this.startsAt) || other.startsAt == _this.startsAt)&&(identical(other.endsAt, _this.endsAt) || other.endsAt == _this.endsAt)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.useReward, _this.useReward) || other.useReward == _this.useReward)&&(identical(other.customerNote, _this.customerNote) || other.customerNote == _this.customerNote)&&(identical(other.cancelReason, _this.cancelReason) || other.cancelReason == _this.cancelReason)&&(identical(other.vehicle, _this.vehicle) || other.vehicle == _this.vehicle)&&(identical(other.customer, _this.customer) || other.customer == _this.customer)&&const DeepCollectionEquality().equals(other.services, _this.services)&&const DeepCollectionEquality().equals(other.history, _this.history)&&const DeepCollectionEquality().equals(other.extras, _this.extras));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as Booking;
-  return Object.hash(runtimeType,_this.id,_this.bookingNumber,_this.startsAt,_this.endsAt,_this.status,_this.useReward,_this.customerNote,_this.cancelReason,_this.vehicle,_this.customer,const DeepCollectionEquality().hash(_this.services),const DeepCollectionEquality().hash(_this.history));
+  return Object.hash(runtimeType,_this.id,_this.bookingNumber,_this.startsAt,_this.endsAt,_this.status,_this.useReward,_this.customerNote,_this.cancelReason,_this.vehicle,_this.customer,const DeepCollectionEquality().hash(_this.services),const DeepCollectionEquality().hash(_this.history),const DeepCollectionEquality().hash(_this.extras));
 }
 
 @override
 String toString() {
   final _this = this as Booking;
-  return 'Booking(id: ${_this.id}, bookingNumber: ${_this.bookingNumber}, startsAt: ${_this.startsAt}, endsAt: ${_this.endsAt}, status: ${_this.status}, useReward: ${_this.useReward}, customerNote: ${_this.customerNote}, cancelReason: ${_this.cancelReason}, vehicle: ${_this.vehicle}, customer: ${_this.customer}, services: ${_this.services}, history: ${_this.history})';
+  return 'Booking(id: ${_this.id}, bookingNumber: ${_this.bookingNumber}, startsAt: ${_this.startsAt}, endsAt: ${_this.endsAt}, status: ${_this.status}, useReward: ${_this.useReward}, customerNote: ${_this.customerNote}, cancelReason: ${_this.cancelReason}, vehicle: ${_this.vehicle}, customer: ${_this.customer}, services: ${_this.services}, history: ${_this.history}, extras: ${_this.extras})';
 }
 
 
@@ -627,7 +912,7 @@ abstract mixin class $BookingCopyWith<$Res>  {
   factory $BookingCopyWith(Booking value, $Res Function(Booking) _then) = _$BookingCopyWithImpl;
 @useResult
 $Res call({
- String id, int bookingNumber, DateTime startsAt, DateTime endsAt, BookingStatus status, bool useReward, String? customerNote, String? cancelReason,@JsonKey(name: 'vehicles') Vehicle? vehicle,@JsonKey(name: 'profiles') Profile? customer,@JsonKey(name: 'booking_services') List<BookedService> services,@JsonKey(name: 'booking_status_history') List<BookingEvent> history
+ String id, int bookingNumber, DateTime startsAt, DateTime endsAt, BookingStatus status, bool useReward, String? customerNote, String? cancelReason,@JsonKey(name: 'vehicles') Vehicle? vehicle,@JsonKey(name: 'profiles') Profile? customer,@JsonKey(name: 'booking_services') List<BookedService> services,@JsonKey(name: 'booking_status_history') List<BookingEvent> history,@JsonKey(name: 'booking_extras') List<BookingExtra> extras
 });
 
 
@@ -644,7 +929,7 @@ class _$BookingCopyWithImpl<$Res>
 
 /// Create a copy of Booking
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? bookingNumber = null,Object? startsAt = null,Object? endsAt = null,Object? status = null,Object? useReward = null,Object? customerNote = freezed,Object? cancelReason = freezed,Object? vehicle = freezed,Object? customer = freezed,Object? services = null,Object? history = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? bookingNumber = null,Object? startsAt = null,Object? endsAt = null,Object? status = null,Object? useReward = null,Object? customerNote = freezed,Object? cancelReason = freezed,Object? vehicle = freezed,Object? customer = freezed,Object? services = null,Object? history = null,Object? extras = null,}) {
   return _then(Booking(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,bookingNumber: null == bookingNumber ? _self.bookingNumber : bookingNumber // ignore: cast_nullable_to_non_nullable
@@ -658,7 +943,8 @@ as String?,vehicle: freezed == vehicle ? _self.vehicle : vehicle // ignore: cast
 as Vehicle?,customer: freezed == customer ? _self.customer : customer // ignore: cast_nullable_to_non_nullable
 as Profile?,services: null == services ? _self.services : services // ignore: cast_nullable_to_non_nullable
 as List<BookedService>,history: null == history ? _self.history : history // ignore: cast_nullable_to_non_nullable
-as List<BookingEvent>,
+as List<BookingEvent>,extras: null == extras ? _self.extras : extras // ignore: cast_nullable_to_non_nullable
+as List<BookingExtra>,
   ));
 }
 /// Create a copy of Booking
@@ -767,10 +1053,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  int bookingNumber,  DateTime startsAt,  DateTime endsAt,  BookingStatus status,  bool useReward,  String? customerNote,  String? cancelReason, @JsonKey(name: 'vehicles')  Vehicle? vehicle, @JsonKey(name: 'profiles')  Profile? customer, @JsonKey(name: 'booking_services')  List<BookedService> services, @JsonKey(name: 'booking_status_history')  List<BookingEvent> history)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  int bookingNumber,  DateTime startsAt,  DateTime endsAt,  BookingStatus status,  bool useReward,  String? customerNote,  String? cancelReason, @JsonKey(name: 'vehicles')  Vehicle? vehicle, @JsonKey(name: 'profiles')  Profile? customer, @JsonKey(name: 'booking_services')  List<BookedService> services, @JsonKey(name: 'booking_status_history')  List<BookingEvent> history, @JsonKey(name: 'booking_extras')  List<BookingExtra> extras)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Booking() when $default != null:
-return $default(_that.id,_that.bookingNumber,_that.startsAt,_that.endsAt,_that.status,_that.useReward,_that.customerNote,_that.cancelReason,_that.vehicle,_that.customer,_that.services,_that.history);case _:
+return $default(_that.id,_that.bookingNumber,_that.startsAt,_that.endsAt,_that.status,_that.useReward,_that.customerNote,_that.cancelReason,_that.vehicle,_that.customer,_that.services,_that.history,_that.extras);case _:
   return orElse();
 
 }
@@ -788,10 +1074,10 @@ return $default(_that.id,_that.bookingNumber,_that.startsAt,_that.endsAt,_that.s
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  int bookingNumber,  DateTime startsAt,  DateTime endsAt,  BookingStatus status,  bool useReward,  String? customerNote,  String? cancelReason, @JsonKey(name: 'vehicles')  Vehicle? vehicle, @JsonKey(name: 'profiles')  Profile? customer, @JsonKey(name: 'booking_services')  List<BookedService> services, @JsonKey(name: 'booking_status_history')  List<BookingEvent> history)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  int bookingNumber,  DateTime startsAt,  DateTime endsAt,  BookingStatus status,  bool useReward,  String? customerNote,  String? cancelReason, @JsonKey(name: 'vehicles')  Vehicle? vehicle, @JsonKey(name: 'profiles')  Profile? customer, @JsonKey(name: 'booking_services')  List<BookedService> services, @JsonKey(name: 'booking_status_history')  List<BookingEvent> history, @JsonKey(name: 'booking_extras')  List<BookingExtra> extras)  $default,) {final _that = this;
 switch (_that) {
 case _Booking():
-return $default(_that.id,_that.bookingNumber,_that.startsAt,_that.endsAt,_that.status,_that.useReward,_that.customerNote,_that.cancelReason,_that.vehicle,_that.customer,_that.services,_that.history);case _:
+return $default(_that.id,_that.bookingNumber,_that.startsAt,_that.endsAt,_that.status,_that.useReward,_that.customerNote,_that.cancelReason,_that.vehicle,_that.customer,_that.services,_that.history,_that.extras);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -808,10 +1094,10 @@ return $default(_that.id,_that.bookingNumber,_that.startsAt,_that.endsAt,_that.s
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  int bookingNumber,  DateTime startsAt,  DateTime endsAt,  BookingStatus status,  bool useReward,  String? customerNote,  String? cancelReason, @JsonKey(name: 'vehicles')  Vehicle? vehicle, @JsonKey(name: 'profiles')  Profile? customer, @JsonKey(name: 'booking_services')  List<BookedService> services, @JsonKey(name: 'booking_status_history')  List<BookingEvent> history)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  int bookingNumber,  DateTime startsAt,  DateTime endsAt,  BookingStatus status,  bool useReward,  String? customerNote,  String? cancelReason, @JsonKey(name: 'vehicles')  Vehicle? vehicle, @JsonKey(name: 'profiles')  Profile? customer, @JsonKey(name: 'booking_services')  List<BookedService> services, @JsonKey(name: 'booking_status_history')  List<BookingEvent> history, @JsonKey(name: 'booking_extras')  List<BookingExtra> extras)?  $default,) {final _that = this;
 switch (_that) {
 case _Booking() when $default != null:
-return $default(_that.id,_that.bookingNumber,_that.startsAt,_that.endsAt,_that.status,_that.useReward,_that.customerNote,_that.cancelReason,_that.vehicle,_that.customer,_that.services,_that.history);case _:
+return $default(_that.id,_that.bookingNumber,_that.startsAt,_that.endsAt,_that.status,_that.useReward,_that.customerNote,_that.cancelReason,_that.vehicle,_that.customer,_that.services,_that.history,_that.extras);case _:
   return null;
 
 }
@@ -823,7 +1109,7 @@ return $default(_that.id,_that.bookingNumber,_that.startsAt,_that.endsAt,_that.s
 @JsonSerializable()
 
 class _Booking implements Booking {
-  const _Booking({required this.id, required this.bookingNumber, required this.startsAt, required this.endsAt, required this.status, this.useReward = false, this.customerNote, this.cancelReason, @JsonKey(name: 'vehicles') this.vehicle, @JsonKey(name: 'profiles') this.customer, @JsonKey(name: 'booking_services')  List<BookedService> services = const <BookedService>[], @JsonKey(name: 'booking_status_history')  List<BookingEvent> history = const <BookingEvent>[]}): _services = services,_history = history;
+  const _Booking({required this.id, required this.bookingNumber, required this.startsAt, required this.endsAt, required this.status, this.useReward = false, this.customerNote, this.cancelReason, @JsonKey(name: 'vehicles') this.vehicle, @JsonKey(name: 'profiles') this.customer, @JsonKey(name: 'booking_services')  List<BookedService> services = const <BookedService>[], @JsonKey(name: 'booking_status_history')  List<BookingEvent> history = const <BookingEvent>[], @JsonKey(name: 'booking_extras')  List<BookingExtra> extras = const <BookingExtra>[]}): _services = services,_history = history,_extras = extras;
   factory _Booking.fromJson(Map<String, dynamic> json) => _$BookingFromJson(json);
 
 @override final  String id;
@@ -851,6 +1137,13 @@ class _Booking implements Booking {
   return EqualUnmodifiableListView(_history);
 }
 
+ final  List<BookingExtra> _extras;
+@override@JsonKey(name: 'booking_extras') List<BookingExtra> get extras {
+  if (_extras is EqualUnmodifiableListView) return _extras;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_extras);
+}
+
 
 /// Create a copy of Booking
 /// with the given fields replaced by the non-null parameter values.
@@ -865,18 +1158,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Booking&&(identical(other.id, id) || other.id == id)&&(identical(other.bookingNumber, bookingNumber) || other.bookingNumber == bookingNumber)&&(identical(other.startsAt, startsAt) || other.startsAt == startsAt)&&(identical(other.endsAt, endsAt) || other.endsAt == endsAt)&&(identical(other.status, status) || other.status == status)&&(identical(other.useReward, useReward) || other.useReward == useReward)&&(identical(other.customerNote, customerNote) || other.customerNote == customerNote)&&(identical(other.cancelReason, cancelReason) || other.cancelReason == cancelReason)&&(identical(other.vehicle, vehicle) || other.vehicle == vehicle)&&(identical(other.customer, customer) || other.customer == customer)&&const DeepCollectionEquality().equals(other.services, _services)&&const DeepCollectionEquality().equals(other.history, _history));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Booking&&(identical(other.id, id) || other.id == id)&&(identical(other.bookingNumber, bookingNumber) || other.bookingNumber == bookingNumber)&&(identical(other.startsAt, startsAt) || other.startsAt == startsAt)&&(identical(other.endsAt, endsAt) || other.endsAt == endsAt)&&(identical(other.status, status) || other.status == status)&&(identical(other.useReward, useReward) || other.useReward == useReward)&&(identical(other.customerNote, customerNote) || other.customerNote == customerNote)&&(identical(other.cancelReason, cancelReason) || other.cancelReason == cancelReason)&&(identical(other.vehicle, vehicle) || other.vehicle == vehicle)&&(identical(other.customer, customer) || other.customer == customer)&&const DeepCollectionEquality().equals(other.services, _services)&&const DeepCollectionEquality().equals(other.history, _history)&&const DeepCollectionEquality().equals(other.extras, _extras));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,bookingNumber,startsAt,endsAt,status,useReward,customerNote,cancelReason,vehicle,customer,const DeepCollectionEquality().hash(_services),const DeepCollectionEquality().hash(_history));
+    return Object.hash(runtimeType,id,bookingNumber,startsAt,endsAt,status,useReward,customerNote,cancelReason,vehicle,customer,const DeepCollectionEquality().hash(_services),const DeepCollectionEquality().hash(_history),const DeepCollectionEquality().hash(_extras));
 }
 
 @override
 String toString() {
-    return 'Booking(id: $id, bookingNumber: $bookingNumber, startsAt: $startsAt, endsAt: $endsAt, status: $status, useReward: $useReward, customerNote: $customerNote, cancelReason: $cancelReason, vehicle: $vehicle, customer: $customer, services: $services, history: $history)';
+    return 'Booking(id: $id, bookingNumber: $bookingNumber, startsAt: $startsAt, endsAt: $endsAt, status: $status, useReward: $useReward, customerNote: $customerNote, cancelReason: $cancelReason, vehicle: $vehicle, customer: $customer, services: $services, history: $history, extras: $extras)';
 }
 
 
@@ -887,7 +1180,7 @@ abstract mixin class _$BookingCopyWith<$Res> implements $BookingCopyWith<$Res> {
   factory _$BookingCopyWith(_Booking value, $Res Function(_Booking) _then) = __$BookingCopyWithImpl;
 @override @useResult
 $Res call({
- String id, int bookingNumber, DateTime startsAt, DateTime endsAt, BookingStatus status, bool useReward, String? customerNote, String? cancelReason,@JsonKey(name: 'vehicles') Vehicle? vehicle,@JsonKey(name: 'profiles') Profile? customer,@JsonKey(name: 'booking_services') List<BookedService> services,@JsonKey(name: 'booking_status_history') List<BookingEvent> history
+ String id, int bookingNumber, DateTime startsAt, DateTime endsAt, BookingStatus status, bool useReward, String? customerNote, String? cancelReason,@JsonKey(name: 'vehicles') Vehicle? vehicle,@JsonKey(name: 'profiles') Profile? customer,@JsonKey(name: 'booking_services') List<BookedService> services,@JsonKey(name: 'booking_status_history') List<BookingEvent> history,@JsonKey(name: 'booking_extras') List<BookingExtra> extras
 });
 
 
@@ -904,7 +1197,7 @@ class __$BookingCopyWithImpl<$Res>
 
 /// Create a copy of Booking
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? bookingNumber = null,Object? startsAt = null,Object? endsAt = null,Object? status = null,Object? useReward = null,Object? customerNote = freezed,Object? cancelReason = freezed,Object? vehicle = freezed,Object? customer = freezed,Object? services = null,Object? history = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? bookingNumber = null,Object? startsAt = null,Object? endsAt = null,Object? status = null,Object? useReward = null,Object? customerNote = freezed,Object? cancelReason = freezed,Object? vehicle = freezed,Object? customer = freezed,Object? services = null,Object? history = null,Object? extras = null,}) {
   return _then(_Booking(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,bookingNumber: null == bookingNumber ? _self.bookingNumber : bookingNumber // ignore: cast_nullable_to_non_nullable
@@ -918,7 +1211,8 @@ as String?,vehicle: freezed == vehicle ? _self.vehicle : vehicle // ignore: cast
 as Vehicle?,customer: freezed == customer ? _self.customer : customer // ignore: cast_nullable_to_non_nullable
 as Profile?,services: null == services ? _self._services : services // ignore: cast_nullable_to_non_nullable
 as List<BookedService>,history: null == history ? _self._history : history // ignore: cast_nullable_to_non_nullable
-as List<BookingEvent>,
+as List<BookingEvent>,extras: null == extras ? _self._extras : extras // ignore: cast_nullable_to_non_nullable
+as List<BookingExtra>,
   ));
 }
 

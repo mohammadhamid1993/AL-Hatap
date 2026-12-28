@@ -111,6 +111,26 @@ class OperationsRepository {
     ),
   );
 
+  Future<void> proposeExtra({
+    required String bookingId,
+    required String name,
+    required int price,
+    String? note,
+  }) => guard(
+    () => _client.rpc<void>(
+      'propose_extra',
+      params: {
+        'p_booking_id': bookingId,
+        'p_name': name,
+        'p_price': price,
+        'p_note': note,
+      },
+    ),
+  );
+
+  Future<void> withdrawExtra(String id) =>
+      guard(() => _client.rpc<void>('withdraw_extra', params: {'p_id': id}));
+
   // Reviews -------------------------------------------------------------------
 
   Future<List<Review>> reviews({int page = 0}) async => [
@@ -399,12 +419,38 @@ class OperationsRepository {
             .select(
               '*, profiles(*), notification_logs(attempt, status, error_code)',
             )
+            .eq('for_staff', false)
             .order('created_at')
             .order('id')
             .order('attempt', referencedTable: 'notification_logs')
             .range(page * pageSize, (page + 1) * pageSize - 1);
         return rows.map(SentNotification.fromJson).toList();
       });
+
+  /// Returns how many customers were told. [profileId] is for one of them;
+  /// otherwise everyone, or only those who agreed to hear of offers.
+  Future<int> sendMessage({
+    required String requestId,
+    required String title,
+    required String body,
+    String? profileId,
+    bool offersOnly = false,
+  }) => guard(
+    () => _client.rpc<int>(
+      'send_message',
+      params: {
+        'p_request_id': requestId,
+        'p_title': title,
+        'p_body': body,
+        'p_audience': profileId != null
+            ? 'one'
+            : offersOnly
+            ? 'offers'
+            : 'all',
+        'p_profile_id': profileId,
+      },
+    ),
+  );
 
   Future<void> resendNotification(String id) => guard(
     () => _client.rpc<void>(

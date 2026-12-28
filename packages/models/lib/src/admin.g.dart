@@ -128,7 +128,9 @@ Map<String, dynamic> _$RevenueToJson(_Revenue instance) => <String, dynamic>{
 };
 
 _Dashboard _$DashboardFromJson(Map<String, dynamic> json) => _Dashboard(
-  revenue: Revenue.fromJson(json['revenue'] as Map<String, dynamic>),
+  revenue: json['revenue'] == null
+      ? null
+      : Revenue.fromJson(json['revenue'] as Map<String, dynamic>),
   ordersByStatus: Map<String, int>.from(json['orders_by_status'] as Map),
   bookingsByStatus: Map<String, int>.from(json['bookings_by_status'] as Map),
   newCustomers: (json['new_customers'] as num).toInt(),
@@ -141,7 +143,7 @@ _Dashboard _$DashboardFromJson(Map<String, dynamic> json) => _Dashboard(
 
 Map<String, dynamic> _$DashboardToJson(_Dashboard instance) =>
     <String, dynamic>{
-      'revenue': instance.revenue.toJson(),
+      'revenue': instance.revenue?.toJson(),
       'orders_by_status': instance.ordersByStatus,
       'bookings_by_status': instance.bookingsByStatus,
       'new_customers': instance.newCustomers,
@@ -189,6 +191,15 @@ _AuditEntry _$AuditEntryFromJson(Map<String, dynamic> json) => _AuditEntry(
   id: (json['id'] as num).toInt(),
   action: json['action'] as String,
   entityType: json['entity_type'] as String,
+  entityId: json['entity_id'] as String?,
+  actorId: json['actor_id'] as String?,
+  actorName: json['actor_name'] as String?,
+  label: json['label'] as String?,
+  changes:
+      (json['changes'] as Map<String, dynamic>?)?.map(
+        (k, e) => MapEntry(k, e as List<dynamic>),
+      ) ??
+      const <String, List<Object?>>{},
   createdAt: DateTime.parse(json['created_at'] as String),
 );
 
@@ -197,7 +208,72 @@ Map<String, dynamic> _$AuditEntryToJson(_AuditEntry instance) =>
       'id': instance.id,
       'action': instance.action,
       'entity_type': instance.entityType,
+      'entity_id': instance.entityId,
+      'actor_id': instance.actorId,
+      'actor_name': instance.actorName,
+      'label': instance.label,
+      'changes': instance.changes,
       'created_at': instance.createdAt.toIso8601String(),
+    };
+
+_StaffMember _$StaffMemberFromJson(Map<String, dynamic> json) => _StaffMember(
+  userId: json['user_id'] as String,
+  fullName: json['full_name'] as String?,
+  phone: json['phone'] as String?,
+  isOwner: json['is_owner'] as bool? ?? false,
+  isActive: json['is_active'] as bool? ?? true,
+  permissions:
+      (json['permissions'] as List<dynamic>?)
+          ?.map((e) => $enumDecode(_$StaffAreaEnumMap, e))
+          .toList() ??
+      const <StaffArea>[],
+  lastSeenAt: json['last_seen_at'] == null
+      ? null
+      : DateTime.parse(json['last_seen_at'] as String),
+);
+
+Map<String, dynamic> _$StaffMemberToJson(_StaffMember instance) =>
+    <String, dynamic>{
+      'user_id': instance.userId,
+      'full_name': instance.fullName,
+      'phone': instance.phone,
+      'is_owner': instance.isOwner,
+      'is_active': instance.isActive,
+      'permissions': instance.permissions
+          .map((e) => _$StaffAreaEnumMap[e]!)
+          .toList(),
+      'last_seen_at': instance.lastSeenAt?.toIso8601String(),
+    };
+
+const _$StaffAreaEnumMap = {
+  StaffArea.bookings: 'bookings',
+  StaffArea.orders: 'orders',
+  StaffArea.customers: 'customers',
+  StaffArea.catalog: 'catalog',
+  StaffArea.offers: 'offers',
+  StaffArea.comments: 'comments',
+  StaffArea.reports: 'reports',
+  StaffArea.settings: 'settings',
+};
+
+_AccountSession _$AccountSessionFromJson(Map<String, dynamic> json) =>
+    _AccountSession(
+      id: json['id'] as String,
+      device: json['device'] as String,
+      ip: json['ip'] as String?,
+      startedAt: DateTime.parse(json['started_at'] as String),
+      lastSeenAt: DateTime.parse(json['last_seen_at'] as String),
+      isCurrent: json['is_current'] as bool? ?? false,
+    );
+
+Map<String, dynamic> _$AccountSessionToJson(_AccountSession instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'device': instance.device,
+      'ip': instance.ip,
+      'started_at': instance.startedAt.toIso8601String(),
+      'last_seen_at': instance.lastSeenAt.toIso8601String(),
+      'is_current': instance.isCurrent,
     };
 
 _PushAttempt _$PushAttemptFromJson(Map<String, dynamic> json) => _PushAttempt(
@@ -260,5 +336,16 @@ const _$NotificationTypeEnumMap = {
   NotificationType.reminder: 'reminder',
   NotificationType.product: 'product',
   NotificationType.test: 'test',
+  NotificationType.message: 'message',
+  NotificationType.extra: 'extra',
+  NotificationType.productComment: 'product_comment',
+  NotificationType.serviceComment: 'service_comment',
+  NotificationType.referral: 'referral',
+  NotificationType.staffBooking: 'staff_booking',
+  NotificationType.staffOrder: 'staff_order',
+  NotificationType.staffComment: 'staff_comment',
+  NotificationType.staffReview: 'staff_review',
+  NotificationType.staffRequest: 'staff_request',
+  NotificationType.staffSecurity: 'staff_security',
   NotificationType.other: 'other',
 };

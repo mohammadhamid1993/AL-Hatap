@@ -1,5 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import 'people.dart';
+
 part 'catalog.freezed.dart';
 part 'catalog.g.dart';
 
@@ -66,6 +68,13 @@ abstract class CarService with _$CarService {
     @Default(true) bool isBookable,
     @Default(true) bool isActive,
     @Default(0) int sortOrder,
+
+    /// Kept by the server.
+    @JsonKey(includeToJson: false) @Default(0) int likesCount,
+    @JsonKey(includeToJson: false) @Default(0) int commentsCount,
+
+    /// Whether customers may comment, unless comments are closed everywhere.
+    @JsonKey(includeToJson: false) @Default(true) bool commentsOpen,
     @JsonKey(name: 'service_images')
     @Default(<CatalogImage>[])
     List<CatalogImage> images,
@@ -137,6 +146,13 @@ abstract class Product with _$Product {
     @Default(false) bool isFeatured,
     @Default(true) bool isActive,
     @Default(false) bool isInStock,
+
+    /// Kept by the server.
+    @JsonKey(includeToJson: false) @Default(0) int likesCount,
+    @JsonKey(includeToJson: false) @Default(0) int commentsCount,
+
+    /// Whether customers may comment, unless comments are closed everywhere.
+    @JsonKey(includeToJson: false) @Default(true) bool commentsOpen,
     @JsonKey(name: 'product_images')
     @Default(<CatalogImage>[])
     List<CatalogImage> images,
@@ -145,8 +161,22 @@ abstract class Product with _$Product {
     List<VehicleFit> fits,
   }) = _Product;
 
+  const Product._();
+
   factory Product.fromJson(Map<String, dynamic> json) =>
       _$ProductFromJson(json);
+
+  /// Whether it is said to fit [car]. One typed by hand fits only what fits
+  /// every car.
+  bool fitsCar(Vehicle car) =>
+      fitsAllVehicles ||
+      fits.any(
+        (fit) =>
+            fit.makeId == car.makeId &&
+            (fit.modelId == null || fit.modelId == car.modelId) &&
+            (fit.yearFrom ?? 0) <= car.year &&
+            (fit.yearTo ?? 9999) >= car.year,
+      );
 }
 
 /// A banner, optionally leading to a product or a service.

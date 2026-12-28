@@ -43,6 +43,25 @@ abstract class BookingEvent with _$BookingEvent {
       _$BookingEventFromJson(json);
 }
 
+@JsonEnum()
+enum ExtraStatus { waiting, accepted, declined, withdrawn }
+
+/// Work found necessary later, done only if the customer agrees to its price.
+@freezed
+abstract class BookingExtra with _$BookingExtra {
+  const factory BookingExtra({
+    required String id,
+    required String name,
+    String? note,
+    required int price,
+    required ExtraStatus status,
+    required DateTime createdAt,
+  }) = _BookingExtra;
+
+  factory BookingExtra.fromJson(Map<String, dynamic> json) =>
+      _$BookingExtraFromJson(json);
+}
+
 @freezed
 abstract class Booking with _$Booking {
   const factory Booking({
@@ -64,6 +83,9 @@ abstract class Booking with _$Booking {
     @JsonKey(name: 'booking_status_history')
     @Default(<BookingEvent>[])
     List<BookingEvent> history,
+    @JsonKey(name: 'booking_extras')
+    @Default(<BookingExtra>[])
+    List<BookingExtra> extras,
   }) = _Booking;
 
   factory Booking.fromJson(Map<String, dynamic> json) =>

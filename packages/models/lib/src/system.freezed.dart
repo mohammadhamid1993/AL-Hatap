@@ -16,7 +16,9 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$CentreInfo {
 
- String? get whatsappPhone; String? get addressAr; String? get addressEn; double? get latitude; double? get longitude; int get loyaltyRequiredCount; int get deliveryRetentionDays; int get oilChangeIntervalDays;
+ String? get whatsappPhone; String? get addressAr; String? get addressEn; double? get latitude; double? get longitude; int get loyaltyRequiredCount; int get deliveryRetentionDays; int get oilChangeIntervalDays; String? get aboutAr; String? get aboutEn;/// What each of two friends gets. Null means inviting friends is off.
+ int? get referralAmount; int get referralValidDays;/// Changed on its own, not with the rest.
+@JsonKey(includeToJson: false) bool get commentsEnabled;
 /// Create a copy of CentreInfo
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +32,20 @@ $CentreInfoCopyWith<CentreInfo> get copyWith => _$CentreInfoCopyWithImpl<CentreI
 @override
 bool operator ==(Object other) {
   final _this = this as CentreInfo;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CentreInfo&&(identical(other.whatsappPhone, _this.whatsappPhone) || other.whatsappPhone == _this.whatsappPhone)&&(identical(other.addressAr, _this.addressAr) || other.addressAr == _this.addressAr)&&(identical(other.addressEn, _this.addressEn) || other.addressEn == _this.addressEn)&&(identical(other.latitude, _this.latitude) || other.latitude == _this.latitude)&&(identical(other.longitude, _this.longitude) || other.longitude == _this.longitude)&&(identical(other.loyaltyRequiredCount, _this.loyaltyRequiredCount) || other.loyaltyRequiredCount == _this.loyaltyRequiredCount)&&(identical(other.deliveryRetentionDays, _this.deliveryRetentionDays) || other.deliveryRetentionDays == _this.deliveryRetentionDays)&&(identical(other.oilChangeIntervalDays, _this.oilChangeIntervalDays) || other.oilChangeIntervalDays == _this.oilChangeIntervalDays));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CentreInfo&&(identical(other.whatsappPhone, _this.whatsappPhone) || other.whatsappPhone == _this.whatsappPhone)&&(identical(other.addressAr, _this.addressAr) || other.addressAr == _this.addressAr)&&(identical(other.addressEn, _this.addressEn) || other.addressEn == _this.addressEn)&&(identical(other.latitude, _this.latitude) || other.latitude == _this.latitude)&&(identical(other.longitude, _this.longitude) || other.longitude == _this.longitude)&&(identical(other.loyaltyRequiredCount, _this.loyaltyRequiredCount) || other.loyaltyRequiredCount == _this.loyaltyRequiredCount)&&(identical(other.deliveryRetentionDays, _this.deliveryRetentionDays) || other.deliveryRetentionDays == _this.deliveryRetentionDays)&&(identical(other.oilChangeIntervalDays, _this.oilChangeIntervalDays) || other.oilChangeIntervalDays == _this.oilChangeIntervalDays)&&(identical(other.aboutAr, _this.aboutAr) || other.aboutAr == _this.aboutAr)&&(identical(other.aboutEn, _this.aboutEn) || other.aboutEn == _this.aboutEn)&&(identical(other.referralAmount, _this.referralAmount) || other.referralAmount == _this.referralAmount)&&(identical(other.referralValidDays, _this.referralValidDays) || other.referralValidDays == _this.referralValidDays)&&(identical(other.commentsEnabled, _this.commentsEnabled) || other.commentsEnabled == _this.commentsEnabled));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as CentreInfo;
-  return Object.hash(runtimeType,_this.whatsappPhone,_this.addressAr,_this.addressEn,_this.latitude,_this.longitude,_this.loyaltyRequiredCount,_this.deliveryRetentionDays,_this.oilChangeIntervalDays);
+  return Object.hash(runtimeType,_this.whatsappPhone,_this.addressAr,_this.addressEn,_this.latitude,_this.longitude,_this.loyaltyRequiredCount,_this.deliveryRetentionDays,_this.oilChangeIntervalDays,_this.aboutAr,_this.aboutEn,_this.referralAmount,_this.referralValidDays,_this.commentsEnabled);
 }
 
 @override
 String toString() {
   final _this = this as CentreInfo;
-  return 'CentreInfo(whatsappPhone: ${_this.whatsappPhone}, addressAr: ${_this.addressAr}, addressEn: ${_this.addressEn}, latitude: ${_this.latitude}, longitude: ${_this.longitude}, loyaltyRequiredCount: ${_this.loyaltyRequiredCount}, deliveryRetentionDays: ${_this.deliveryRetentionDays}, oilChangeIntervalDays: ${_this.oilChangeIntervalDays})';
+  return 'CentreInfo(whatsappPhone: ${_this.whatsappPhone}, addressAr: ${_this.addressAr}, addressEn: ${_this.addressEn}, latitude: ${_this.latitude}, longitude: ${_this.longitude}, loyaltyRequiredCount: ${_this.loyaltyRequiredCount}, deliveryRetentionDays: ${_this.deliveryRetentionDays}, oilChangeIntervalDays: ${_this.oilChangeIntervalDays}, aboutAr: ${_this.aboutAr}, aboutEn: ${_this.aboutEn}, referralAmount: ${_this.referralAmount}, referralValidDays: ${_this.referralValidDays}, commentsEnabled: ${_this.commentsEnabled})';
 }
 
 
@@ -54,7 +56,7 @@ abstract mixin class $CentreInfoCopyWith<$Res>  {
   factory $CentreInfoCopyWith(CentreInfo value, $Res Function(CentreInfo) _then) = _$CentreInfoCopyWithImpl;
 @useResult
 $Res call({
- String? whatsappPhone, String? addressAr, String? addressEn, double? latitude, double? longitude, int loyaltyRequiredCount, int deliveryRetentionDays, int oilChangeIntervalDays
+ String? whatsappPhone, String? addressAr, String? addressEn, double? latitude, double? longitude, int loyaltyRequiredCount, int deliveryRetentionDays, int oilChangeIntervalDays, String? aboutAr, String? aboutEn, int? referralAmount, int referralValidDays,@JsonKey(includeToJson: false) bool commentsEnabled
 });
 
 
@@ -71,7 +73,7 @@ class _$CentreInfoCopyWithImpl<$Res>
 
 /// Create a copy of CentreInfo
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? whatsappPhone = freezed,Object? addressAr = freezed,Object? addressEn = freezed,Object? latitude = freezed,Object? longitude = freezed,Object? loyaltyRequiredCount = null,Object? deliveryRetentionDays = null,Object? oilChangeIntervalDays = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? whatsappPhone = freezed,Object? addressAr = freezed,Object? addressEn = freezed,Object? latitude = freezed,Object? longitude = freezed,Object? loyaltyRequiredCount = null,Object? deliveryRetentionDays = null,Object? oilChangeIntervalDays = null,Object? aboutAr = freezed,Object? aboutEn = freezed,Object? referralAmount = freezed,Object? referralValidDays = null,Object? commentsEnabled = null,}) {
   return _then(CentreInfo(
 whatsappPhone: freezed == whatsappPhone ? _self.whatsappPhone : whatsappPhone // ignore: cast_nullable_to_non_nullable
 as String?,addressAr: freezed == addressAr ? _self.addressAr : addressAr // ignore: cast_nullable_to_non_nullable
@@ -81,7 +83,12 @@ as double?,longitude: freezed == longitude ? _self.longitude : longitude // igno
 as double?,loyaltyRequiredCount: null == loyaltyRequiredCount ? _self.loyaltyRequiredCount : loyaltyRequiredCount // ignore: cast_nullable_to_non_nullable
 as int,deliveryRetentionDays: null == deliveryRetentionDays ? _self.deliveryRetentionDays : deliveryRetentionDays // ignore: cast_nullable_to_non_nullable
 as int,oilChangeIntervalDays: null == oilChangeIntervalDays ? _self.oilChangeIntervalDays : oilChangeIntervalDays // ignore: cast_nullable_to_non_nullable
-as int,
+as int,aboutAr: freezed == aboutAr ? _self.aboutAr : aboutAr // ignore: cast_nullable_to_non_nullable
+as String?,aboutEn: freezed == aboutEn ? _self.aboutEn : aboutEn // ignore: cast_nullable_to_non_nullable
+as String?,referralAmount: freezed == referralAmount ? _self.referralAmount : referralAmount // ignore: cast_nullable_to_non_nullable
+as int?,referralValidDays: null == referralValidDays ? _self.referralValidDays : referralValidDays // ignore: cast_nullable_to_non_nullable
+as int,commentsEnabled: null == commentsEnabled ? _self.commentsEnabled : commentsEnabled // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -166,10 +173,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? whatsappPhone,  String? addressAr,  String? addressEn,  double? latitude,  double? longitude,  int loyaltyRequiredCount,  int deliveryRetentionDays,  int oilChangeIntervalDays)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? whatsappPhone,  String? addressAr,  String? addressEn,  double? latitude,  double? longitude,  int loyaltyRequiredCount,  int deliveryRetentionDays,  int oilChangeIntervalDays,  String? aboutAr,  String? aboutEn,  int? referralAmount,  int referralValidDays, @JsonKey(includeToJson: false)  bool commentsEnabled)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CentreInfo() when $default != null:
-return $default(_that.whatsappPhone,_that.addressAr,_that.addressEn,_that.latitude,_that.longitude,_that.loyaltyRequiredCount,_that.deliveryRetentionDays,_that.oilChangeIntervalDays);case _:
+return $default(_that.whatsappPhone,_that.addressAr,_that.addressEn,_that.latitude,_that.longitude,_that.loyaltyRequiredCount,_that.deliveryRetentionDays,_that.oilChangeIntervalDays,_that.aboutAr,_that.aboutEn,_that.referralAmount,_that.referralValidDays,_that.commentsEnabled);case _:
   return orElse();
 
 }
@@ -187,10 +194,10 @@ return $default(_that.whatsappPhone,_that.addressAr,_that.addressEn,_that.latitu
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? whatsappPhone,  String? addressAr,  String? addressEn,  double? latitude,  double? longitude,  int loyaltyRequiredCount,  int deliveryRetentionDays,  int oilChangeIntervalDays)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? whatsappPhone,  String? addressAr,  String? addressEn,  double? latitude,  double? longitude,  int loyaltyRequiredCount,  int deliveryRetentionDays,  int oilChangeIntervalDays,  String? aboutAr,  String? aboutEn,  int? referralAmount,  int referralValidDays, @JsonKey(includeToJson: false)  bool commentsEnabled)  $default,) {final _that = this;
 switch (_that) {
 case _CentreInfo():
-return $default(_that.whatsappPhone,_that.addressAr,_that.addressEn,_that.latitude,_that.longitude,_that.loyaltyRequiredCount,_that.deliveryRetentionDays,_that.oilChangeIntervalDays);case _:
+return $default(_that.whatsappPhone,_that.addressAr,_that.addressEn,_that.latitude,_that.longitude,_that.loyaltyRequiredCount,_that.deliveryRetentionDays,_that.oilChangeIntervalDays,_that.aboutAr,_that.aboutEn,_that.referralAmount,_that.referralValidDays,_that.commentsEnabled);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -207,10 +214,10 @@ return $default(_that.whatsappPhone,_that.addressAr,_that.addressEn,_that.latitu
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? whatsappPhone,  String? addressAr,  String? addressEn,  double? latitude,  double? longitude,  int loyaltyRequiredCount,  int deliveryRetentionDays,  int oilChangeIntervalDays)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? whatsappPhone,  String? addressAr,  String? addressEn,  double? latitude,  double? longitude,  int loyaltyRequiredCount,  int deliveryRetentionDays,  int oilChangeIntervalDays,  String? aboutAr,  String? aboutEn,  int? referralAmount,  int referralValidDays, @JsonKey(includeToJson: false)  bool commentsEnabled)?  $default,) {final _that = this;
 switch (_that) {
 case _CentreInfo() when $default != null:
-return $default(_that.whatsappPhone,_that.addressAr,_that.addressEn,_that.latitude,_that.longitude,_that.loyaltyRequiredCount,_that.deliveryRetentionDays,_that.oilChangeIntervalDays);case _:
+return $default(_that.whatsappPhone,_that.addressAr,_that.addressEn,_that.latitude,_that.longitude,_that.loyaltyRequiredCount,_that.deliveryRetentionDays,_that.oilChangeIntervalDays,_that.aboutAr,_that.aboutEn,_that.referralAmount,_that.referralValidDays,_that.commentsEnabled);case _:
   return null;
 
 }
@@ -222,7 +229,7 @@ return $default(_that.whatsappPhone,_that.addressAr,_that.addressEn,_that.latitu
 @JsonSerializable()
 
 class _CentreInfo implements CentreInfo {
-  const _CentreInfo({this.whatsappPhone, this.addressAr, this.addressEn, this.latitude, this.longitude, required this.loyaltyRequiredCount, required this.deliveryRetentionDays, this.oilChangeIntervalDays = 90});
+  const _CentreInfo({this.whatsappPhone, this.addressAr, this.addressEn, this.latitude, this.longitude, required this.loyaltyRequiredCount, required this.deliveryRetentionDays, this.oilChangeIntervalDays = 90, this.aboutAr, this.aboutEn, this.referralAmount, this.referralValidDays = 60, @JsonKey(includeToJson: false) this.commentsEnabled = true});
   factory _CentreInfo.fromJson(Map<String, dynamic> json) => _$CentreInfoFromJson(json);
 
 @override final  String? whatsappPhone;
@@ -233,6 +240,13 @@ class _CentreInfo implements CentreInfo {
 @override final  int loyaltyRequiredCount;
 @override final  int deliveryRetentionDays;
 @override@JsonKey() final  int oilChangeIntervalDays;
+@override final  String? aboutAr;
+@override final  String? aboutEn;
+/// What each of two friends gets. Null means inviting friends is off.
+@override final  int? referralAmount;
+@override@JsonKey() final  int referralValidDays;
+/// Changed on its own, not with the rest.
+@override@JsonKey(includeToJson: false) final  bool commentsEnabled;
 
 /// Create a copy of CentreInfo
 /// with the given fields replaced by the non-null parameter values.
@@ -247,18 +261,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CentreInfo&&(identical(other.whatsappPhone, whatsappPhone) || other.whatsappPhone == whatsappPhone)&&(identical(other.addressAr, addressAr) || other.addressAr == addressAr)&&(identical(other.addressEn, addressEn) || other.addressEn == addressEn)&&(identical(other.latitude, latitude) || other.latitude == latitude)&&(identical(other.longitude, longitude) || other.longitude == longitude)&&(identical(other.loyaltyRequiredCount, loyaltyRequiredCount) || other.loyaltyRequiredCount == loyaltyRequiredCount)&&(identical(other.deliveryRetentionDays, deliveryRetentionDays) || other.deliveryRetentionDays == deliveryRetentionDays)&&(identical(other.oilChangeIntervalDays, oilChangeIntervalDays) || other.oilChangeIntervalDays == oilChangeIntervalDays));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CentreInfo&&(identical(other.whatsappPhone, whatsappPhone) || other.whatsappPhone == whatsappPhone)&&(identical(other.addressAr, addressAr) || other.addressAr == addressAr)&&(identical(other.addressEn, addressEn) || other.addressEn == addressEn)&&(identical(other.latitude, latitude) || other.latitude == latitude)&&(identical(other.longitude, longitude) || other.longitude == longitude)&&(identical(other.loyaltyRequiredCount, loyaltyRequiredCount) || other.loyaltyRequiredCount == loyaltyRequiredCount)&&(identical(other.deliveryRetentionDays, deliveryRetentionDays) || other.deliveryRetentionDays == deliveryRetentionDays)&&(identical(other.oilChangeIntervalDays, oilChangeIntervalDays) || other.oilChangeIntervalDays == oilChangeIntervalDays)&&(identical(other.aboutAr, aboutAr) || other.aboutAr == aboutAr)&&(identical(other.aboutEn, aboutEn) || other.aboutEn == aboutEn)&&(identical(other.referralAmount, referralAmount) || other.referralAmount == referralAmount)&&(identical(other.referralValidDays, referralValidDays) || other.referralValidDays == referralValidDays)&&(identical(other.commentsEnabled, commentsEnabled) || other.commentsEnabled == commentsEnabled));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,whatsappPhone,addressAr,addressEn,latitude,longitude,loyaltyRequiredCount,deliveryRetentionDays,oilChangeIntervalDays);
+    return Object.hash(runtimeType,whatsappPhone,addressAr,addressEn,latitude,longitude,loyaltyRequiredCount,deliveryRetentionDays,oilChangeIntervalDays,aboutAr,aboutEn,referralAmount,referralValidDays,commentsEnabled);
 }
 
 @override
 String toString() {
-    return 'CentreInfo(whatsappPhone: $whatsappPhone, addressAr: $addressAr, addressEn: $addressEn, latitude: $latitude, longitude: $longitude, loyaltyRequiredCount: $loyaltyRequiredCount, deliveryRetentionDays: $deliveryRetentionDays, oilChangeIntervalDays: $oilChangeIntervalDays)';
+    return 'CentreInfo(whatsappPhone: $whatsappPhone, addressAr: $addressAr, addressEn: $addressEn, latitude: $latitude, longitude: $longitude, loyaltyRequiredCount: $loyaltyRequiredCount, deliveryRetentionDays: $deliveryRetentionDays, oilChangeIntervalDays: $oilChangeIntervalDays, aboutAr: $aboutAr, aboutEn: $aboutEn, referralAmount: $referralAmount, referralValidDays: $referralValidDays, commentsEnabled: $commentsEnabled)';
 }
 
 
@@ -269,7 +283,7 @@ abstract mixin class _$CentreInfoCopyWith<$Res> implements $CentreInfoCopyWith<$
   factory _$CentreInfoCopyWith(_CentreInfo value, $Res Function(_CentreInfo) _then) = __$CentreInfoCopyWithImpl;
 @override @useResult
 $Res call({
- String? whatsappPhone, String? addressAr, String? addressEn, double? latitude, double? longitude, int loyaltyRequiredCount, int deliveryRetentionDays, int oilChangeIntervalDays
+ String? whatsappPhone, String? addressAr, String? addressEn, double? latitude, double? longitude, int loyaltyRequiredCount, int deliveryRetentionDays, int oilChangeIntervalDays, String? aboutAr, String? aboutEn, int? referralAmount, int referralValidDays,@JsonKey(includeToJson: false) bool commentsEnabled
 });
 
 
@@ -286,7 +300,7 @@ class __$CentreInfoCopyWithImpl<$Res>
 
 /// Create a copy of CentreInfo
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? whatsappPhone = freezed,Object? addressAr = freezed,Object? addressEn = freezed,Object? latitude = freezed,Object? longitude = freezed,Object? loyaltyRequiredCount = null,Object? deliveryRetentionDays = null,Object? oilChangeIntervalDays = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? whatsappPhone = freezed,Object? addressAr = freezed,Object? addressEn = freezed,Object? latitude = freezed,Object? longitude = freezed,Object? loyaltyRequiredCount = null,Object? deliveryRetentionDays = null,Object? oilChangeIntervalDays = null,Object? aboutAr = freezed,Object? aboutEn = freezed,Object? referralAmount = freezed,Object? referralValidDays = null,Object? commentsEnabled = null,}) {
   return _then(_CentreInfo(
 whatsappPhone: freezed == whatsappPhone ? _self.whatsappPhone : whatsappPhone // ignore: cast_nullable_to_non_nullable
 as String?,addressAr: freezed == addressAr ? _self.addressAr : addressAr // ignore: cast_nullable_to_non_nullable
@@ -296,7 +310,291 @@ as double?,longitude: freezed == longitude ? _self.longitude : longitude // igno
 as double?,loyaltyRequiredCount: null == loyaltyRequiredCount ? _self.loyaltyRequiredCount : loyaltyRequiredCount // ignore: cast_nullable_to_non_nullable
 as int,deliveryRetentionDays: null == deliveryRetentionDays ? _self.deliveryRetentionDays : deliveryRetentionDays // ignore: cast_nullable_to_non_nullable
 as int,oilChangeIntervalDays: null == oilChangeIntervalDays ? _self.oilChangeIntervalDays : oilChangeIntervalDays // ignore: cast_nullable_to_non_nullable
-as int,
+as int,aboutAr: freezed == aboutAr ? _self.aboutAr : aboutAr // ignore: cast_nullable_to_non_nullable
+as String?,aboutEn: freezed == aboutEn ? _self.aboutEn : aboutEn // ignore: cast_nullable_to_non_nullable
+as String?,referralAmount: freezed == referralAmount ? _self.referralAmount : referralAmount // ignore: cast_nullable_to_non_nullable
+as int?,referralValidDays: null == referralValidDays ? _self.referralValidDays : referralValidDays // ignore: cast_nullable_to_non_nullable
+as int,commentsEnabled: null == commentsEnabled ? _self.commentsEnabled : commentsEnabled // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$CustomerLevel {
+
+ LevelId get id; int get minVisits; String? get perksAr; String? get perksEn;
+/// Create a copy of CustomerLevel
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$CustomerLevelCopyWith<CustomerLevel> get copyWith => _$CustomerLevelCopyWithImpl<CustomerLevel>(this as CustomerLevel, _$identity);
+
+  /// Serializes this CustomerLevel to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as CustomerLevel;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomerLevel&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.minVisits, _this.minVisits) || other.minVisits == _this.minVisits)&&(identical(other.perksAr, _this.perksAr) || other.perksAr == _this.perksAr)&&(identical(other.perksEn, _this.perksEn) || other.perksEn == _this.perksEn));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as CustomerLevel;
+  return Object.hash(runtimeType,_this.id,_this.minVisits,_this.perksAr,_this.perksEn);
+}
+
+@override
+String toString() {
+  final _this = this as CustomerLevel;
+  return 'CustomerLevel(id: ${_this.id}, minVisits: ${_this.minVisits}, perksAr: ${_this.perksAr}, perksEn: ${_this.perksEn})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $CustomerLevelCopyWith<$Res>  {
+  factory $CustomerLevelCopyWith(CustomerLevel value, $Res Function(CustomerLevel) _then) = _$CustomerLevelCopyWithImpl;
+@useResult
+$Res call({
+ LevelId id, int minVisits, String? perksAr, String? perksEn
+});
+
+
+
+
+}
+/// @nodoc
+class _$CustomerLevelCopyWithImpl<$Res>
+    implements $CustomerLevelCopyWith<$Res> {
+  _$CustomerLevelCopyWithImpl(this._self, this._then);
+
+  final CustomerLevel _self;
+  final $Res Function(CustomerLevel) _then;
+
+/// Create a copy of CustomerLevel
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? minVisits = null,Object? perksAr = freezed,Object? perksEn = freezed,}) {
+  return _then(CustomerLevel(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as LevelId,minVisits: null == minVisits ? _self.minVisits : minVisits // ignore: cast_nullable_to_non_nullable
+as int,perksAr: freezed == perksAr ? _self.perksAr : perksAr // ignore: cast_nullable_to_non_nullable
+as String?,perksEn: freezed == perksEn ? _self.perksEn : perksEn // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [CustomerLevel].
+extension CustomerLevelPatterns on CustomerLevel {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _CustomerLevel value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _CustomerLevel() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _CustomerLevel value)  $default,){
+final _that = this;
+switch (_that) {
+case _CustomerLevel():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _CustomerLevel value)?  $default,){
+final _that = this;
+switch (_that) {
+case _CustomerLevel() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( LevelId id,  int minVisits,  String? perksAr,  String? perksEn)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _CustomerLevel() when $default != null:
+return $default(_that.id,_that.minVisits,_that.perksAr,_that.perksEn);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( LevelId id,  int minVisits,  String? perksAr,  String? perksEn)  $default,) {final _that = this;
+switch (_that) {
+case _CustomerLevel():
+return $default(_that.id,_that.minVisits,_that.perksAr,_that.perksEn);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( LevelId id,  int minVisits,  String? perksAr,  String? perksEn)?  $default,) {final _that = this;
+switch (_that) {
+case _CustomerLevel() when $default != null:
+return $default(_that.id,_that.minVisits,_that.perksAr,_that.perksEn);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _CustomerLevel implements CustomerLevel {
+  const _CustomerLevel({required this.id, required this.minVisits, this.perksAr, this.perksEn});
+  factory _CustomerLevel.fromJson(Map<String, dynamic> json) => _$CustomerLevelFromJson(json);
+
+@override final  LevelId id;
+@override final  int minVisits;
+@override final  String? perksAr;
+@override final  String? perksEn;
+
+/// Create a copy of CustomerLevel
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$CustomerLevelCopyWith<_CustomerLevel> get copyWith => __$CustomerLevelCopyWithImpl<_CustomerLevel>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$CustomerLevelToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CustomerLevel&&(identical(other.id, id) || other.id == id)&&(identical(other.minVisits, minVisits) || other.minVisits == minVisits)&&(identical(other.perksAr, perksAr) || other.perksAr == perksAr)&&(identical(other.perksEn, perksEn) || other.perksEn == perksEn));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,id,minVisits,perksAr,perksEn);
+}
+
+@override
+String toString() {
+    return 'CustomerLevel(id: $id, minVisits: $minVisits, perksAr: $perksAr, perksEn: $perksEn)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$CustomerLevelCopyWith<$Res> implements $CustomerLevelCopyWith<$Res> {
+  factory _$CustomerLevelCopyWith(_CustomerLevel value, $Res Function(_CustomerLevel) _then) = __$CustomerLevelCopyWithImpl;
+@override @useResult
+$Res call({
+ LevelId id, int minVisits, String? perksAr, String? perksEn
+});
+
+
+
+
+}
+/// @nodoc
+class __$CustomerLevelCopyWithImpl<$Res>
+    implements _$CustomerLevelCopyWith<$Res> {
+  __$CustomerLevelCopyWithImpl(this._self, this._then);
+
+  final _CustomerLevel _self;
+  final $Res Function(_CustomerLevel) _then;
+
+/// Create a copy of CustomerLevel
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? minVisits = null,Object? perksAr = freezed,Object? perksEn = freezed,}) {
+  return _then(_CustomerLevel(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as LevelId,minVisits: null == minVisits ? _self.minVisits : minVisits // ignore: cast_nullable_to_non_nullable
+as int,perksAr: freezed == perksAr ? _self.perksAr : perksAr // ignore: cast_nullable_to_non_nullable
+as String?,perksEn: freezed == perksEn ? _self.perksEn : perksEn // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

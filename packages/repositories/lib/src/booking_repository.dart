@@ -10,7 +10,7 @@ class BookingRepository {
   static const columns =
       '*, vehicles(${CustomerRepository.vehicleColumns}), '
       'booking_services(*, services(service_images(storage_path, sort_order))), '
-      'booking_status_history(*)';
+      'booking_status_history(*), booking_extras(*)';
 
   final SupabaseClient _client;
   final OfflineCache _cache;
@@ -39,15 +39,9 @@ class BookingRepository {
   Future<List<DateTime>> availableSlots(
     DateTime day,
     List<String> serviceIds,
-  ) => guard(() async {
-    final slots = await _client.rpc<List<dynamic>>(
-      'get_available_slots',
-      params: {
-        'p_date': day.toIso8601String().substring(0, 10),
-        'p_service_ids': serviceIds,
-      },
-    );
-    return [for (final slot in slots) DateTime.parse(slot as String).toUtc()];
+  ) => _times('get_available_slots', {
+    'p_date': day.toIso8601String().substring(0, 10),
+    'p_service_ids': serviceIds,
   });
 
   /// Returns the new booking's id. Sending the same [requestId] again returns
@@ -92,6 +86,40 @@ class BookingRepository {
     ))
       Booking.fromJson(row),
   ];
+
+  /// The nearest free times for this work, soonest first.
+  Future<List<DateTime>> nextSlots(List<String> serviceIds, {int limit = 3}) =>
+      _times('get_next_slots', {'p_service_ids': serviceIds, 'p_limit': limit});
+
+  /// Where a booking can be moved to on [day], a calendar day in Baghdad.
+  Future<List<DateTime>> rescheduleSlots(String id, DateTime day) => _times(
+    'get_reschedule_slots',
+    {'p_booking_id': id, 'p_date': day.toIso8601String().substring(0, 10)},
+  );
+
+  Future<void> reschedule(String id, DateTime startsAt) => guard(
+    () => _client.rpc<void>(
+      'reschedule_booking',
+      params: {
+        'p_booking_id': id,
+        'p_starts_at': startsAt.toUtc().toIso8601String(),
+      },
+    ),
+  );
+
+  Future<void> answerExtra(String id, {required bool accept}) => guard(
+    () => _client.rpc<void>(
+      'answer_extra',
+      params: {'p_id': id, 'p_accept': accept},
+    ),
+  );
+
+  Future<List<DateTime>> _times(String function, Json params) => guard(
+    () async {
+      final slots = await _client.rpc<List<dynamic>>(function, params: params);
+      return [for (final slot in slots) DateTime.parse(slot as String).toUtc()];
+    },
+  );
 
   Future<void> cancel(String id) => guard(
     () => _client.rpc<void>('cancel_booking', params: {'p_booking_id': id}),

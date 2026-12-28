@@ -3,6 +3,9 @@ import 'package:supabase/supabase.dart';
 
 import 'remote.dart';
 
+/// Whom the centre invited to open an account.
+typedef Invitation = ({String name, String phone, bool hasAccount});
+
 /// The signed-in customer's profile, cars, loyalty and notifications.
 class CustomerRepository {
   const CustomerRepository(this._client, this._cache);
@@ -211,23 +214,75 @@ class CustomerRepository {
     }
   });
 
-  /// Sends this person a notification and returns its id.
-  Future<String> sendTestPush() =>
-      guard(() => _client.rpc<String>('send_test_push'));
+  /// Ids of the liked services.
+  Future<List<String>> likedServices(String profileId) async => [
+    for (final row in await _cache.read(
+      'liked_services',
+      () => _client
+          .from('service_likes')
+          .select('service_id')
+          .eq('profile_id', profileId)
+          .order('created_at'),
+      personal: true,
+    ))
+      row['service_id'] as String,
+  ];
 
-  /// What became of [sendTestPush]. Null while it is on its way.
-  Future<({bool sent, String? error})?> testPushResult(String id) =>
-      guard(() async {
-        final result = await _client.rpc<Json?>(
-          'test_push_result',
-          params: {'p_id': id},
-        );
-        return switch (result?['status']) {
-          'accepted' || 'delivered' => (sent: true, error: null),
-          'failed' => (sent: false, error: result!['error'] as String?),
-          _ => null,
-        };
-      });
+  Future<void> setServiceLike(
+    String profileId,
+    String serviceId, {
+    required bool liked,
+  }) => guard(() async {
+    if (liked) {
+      await _client
+          .from('service_likes')
+          .upsert(
+            {'profile_id': profileId, 'service_id': serviceId},
+            ignoreDuplicates: true,
+            onConflict: 'profile_id,service_id',
+          );
+    } else {
+      await _client
+          .from('service_likes')
+          .delete()
+          .eq('profile_id', profileId)
+          .eq('service_id', serviceId);
+    }
+  });
+
+  /// The customer's own coupons that can still be used.
+  Future<List<PersonalCoupon>> coupons() async => [
+    for (final row in await _cache.read(
+      'coupons',
+      () async => (await _client.rpc<List<dynamic>>('my_coupons')).cast<Json>(),
+      personal: true,
+    ))
+      PersonalCoupon.fromJson(row),
+  ];
+
+  /// Null on success, otherwise the reason's code.
+  Future<String?> useReferralCode(String code) => guard(() async {
+    final result = await _client.rpc<Json>(
+      'use_referral_code',
+      params: {'p_code': code},
+    );
+    return result['ok'] == true ? null : result['error'] as String;
+  });
+
+  /// Who an invitation is for, or null when its code does not work.
+  Future<Invitation?> invitation(String code) => guard(() async {
+    final result = await _client.rpc<Json?>(
+      'invitation_info',
+      params: {'p_code': code},
+    );
+    return result == null
+        ? null
+        : (
+            name: result['full_name'] as String,
+            phone: result['phone'] as String,
+            hasAccount: result['has_account'] as bool,
+          );
+  });
 
   Future<List<AppNotification>> notifications(String profileId) async => [
     for (final row in await _cache.read(
@@ -236,6 +291,8 @@ class CustomerRepository {
           .from('notifications')
           .select()
           .eq('profile_id', profileId)
+          // Those are read in the panel.
+          .eq('for_staff', false)
           .order('created_at')
           .limit(100),
       personal: true,
@@ -248,6 +305,7 @@ class CustomerRepository {
         .from('notifications')
         .update({'read_at': DateTime.now().toUtc().toIso8601String()})
         .eq('profile_id', profileId)
+        .eq('for_staff', false)
         .isFilter('read_at', null),
   );
 }

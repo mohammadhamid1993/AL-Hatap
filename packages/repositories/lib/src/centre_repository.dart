@@ -7,6 +7,8 @@ import 'remote.dart';
 class CentreRepository {
   const CentreRepository(this._client, this._cache);
 
+  static const pageSize = 50;
+
   final SupabaseClient _client;
   final OfflineCache _cache;
 
@@ -125,14 +127,24 @@ class CentreRepository {
       parse(row),
   ];
 
-  Future<List<AuditEntry>> audit() => guard(() async {
-    final rows = await _client
-        .from('audit_logs')
-        .select('id, action, entity_type, created_at')
-        .order('id')
-        .limit(100);
-    return rows.map(AuditEntry.fromJson).toList();
-  });
+  /// Newest first, older than the entry [before].
+  Future<List<AuditEntry>> audit({int? before, String? actorId}) =>
+      guard(() async {
+        final rows = await _client.rpc<List<dynamic>>(
+          'activity_log',
+          params: {'p_before': before, 'p_actor': actorId, 'p_limit': pageSize},
+        );
+        return rows.cast<Json>().map(AuditEntry.fromJson).toList();
+      });
+
+  Future<void> saveLevels(List<CustomerLevel> levels) => guard(
+    () => _client.rpc<void>(
+      'save_customer_levels',
+      params: {
+        'p_levels': [for (final level in levels) level.toJson()],
+      },
+    ),
+  );
 
   static Json _period(DateTime from, DateTime to) => {
     'p_from': _date(from),

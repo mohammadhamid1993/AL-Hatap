@@ -58,6 +58,9 @@ _CarService _$CarServiceFromJson(Map<String, dynamic> json) => _CarService(
   isBookable: json['is_bookable'] as bool? ?? true,
   isActive: json['is_active'] as bool? ?? true,
   sortOrder: (json['sort_order'] as num?)?.toInt() ?? 0,
+  likesCount: (json['likes_count'] as num?)?.toInt() ?? 0,
+  commentsCount: (json['comments_count'] as num?)?.toInt() ?? 0,
+  commentsOpen: json['comments_open'] as bool? ?? true,
   images:
       (json['service_images'] as List<dynamic>?)
           ?.map((e) => CatalogImage.fromJson(e as Map<String, dynamic>))
@@ -154,6 +157,9 @@ _Product _$ProductFromJson(Map<String, dynamic> json) => _Product(
   isFeatured: json['is_featured'] as bool? ?? false,
   isActive: json['is_active'] as bool? ?? true,
   isInStock: json['is_in_stock'] as bool? ?? false,
+  likesCount: (json['likes_count'] as num?)?.toInt() ?? 0,
+  commentsCount: (json['comments_count'] as num?)?.toInt() ?? 0,
+  commentsOpen: json['comments_open'] as bool? ?? true,
   images:
       (json['product_images'] as List<dynamic>?)
           ?.map((e) => CatalogImage.fromJson(e as Map<String, dynamic>))

@@ -58,6 +58,10 @@ final orderRepositoryProvider = Provider<OrderRepository>(
   ),
 );
 
+final commentRepositoryProvider = Provider<CommentRepository>(
+  (ref) => CommentRepository(ref.watch(supabaseClientProvider)),
+);
+
 final changesRepositoryProvider = Provider<ChangesRepository>(
   (ref) => ChangesRepository(ref.watch(supabaseClientProvider)),
 );
@@ -95,6 +99,10 @@ final vehicleMakesProvider = FutureProvider<List<VehicleMake>>(
 
 final vehicleModelsProvider = FutureProvider<List<VehicleModel>>(
   (ref) => ref.watch(catalogRepositoryProvider).vehicleModels(),
+);
+
+final levelsProvider = FutureProvider<List<CustomerLevel>>(
+  (ref) => ref.watch(catalogRepositoryProvider).levels(),
 );
 
 final centreProvider = FutureProvider<CentreInfo>(

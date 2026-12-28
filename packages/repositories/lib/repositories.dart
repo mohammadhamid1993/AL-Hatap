@@ -5,6 +5,7 @@ export 'src/cart_repository.dart';
 export 'src/catalog_repository.dart';
 export 'src/centre_repository.dart';
 export 'src/changes_repository.dart';
+export 'src/comment_repository.dart';
 export 'src/customer_repository.dart';
 export 'src/operations_repository.dart';
 export 'src/order_repository.dart';

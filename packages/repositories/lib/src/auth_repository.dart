@@ -23,22 +23,27 @@ class AuthRepository {
         .handleError((Object _) {});
   }
 
-  Future<void> signIn(String phone, String password) => guard(
-    () => _client.auth.signInWithPassword(
-      email: _address(phone),
-      password: password,
-    ),
-  );
+  /// [captcha] is Turnstile's answer, where the project asks for one.
+  Future<void> signIn(String phone, String password, {String? captcha}) =>
+      guard(
+        () => _client.auth.signInWithPassword(
+          email: _address(phone),
+          password: password,
+          captchaToken: captcha,
+        ),
+      );
 
   Future<void> signUp({
     required String name,
     required String phone,
     required String password,
+    String? captcha,
   }) => guard(
     () => _client.auth.signUp(
       email: _address(phone),
       password: password,
       data: {'full_name': name.trim()},
+      captchaToken: captcha,
     ),
   );
 
@@ -56,11 +61,13 @@ class AuthRepository {
     required String phone,
     required String current,
     required String replacement,
+    String? captcha,
   }) => guard(() async {
     // Proves that whoever holds the unlocked phone also knows the password.
     await _client.auth.signInWithPassword(
       email: _address(phone),
       password: current,
+      captchaToken: captcha,
     );
     await _client.auth.updateUser(UserAttributes(password: replacement));
   });
@@ -98,8 +105,34 @@ class AuthRepository {
     if (photos.isNotEmpty) {
       await folder.remove([for (final file in photos) '$userId/${file.name}']);
     }
+    final pictures = _client.storage.from('avatars');
+    // Row policies show people only their own.
+    final own = await pictures.list();
+    if (own.isNotEmpty) {
+      await pictures.remove([for (final file in own) file.name]);
+    }
     await _client.rpc<void>('delete_my_account');
     await signOut();
+  });
+
+  /// Shows [photo] with the customer's name, or nothing when null.
+  Future<void> setAvatar(Photo? photo, {String? previous}) => guard(() async {
+    final files = _client.storage.from('avatars');
+    String? path;
+    if (photo != null) {
+      final type = photo.mimeType.split('/').last;
+      path = '${newId()}.${type == 'jpeg' ? 'jpg' : type}';
+      await files.uploadBinary(
+        path,
+        photo.bytes,
+        fileOptions: FileOptions(contentType: photo.mimeType),
+      );
+    }
+    await _client
+        .from('profiles')
+        .update({'avatar_path': path})
+        .eq('user_id', userId!);
+    if (previous != null) await files.remove([previous]);
   });
 
   /// Returns the stored path.

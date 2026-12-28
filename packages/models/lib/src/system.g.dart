@@ -16,6 +16,11 @@ _CentreInfo _$CentreInfoFromJson(Map<String, dynamic> json) => _CentreInfo(
   deliveryRetentionDays: (json['delivery_retention_days'] as num).toInt(),
   oilChangeIntervalDays:
       (json['oil_change_interval_days'] as num?)?.toInt() ?? 90,
+  aboutAr: json['about_ar'] as String?,
+  aboutEn: json['about_en'] as String?,
+  referralAmount: (json['referral_amount'] as num?)?.toInt(),
+  referralValidDays: (json['referral_valid_days'] as num?)?.toInt() ?? 60,
+  commentsEnabled: json['comments_enabled'] as bool? ?? true,
 );
 
 Map<String, dynamic> _$CentreInfoToJson(_CentreInfo instance) =>
@@ -28,7 +33,33 @@ Map<String, dynamic> _$CentreInfoToJson(_CentreInfo instance) =>
       'loyalty_required_count': instance.loyaltyRequiredCount,
       'delivery_retention_days': instance.deliveryRetentionDays,
       'oil_change_interval_days': instance.oilChangeIntervalDays,
+      'about_ar': instance.aboutAr,
+      'about_en': instance.aboutEn,
+      'referral_amount': instance.referralAmount,
+      'referral_valid_days': instance.referralValidDays,
     };
+
+_CustomerLevel _$CustomerLevelFromJson(Map<String, dynamic> json) =>
+    _CustomerLevel(
+      id: $enumDecode(_$LevelIdEnumMap, json['id']),
+      minVisits: (json['min_visits'] as num).toInt(),
+      perksAr: json['perks_ar'] as String?,
+      perksEn: json['perks_en'] as String?,
+    );
+
+Map<String, dynamic> _$CustomerLevelToJson(_CustomerLevel instance) =>
+    <String, dynamic>{
+      'id': _$LevelIdEnumMap[instance.id]!,
+      'min_visits': instance.minVisits,
+      'perks_ar': instance.perksAr,
+      'perks_en': instance.perksEn,
+    };
+
+const _$LevelIdEnumMap = {
+  LevelId.silver: 'silver',
+  LevelId.gold: 'gold',
+  LevelId.diamond: 'diamond',
+};
 
 _AppNotification _$AppNotificationFromJson(Map<String, dynamic> json) =>
     _AppNotification(
@@ -70,5 +101,16 @@ const _$NotificationTypeEnumMap = {
   NotificationType.reminder: 'reminder',
   NotificationType.product: 'product',
   NotificationType.test: 'test',
+  NotificationType.message: 'message',
+  NotificationType.extra: 'extra',
+  NotificationType.productComment: 'product_comment',
+  NotificationType.serviceComment: 'service_comment',
+  NotificationType.referral: 'referral',
+  NotificationType.staffBooking: 'staff_booking',
+  NotificationType.staffOrder: 'staff_order',
+  NotificationType.staffComment: 'staff_comment',
+  NotificationType.staffReview: 'staff_review',
+  NotificationType.staffRequest: 'staff_request',
+  NotificationType.staffSecurity: 'staff_security',
   NotificationType.other: 'other',
 };
