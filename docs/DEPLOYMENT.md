@@ -37,7 +37,7 @@ select private.grant_admin('07XXXXXXXXX');
 
 | الاسم | النوع |
 | --- | --- |
-| `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | Variable |
+| `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | Variable، اختياريان. القيم الافتراضية في `tool/write_config.sh` |
 | `ONESIGNAL_APP_ID`, `MAP_TILE_URL` | Variable، اختياريان |
 | `CLOUDFLARE_ACCOUNT_ID` | Secret |
 | `CLOUDFLARE_API_TOKEN` بصلاحية Cloudflare Pages: Edit فقط | Secret |

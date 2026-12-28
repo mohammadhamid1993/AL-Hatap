@@ -4,7 +4,9 @@
 set -euo pipefail
 
 app="$1"
-: "${SUPABASE_URL:?is not set}" "${SUPABASE_PUBLISHABLE_KEY:?is not set}"
+# The AL-HATAP project. Both values are public: every visitor receives them.
+export SUPABASE_URL="${SUPABASE_URL:-https://pihhqodtccigchwxvweq.supabase.co}"
+export SUPABASE_PUBLISHABLE_KEY="${SUPABASE_PUBLISHABLE_KEY:-sb_publishable_TmPATaP_rjqA_nGayqLhCQ_1F60ZY_J}"
 jq -n --arg app "$app" '{
   APP_ENV: "production",
   SUPABASE_URL: env.SUPABASE_URL,
