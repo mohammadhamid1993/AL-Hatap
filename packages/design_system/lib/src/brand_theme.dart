@@ -67,6 +67,7 @@ abstract final class BrandTheme {
       Typography.material2021().englishLike.merge(base.textTheme),
     );
     final buttonText = text.labelLarge;
+    final light = scheme.brightness == Brightness.light;
 
     return base.copyWith(
       scaffoldBackgroundColor: scheme.surface,
@@ -80,17 +81,24 @@ abstract final class BrandTheme {
       ),
       cardTheme: CardThemeData(
         color: scheme.surfaceContainer,
-        elevation: 0,
+        // A soft shadow lifts white cards. Navy ones need an outline.
+        elevation: light ? 3 : 0,
+        shadowColor: BrandColors.navy.withValues(alpha: 0.18),
+        surfaceTintColor: Colors.transparent,
         margin: EdgeInsets.zero,
         clipBehavior: Clip.antiAlias,
         shape: RoundedRectangleBorder(
           borderRadius: Radii.card,
-          side: BorderSide(color: scheme.outlineVariant),
+          side: light
+              ? BorderSide.none
+              : BorderSide(color: scheme.outlineVariant),
         ),
       ),
       dividerTheme: DividerThemeData(color: scheme.outlineVariant, space: 1),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
+          backgroundColor: scheme.secondary,
+          foregroundColor: scheme.onSecondary,
           minimumSize: _controlSize,
           shape: _controlShape,
           textStyle: buttonText,
@@ -118,9 +126,24 @@ abstract final class BrandTheme {
           shape: _controlShape,
           textStyle: buttonText,
           foregroundColor: scheme.onSurface,
-          selectedBackgroundColor: scheme.primary,
-          selectedForegroundColor: scheme.onPrimary,
+          selectedBackgroundColor: scheme.secondary,
+          selectedForegroundColor: scheme.onSecondary,
           side: BorderSide(color: scheme.outline),
+        ),
+      ),
+      chipTheme: ChipThemeData(
+        backgroundColor: scheme.surfaceContainer,
+        selectedColor: scheme.secondary,
+        checkmarkColor: scheme.onSecondary,
+        showCheckmark: false,
+        shape: _controlShape,
+        side: BorderSide(color: scheme.outlineVariant),
+        labelStyle: text.labelLarge?.copyWith(
+          color: WidgetStateColor.resolveWith(
+            (states) => states.contains(WidgetState.selected)
+                ? scheme.onSecondary
+                : scheme.onSurface,
+          ),
         ),
       ),
       inputDecorationTheme: InputDecorationThemeData(

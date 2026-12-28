@@ -645,4 +645,260 @@ class CustomerL10nEn extends CustomerL10n {
 
   @override
   String get pushTitle => 'Turn on notifications';
+
+  @override
+  String get heroTitle => 'Quality oil changes';
+
+  @override
+  String get heroMessage => 'Better performance for your engine';
+
+  @override
+  String get loyaltyJoin =>
+      'Create an account and your card fills up with every oil change.';
+
+  @override
+  String get loyaltyStart =>
+      'Your card starts with your first oil change. Been here before? Link your visits with an invitation code.';
+
+  @override
+  String get linkVisits => 'Link earlier visits';
+
+  @override
+  String get oilTitle => 'Next oil change';
+
+  @override
+  String get oilNone =>
+      'After your first oil change here, the next one shows up in this place and we remind you in time.';
+
+  @override
+  String get oilOther => 'Another car';
+
+  @override
+  String get oilOff => 'Reminder is off';
+
+  @override
+  String get oilRemind => 'Remind me in time';
+
+  @override
+  String get oilRemindHelp =>
+      'A notification 7 days before, 1 day before and on the day.';
+
+  @override
+  String get oilEdit => 'Change date';
+
+  @override
+  String get oilDate => 'Next change';
+
+  @override
+  String get chooseDate => 'Choose a date';
+
+  @override
+  String get includes => 'What is included';
+
+  @override
+  String get expectedDuration => 'Expected duration';
+
+  @override
+  String get stepService => 'Service';
+
+  @override
+  String get stepTime => 'Time';
+
+  @override
+  String get stepConfirm => 'Confirm';
+
+  @override
+  String get next => 'Continue';
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get chooseServiceFirst => 'Choose at least one service.';
+
+  @override
+  String get chooseVehicleFirst => 'Add your car to continue.';
+
+  @override
+  String get chooseTimeFirst => 'Choose a day and a time.';
+
+  @override
+  String get time => 'Appointment';
+
+  @override
+  String get tabAll => 'All';
+
+  @override
+  String get tabActive => 'In progress';
+
+  @override
+  String get tabDone => 'Completed';
+
+  @override
+  String get nothingInTab => 'Nothing here right now.';
+
+  @override
+  String get bookAgain => 'Book again';
+
+  @override
+  String get rateBooking => 'How was our service?';
+
+  @override
+  String get rateOrder => 'How was your order?';
+
+  @override
+  String get rateMessage =>
+      'Your opinion reaches the centre and helps us improve.';
+
+  @override
+  String get rateComment => 'Tell us more (optional)';
+
+  @override
+  String get rateSend => 'Send review';
+
+  @override
+  String get rateThanks => 'Thank you. The centre has your review.';
+
+  @override
+  String get yourReview => 'Your review';
+
+  @override
+  String get rateNow => 'Rate now';
+
+  @override
+  String get coupon => 'Discount code';
+
+  @override
+  String get couponApply => 'Apply';
+
+  @override
+  String get couponRemove => 'Remove code';
+
+  @override
+  String get favorites => 'Favorites';
+
+  @override
+  String get favoriteAdd => 'Add to favorites';
+
+  @override
+  String get favoriteRemove => 'Remove from favorites';
+
+  @override
+  String get favoritesEmptyTitle => 'No saved products';
+
+  @override
+  String get favoritesEmptyMessage =>
+      'Tap the heart on a product to keep it here. We tell you when it is back or costs less.';
+
+  @override
+  String get historyDocument => 'Service record';
+
+  @override
+  String get historyShare => 'Save or share PDF';
+
+  @override
+  String get historyOpen => 'View and download record';
+
+  @override
+  String get historyTotal => 'Total paid';
+
+  @override
+  String get plate => 'Plate';
+
+  @override
+  String get pushTest => 'Send a test notification';
+
+  @override
+  String get pushTestSent =>
+      'It is on its way to this phone. If it does not show within a minute, allow notifications for the app or browser in the phone settings and turn battery saving off for it.';
+
+  @override
+  String get pushTestNotSubscribed =>
+      'No device of yours is subscribed. Turn notifications off and on again, then retry.';
+
+  @override
+  String get pushTestSlow =>
+      'The notification service has not answered yet. Try again shortly.';
+
+  @override
+  String get pushFailed =>
+      'Notifications outside the app could not start on this device. Everything still shows on this page. Reopen the app, and tell the centre if it goes on.';
+
+  @override
+  String get pushUnsupported =>
+      'This browser has no support for notifications. Install the app on your phone or open it in Chrome.';
+
+  @override
+  String get ourServices => 'Our services';
+
+  @override
+  String get askUs => 'Ask the centre';
+
+  @override
+  String oilDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days left',
+      one: '1 day left',
+      zero: 'Due today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String oilDaysLate(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days late',
+      one: '1 day late',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String oilDueOn(String date) {
+    return 'Next change: $date';
+  }
+
+  @override
+  String oilLast(String date) {
+    return 'Last change: $date';
+  }
+
+  @override
+  String endsInDays(String days, String hours) {
+    return 'Ends in ${days}d ${hours}h';
+  }
+
+  @override
+  String endsInHours(String hours, String minutes) {
+    return 'Ends in ${hours}h ${minutes}m';
+  }
+
+  @override
+  String moreItems(String count) {
+    return '+$count more';
+  }
+
+  @override
+  String stepOf(String step, String name) {
+    return 'Step $step of 3: $name';
+  }
+
+  @override
+  String pushTestFailed(String code) {
+    return 'The notification service refused it ($code). Tell the centre this code.';
+  }
+
+  @override
+  String stars(String count) {
+    return '$count out of 5';
+  }
+
+  @override
+  String historyMade(String date) {
+    return 'Made on $date';
+  }
 }

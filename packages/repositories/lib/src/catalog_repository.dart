@@ -126,10 +126,14 @@ class CatalogRepository {
   }
 
   /// Products no longer for sale are left out.
-  Future<List<Product>> productsById(List<String> ids) async {
+  /// [copy] names the offline copy, one for each list of ids.
+  Future<List<Product>> productsById(
+    List<String> ids, {
+    String copy = 'ids',
+  }) async {
     if (ids.isEmpty) return const [];
     final rows = await _cache.read(
-      'products.ids',
+      'products.$copy',
       () => _client
           .from('products')
           .select(_productColumns)

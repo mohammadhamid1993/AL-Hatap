@@ -16,8 +16,10 @@ import 'features/orders/orders_screen.dart';
 import 'features/services/services_screen.dart';
 import 'features/store/cart_screen.dart';
 import 'features/store/checkout_screen.dart';
+import 'features/store/favorites_screen.dart';
 import 'features/store/product_screen.dart';
 import 'features/store/store_screen.dart';
+import 'features/vehicles/history_screen.dart';
 import 'features/vehicles/vehicles_screen.dart';
 import 'routes.dart';
 import 'shell/customer_shell.dart';
@@ -32,6 +34,7 @@ GoRouter createRouter({String? initialLocation}) => GoRouter(
       branches: [
         _branch(Routes.home, const HomeScreen()),
         _branch(Routes.services, const ServicesScreen(), [
+          _page('category/:id', (state) => CategoryScreen(id: _id(state))),
           _page('item/:id', (state) => ServiceScreen(id: _id(state))),
         ]),
         _branch(Routes.store, const StoreScreen(), [
@@ -46,7 +49,10 @@ GoRouter createRouter({String? initialLocation}) => GoRouter(
             (state) => NewBookingScreen(
               // A new page for each starting service.
               key: state.pageKey,
-              serviceId: state.uri.queryParameters['service'],
+              serviceIds: [
+                ...?state.uri.queryParameters['service']?.split(','),
+              ],
+              vehicleId: state.uri.queryParameters['car'],
             ),
           ),
           _page('view/:id', (state) => BookingScreen(id: _id(state))),
@@ -57,8 +63,11 @@ GoRouter createRouter({String? initialLocation}) => GoRouter(
           _page('profile', (_) => const ProfileScreen()),
           _page('vehicles', (_) => const VehiclesScreen(), [
             _page('new', (_) => const NewVehicleScreen()),
-            _page('view/:id', (state) => VehicleScreen(id: _id(state))),
+            _page('view/:id', (state) => VehicleScreen(id: _id(state)), [
+              _page('history', (state) => HistoryScreen(id: _id(state))),
+            ]),
           ]),
+          _page('favorites', (_) => const FavoritesScreen()),
           _page('orders', (_) => const OrdersScreen(), [
             _page('view/:id', (state) => OrderScreen(id: _id(state))),
           ]),

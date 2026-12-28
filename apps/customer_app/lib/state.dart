@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart';
 import 'package:models/models.dart';
 import 'package:repositories/repositories.dart';
 import 'package:shared/shared.dart';
@@ -42,6 +43,59 @@ final ordersProvider = _mine(
 final notificationsProvider = _mine(
   (ref, id) => ref.watch(customerRepositoryProvider).notifications(id),
 );
+
+final oilRemindersProvider = _mine(
+  (ref, id) => ref.watch(customerRepositoryProvider).oilReminders(id),
+);
+final reviewsProvider = _mine(
+  (ref, id) => ref.watch(customerRepositoryProvider).reviews(id),
+);
+
+/// Ids of saved products, newest first.
+final favoritesProvider =
+    AsyncNotifierProvider<FavoritesController, List<String>>(
+      FavoritesController.new,
+    );
+
+class FavoritesController extends AsyncNotifier<List<String>> {
+  @override
+  Future<List<String>> build() async {
+    final profile = await ref.watch(profileProvider.future);
+    return profile == null
+        ? const []
+        : ref.watch(customerRepositoryProvider).favorites(profile.id);
+  }
+
+  /// Shows at once and goes back if the server refuses.
+  Future<void> toggle(String productId) async {
+    final profile = await ref.read(profileProvider.future);
+    if (profile == null) return;
+    final before = await future;
+    final saved = !before.contains(productId);
+    state = AsyncData([
+      if (saved) productId,
+      ...before.where((id) => id != productId),
+    ]);
+    try {
+      await ref
+          .read(customerRepositoryProvider)
+          .setFavorite(profile.id, productId, saved: saved);
+    } on Object {
+      state = AsyncData(before);
+      rethrow;
+    }
+  }
+}
+
+final favoriteProductsProvider = FutureProvider<List<Product>>((ref) async {
+  final ids = await ref.watch(favoritesProvider.future);
+  final products = await ref
+      .watch(catalogRepositoryProvider)
+      .productsById(ids, copy: 'favorites');
+  return [
+    for (final id in ids) ...products.where((product) => product.id == id),
+  ];
+});
 
 final loyaltyProvider = FutureProvider<LoyaltyStatus?>((ref) async {
   final profile = await ref.watch(profileProvider.future);
@@ -97,10 +151,15 @@ class ProductListController extends AsyncNotifier<ProductPage> {
   final ProductQuery query;
   int _page = 0;
 
+  /// Loading again brings back as many pages as were open.
   @override
-  Future<ProductPage> build() {
-    _page = 0;
-    return _load(const []);
+  Future<ProductPage> build() async {
+    var loaded = const ProductPage([], hasMore: true);
+    final last = _page;
+    for (_page = 0; ; _page++) {
+      loaded = await _load(loaded.items);
+      if (_page == last || !loaded.hasMore) return loaded;
+    }
   }
 
   Future<ProductPage> _load(List<Product> before) async {
@@ -201,17 +260,49 @@ final cartProductsProvider = FutureProvider<Map<String, Product>>((ref) async {
   return {for (final product in products) product.id: product};
 });
 
-final quoteProvider = FutureProvider.autoDispose
-    .family<Quote, ({FulfillmentMethod method, String? governorateId})>((
-      ref,
-      key,
-    ) async {
-      final lines = ref.watch(cartProvider);
-      // Emptied by the order just sent.
-      if (lines.isEmpty) {
-        return const Quote(subtotal: 0, deliveryFee: 0, total: 0);
-      }
-      return ref
-          .watch(orderRepositoryProvider)
-          .quote(lines, key.method, governorateId: key.governorateId);
-    });
+typedef QuoteKey = ({
+  FulfillmentMethod method,
+  String? governorateId,
+  String? coupon,
+});
+
+final quoteProvider = FutureProvider.autoDispose.family<Quote, QuoteKey>((
+  ref,
+  key,
+) async {
+  final lines = ref.watch(cartProvider);
+  // Emptied by the order just sent.
+  if (lines.isEmpty) {
+    return const Quote(subtotal: 0, deliveryFee: 0, total: 0);
+  }
+  return ref
+      .watch(orderRepositoryProvider)
+      .quote(
+        lines,
+        key.method,
+        governorateId: key.governorateId,
+        coupon: key.coupon,
+      );
+});
+
+/// What to load again when a table changes on the server.
+final liveTables = <String, List<ProviderOrFamily>>{
+  'bookings': [bookingsProvider, slotsProvider],
+  'orders': [ordersProvider],
+  'notifications': [notificationsProvider],
+  'service_records': [serviceRecordsProvider],
+  'loyalty_accounts': [loyaltyProvider],
+  'loyalty_rewards': [loyaltyProvider],
+  'oil_reminders': [oilRemindersProvider],
+  'reviews': [reviewsProvider],
+  'products': [
+    featuredProvider,
+    productProvider,
+    productListProvider,
+    cartProductsProvider,
+    favoriteProductsProvider,
+    quoteProvider,
+  ],
+  'services': [servicesProvider],
+  'banners': [offersProvider],
+};

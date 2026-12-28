@@ -1408,7 +1408,8 @@ as String?,
 /// @nodoc
 mixin _$OrderItem {
 
- String get id; String get productId; String get nameAr; String? get nameEn; int get unitPrice; int get quantity; int get lineTotal;
+ String get id; String get productId; String get nameAr; String? get nameEn; int get unitPrice; int get quantity; int get lineTotal;/// Null once the product is gone.
+@JsonKey(readValue: _picture, includeToJson: false) String? get imagePath;
 /// Create a copy of OrderItem
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1422,20 +1423,20 @@ $OrderItemCopyWith<OrderItem> get copyWith => _$OrderItemCopyWithImpl<OrderItem>
 @override
 bool operator ==(Object other) {
   final _this = this as OrderItem;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrderItem&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.productId, _this.productId) || other.productId == _this.productId)&&(identical(other.nameAr, _this.nameAr) || other.nameAr == _this.nameAr)&&(identical(other.nameEn, _this.nameEn) || other.nameEn == _this.nameEn)&&(identical(other.unitPrice, _this.unitPrice) || other.unitPrice == _this.unitPrice)&&(identical(other.quantity, _this.quantity) || other.quantity == _this.quantity)&&(identical(other.lineTotal, _this.lineTotal) || other.lineTotal == _this.lineTotal));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrderItem&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.productId, _this.productId) || other.productId == _this.productId)&&(identical(other.nameAr, _this.nameAr) || other.nameAr == _this.nameAr)&&(identical(other.nameEn, _this.nameEn) || other.nameEn == _this.nameEn)&&(identical(other.unitPrice, _this.unitPrice) || other.unitPrice == _this.unitPrice)&&(identical(other.quantity, _this.quantity) || other.quantity == _this.quantity)&&(identical(other.lineTotal, _this.lineTotal) || other.lineTotal == _this.lineTotal)&&(identical(other.imagePath, _this.imagePath) || other.imagePath == _this.imagePath));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as OrderItem;
-  return Object.hash(runtimeType,_this.id,_this.productId,_this.nameAr,_this.nameEn,_this.unitPrice,_this.quantity,_this.lineTotal);
+  return Object.hash(runtimeType,_this.id,_this.productId,_this.nameAr,_this.nameEn,_this.unitPrice,_this.quantity,_this.lineTotal,_this.imagePath);
 }
 
 @override
 String toString() {
   final _this = this as OrderItem;
-  return 'OrderItem(id: ${_this.id}, productId: ${_this.productId}, nameAr: ${_this.nameAr}, nameEn: ${_this.nameEn}, unitPrice: ${_this.unitPrice}, quantity: ${_this.quantity}, lineTotal: ${_this.lineTotal})';
+  return 'OrderItem(id: ${_this.id}, productId: ${_this.productId}, nameAr: ${_this.nameAr}, nameEn: ${_this.nameEn}, unitPrice: ${_this.unitPrice}, quantity: ${_this.quantity}, lineTotal: ${_this.lineTotal}, imagePath: ${_this.imagePath})';
 }
 
 
@@ -1446,7 +1447,7 @@ abstract mixin class $OrderItemCopyWith<$Res>  {
   factory $OrderItemCopyWith(OrderItem value, $Res Function(OrderItem) _then) = _$OrderItemCopyWithImpl;
 @useResult
 $Res call({
- String id, String productId, String nameAr, String? nameEn, int unitPrice, int quantity, int lineTotal
+ String id, String productId, String nameAr, String? nameEn, int unitPrice, int quantity, int lineTotal,@JsonKey(readValue: _picture, includeToJson: false) String? imagePath
 });
 
 
@@ -1463,7 +1464,7 @@ class _$OrderItemCopyWithImpl<$Res>
 
 /// Create a copy of OrderItem
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? productId = null,Object? nameAr = null,Object? nameEn = freezed,Object? unitPrice = null,Object? quantity = null,Object? lineTotal = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? productId = null,Object? nameAr = null,Object? nameEn = freezed,Object? unitPrice = null,Object? quantity = null,Object? lineTotal = null,Object? imagePath = freezed,}) {
   return _then(OrderItem(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,productId: null == productId ? _self.productId : productId // ignore: cast_nullable_to_non_nullable
@@ -1472,7 +1473,8 @@ as String,nameEn: freezed == nameEn ? _self.nameEn : nameEn // ignore: cast_null
 as String?,unitPrice: null == unitPrice ? _self.unitPrice : unitPrice // ignore: cast_nullable_to_non_nullable
 as int,quantity: null == quantity ? _self.quantity : quantity // ignore: cast_nullable_to_non_nullable
 as int,lineTotal: null == lineTotal ? _self.lineTotal : lineTotal // ignore: cast_nullable_to_non_nullable
-as int,
+as int,imagePath: freezed == imagePath ? _self.imagePath : imagePath // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -1557,10 +1559,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String productId,  String nameAr,  String? nameEn,  int unitPrice,  int quantity,  int lineTotal)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String productId,  String nameAr,  String? nameEn,  int unitPrice,  int quantity,  int lineTotal, @JsonKey(readValue: _picture, includeToJson: false)  String? imagePath)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _OrderItem() when $default != null:
-return $default(_that.id,_that.productId,_that.nameAr,_that.nameEn,_that.unitPrice,_that.quantity,_that.lineTotal);case _:
+return $default(_that.id,_that.productId,_that.nameAr,_that.nameEn,_that.unitPrice,_that.quantity,_that.lineTotal,_that.imagePath);case _:
   return orElse();
 
 }
@@ -1578,10 +1580,10 @@ return $default(_that.id,_that.productId,_that.nameAr,_that.nameEn,_that.unitPri
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String productId,  String nameAr,  String? nameEn,  int unitPrice,  int quantity,  int lineTotal)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String productId,  String nameAr,  String? nameEn,  int unitPrice,  int quantity,  int lineTotal, @JsonKey(readValue: _picture, includeToJson: false)  String? imagePath)  $default,) {final _that = this;
 switch (_that) {
 case _OrderItem():
-return $default(_that.id,_that.productId,_that.nameAr,_that.nameEn,_that.unitPrice,_that.quantity,_that.lineTotal);case _:
+return $default(_that.id,_that.productId,_that.nameAr,_that.nameEn,_that.unitPrice,_that.quantity,_that.lineTotal,_that.imagePath);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1598,10 +1600,10 @@ return $default(_that.id,_that.productId,_that.nameAr,_that.nameEn,_that.unitPri
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String productId,  String nameAr,  String? nameEn,  int unitPrice,  int quantity,  int lineTotal)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String productId,  String nameAr,  String? nameEn,  int unitPrice,  int quantity,  int lineTotal, @JsonKey(readValue: _picture, includeToJson: false)  String? imagePath)?  $default,) {final _that = this;
 switch (_that) {
 case _OrderItem() when $default != null:
-return $default(_that.id,_that.productId,_that.nameAr,_that.nameEn,_that.unitPrice,_that.quantity,_that.lineTotal);case _:
+return $default(_that.id,_that.productId,_that.nameAr,_that.nameEn,_that.unitPrice,_that.quantity,_that.lineTotal,_that.imagePath);case _:
   return null;
 
 }
@@ -1613,7 +1615,7 @@ return $default(_that.id,_that.productId,_that.nameAr,_that.nameEn,_that.unitPri
 @JsonSerializable()
 
 class _OrderItem implements OrderItem {
-  const _OrderItem({required this.id, required this.productId, required this.nameAr, this.nameEn, required this.unitPrice, required this.quantity, required this.lineTotal});
+  const _OrderItem({required this.id, required this.productId, required this.nameAr, this.nameEn, required this.unitPrice, required this.quantity, required this.lineTotal, @JsonKey(readValue: _picture, includeToJson: false) this.imagePath});
   factory _OrderItem.fromJson(Map<String, dynamic> json) => _$OrderItemFromJson(json);
 
 @override final  String id;
@@ -1623,6 +1625,8 @@ class _OrderItem implements OrderItem {
 @override final  int unitPrice;
 @override final  int quantity;
 @override final  int lineTotal;
+/// Null once the product is gone.
+@override@JsonKey(readValue: _picture, includeToJson: false) final  String? imagePath;
 
 /// Create a copy of OrderItem
 /// with the given fields replaced by the non-null parameter values.
@@ -1637,18 +1641,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrderItem&&(identical(other.id, id) || other.id == id)&&(identical(other.productId, productId) || other.productId == productId)&&(identical(other.nameAr, nameAr) || other.nameAr == nameAr)&&(identical(other.nameEn, nameEn) || other.nameEn == nameEn)&&(identical(other.unitPrice, unitPrice) || other.unitPrice == unitPrice)&&(identical(other.quantity, quantity) || other.quantity == quantity)&&(identical(other.lineTotal, lineTotal) || other.lineTotal == lineTotal));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrderItem&&(identical(other.id, id) || other.id == id)&&(identical(other.productId, productId) || other.productId == productId)&&(identical(other.nameAr, nameAr) || other.nameAr == nameAr)&&(identical(other.nameEn, nameEn) || other.nameEn == nameEn)&&(identical(other.unitPrice, unitPrice) || other.unitPrice == unitPrice)&&(identical(other.quantity, quantity) || other.quantity == quantity)&&(identical(other.lineTotal, lineTotal) || other.lineTotal == lineTotal)&&(identical(other.imagePath, imagePath) || other.imagePath == imagePath));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,productId,nameAr,nameEn,unitPrice,quantity,lineTotal);
+    return Object.hash(runtimeType,id,productId,nameAr,nameEn,unitPrice,quantity,lineTotal,imagePath);
 }
 
 @override
 String toString() {
-    return 'OrderItem(id: $id, productId: $productId, nameAr: $nameAr, nameEn: $nameEn, unitPrice: $unitPrice, quantity: $quantity, lineTotal: $lineTotal)';
+    return 'OrderItem(id: $id, productId: $productId, nameAr: $nameAr, nameEn: $nameEn, unitPrice: $unitPrice, quantity: $quantity, lineTotal: $lineTotal, imagePath: $imagePath)';
 }
 
 
@@ -1659,7 +1663,7 @@ abstract mixin class _$OrderItemCopyWith<$Res> implements $OrderItemCopyWith<$Re
   factory _$OrderItemCopyWith(_OrderItem value, $Res Function(_OrderItem) _then) = __$OrderItemCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String productId, String nameAr, String? nameEn, int unitPrice, int quantity, int lineTotal
+ String id, String productId, String nameAr, String? nameEn, int unitPrice, int quantity, int lineTotal,@JsonKey(readValue: _picture, includeToJson: false) String? imagePath
 });
 
 
@@ -1676,7 +1680,7 @@ class __$OrderItemCopyWithImpl<$Res>
 
 /// Create a copy of OrderItem
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? productId = null,Object? nameAr = null,Object? nameEn = freezed,Object? unitPrice = null,Object? quantity = null,Object? lineTotal = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? productId = null,Object? nameAr = null,Object? nameEn = freezed,Object? unitPrice = null,Object? quantity = null,Object? lineTotal = null,Object? imagePath = freezed,}) {
   return _then(_OrderItem(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,productId: null == productId ? _self.productId : productId // ignore: cast_nullable_to_non_nullable
@@ -1685,7 +1689,8 @@ as String,nameEn: freezed == nameEn ? _self.nameEn : nameEn // ignore: cast_null
 as String?,unitPrice: null == unitPrice ? _self.unitPrice : unitPrice // ignore: cast_nullable_to_non_nullable
 as int,quantity: null == quantity ? _self.quantity : quantity // ignore: cast_nullable_to_non_nullable
 as int,lineTotal: null == lineTotal ? _self.lineTotal : lineTotal // ignore: cast_nullable_to_non_nullable
-as int,
+as int,imagePath: freezed == imagePath ? _self.imagePath : imagePath // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

@@ -61,6 +61,8 @@ class OneSignalPushService implements PushService {
           {
                 'appId': appId,
                 // Its own scope, away from the pages people visit.
+                // The paths below, whatever kind of site the dashboard says.
+                'serviceWorkerOverrideForTypical': true,
                 'serviceWorkerPath': 'push/onesignal/OneSignalSDKWorker.js',
                 'serviceWorkerParam': {'scope': '/push/onesignal/'},
               }.jsify()!
@@ -81,9 +83,8 @@ class OneSignalPushService implements PushService {
   @override
   Future<PushStatus> status() async {
     final sdk = _sdk;
-    if (sdk == null || !sdk.notifications.isPushSupported()) {
-      return PushStatus.unavailable;
-    }
+    if (sdk == null) return PushStatus.failed;
+    if (!sdk.notifications.isPushSupported()) return PushStatus.unsupported;
     return switch (web.Notification.permission) {
       'denied' => PushStatus.blocked,
       'granted' when sdk.user.subscription.optedIn ?? false => PushStatus.on,

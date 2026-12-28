@@ -1,10 +1,14 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import 'booking_status.dart';
+import 'catalog.dart';
 import 'people.dart';
 
 part 'bookings.freezed.dart';
 part 'bookings.g.dart';
+
+Object? _picture(Map<dynamic, dynamic> row, String _) =>
+    firstPicture(row['services'], 'service_images');
 
 /// A booked service as it was at the time.
 @freezed
@@ -18,6 +22,9 @@ abstract class BookedService with _$BookedService {
     @Default(false) bool priceIsStarting,
     required int durationMinutes,
     @Default(false) bool countsForLoyalty,
+
+    /// Null once the service is gone.
+    @JsonKey(readValue: _picture, includeToJson: false) String? imagePath,
   }) = _BookedService;
 
   factory BookedService.fromJson(Map<String, dynamic> json) =>

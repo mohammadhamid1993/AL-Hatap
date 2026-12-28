@@ -13,4 +13,7 @@ enum OrderStatus {
   const OrderStatus(this.wireValue);
 
   final String wireValue;
+
+  bool get isFinal =>
+      this == completed || this == rejected || this == cancelled;
 }

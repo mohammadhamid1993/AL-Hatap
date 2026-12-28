@@ -87,6 +87,7 @@ _OrderItem _$OrderItemFromJson(Map<String, dynamic> json) => _OrderItem(
   unitPrice: (json['unit_price'] as num).toInt(),
   quantity: (json['quantity'] as num).toInt(),
   lineTotal: (json['line_total'] as num).toInt(),
+  imagePath: _picture(json, 'image_path') as String?,
 );
 
 Map<String, dynamic> _$OrderItemToJson(_OrderItem instance) =>

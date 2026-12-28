@@ -1,4 +1,5 @@
 import 'package:core/core.dart';
+import 'package:customer_app/features/home/offer_slides.dart';
 import 'package:customer_app/features/store/cart_screen.dart';
 import 'package:customer_app/install/install_prompt.dart';
 import 'package:customer_app/install/install_service.dart';
@@ -37,6 +38,7 @@ void main() {
 
   testWidgets('offers move on by themselves until paused', (tester) async {
     await tester.pumpApp(server);
+    await tester.scrollTo(find.byType(OfferSlides));
     expect(find.text('خصم على فلتر الهواء لجميع السيارات'), findsOneWidget);
     expect(find.text('خصم 20٪').hitTestable(), findsOneWidget);
 
@@ -155,10 +157,13 @@ void main() {
       ..slots = [slot];
     await tester.pumpApp(server, location: '/bookings/new?service=oil');
 
-    ActionButton send() =>
-        tester.widget<ActionButton>(find.byType(ActionButton));
-    await tester.scrollTo(find.byType(ActionButton));
-    expect(send().onPressed, isNull);
+    final next = find.widgetWithText(FilledButton, 'متابعة');
+    await tester.click(next);
+    expect(
+      tester.widget<FilledButton>(next).onPressed,
+      isNull,
+      reason: 'no time chosen yet',
+    );
 
     final days = find.descendant(
       of: find.byWidgetPredicate(
@@ -168,6 +173,7 @@ void main() {
     );
     await tester.click(days.first);
     await tester.click(find.textContaining('12:00'));
+    await tester.click(next);
     await tester.click(find.byType(ActionButton));
 
     expect(server.calls['book'], containsPair('vehicleId', 'car'));
@@ -175,6 +181,148 @@ void main() {
     expect(server.calls['book'], containsPair('startsAt', slot));
     expect(server.calls['book'], containsPair('useReward', false));
     expect(tester.heading, contains('1001'));
+  });
+
+  testWidgets('booking again keeps the services and the car', (tester) async {
+    server
+      ..userId = 'user'
+      ..vehicles = [car.copyWith(id: 'first'), car]
+      ..bookings = [
+        booking(
+          startsAt: DateTime.utc(2025, 1, 1, 9),
+          status: BookingStatus.completed,
+        ),
+      ]
+      ..slots = [DateTime.utc(2099, 1, 1, 9)];
+    await tester.pumpApp(server, location: '/bookings/view/booking');
+    await tester.clickText('احجز مرة أخرى');
+    await tester.clickText('متابعة');
+    await tester.click(
+      find
+          .descendant(
+            of: find.byWidgetPredicate(
+              (w) => w is ListView && w.scrollDirection == Axis.horizontal,
+            ),
+            matching: find.byType(ChoiceChip),
+          )
+          .first,
+    );
+    await tester.click(find.textContaining('12:00'));
+    await tester.clickText('متابعة');
+    await tester.click(find.byType(ActionButton));
+    expect(server.calls['book'], containsPair('vehicleId', 'car'));
+    expect(server.calls['book'], containsPair('serviceIds', ['oil']));
+  });
+
+  testWidgets('a finished booking is reviewed once', (tester) async {
+    server
+      ..userId = 'user'
+      ..bookings = [
+        booking(
+          startsAt: DateTime.utc(2025, 1, 1, 9),
+          status: BookingStatus.completed,
+        ),
+      ];
+    await tester.pumpApp(server, location: '/bookings/view/booking');
+    expect(find.text('إرسال التقييم'), findsNothing);
+    await tester.click(find.byTooltip('4 من 5'));
+    await tester.clickText('إرسال التقييم');
+    expect(server.calls['review'], {'rating': 4, 'bookingId': 'booking'});
+    expect(find.text('تقييمك'), findsOneWidget);
+    expect(find.text('إرسال التقييم'), findsNothing);
+  });
+
+  testWidgets('the oil reminder shows on the home page and can be moved', (
+    tester,
+  ) async {
+    server
+      ..userId = 'user'
+      ..reminders = [reminder(dueIn: 5)];
+    await tester.pumpApp(server);
+    await tester.scrollTo(find.text('بقيت 5 أيام'));
+    final bar = tester.widget<LinearProgressIndicator>(
+      find.byType(LinearProgressIndicator),
+    );
+    expect(bar.value, closeTo(85 / 90, 0.001));
+
+    await tester.clickText('تغيير الموعد');
+    await tester.tap(find.byType(Switch));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ActionButton, 'حفظ'));
+    await tester.pumpAndSettle();
+    expect(
+      server.calls['setOilReminder'],
+      allOf(
+        containsPair('isEnabled', false),
+        containsPair('dueOn', server.reminders.single.dueOn),
+      ),
+    );
+  });
+
+  testWidgets('guests learn what the loyalty card is for', (tester) async {
+    await tester.pumpApp(server);
+    await tester.scrollTo(find.textContaining('أنشئ حسابًا وستبدأ بطاقتك'));
+    expect(find.text('0 من 9'), findsOneWidget);
+  });
+
+  testWidgets('a product is saved, and put back if the server refuses', (
+    tester,
+  ) async {
+    server.userId = 'user';
+    await tester.pumpApp(server, location: '/store/product/filter');
+    await tester.click(find.byTooltip('أضف إلى المفضلة'));
+    expect(server.calls['favorite'], {'productId': 'filter', 'saved': true});
+    server.failure = const NetworkFailure();
+    await tester.click(find.byTooltip('إزالة من المفضلة'));
+    expect(find.byTooltip('إزالة من المفضلة'), findsOneWidget);
+    expect(find.byType(SnackBar), findsOneWidget);
+  });
+
+  testWidgets('changes made elsewhere appear by themselves', (tester) async {
+    server
+      ..userId = 'user'
+      ..orders = [order];
+    await tester.pumpApp(server, location: '/account/orders/view/order');
+    expect(find.text('قيد التجهيز'), findsNothing);
+    server
+      ..orders = [order.copyWith(status: OrderStatus.preparing)]
+      ..changes.add('orders');
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pumpAndSettle();
+    expect(find.text('قيد التجهيز'), findsWidgets);
+  });
+
+  for (final (result, text) in [
+    ((sent: true, error: null), 'أُرسل الإشعار إلى هاتفك'),
+    ((sent: false, error: 'not_subscribed'), 'لا يوجد جهاز مشترك'),
+    ((sent: false, error: 'http_400'), 'http_400'),
+  ]) {
+    testWidgets('a test notification reports back: ${result.error}', (
+      tester,
+    ) async {
+      server
+        ..userId = 'user'
+        ..testPush = result;
+      await tester.pumpApp(
+        server,
+        location: '/account/notifications',
+        push: FakePush()..now = PushStatus.on,
+      );
+      await tester.tap(find.text('أرسل إشعارًا تجريبيًا'));
+      await tester.pump(const Duration(seconds: 3));
+      await tester.pumpAndSettle();
+      expect(find.textContaining(text), findsOneWidget);
+    });
+  }
+
+  testWidgets('says so when notifications could not start', (tester) async {
+    server.userId = 'user';
+    await tester.pumpApp(
+      server,
+      location: '/account/notifications',
+      push: FakePush()..now = PushStatus.failed,
+    );
+    expect(find.textContaining('تعذّر تشغيل الإشعارات'), findsOneWidget);
   });
 
   testWidgets('a booking about to start cannot be cancelled', (tester) async {
@@ -226,13 +374,25 @@ void main() {
     expect(find.textContaining('24,000'), findsWidgets);
     await tester.click(find.widgetWithText(FilledButton, 'إتمام الطلب'));
 
+    await tester.fill('كوبون الخصم', 'WRONG');
+    await tester.click(find.widgetWithText(ActionButton, 'تطبيق'));
+    expect(find.byType(InputChip), findsNothing);
+    await tester.pump(const Duration(seconds: 6));
+    await tester.pumpAndSettle();
+    await tester.fill('كوبون الخصم', 'OIL10');
+    await tester.click(find.widgetWithText(ActionButton, 'تطبيق'));
+    expect(find.byType(InputChip), findsOneWidget);
+
     server.failure = const NetworkFailure();
     await tester.click(find.byType(ActionButton));
     final first = server.calls['order']!['requestId'];
     expect(find.byType(SnackBar), findsOneWidget);
 
+    await tester.pump(const Duration(seconds: 6));
+    await tester.pumpAndSettle();
     await tester.click(find.byType(ActionButton));
-    expect(server.calls['order'], containsPair('expectedTotal', 24000));
+    expect(server.calls['order'], containsPair('expectedTotal', 23000));
+    expect(server.calls['order'], containsPair('coupon', 'OIL10'));
     expect(
       server.calls['order'],
       containsPair('requestId', first),
@@ -261,7 +421,7 @@ void main() {
     await tester.tap(find.text('بغداد').last);
     await tester.pumpAndSettle();
 
-    await tester.click(find.byType(ActionButton));
+    await tester.click(find.widgetWithText(ActionButton, 'إرسال الطلب'));
     expect(server.calls, isEmpty, reason: 'no place chosen yet');
 
     await tester.click(find.byIcon(Icons.map_outlined));
@@ -275,7 +435,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(use);
     await tester.pumpAndSettle();
-    await tester.click(find.byType(ActionButton));
+    await tester.click(find.widgetWithText(ActionButton, 'إرسال الطلب'));
 
     final address = server.calls['order']!['address']! as DeliveryAddress;
     expect(address.latitude, closeTo(33.31, 1e-6));

@@ -282,6 +282,174 @@
   "installInApp2": "افتح قائمة هذه الصفحة واختر الفتح في المتصفح، مثل Safari أو Chrome.",
   "installInApp3": "سيظهر لك اقتراح التثبيت هناك.",
   "pushTitle": "فعّل الإشعارات",
-  "@wasPrice": {"placeholders": {"price": {"type": "String"}}},
-  "@discount": {"placeholders": {"percent": {"type": "int"}}}
+  "@wasPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "@discount": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "heroTitle": "تبديل زيوت بجودة عالية",
+  "heroMessage": "لأداء أفضل لمحرك سيارتك",
+  "loyaltyJoin": "أنشئ حسابًا وستبدأ بطاقتك بالامتلاء مع كل تبديل زيت.",
+  "loyaltyStart": "تبدأ بطاقتك بعد أول تبديل زيت. زرتنا من قبل؟ اربط زياراتك برمز الدعوة.",
+  "linkVisits": "ربط زياراتي السابقة",
+  "oilTitle": "موعد تبديل الزيت",
+  "oilNone": "بعد أول تبديل زيت في المركز يظهر هنا موعد التبديل القادم، ونذكّرك قبله.",
+  "oilOther": "سيارة أخرى",
+  "oilOff": "التذكير متوقف",
+  "oilRemind": "ذكّرني قبل الموعد",
+  "oilRemindHelp": "إشعار قبل 7 أيام، وقبل يوم واحد، وفي يوم الموعد.",
+  "oilEdit": "تغيير الموعد",
+  "oilDate": "موعد التبديل القادم",
+  "chooseDate": "اختر التاريخ",
+  "includes": "تشمل الخدمة",
+  "expectedDuration": "المدة المتوقعة",
+  "stepService": "الخدمة",
+  "stepTime": "الوقت",
+  "stepConfirm": "التأكيد",
+  "next": "متابعة",
+  "back": "رجوع",
+  "chooseServiceFirst": "اختر خدمة واحدة على الأقل.",
+  "chooseVehicleFirst": "أضف سيارتك لتكمل الحجز.",
+  "chooseTimeFirst": "اختر اليوم والوقت.",
+  "time": "الموعد",
+  "tabAll": "الكل",
+  "tabActive": "قيد التنفيذ",
+  "tabDone": "مكتملة",
+  "nothingInTab": "لا يوجد شيء هنا الآن.",
+  "bookAgain": "احجز مرة أخرى",
+  "rateBooking": "كيف كانت خدمتنا؟",
+  "rateOrder": "كيف كان طلبك؟",
+  "rateMessage": "رأيك يصل إلى إدارة المركز ويساعدنا على التحسّن.",
+  "rateComment": "أخبرنا المزيد (اختياري)",
+  "rateSend": "إرسال التقييم",
+  "rateThanks": "شكرًا لك. وصل تقييمك إلى المركز.",
+  "yourReview": "تقييمك",
+  "rateNow": "قيّم الآن",
+  "coupon": "كوبون الخصم",
+  "couponApply": "تطبيق",
+  "couponRemove": "إزالة الكوبون",
+  "favorites": "المفضلة",
+  "favoriteAdd": "أضف إلى المفضلة",
+  "favoriteRemove": "إزالة من المفضلة",
+  "favoritesEmptyTitle": "لا توجد منتجات محفوظة",
+  "favoritesEmptyMessage": "اضغط القلب على أي منتج لتجده هنا. نخبرك عندما يتوفر أو ينخفض سعره.",
+  "historyDocument": "سجل الصيانة",
+  "historyShare": "حفظ أو مشاركة PDF",
+  "historyOpen": "عرض السجل وتنزيله",
+  "historyTotal": "مجموع المدفوع",
+  "plate": "رقم اللوحة",
+  "pushTest": "أرسل إشعارًا تجريبيًا",
+  "pushTestSent": "أُرسل الإشعار إلى هاتفك. إذا لم يظهر خلال دقيقة، اسمح بإشعارات التطبيق أو المتصفح من إعدادات الهاتف وأوقف توفير البطارية له.",
+  "pushTestNotSubscribed": "لا يوجد جهاز مشترك في الإشعارات على حسابك. اضغط «إيقافها» ثم «تفعيل الإشعارات» وجرّب مجددًا.",
+  "pushTestSlow": "لم يصل رد من خدمة الإشعارات بعد. جرّب بعد قليل.",
+  "pushFailed": "تعذّر تشغيل الإشعارات الخارجية على هذا الجهاز الآن. تبقى كل الإشعارات في هذه الصفحة. أعد فتح التطبيق، وإن استمرت المشكلة فأخبر المركز.",
+  "pushUnsupported": "هذا المتصفح لا يدعم الإشعارات الخارجية. ثبّت التطبيق على هاتفك أو افتحه من Chrome.",
+  "ourServices": "خدماتنا",
+  "askUs": "اسأل المركز",
+  "oilDaysLeft": "{count, plural, =0{موعد التبديل اليوم} =1{بقي يوم واحد} =2{بقي يومان} few{بقيت {count} أيام} other{بقي {count} يومًا}}",
+  "@oilDaysLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "oilDaysLate": "{count, plural, =1{تأخر يومًا واحدًا} =2{تأخر يومين} few{تأخر {count} أيام} other{تأخر {count} يومًا}}",
+  "@oilDaysLate": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "oilDueOn": "الموعد القادم: {date}",
+  "@oilDueOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "oilLast": "آخر تبديل: {date}",
+  "@oilLast": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "endsInDays": "ينتهي خلال {days} ي {hours} س",
+  "@endsInDays": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "endsInHours": "ينتهي خلال {hours} س {minutes} د",
+  "@endsInHours": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "moreItems": "و{count} أخرى",
+  "@moreItems": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "stepOf": "الخطوة {step} من 3: {name}",
+  "@stepOf": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pushTestFailed": "رفضت خدمة الإشعارات الإرسال ({code}). أخبر المركز بهذا الرمز.",
+  "@pushTestFailed": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "stars": "{count} من 5",
+  "@stars": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "historyMade": "أُنشئ في {date}",
+  "@historyMade": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -7,7 +7,8 @@ class OrderRepository {
   const OrderRepository(this._client, this._cache);
 
   static const columns =
-      '*, order_items(*), order_delivery_details(*, governorates(*)), '
+      '*, order_items(*, products(product_images(storage_path, sort_order))), '
+      'order_delivery_details(*, governorates(*)), '
       'order_status_history(*)';
 
   final SupabaseClient _client;

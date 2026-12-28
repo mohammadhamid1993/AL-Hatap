@@ -9,6 +9,7 @@ import 'package:shared/shared.dart';
 
 import '../l10n/customer_l10n.dart';
 import '../routes.dart';
+import '../state.dart';
 import 'push_service.dart';
 
 final pushServiceProvider = Provider<PushService>((ref) => PushService());
@@ -58,7 +59,7 @@ class PushController extends AsyncNotifier<PushStatus> {
       return await _service.status();
     } on Object catch (error, stackTrace) {
       _report(error, stackTrace);
-      return PushStatus.unavailable;
+      return PushStatus.failed;
     }
   }
 
@@ -86,8 +87,10 @@ class PushController extends AsyncNotifier<PushStatus> {
 
   /// The person may be back from the system's settings.
   Future<void> refresh() async {
-    if ((state.value ?? PushStatus.unavailable) != PushStatus.unavailable) {
-      state = AsyncData(await _service.status());
+    switch (state.value) {
+      case PushStatus.off || PushStatus.blocked || PushStatus.on:
+        state = AsyncData(await _service.status());
+      case _:
     }
   }
 }
@@ -103,9 +106,12 @@ class PushCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = CustomerL10n.of(context);
     final push = ref.watch(pushProvider.notifier);
-    final (text, label, action) = switch (ref.watch(pushProvider).value) {
+    final status = ref.watch(pushProvider).value;
+    final (text, label, action) = switch (status) {
       PushStatus.off => (l10n.pushOffer, l10n.pushEnable, push.enable),
       PushStatus.blocked => (l10n.pushBlocked, null, null),
+      PushStatus.failed when always => (l10n.pushFailed, null, null),
+      PushStatus.unsupported when always => (l10n.pushUnsupported, null, null),
       PushStatus.on when always => (
         l10n.pushOn,
         l10n.pushDisable,
@@ -121,7 +127,11 @@ class PushCard extends ConsumerWidget {
           Row(
             spacing: Spacing.md,
             children: [
-              const Icon(Icons.notifications_active_outlined),
+              Icon(
+                status == PushStatus.failed || status == PushStatus.unsupported
+                    ? Icons.notifications_off_outlined
+                    : Icons.notifications_active_outlined,
+              ),
               Expanded(child: Text(text)),
             ],
           ),
@@ -130,12 +140,66 @@ class PushCard extends ConsumerWidget {
               alignment: AlignmentDirectional.centerEnd,
               child: ActionButton(
                 label: label,
-                style: ActionStyle.text,
+                style: status == PushStatus.off
+                    ? ActionStyle.filled
+                    : ActionStyle.text,
                 onPressed: action!,
               ),
             ),
+          if (status == PushStatus.on) const _PushTest(),
         ],
       ),
     );
   }
+}
+
+/// Sends a notification to this person and says what became of it.
+class _PushTest extends ConsumerStatefulWidget {
+  const _PushTest();
+
+  @override
+  ConsumerState<_PushTest> createState() => _PushTestState();
+}
+
+class _PushTestState extends ConsumerState<_PushTest> {
+  static const _pause = Duration(seconds: 2);
+  static const _tries = 15;
+
+  String? _outcome;
+
+  Future<void> _send() async {
+    final l10n = CustomerL10n.of(context);
+    setState(() => _outcome = null);
+    final customers = ref.read(customerRepositoryProvider);
+    final id = await customers.sendTestPush();
+    var outcome = l10n.pushTestSlow;
+    for (var i = 0; i < _tries; i++) {
+      await Future<void>.delayed(_pause);
+      final result = await customers.testPushResult(id);
+      if (result == null) continue;
+      outcome = switch (result) {
+        (sent: true, error: _) => l10n.pushTestSent,
+        (sent: _, error: 'not_subscribed') => l10n.pushTestNotSubscribed,
+        (sent: _, :final error) => l10n.pushTestFailed(error ?? '-'),
+      };
+      break;
+    }
+    if (mounted) setState(() => _outcome = outcome);
+  }
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    spacing: Spacing.sm,
+    children: [
+      ActionButton(
+        label: CustomerL10n.of(context).pushTest,
+        icon: Icons.send_outlined,
+        style: ActionStyle.outlined,
+        onPressed: _send,
+      ),
+      if (_outcome case final outcome?)
+        Semantics(liveRegion: true, child: Text(outcome)),
+    ],
+  );
 }

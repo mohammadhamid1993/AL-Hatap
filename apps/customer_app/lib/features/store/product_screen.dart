@@ -9,51 +9,23 @@ import '../../l10n/customer_l10n.dart';
 import '../../routes.dart';
 import '../../state.dart';
 import '../../widgets/common.dart';
+import '../../widgets/countdown.dart';
 import 'store_screen.dart';
 
-class ProductScreen extends ConsumerWidget {
+class ProductScreen extends ConsumerStatefulWidget {
   const ProductScreen({required this.id, super.key});
 
   final String id;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final product = ref.watch(productProvider(id));
-    return PageFrame(
-      title: switch (product.value) {
-        final p? => context.pick(p.nameAr, p.nameEn),
-        null => CustomerL10n.of(context).store,
-      },
-      maxWidth: 720,
-      actions: const [CartButton()],
-      children: [
-        if (product.hasValue && product.value == null)
-          const NothingHere()
-        else
-          AsyncView(
-            value: product,
-            onRetry: () => ref.invalidate(productProvider(id)),
-            builder: (product) => _Details(product!),
-          ),
-      ],
-    );
-  }
+  ConsumerState<ProductScreen> createState() => _ProductScreenState();
 }
 
-class _Details extends ConsumerStatefulWidget {
-  const _Details(this.product);
-
-  final Product product;
-
-  @override
-  ConsumerState<_Details> createState() => _DetailsState();
-}
-
-class _DetailsState extends ConsumerState<_Details> {
+class _ProductScreenState extends ConsumerState<ProductScreen> {
   int _quantity = 1;
 
   void _add() {
-    ref.read(cartProvider.notifier).add(widget.product.id, _quantity);
+    ref.read(cartProvider.notifier).add(widget.id, _quantity);
     final l10n = CustomerL10n.of(context);
     final router = GoRouter.of(context);
     ScaffoldMessenger.of(context)
@@ -72,7 +44,69 @@ class _DetailsState extends ConsumerState<_Details> {
 
   @override
   Widget build(BuildContext context) {
-    final product = widget.product;
+    final l10n = CustomerL10n.of(context);
+    final loaded = ref.watch(productProvider(widget.id));
+    final product = loaded.value;
+    return PageFrame(
+      title: product == null
+          ? l10n.store
+          : context.pick(product.nameAr, product.nameEn),
+      maxWidth: 720,
+      actions: const [CartButton()],
+      hero: product == null
+          ? null
+          : Stack(
+              fit: StackFit.expand,
+              children: [
+                Gallery(images: product.images, icon: Icons.sell_outlined),
+                PositionedDirectional(
+                  top: Spacing.sm,
+                  start: Spacing.sm,
+                  child: FavoriteButton(product.id),
+                ),
+              ],
+            ),
+      bottom: product == null
+          ? null
+          : Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: Spacing.sm,
+              children: [
+                QuantityStepper(
+                  value: _quantity,
+                  onChanged: (value) => setState(() => _quantity = value),
+                  decreaseLabel: l10n.decrease,
+                  increaseLabel: l10n.increase,
+                ),
+                FilledButton.icon(
+                  onPressed: _add,
+                  icon: const Icon(Icons.add_shopping_cart),
+                  label: Text(l10n.addToCart),
+                ),
+              ],
+            ),
+      children: [
+        if (loaded.hasValue && product == null)
+          const NothingHere()
+        else
+          AsyncView(
+            value: loaded,
+            onRetry: () => ref.invalidate(productProvider(widget.id)),
+            builder: (product) => _Details(product!),
+          ),
+      ],
+    );
+  }
+}
+
+class _Details extends StatelessWidget {
+  const _Details(this.product);
+
+  final Product product;
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = CustomerL10n.of(context);
     final theme = Theme.of(context);
     final colors = StatusColors.of(context);
@@ -84,12 +118,16 @@ class _DetailsState extends ConsumerState<_Details> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: Spacing.md,
       children: [
-        Gallery(images: product.images, icon: Icons.sell_outlined),
+        Text(
+          context.pick(product.nameAr, product.nameEn),
+          style: theme.textTheme.titleLarge,
+        ),
         PriceText(
           product.price,
           oldPrice: product.oldPrice,
           style: theme.textTheme.headlineSmall,
         ),
+        if (product.discountEndsAt case final endsAt?) Countdown(endsAt),
         Row(
           spacing: Spacing.sm,
           children: [
@@ -101,24 +139,6 @@ class _DetailsState extends ConsumerState<_Details> {
               child: Text(
                 product.isInStock ? l10n.available : l10n.availabilityOnOrder,
               ),
-            ),
-          ],
-        ),
-        Wrap(
-          spacing: Spacing.md,
-          runSpacing: Spacing.sm,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            QuantityStepper(
-              value: _quantity,
-              onChanged: (value) => setState(() => _quantity = value),
-              decreaseLabel: l10n.decrease,
-              increaseLabel: l10n.increase,
-            ),
-            FilledButton.icon(
-              onPressed: _add,
-              icon: const Icon(Icons.add_shopping_cart),
-              label: Text(l10n.addToCart),
             ),
           ],
         ),

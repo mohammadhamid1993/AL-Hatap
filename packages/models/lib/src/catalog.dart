@@ -30,6 +30,19 @@ abstract class ServiceCategory with _$ServiceCategory {
       _$ServiceCategoryFromJson(json);
 }
 
+/// The first picture of a product or service that came along with a row that
+/// points at it.
+String? firstPicture(Object? owner, String images) {
+  final pictures = owner is Map && owner[images] is List
+      ? [...(owner[images] as List).cast<Map<String, dynamic>>()]
+      : const <Map<String, dynamic>>[];
+  if (pictures.isEmpty) return null;
+  pictures.sort(
+    (a, b) => (a['sort_order'] as int).compareTo(b['sort_order'] as int),
+  );
+  return pictures.first['storage_path'] as String;
+}
+
 /// Something the centre does to a car.
 @freezed
 abstract class CarService with _$CarService {

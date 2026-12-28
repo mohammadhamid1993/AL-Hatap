@@ -4,6 +4,7 @@ import 'brand_colors.dart';
 import 'brand_logo.dart';
 import 'brand_theme.dart';
 import 'layout.dart';
+import 'page_frame.dart';
 
 @immutable
 class ShellDestination {
@@ -88,7 +89,9 @@ class _AdaptiveShellState extends State<AdaptiveShell>
     final body = FadeTransition(
       key: _bodyKey,
       opacity: _opacity,
-      child: widget.child,
+      child: widget.compactNavigation == CompactNavigation.bottomBar
+          ? BandedPages(child: widget.child)
+          : widget.child,
     );
 
     return Scaffold(
@@ -110,13 +113,14 @@ class _AdaptiveShellState extends State<AdaptiveShell>
           : null,
       bottomNavigationBar: compact && !drawer
           ? DecoratedBox(
-              position: DecorationPosition.foreground,
               decoration: BoxDecoration(
-                border: Border(
-                  top: BorderSide(
-                    color: Theme.of(context).colorScheme.outlineVariant,
+                boxShadow: [
+                  BoxShadow(
+                    color: BrandColors.navy.withValues(alpha: 0.14),
+                    blurRadius: 16,
+                    offset: const Offset(0, -2),
                   ),
-                ),
+                ],
               ),
               child: NavigationBar(
                 selectedIndex: widget.selectedIndex,

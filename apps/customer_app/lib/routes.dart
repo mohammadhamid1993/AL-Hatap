@@ -5,6 +5,7 @@ abstract final class Routes {
 
   static const services = '/services';
   static String service(String id) => '$services/item/$id';
+  static String serviceCategory(String id) => '$services/category/$id';
 
   static const store = '/store';
   static String product(String id) => '$store/product/$id';
@@ -13,7 +14,18 @@ abstract final class Routes {
 
   static const bookings = '/bookings';
   static String newBooking([String? serviceId]) =>
-      serviceId == null ? '$bookings/new' : '$bookings/new?service=$serviceId';
+      bookAgain([?serviceId], null);
+
+  /// The same work on the same car.
+  static String bookAgain(List<String> serviceIds, String? vehicleId) => Uri(
+    path: '$bookings/new',
+    queryParameters: serviceIds.isEmpty && vehicleId == null
+        ? null
+        : {
+            if (serviceIds.isNotEmpty) 'service': serviceIds.join(','),
+            'car': ?vehicleId,
+          },
+  ).toString();
   static String booking(String id) => '$bookings/view/$id';
 
   static const account = '/account';
@@ -23,6 +35,8 @@ abstract final class Routes {
   static const vehicles = '$account/vehicles';
   static const newVehicle = '$vehicles/new';
   static String vehicle(String id) => '$vehicles/view/$id';
+  static String vehicleHistory(String id) => '${vehicle(id)}/history';
+  static const favorites = '$account/favorites';
   static const orders = '$account/orders';
   static String order(String id) => '$orders/view/$id';
   static const loyalty = '$account/loyalty';
@@ -44,13 +58,15 @@ abstract final class Routes {
 }
 
 /// The page a notification is about.
-String? notificationRoute(NotificationType type, String? entityId) =>
-    switch (type) {
-      NotificationType.booking when entityId != null => Routes.booking(
-        entityId,
-      ),
-      NotificationType.order when entityId != null => Routes.order(entityId),
-      NotificationType.loyalty => Routes.loyalty,
-      NotificationType.offer => Routes.home,
-      _ => null,
-    };
+String? notificationRoute(
+  NotificationType type,
+  String? entityId,
+) => switch (type) {
+  NotificationType.booking when entityId != null => Routes.booking(entityId),
+  NotificationType.order when entityId != null => Routes.order(entityId),
+  NotificationType.loyalty => Routes.loyalty,
+  NotificationType.offer || NotificationType.reminder => Routes.home,
+  NotificationType.product when entityId != null => Routes.product(entityId),
+  NotificationType.test => Routes.notifications,
+  _ => null,
+};

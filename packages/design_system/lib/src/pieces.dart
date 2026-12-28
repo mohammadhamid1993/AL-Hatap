@@ -62,7 +62,21 @@ class SectionTitle extends StatelessWidget {
         Expanded(
           child: Semantics(
             header: true,
-            child: Text(title, style: Theme.of(context).textTheme.titleLarge),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: Spacing.xs,
+              children: [
+                Text(title, style: Theme.of(context).textTheme.titleLarge),
+                Container(
+                  width: 32,
+                  height: 3,
+                  decoration: const BoxDecoration(
+                    color: BrandColors.amber,
+                    borderRadius: Radii.control,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
         ?action,
@@ -86,7 +100,7 @@ class StatusChip extends StatelessWidget {
     ),
     decoration: BoxDecoration(
       borderRadius: Radii.control,
-      border: Border.all(color: color),
+      color: color.withValues(alpha: 0.12),
     ),
     child: Text(
       label,

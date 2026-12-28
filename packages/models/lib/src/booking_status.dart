@@ -11,4 +11,6 @@ enum BookingStatus {
   const BookingStatus(this.wireValue);
 
   final String wireValue;
+
+  bool get isFinal => this == completed || this == cancelled;
 }

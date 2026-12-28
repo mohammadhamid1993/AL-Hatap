@@ -1,6 +1,7 @@
 import 'package:design_system/design_system.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:models/models.dart';
 import 'package:shared/shared.dart';
 
 import 'fakes.dart';
@@ -73,12 +74,13 @@ void main() {
     '/',
     '/services',
     '/services/item/oil',
+    '/services/category/maintenance',
     '/store',
     '/store/product/filter',
     '/store/product/gone',
     '/store/cart',
     '/bookings',
-    '/bookings/new?service=oil',
+    '/bookings/new?service=oil&car=car',
     '/bookings/view/booking',
     '/account',
     '/account/settings',
@@ -87,6 +89,8 @@ void main() {
     '/account/vehicles',
     '/account/vehicles/new',
     '/account/vehicles/view/car',
+    '/account/vehicles/view/car/history',
+    '/account/favorites',
     '/account/orders',
     '/account/orders/view/order',
     '/account/loyalty',
@@ -101,7 +105,14 @@ void main() {
     ) async {
       server
         ..userId = 'user'
-        ..bookings = [booking(startsAt: DateTime.utc(2099, 1, 1, 9))]
+        ..bookings = [
+          booking(
+            startsAt: DateTime.utc(2025, 1, 1, 9),
+            status: BookingStatus.completed,
+          ),
+        ]
+        ..favorites = ['filter']
+        ..reminders = [reminder(dueIn: 5)]
         ..orders = [order];
       for (final (size, language, textScale) in [
         (const Size(320, 568), 'ar', 2.0),

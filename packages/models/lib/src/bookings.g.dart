@@ -16,6 +16,7 @@ _BookedService _$BookedServiceFromJson(Map<String, dynamic> json) =>
       priceIsStarting: json['price_is_starting'] as bool? ?? false,
       durationMinutes: (json['duration_minutes'] as num).toInt(),
       countsForLoyalty: json['counts_for_loyalty'] as bool? ?? false,
+      imagePath: _picture(json, 'image_path') as String?,
     );
 
 Map<String, dynamic> _$BookedServiceToJson(_BookedService instance) =>

@@ -10,6 +10,8 @@ import '../../push/push_controller.dart';
 import '../../routes.dart';
 import '../../state.dart';
 import '../../widgets/common.dart';
+import '../../widgets/progress_tabs.dart';
+import '../reviews/review_card.dart';
 
 class BookingsScreen extends ConsumerWidget {
   const BookingsScreen({super.key});
@@ -24,7 +26,7 @@ class BookingsScreen extends ConsumerWidget {
       onRefresh: () => ref.refresh(bookingsProvider.future),
       actions: [
         if (signedIn)
-          IconButton.filled(
+          IconButton(
             onPressed: () => context.go(Routes.newBooking()),
             tooltip: l10n.newBooking,
             icon: const Icon(Icons.add),
@@ -45,10 +47,16 @@ class BookingsScreen extends ConsumerWidget {
                       child: Text(l10n.bookNow),
                     ),
                   )
-                : Column(
-                    spacing: Spacing.md,
-                    children: [
-                      for (final booking in bookings) _BookingCard(booking),
+                : ProgressTabs(
+                    builder: (tab) => [
+                      for (final booking in bookings)
+                        if (switch (tab) {
+                          ProgressTab.all => true,
+                          ProgressTab.active => !booking.status.isFinal,
+                          ProgressTab.done =>
+                            booking.status == BookingStatus.completed,
+                        })
+                          _BookingCard(booking),
                     ],
                   ),
           ),
@@ -64,35 +72,59 @@ class _BookingCard extends StatelessWidget {
   final Booking booking;
 
   @override
-  Widget build(BuildContext context) => PaddedCard(
-    onTap: () => context.go(Routes.booking(booking.id)),
-    children: [
-      Wrap(
-        alignment: WrapAlignment.spaceBetween,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        spacing: Spacing.md,
-        runSpacing: Spacing.xs,
-        children: [
-          Text(
-            context.formatDateTime(booking.startsAt),
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
-          BookingStatusChip(booking.status),
-        ],
-      ),
-      const SizedBox(height: Spacing.xs),
-      Text(
-        booking.services
-            .map((s) => context.pick(s.nameAr, s.nameEn))
-            .join(' · '),
-      ),
-      if (booking.vehicle case final vehicle?)
-        Text(
-          vehicle.title(context),
-          style: Theme.of(context).textTheme.bodySmall,
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return PaddedCard(
+      onTap: () => context.go(Routes.booking(booking.id)),
+      children: [
+        Row(
+          spacing: Spacing.md,
+          children: [
+            Thumbnail(
+              booking.services.firstOrNull?.imagePath,
+              icon: Icons.car_repair_outlined,
+            ),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: Spacing.xs,
+                children: [
+                  Wrap(
+                    spacing: Spacing.sm,
+                    runSpacing: Spacing.xs,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      Text(
+                        '#${booking.bookingNumber}',
+                        textDirection: TextDirection.ltr,
+                        style: theme.textTheme.titleMedium,
+                      ),
+                      BookingStatusChip(booking.status),
+                    ],
+                  ),
+                  Text(
+                    booking.services
+                        .map((s) => context.pick(s.nameAr, s.nameEn))
+                        .join(' · '),
+                  ),
+                  Text(
+                    context.formatDateTime(booking.startsAt),
+                    style: theme.textTheme.titleSmall,
+                  ),
+                  if (booking.vehicle case final vehicle?)
+                    Text(
+                      vehicle.title(context),
+                      style: theme.textTheme.bodySmall,
+                    ),
+                ],
+              ),
+            ),
+            const Icon(Icons.chevron_right),
+          ],
         ),
-    ],
-  );
+      ],
+    );
+  }
 }
 
 class BookingScreen extends ConsumerWidget {
@@ -192,6 +224,8 @@ class _Details extends ConsumerWidget {
               InfoRow(label: l10n.reason, value: reason),
           ],
         ),
+        if (booking.status == BookingStatus.completed)
+          ReviewCard(bookingId: booking.id),
         PaddedCard(
           children: [
             for (final service in booking.services)
@@ -230,6 +264,16 @@ class _Details extends ConsumerWidget {
             ),
           ],
         ),
+        if (booking.status.isFinal)
+          FilledButton.icon(
+            onPressed: () => context.go(
+              Routes.bookAgain([
+                for (final service in booking.services) service.serviceId,
+              ], booking.vehicle?.id),
+            ),
+            icon: const Icon(Icons.replay),
+            label: Text(l10n.bookAgain),
+          ),
         const WhatsAppButton(),
         if (open && settings != null)
           Text(

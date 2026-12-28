@@ -26,7 +26,19 @@ class AccountScreen extends ConsumerWidget {
         children: [
           for (final (icon, label, route) in items)
             ListTile(
-              leading: Icon(icon),
+              leading: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: BrandColors.amber.withValues(alpha: 0.18),
+                  borderRadius: Radii.control,
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(Spacing.sm),
+                  child: Icon(
+                    icon,
+                    color: Theme.of(context).colorScheme.onSurface,
+                  ),
+                ),
+              ),
               title: Text(label),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => context.go(route),
@@ -46,22 +58,48 @@ class AccountScreen extends ConsumerWidget {
             children: [
               if (profile != null)
                 PaddedCard(
+                  onTap: () => context.go(Routes.profile),
                   children: [
-                    Text(
-                      profile.fullName ?? '',
-                      style: Theme.of(context).textTheme.titleLarge,
-                    ),
-                    Text(
-                      localIraqiPhone(profile.phone ?? ''),
-                      textDirection: TextDirection.ltr,
-                      textAlign: TextAlign.end,
+                    Row(
+                      spacing: Spacing.md,
+                      children: [
+                        CircleAvatar(
+                          radius: 30,
+                          backgroundColor: BrandColors.amber,
+                          foregroundColor: BrandColors.black,
+                          child: Text(
+                            (profile.fullName ?? '').characters.firstOrNull ??
+                                '',
+                            textScaler: TextScaler.noScaling,
+                            style: Theme.of(context).textTheme.headlineSmall
+                                ?.copyWith(color: BrandColors.black),
+                          ),
+                        ),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                profile.fullName ?? '',
+                                style: Theme.of(context).textTheme.titleLarge,
+                              ),
+                              Text(
+                                localIraqiPhone(profile.phone ?? ''),
+                                textDirection: TextDirection.ltr,
+                              ),
+                            ],
+                          ),
+                        ),
+                        const Icon(Icons.edit_outlined),
+                      ],
                     ),
                   ],
                 ),
               links([
-                (Icons.person_outline, l10n.profile, Routes.profile),
                 (Icons.directions_car_outlined, l10n.vehicles, Routes.vehicles),
                 (Icons.receipt_long_outlined, l10n.orders, Routes.orders),
+                (Icons.event_outlined, l10n.bookings, Routes.bookings),
+                (Icons.favorite_border, l10n.favorites, Routes.favorites),
                 (Icons.redeem_outlined, l10n.loyalty, Routes.loyalty),
                 (
                   Icons.notifications_outlined,
@@ -78,6 +116,8 @@ class AccountScreen extends ConsumerWidget {
           (Icons.tune, shared.settings, Routes.settings),
           (Icons.privacy_tip_outlined, l10n.privacy, Routes.privacy),
         ]),
+        const SizedBox(height: Spacing.md),
+        const WhatsAppButton(),
         if (signedIn) ...[
           const SizedBox(height: Spacing.md),
           ActionButton(

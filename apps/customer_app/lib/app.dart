@@ -6,6 +6,7 @@ import 'package:shared/shared.dart';
 import 'l10n/customer_l10n.dart';
 import 'push/push_controller.dart';
 import 'router.dart';
+import 'state.dart';
 
 class CustomerApp extends StatefulWidget {
   const CustomerApp({this.initialLocation, super.key});
@@ -32,10 +33,13 @@ class _CustomerAppState extends State<CustomerApp> {
   @override
   Widget build(BuildContext context) => _Push(
     openPage: _router.go,
-    child: AlHatapApp(
-      title: (context) => CustomerL10n.of(context).appTitle,
-      router: _router,
-      localizationsDelegate: CustomerL10n.delegate,
+    child: LiveUpdates(
+      affected: liveTables,
+      child: AlHatapApp(
+        title: (context) => CustomerL10n.of(context).appTitle,
+        router: _router,
+        localizationsDelegate: CustomerL10n.delegate,
+      ),
     ),
   );
 }

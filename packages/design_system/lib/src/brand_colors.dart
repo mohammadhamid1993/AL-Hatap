@@ -5,6 +5,9 @@ abstract final class BrandColors {
   static const amber = Color(0xFFFBBF24);
   static const black = Color(0xFF111111);
 
+  /// Behind the navy of the dark theme.
+  static const night = Color(0xFF07111F);
+
   // Steps between the brand navy and white, darkest first.
   static const navy800 = Color(0xFF112439);
   static const navy700 = Color(0xFF182F49);

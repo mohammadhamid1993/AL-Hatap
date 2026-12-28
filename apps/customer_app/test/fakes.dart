@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:models/models.dart';
 import 'package:repositories/repositories.dart';
 import 'package:services/services.dart';
+import 'package:shared/shared.dart' show baghdadToday;
 
 final ready = ConfigReady(
   AppConfig(
@@ -89,6 +90,15 @@ class FakeServer {
   List<Product> products = [filter, wiper];
   LoyaltyStatus loyalty = const LoyaltyStatus(punches: 4, target: 9);
   List<DateTime> slots = [];
+  List<OilReminder> reminders = [];
+  List<Review> reviews = [];
+  List<String> favorites = [];
+  ({bool sent, String? error})? testPush;
+
+  /// Tables changed by somebody else.
+  // Lives as long as the test.
+  // ignore: close_sinks
+  final changes = StreamController<String?>.broadcast();
 
   /// Thrown by the next write.
   AppFailure? failure;
@@ -105,6 +115,14 @@ class FakeServer {
     userId = id;
     users.add(id);
   }
+}
+
+class FakeChanges implements ChangesRepository {
+  FakeChanges(this.server);
+  final FakeServer server;
+
+  @override
+  Stream<String?> watch(Iterable<String> tables) => server.changes.stream;
 }
 
 class FakeAuth extends Fake implements AuthRepository {
@@ -179,7 +197,10 @@ class FakeCatalog extends Fake implements CatalogRepository {
   ];
 
   @override
-  Future<List<Product>> productsById(List<String> ids) async => [
+  Future<List<Product>> productsById(
+    List<String> ids, {
+    String copy = 'ids',
+  }) async => [
     for (final product in server.products)
       if (ids.contains(product.id)) product,
   ];
@@ -265,6 +286,69 @@ class FakeCustomer extends Fake implements CustomerRepository {
       performedAt: DateTime.utc(2026, 3, 1, 9),
     ),
   ];
+
+  @override
+  Future<List<OilReminder>> oilReminders(String profileId) async =>
+      server.reminders;
+
+  @override
+  Future<void> setOilReminder(
+    String id, {
+    required DateTime dueOn,
+    required bool isEnabled,
+  }) async => server.write('setOilReminder', {
+    'id': id,
+    'dueOn': dueOn,
+    'isEnabled': isEnabled,
+  });
+
+  @override
+  Future<List<Review>> reviews(String profileId) async => server.reviews;
+
+  @override
+  Future<void> submitReview({
+    required int rating,
+    String? comment,
+    String? bookingId,
+    String? orderId,
+  }) async {
+    server
+      ..write('review', {'rating': rating, 'bookingId': bookingId})
+      ..reviews = [
+        Review(
+          id: 'review',
+          rating: rating,
+          comment: comment,
+          bookingId: bookingId,
+          orderId: orderId,
+          createdAt: DateTime.utc(2026),
+        ),
+      ];
+  }
+
+  @override
+  Future<List<String>> favorites(String profileId) async => server.favorites;
+
+  @override
+  Future<void> setFavorite(
+    String profileId,
+    String productId, {
+    required bool saved,
+  }) async {
+    server
+      ..write('favorite', {'productId': productId, 'saved': saved})
+      ..favorites = [if (saved) productId];
+  }
+
+  @override
+  Future<String> sendTestPush() async {
+    server.write('testPush');
+    return 'test';
+  }
+
+  @override
+  Future<({bool sent, String? error})?> testPushResult(String id) async =>
+      server.testPush;
 
   @override
   Future<LoyaltyStatus> loyalty(String profileId) async => server.loyalty;
@@ -367,7 +451,12 @@ class FakeOrders extends Fake implements OrderRepository {
     List<CartLine> lines,
     FulfillmentMethod method, {
     String? governorateId,
+    String? coupon,
   }) async {
+    if (coupon != null && coupon != 'OIL10') {
+      throw const RejectedFailure('coupon_invalid');
+    }
+    final discount = coupon == null ? 0 : 1000;
     final subtotal = lines.fold(
       0,
       (sum, line) =>
@@ -376,7 +465,12 @@ class FakeOrders extends Fake implements OrderRepository {
               server.products.firstWhere((p) => p.id == line.productId).price,
     );
     final fee = method == FulfillmentMethod.delivery ? 5000 : 0;
-    return Quote(subtotal: subtotal, deliveryFee: fee, total: subtotal + fee);
+    return Quote(
+      subtotal: subtotal,
+      deliveryFee: fee,
+      discount: discount,
+      total: subtotal + fee - discount,
+    );
   }
 
   @override
@@ -387,8 +481,10 @@ class FakeOrders extends Fake implements OrderRepository {
     required int expectedTotal,
     DeliveryAddress? address,
     String? note,
+    String? coupon,
   }) async {
     server.write('order', {
+      'coupon': coupon,
       'requestId': requestId,
       'lines': lines,
       'method': method,
@@ -504,4 +600,16 @@ class FakeInstall implements InstallService {
     way = InstallWay.none;
     return true;
   }
+}
+
+OilReminder reminder({required int dueIn}) {
+  final today = baghdadToday();
+  return OilReminder(
+    id: 'reminder',
+    vehicleId: 'car',
+    changedOn: DateTime(today.year, today.month, today.day + dueIn - 90),
+    dueOn: DateTime(today.year, today.month, today.day + dueIn),
+    isEnabled: true,
+    vehicle: car,
+  );
 }

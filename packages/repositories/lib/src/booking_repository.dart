@@ -9,7 +9,8 @@ class BookingRepository {
 
   static const columns =
       '*, vehicles(${CustomerRepository.vehicleColumns}), '
-      'booking_services(*), booking_status_history(*)';
+      'booking_services(*, services(service_images(storage_path, sort_order))), '
+      'booking_status_history(*)';
 
   final SupabaseClient _client;
   final OfflineCache _cache;

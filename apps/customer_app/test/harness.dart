@@ -55,6 +55,7 @@ extension CustomerAppTester on WidgetTester {
           customerRepositoryProvider.overrideWithValue(FakeCustomer(server)),
           bookingRepositoryProvider.overrideWithValue(FakeBookings(server)),
           orderRepositoryProvider.overrideWithValue(FakeOrders(server)),
+          changesRepositoryProvider.overrideWithValue(FakeChanges(server)),
         ],
         child: CustomerApp(initialLocation: location),
       ),
@@ -72,7 +73,11 @@ extension CustomerAppTester on WidgetTester {
     await pumpAndSettle();
   }
 
-  Future<void> clickText(String text) => click(find.text(text).last);
+  Future<void> clickText(String text) async {
+    final all = find.text(text);
+    if (all.evaluate().isEmpty) await scrollTo(all);
+    await click(all.last);
+  }
 
   Future<void> scrollTo(Finder finder) async {
     if (finder.evaluate().isEmpty) {

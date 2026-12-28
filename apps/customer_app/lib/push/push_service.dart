@@ -2,8 +2,14 @@ import 'push_native.dart' if (dart.library.js_interop) 'push_web.dart';
 
 /// Where push notifications stand on this device.
 enum PushStatus {
-  /// Not set up in this build, or not possible in this browser.
+  /// Not set up in this build.
   unavailable,
+
+  /// Not possible in this browser.
+  unsupported,
+
+  /// The service refused to start or is out of reach.
+  failed,
   off,
 
   /// Refused in the system's or browser's settings, where only the person can

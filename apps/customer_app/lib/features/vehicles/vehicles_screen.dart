@@ -52,7 +52,7 @@ class VehiclesScreen extends ConsumerWidget {
                                 ClipRRect(
                                   borderRadius: Radii.control,
                                   child: SizedBox.square(
-                                    dimension: 64,
+                                    dimension: 76,
                                     child: VehiclePhoto(vehicle.imagePath),
                                   ),
                                 ),
@@ -139,7 +139,19 @@ class VehicleScreen extends ConsumerWidget {
                     onRetry: () => ref.invalidate(records),
                     builder: (records) => records.isEmpty
                         ? Text(l10n.serviceHistoryEmpty)
-                        : ServiceRecordList(records),
+                        : Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            spacing: Spacing.sm,
+                            children: [
+                              ServiceRecordList(records),
+                              OutlinedButton.icon(
+                                onPressed: () =>
+                                    context.go(Routes.vehicleHistory(id)),
+                                icon: const Icon(Icons.picture_as_pdf_outlined),
+                                label: Text(l10n.historyOpen),
+                              ),
+                            ],
+                          ),
                   ),
                   const SizedBox(height: Spacing.lg),
                   ActionButton(

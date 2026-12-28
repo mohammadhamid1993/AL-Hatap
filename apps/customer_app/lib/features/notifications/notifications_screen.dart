@@ -87,6 +87,10 @@ class _Tile extends StatelessWidget {
             NotificationType.order => Icons.receipt_long_outlined,
             NotificationType.loyalty => Icons.redeem_outlined,
             NotificationType.offer => Icons.campaign_outlined,
+            NotificationType.reminder => Icons.oil_barrel_outlined,
+            NotificationType.product => Icons.favorite_border,
+            NotificationType.test ||
+            NotificationType.other => Icons.notifications_outlined,
           }),
         ),
         title: Text(context.pick(item.titleAr, item.titleEn)),

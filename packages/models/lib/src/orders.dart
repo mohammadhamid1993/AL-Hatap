@@ -1,5 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import 'catalog.dart';
 import 'fulfillment_method.dart';
 import 'order_status.dart';
 
@@ -70,6 +71,9 @@ abstract class DeliveryAddress with _$DeliveryAddress {
       _$DeliveryAddressFromJson(json);
 }
 
+Object? _picture(Map<dynamic, dynamic> row, String _) =>
+    firstPicture(row['products'], 'product_images');
+
 @freezed
 abstract class OrderItem with _$OrderItem {
   const factory OrderItem({
@@ -80,6 +84,9 @@ abstract class OrderItem with _$OrderItem {
     required int unitPrice,
     required int quantity,
     required int lineTotal,
+
+    /// Null once the product is gone.
+    @JsonKey(readValue: _picture, includeToJson: false) String? imagePath,
   }) = _OrderItem;
 
   factory OrderItem.fromJson(Map<String, dynamic> json) =>

@@ -16,7 +16,8 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$BookedService {
 
- String get id; String get serviceId; String get nameAr; String? get nameEn; int get price; bool get priceIsStarting; int get durationMinutes; bool get countsForLoyalty;
+ String get id; String get serviceId; String get nameAr; String? get nameEn; int get price; bool get priceIsStarting; int get durationMinutes; bool get countsForLoyalty;/// Null once the service is gone.
+@JsonKey(readValue: _picture, includeToJson: false) String? get imagePath;
 /// Create a copy of BookedService
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +31,20 @@ $BookedServiceCopyWith<BookedService> get copyWith => _$BookedServiceCopyWithImp
 @override
 bool operator ==(Object other) {
   final _this = this as BookedService;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BookedService&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.serviceId, _this.serviceId) || other.serviceId == _this.serviceId)&&(identical(other.nameAr, _this.nameAr) || other.nameAr == _this.nameAr)&&(identical(other.nameEn, _this.nameEn) || other.nameEn == _this.nameEn)&&(identical(other.price, _this.price) || other.price == _this.price)&&(identical(other.priceIsStarting, _this.priceIsStarting) || other.priceIsStarting == _this.priceIsStarting)&&(identical(other.durationMinutes, _this.durationMinutes) || other.durationMinutes == _this.durationMinutes)&&(identical(other.countsForLoyalty, _this.countsForLoyalty) || other.countsForLoyalty == _this.countsForLoyalty));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BookedService&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.serviceId, _this.serviceId) || other.serviceId == _this.serviceId)&&(identical(other.nameAr, _this.nameAr) || other.nameAr == _this.nameAr)&&(identical(other.nameEn, _this.nameEn) || other.nameEn == _this.nameEn)&&(identical(other.price, _this.price) || other.price == _this.price)&&(identical(other.priceIsStarting, _this.priceIsStarting) || other.priceIsStarting == _this.priceIsStarting)&&(identical(other.durationMinutes, _this.durationMinutes) || other.durationMinutes == _this.durationMinutes)&&(identical(other.countsForLoyalty, _this.countsForLoyalty) || other.countsForLoyalty == _this.countsForLoyalty)&&(identical(other.imagePath, _this.imagePath) || other.imagePath == _this.imagePath));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as BookedService;
-  return Object.hash(runtimeType,_this.id,_this.serviceId,_this.nameAr,_this.nameEn,_this.price,_this.priceIsStarting,_this.durationMinutes,_this.countsForLoyalty);
+  return Object.hash(runtimeType,_this.id,_this.serviceId,_this.nameAr,_this.nameEn,_this.price,_this.priceIsStarting,_this.durationMinutes,_this.countsForLoyalty,_this.imagePath);
 }
 
 @override
 String toString() {
   final _this = this as BookedService;
-  return 'BookedService(id: ${_this.id}, serviceId: ${_this.serviceId}, nameAr: ${_this.nameAr}, nameEn: ${_this.nameEn}, price: ${_this.price}, priceIsStarting: ${_this.priceIsStarting}, durationMinutes: ${_this.durationMinutes}, countsForLoyalty: ${_this.countsForLoyalty})';
+  return 'BookedService(id: ${_this.id}, serviceId: ${_this.serviceId}, nameAr: ${_this.nameAr}, nameEn: ${_this.nameEn}, price: ${_this.price}, priceIsStarting: ${_this.priceIsStarting}, durationMinutes: ${_this.durationMinutes}, countsForLoyalty: ${_this.countsForLoyalty}, imagePath: ${_this.imagePath})';
 }
 
 
@@ -54,7 +55,7 @@ abstract mixin class $BookedServiceCopyWith<$Res>  {
   factory $BookedServiceCopyWith(BookedService value, $Res Function(BookedService) _then) = _$BookedServiceCopyWithImpl;
 @useResult
 $Res call({
- String id, String serviceId, String nameAr, String? nameEn, int price, bool priceIsStarting, int durationMinutes, bool countsForLoyalty
+ String id, String serviceId, String nameAr, String? nameEn, int price, bool priceIsStarting, int durationMinutes, bool countsForLoyalty,@JsonKey(readValue: _picture, includeToJson: false) String? imagePath
 });
 
 
@@ -71,7 +72,7 @@ class _$BookedServiceCopyWithImpl<$Res>
 
 /// Create a copy of BookedService
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? serviceId = null,Object? nameAr = null,Object? nameEn = freezed,Object? price = null,Object? priceIsStarting = null,Object? durationMinutes = null,Object? countsForLoyalty = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? serviceId = null,Object? nameAr = null,Object? nameEn = freezed,Object? price = null,Object? priceIsStarting = null,Object? durationMinutes = null,Object? countsForLoyalty = null,Object? imagePath = freezed,}) {
   return _then(BookedService(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,serviceId: null == serviceId ? _self.serviceId : serviceId // ignore: cast_nullable_to_non_nullable
@@ -81,7 +82,8 @@ as String?,price: null == price ? _self.price : price // ignore: cast_nullable_t
 as int,priceIsStarting: null == priceIsStarting ? _self.priceIsStarting : priceIsStarting // ignore: cast_nullable_to_non_nullable
 as bool,durationMinutes: null == durationMinutes ? _self.durationMinutes : durationMinutes // ignore: cast_nullable_to_non_nullable
 as int,countsForLoyalty: null == countsForLoyalty ? _self.countsForLoyalty : countsForLoyalty // ignore: cast_nullable_to_non_nullable
-as bool,
+as bool,imagePath: freezed == imagePath ? _self.imagePath : imagePath // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -166,10 +168,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String serviceId,  String nameAr,  String? nameEn,  int price,  bool priceIsStarting,  int durationMinutes,  bool countsForLoyalty)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String serviceId,  String nameAr,  String? nameEn,  int price,  bool priceIsStarting,  int durationMinutes,  bool countsForLoyalty, @JsonKey(readValue: _picture, includeToJson: false)  String? imagePath)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _BookedService() when $default != null:
-return $default(_that.id,_that.serviceId,_that.nameAr,_that.nameEn,_that.price,_that.priceIsStarting,_that.durationMinutes,_that.countsForLoyalty);case _:
+return $default(_that.id,_that.serviceId,_that.nameAr,_that.nameEn,_that.price,_that.priceIsStarting,_that.durationMinutes,_that.countsForLoyalty,_that.imagePath);case _:
   return orElse();
 
 }
@@ -187,10 +189,10 @@ return $default(_that.id,_that.serviceId,_that.nameAr,_that.nameEn,_that.price,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String serviceId,  String nameAr,  String? nameEn,  int price,  bool priceIsStarting,  int durationMinutes,  bool countsForLoyalty)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String serviceId,  String nameAr,  String? nameEn,  int price,  bool priceIsStarting,  int durationMinutes,  bool countsForLoyalty, @JsonKey(readValue: _picture, includeToJson: false)  String? imagePath)  $default,) {final _that = this;
 switch (_that) {
 case _BookedService():
-return $default(_that.id,_that.serviceId,_that.nameAr,_that.nameEn,_that.price,_that.priceIsStarting,_that.durationMinutes,_that.countsForLoyalty);case _:
+return $default(_that.id,_that.serviceId,_that.nameAr,_that.nameEn,_that.price,_that.priceIsStarting,_that.durationMinutes,_that.countsForLoyalty,_that.imagePath);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -207,10 +209,10 @@ return $default(_that.id,_that.serviceId,_that.nameAr,_that.nameEn,_that.price,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String serviceId,  String nameAr,  String? nameEn,  int price,  bool priceIsStarting,  int durationMinutes,  bool countsForLoyalty)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String serviceId,  String nameAr,  String? nameEn,  int price,  bool priceIsStarting,  int durationMinutes,  bool countsForLoyalty, @JsonKey(readValue: _picture, includeToJson: false)  String? imagePath)?  $default,) {final _that = this;
 switch (_that) {
 case _BookedService() when $default != null:
-return $default(_that.id,_that.serviceId,_that.nameAr,_that.nameEn,_that.price,_that.priceIsStarting,_that.durationMinutes,_that.countsForLoyalty);case _:
+return $default(_that.id,_that.serviceId,_that.nameAr,_that.nameEn,_that.price,_that.priceIsStarting,_that.durationMinutes,_that.countsForLoyalty,_that.imagePath);case _:
   return null;
 
 }
@@ -222,7 +224,7 @@ return $default(_that.id,_that.serviceId,_that.nameAr,_that.nameEn,_that.price,_
 @JsonSerializable()
 
 class _BookedService implements BookedService {
-  const _BookedService({required this.id, required this.serviceId, required this.nameAr, this.nameEn, required this.price, this.priceIsStarting = false, required this.durationMinutes, this.countsForLoyalty = false});
+  const _BookedService({required this.id, required this.serviceId, required this.nameAr, this.nameEn, required this.price, this.priceIsStarting = false, required this.durationMinutes, this.countsForLoyalty = false, @JsonKey(readValue: _picture, includeToJson: false) this.imagePath});
   factory _BookedService.fromJson(Map<String, dynamic> json) => _$BookedServiceFromJson(json);
 
 @override final  String id;
@@ -233,6 +235,8 @@ class _BookedService implements BookedService {
 @override@JsonKey() final  bool priceIsStarting;
 @override final  int durationMinutes;
 @override@JsonKey() final  bool countsForLoyalty;
+/// Null once the service is gone.
+@override@JsonKey(readValue: _picture, includeToJson: false) final  String? imagePath;
 
 /// Create a copy of BookedService
 /// with the given fields replaced by the non-null parameter values.
@@ -247,18 +251,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BookedService&&(identical(other.id, id) || other.id == id)&&(identical(other.serviceId, serviceId) || other.serviceId == serviceId)&&(identical(other.nameAr, nameAr) || other.nameAr == nameAr)&&(identical(other.nameEn, nameEn) || other.nameEn == nameEn)&&(identical(other.price, price) || other.price == price)&&(identical(other.priceIsStarting, priceIsStarting) || other.priceIsStarting == priceIsStarting)&&(identical(other.durationMinutes, durationMinutes) || other.durationMinutes == durationMinutes)&&(identical(other.countsForLoyalty, countsForLoyalty) || other.countsForLoyalty == countsForLoyalty));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BookedService&&(identical(other.id, id) || other.id == id)&&(identical(other.serviceId, serviceId) || other.serviceId == serviceId)&&(identical(other.nameAr, nameAr) || other.nameAr == nameAr)&&(identical(other.nameEn, nameEn) || other.nameEn == nameEn)&&(identical(other.price, price) || other.price == price)&&(identical(other.priceIsStarting, priceIsStarting) || other.priceIsStarting == priceIsStarting)&&(identical(other.durationMinutes, durationMinutes) || other.durationMinutes == durationMinutes)&&(identical(other.countsForLoyalty, countsForLoyalty) || other.countsForLoyalty == countsForLoyalty)&&(identical(other.imagePath, imagePath) || other.imagePath == imagePath));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,serviceId,nameAr,nameEn,price,priceIsStarting,durationMinutes,countsForLoyalty);
+    return Object.hash(runtimeType,id,serviceId,nameAr,nameEn,price,priceIsStarting,durationMinutes,countsForLoyalty,imagePath);
 }
 
 @override
 String toString() {
-    return 'BookedService(id: $id, serviceId: $serviceId, nameAr: $nameAr, nameEn: $nameEn, price: $price, priceIsStarting: $priceIsStarting, durationMinutes: $durationMinutes, countsForLoyalty: $countsForLoyalty)';
+    return 'BookedService(id: $id, serviceId: $serviceId, nameAr: $nameAr, nameEn: $nameEn, price: $price, priceIsStarting: $priceIsStarting, durationMinutes: $durationMinutes, countsForLoyalty: $countsForLoyalty, imagePath: $imagePath)';
 }
 
 
@@ -269,7 +273,7 @@ abstract mixin class _$BookedServiceCopyWith<$Res> implements $BookedServiceCopy
   factory _$BookedServiceCopyWith(_BookedService value, $Res Function(_BookedService) _then) = __$BookedServiceCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String serviceId, String nameAr, String? nameEn, int price, bool priceIsStarting, int durationMinutes, bool countsForLoyalty
+ String id, String serviceId, String nameAr, String? nameEn, int price, bool priceIsStarting, int durationMinutes, bool countsForLoyalty,@JsonKey(readValue: _picture, includeToJson: false) String? imagePath
 });
 
 
@@ -286,7 +290,7 @@ class __$BookedServiceCopyWithImpl<$Res>
 
 /// Create a copy of BookedService
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? serviceId = null,Object? nameAr = null,Object? nameEn = freezed,Object? price = null,Object? priceIsStarting = null,Object? durationMinutes = null,Object? countsForLoyalty = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? serviceId = null,Object? nameAr = null,Object? nameEn = freezed,Object? price = null,Object? priceIsStarting = null,Object? durationMinutes = null,Object? countsForLoyalty = null,Object? imagePath = freezed,}) {
   return _then(_BookedService(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,serviceId: null == serviceId ? _self.serviceId : serviceId // ignore: cast_nullable_to_non_nullable
@@ -296,7 +300,8 @@ as String?,price: null == price ? _self.price : price // ignore: cast_nullable_t
 as int,priceIsStarting: null == priceIsStarting ? _self.priceIsStarting : priceIsStarting // ignore: cast_nullable_to_non_nullable
 as bool,durationMinutes: null == durationMinutes ? _self.durationMinutes : durationMinutes // ignore: cast_nullable_to_non_nullable
 as int,countsForLoyalty: null == countsForLoyalty ? _self.countsForLoyalty : countsForLoyalty // ignore: cast_nullable_to_non_nullable
-as bool,
+as bool,imagePath: freezed == imagePath ? _self.imagePath : imagePath // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

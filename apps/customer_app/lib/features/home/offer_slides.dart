@@ -12,6 +12,7 @@ import '../../l10n/customer_l10n.dart';
 import '../../routes.dart';
 import '../../state.dart';
 import '../../widgets/common.dart';
+import '../../widgets/countdown.dart';
 
 /// The current offers, moving on by themselves until someone pauses them.
 class OfferSlides extends StatefulWidget {
@@ -143,8 +144,8 @@ class _OfferSlidesState extends State<OfferSlides> {
                               height: 8,
                               decoration: BoxDecoration(
                                 color: i == _index
-                                    ? colors.primary
-                                    : colors.outline,
+                                    ? colors.secondary
+                                    : colors.outlineVariant,
                                 borderRadius: Radii.control,
                               ),
                             ),
@@ -188,15 +189,22 @@ class _Slide extends ConsumerWidget {
         (style.height ?? 1.5);
     return line(text.titleMedium!) * 2 +
         line(text.titleSmall!) +
+        line(text.labelMedium!) +
+        Spacing.xs +
         Spacing.md * 2 +
         Spacing.xs +
         Spacing.sm;
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context, WidgetRef ref) => Theme(
+    data: BrandTheme.dark,
+    child: Builder(builder: (context) => _build(context, ref)),
+  );
+
+  Widget _build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
-    final (target, price, oldPrice, isStarting) = switch (offer) {
+    final (target, price, oldPrice, isStarting, ends) = switch (offer) {
       Offer(:final productId?) => () {
         final product = ref.watch(productProvider(productId)).value;
         return (
@@ -204,6 +212,7 @@ class _Slide extends ConsumerWidget {
           product?.price,
           product?.oldPrice,
           false,
+          product?.discountEndsAt,
         );
       }(),
       Offer(:final serviceId?) => () {
@@ -217,13 +226,33 @@ class _Slide extends ConsumerWidget {
           service?.price,
           service?.oldPrice,
           service?.priceIsStarting ?? false,
+          service?.discountEndsAt,
         );
       }(),
-      _ => (null, null, null, false),
+      _ => (null, null, null, false, null),
     };
-    final picture = CatalogPicture(
-      path: offer.imagePath,
-      icon: Icons.campaign_outlined,
+    // Whichever comes first.
+    final endsAt = [
+      ?offer.endsAt,
+      ?ends,
+    ].fold<DateTime?>(null, (a, b) => a == null || b.isBefore(a) ? b : a);
+    // Fades into the text beside or below it.
+    final picture = Stack(
+      fit: StackFit.expand,
+      children: [
+        CatalogPicture(path: offer.imagePath, icon: Icons.campaign_outlined),
+        DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: wide
+                  ? AlignmentDirectional.centerEnd
+                  : Alignment.bottomCenter,
+              end: Alignment.center,
+              colors: const [BrandColors.navy800, Color(0x00112439)],
+            ),
+          ),
+        ),
+      ],
     );
     final text = Padding(
       padding: EdgeInsets.all(wide ? Spacing.lg : Spacing.md),
@@ -249,10 +278,12 @@ class _Slide extends ConsumerWidget {
                 isStarting: isStarting,
               ),
             ),
+          if (endsAt != null) Countdown(endsAt),
         ],
       ),
     );
     return Card(
+      color: BrandColors.navy800,
       child: InkWell(
         onTap: target == null ? null : () => context.go(target),
         child: wide

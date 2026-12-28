@@ -640,4 +640,262 @@ class CustomerL10nAr extends CustomerL10n {
 
   @override
   String get pushTitle => 'فعّل الإشعارات';
+
+  @override
+  String get heroTitle => 'تبديل زيوت بجودة عالية';
+
+  @override
+  String get heroMessage => 'لأداء أفضل لمحرك سيارتك';
+
+  @override
+  String get loyaltyJoin =>
+      'أنشئ حسابًا وستبدأ بطاقتك بالامتلاء مع كل تبديل زيت.';
+
+  @override
+  String get loyaltyStart =>
+      'تبدأ بطاقتك بعد أول تبديل زيت. زرتنا من قبل؟ اربط زياراتك برمز الدعوة.';
+
+  @override
+  String get linkVisits => 'ربط زياراتي السابقة';
+
+  @override
+  String get oilTitle => 'موعد تبديل الزيت';
+
+  @override
+  String get oilNone =>
+      'بعد أول تبديل زيت في المركز يظهر هنا موعد التبديل القادم، ونذكّرك قبله.';
+
+  @override
+  String get oilOther => 'سيارة أخرى';
+
+  @override
+  String get oilOff => 'التذكير متوقف';
+
+  @override
+  String get oilRemind => 'ذكّرني قبل الموعد';
+
+  @override
+  String get oilRemindHelp =>
+      'إشعار قبل 7 أيام، وقبل يوم واحد، وفي يوم الموعد.';
+
+  @override
+  String get oilEdit => 'تغيير الموعد';
+
+  @override
+  String get oilDate => 'موعد التبديل القادم';
+
+  @override
+  String get chooseDate => 'اختر التاريخ';
+
+  @override
+  String get includes => 'تشمل الخدمة';
+
+  @override
+  String get expectedDuration => 'المدة المتوقعة';
+
+  @override
+  String get stepService => 'الخدمة';
+
+  @override
+  String get stepTime => 'الوقت';
+
+  @override
+  String get stepConfirm => 'التأكيد';
+
+  @override
+  String get next => 'متابعة';
+
+  @override
+  String get back => 'رجوع';
+
+  @override
+  String get chooseServiceFirst => 'اختر خدمة واحدة على الأقل.';
+
+  @override
+  String get chooseVehicleFirst => 'أضف سيارتك لتكمل الحجز.';
+
+  @override
+  String get chooseTimeFirst => 'اختر اليوم والوقت.';
+
+  @override
+  String get time => 'الموعد';
+
+  @override
+  String get tabAll => 'الكل';
+
+  @override
+  String get tabActive => 'قيد التنفيذ';
+
+  @override
+  String get tabDone => 'مكتملة';
+
+  @override
+  String get nothingInTab => 'لا يوجد شيء هنا الآن.';
+
+  @override
+  String get bookAgain => 'احجز مرة أخرى';
+
+  @override
+  String get rateBooking => 'كيف كانت خدمتنا؟';
+
+  @override
+  String get rateOrder => 'كيف كان طلبك؟';
+
+  @override
+  String get rateMessage => 'رأيك يصل إلى إدارة المركز ويساعدنا على التحسّن.';
+
+  @override
+  String get rateComment => 'أخبرنا المزيد (اختياري)';
+
+  @override
+  String get rateSend => 'إرسال التقييم';
+
+  @override
+  String get rateThanks => 'شكرًا لك. وصل تقييمك إلى المركز.';
+
+  @override
+  String get yourReview => 'تقييمك';
+
+  @override
+  String get rateNow => 'قيّم الآن';
+
+  @override
+  String get coupon => 'كوبون الخصم';
+
+  @override
+  String get couponApply => 'تطبيق';
+
+  @override
+  String get couponRemove => 'إزالة الكوبون';
+
+  @override
+  String get favorites => 'المفضلة';
+
+  @override
+  String get favoriteAdd => 'أضف إلى المفضلة';
+
+  @override
+  String get favoriteRemove => 'إزالة من المفضلة';
+
+  @override
+  String get favoritesEmptyTitle => 'لا توجد منتجات محفوظة';
+
+  @override
+  String get favoritesEmptyMessage =>
+      'اضغط القلب على أي منتج لتجده هنا. نخبرك عندما يتوفر أو ينخفض سعره.';
+
+  @override
+  String get historyDocument => 'سجل الصيانة';
+
+  @override
+  String get historyShare => 'حفظ أو مشاركة PDF';
+
+  @override
+  String get historyOpen => 'عرض السجل وتنزيله';
+
+  @override
+  String get historyTotal => 'مجموع المدفوع';
+
+  @override
+  String get plate => 'رقم اللوحة';
+
+  @override
+  String get pushTest => 'أرسل إشعارًا تجريبيًا';
+
+  @override
+  String get pushTestSent =>
+      'أُرسل الإشعار إلى هاتفك. إذا لم يظهر خلال دقيقة، اسمح بإشعارات التطبيق أو المتصفح من إعدادات الهاتف وأوقف توفير البطارية له.';
+
+  @override
+  String get pushTestNotSubscribed =>
+      'لا يوجد جهاز مشترك في الإشعارات على حسابك. اضغط «إيقافها» ثم «تفعيل الإشعارات» وجرّب مجددًا.';
+
+  @override
+  String get pushTestSlow => 'لم يصل رد من خدمة الإشعارات بعد. جرّب بعد قليل.';
+
+  @override
+  String get pushFailed =>
+      'تعذّر تشغيل الإشعارات الخارجية على هذا الجهاز الآن. تبقى كل الإشعارات في هذه الصفحة. أعد فتح التطبيق، وإن استمرت المشكلة فأخبر المركز.';
+
+  @override
+  String get pushUnsupported =>
+      'هذا المتصفح لا يدعم الإشعارات الخارجية. ثبّت التطبيق على هاتفك أو افتحه من Chrome.';
+
+  @override
+  String get ourServices => 'خدماتنا';
+
+  @override
+  String get askUs => 'اسأل المركز';
+
+  @override
+  String oilDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'بقي $count يومًا',
+      few: 'بقيت $count أيام',
+      two: 'بقي يومان',
+      one: 'بقي يوم واحد',
+      zero: 'موعد التبديل اليوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String oilDaysLate(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تأخر $count يومًا',
+      few: 'تأخر $count أيام',
+      two: 'تأخر يومين',
+      one: 'تأخر يومًا واحدًا',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String oilDueOn(String date) {
+    return 'الموعد القادم: $date';
+  }
+
+  @override
+  String oilLast(String date) {
+    return 'آخر تبديل: $date';
+  }
+
+  @override
+  String endsInDays(String days, String hours) {
+    return 'ينتهي خلال $days ي $hours س';
+  }
+
+  @override
+  String endsInHours(String hours, String minutes) {
+    return 'ينتهي خلال $hours س $minutes د';
+  }
+
+  @override
+  String moreItems(String count) {
+    return 'و$count أخرى';
+  }
+
+  @override
+  String stepOf(String step, String name) {
+    return 'الخطوة $step من 3: $name';
+  }
+
+  @override
+  String pushTestFailed(String code) {
+    return 'رفضت خدمة الإشعارات الإرسال ($code). أخبر المركز بهذا الرمز.';
+  }
+
+  @override
+  String stars(String count) {
+    return '$count من 5';
+  }
+
+  @override
+  String historyMade(String date) {
+    return 'أُنشئ في $date';
+  }
 }

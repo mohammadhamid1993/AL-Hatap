@@ -7,6 +7,8 @@ import 'package:shared/shared.dart';
 
 import '../l10n/customer_l10n.dart';
 import '../routes.dart';
+import '../state.dart';
+import 'countdown.dart';
 
 /// Shows [child] to signed-in customers, and a way to sign in to others.
 class AccountOnly extends ConsumerWidget {
@@ -69,6 +71,7 @@ class ServiceCard extends ConsumerWidget {
       oldPrice: service.oldPrice,
       isStarting: service.priceIsStarting,
     ),
+    endsAt: service.discountEndsAt,
     note: SharedL10n.of(context).minutes(service.durationMinutes),
   );
 }
@@ -141,7 +144,7 @@ class DiscountBadge extends StatelessWidget {
     final theme = Theme.of(context);
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: theme.colorScheme.primary,
+        color: theme.colorScheme.secondary,
         borderRadius: Radii.control,
       ),
       child: Padding(
@@ -149,7 +152,7 @@ class DiscountBadge extends StatelessWidget {
         child: Text(
           CustomerL10n.of(context).discount(percent),
           style: theme.textTheme.labelMedium?.copyWith(
-            color: theme.colorScheme.onPrimary,
+            color: theme.colorScheme.onSecondary,
           ),
         ),
       ),
@@ -169,6 +172,8 @@ class ProductCard extends StatelessWidget {
     icon: Icons.sell_outlined,
     title: context.pick(product.nameAr, product.nameEn),
     price: PriceText(product.price, oldPrice: product.oldPrice),
+    endsAt: product.discountEndsAt,
+    corner: FavoriteButton(product.id),
   );
 }
 
@@ -179,7 +184,9 @@ class _PictureCard extends ConsumerWidget {
     required this.icon,
     required this.title,
     required this.price,
+    this.endsAt,
     this.note,
+    this.corner,
   });
 
   final VoidCallback onTap;
@@ -187,7 +194,11 @@ class _PictureCard extends ConsumerWidget {
   final IconData icon;
   final String title;
   final Widget price;
+  final DateTime? endsAt;
   final String? note;
+
+  /// Lies over the picture.
+  final Widget? corner;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -199,8 +210,15 @@ class _PictureCard extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             SizedBox(
-              height: 128,
-              child: CatalogPicture(path: imagePath, icon: icon),
+              height: 140,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  CatalogPicture(path: imagePath, icon: icon),
+                  if (corner case final corner?)
+                    PositionedDirectional(top: 4, end: 4, child: corner),
+                ],
+              ),
             ),
             Padding(
               padding: const EdgeInsets.all(Spacing.md),
@@ -210,6 +228,7 @@ class _PictureCard extends ConsumerWidget {
                 children: [
                   Text(title, style: theme.textTheme.titleMedium),
                   price,
+                  if (endsAt case final endsAt?) Countdown(endsAt),
                   if (note case final note?)
                     Text(
                       note,
@@ -252,7 +271,25 @@ class CatalogPicture extends ConsumerWidget {
   );
 }
 
-/// Pictures to swipe through, with arrows for mouse users.
+/// A small square picture at the start of a row.
+class Thumbnail extends StatelessWidget {
+  const Thumbnail(this.path, {required this.icon, this.size = 76, super.key});
+
+  final String? path;
+  final IconData icon;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => ClipRRect(
+    borderRadius: Radii.control,
+    child: SizedBox.square(
+      dimension: size,
+      child: CatalogPicture(path: path, icon: icon),
+    ),
+  );
+}
+
+/// Pictures to swipe through, with arrows for mouse users. Fills its parent.
 class Gallery extends StatefulWidget {
   const Gallery({required this.images, required this.icon, super.key});
 
@@ -270,15 +307,13 @@ class _GalleryState extends State<Gallery> {
   Widget build(BuildContext context) {
     final images = widget.images;
     final localizations = MaterialLocalizations.of(context);
-    return ClipRRect(
-      borderRadius: Radii.card,
-      child: SizedBox(
-        height: 300,
+    return SizedBox.expand(
+      child: ColoredBox(
+        color: Theme.of(context).colorScheme.surfaceContainerHighest,
         child: images.length < 2
             ? CatalogPicture(
                 path: images.firstOrNull?.storagePath,
                 icon: widget.icon,
-                fit: BoxFit.contain,
               )
             : GestureDetector(
                 onHorizontalDragEnd: (details) {
@@ -294,7 +329,6 @@ class _GalleryState extends State<Gallery> {
                       key: ValueKey(_index),
                       path: images[_index].storagePath,
                       icon: widget.icon,
-                      fit: BoxFit.contain,
                     ),
                     PositionedDirectional(
                       start: 0,
@@ -321,13 +355,24 @@ class _GalleryState extends State<Gallery> {
                       ),
                     ),
                     PositionedDirectional(
-                      bottom: Spacing.sm,
-                      start: 0,
-                      end: 0,
-                      child: Text(
-                        '${_index + 1} / ${images.length}',
-                        textAlign: TextAlign.center,
-                        textDirection: TextDirection.ltr,
+                      top: Spacing.sm,
+                      end: Spacing.sm,
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: BrandColors.navy.withValues(alpha: 0.75),
+                          borderRadius: Radii.control,
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: Spacing.sm,
+                          ),
+                          child: Text(
+                            '${_index + 1} / ${images.length}',
+                            textDirection: TextDirection.ltr,
+                            style: Theme.of(context).textTheme.labelMedium
+                                ?.copyWith(color: Colors.white),
+                          ),
+                        ),
                       ),
                     ),
                   ],
@@ -343,10 +388,13 @@ class _GalleryState extends State<Gallery> {
 
 /// Card of nine places; every stamp is a paid oil change.
 class LoyaltyCard extends StatelessWidget {
-  const LoyaltyCard({required this.status, this.onTap, super.key});
+  const LoyaltyCard({required this.status, this.onTap, this.footer, super.key});
 
   final LoyaltyStatus status;
   final VoidCallback? onTap;
+
+  /// Below the stamps.
+  final Widget? footer;
 
   @override
   Widget build(BuildContext context) {
@@ -422,6 +470,7 @@ class LoyaltyCard extends StatelessWidget {
                             : null,
                       ),
                     ),
+                    ?footer,
                   ],
                 ),
               ),
@@ -456,5 +505,46 @@ Future<void> openLink(BuildContext context, WidgetRef ref, Uri uri) async {
   final message = SharedL10n.of(context).cannotOpen;
   if (!await ref.read(deviceServicesProvider).open(uri)) {
     messenger.showSnackBar(SnackBar(content: Text(message)));
+  }
+}
+
+/// Saves a product. Guests are asked to sign in.
+class FavoriteButton extends ConsumerWidget {
+  const FavoriteButton(this.productId, {super.key});
+
+  final String productId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = CustomerL10n.of(context);
+    final saved =
+        ref.watch(favoritesProvider).value?.contains(productId) ?? false;
+    return IconButton(
+      onPressed: () {
+        if (ref.read(userIdProvider) == null) {
+          context.go(Routes.signIn(Routes.product(productId)));
+          return;
+        }
+        runAction(
+          context,
+          () => ref.read(favoritesProvider.notifier).toggle(productId),
+        );
+      },
+      tooltip: saved ? l10n.favoriteRemove : l10n.favoriteAdd,
+      isSelected: saved,
+      style: IconButton.styleFrom(
+        backgroundColor: BrandColors.navy.withValues(alpha: 0.7),
+      ),
+      icon: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 200),
+        transitionBuilder: (child, animation) =>
+            ScaleTransition(scale: animation, child: child),
+        child: Icon(
+          saved ? Icons.favorite : Icons.favorite_border,
+          key: ValueKey(saved),
+          color: saved ? BrandColors.amber : Colors.white,
+        ),
+      ),
+    );
   }
 }

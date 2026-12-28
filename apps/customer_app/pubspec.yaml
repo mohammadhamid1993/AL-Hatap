@@ -23,6 +23,7 @@ dependencies:
   material_ui: ^1.14.0
   models: any
   onesignal_flutter: ^5.9.1
+  pdf: ^3.11.0
   repositories: any
   services: any
   shared: any
@@ -36,6 +37,8 @@ dev_dependencies:
 flutter:
   generate: true
   uses-material-design: true
+  assets:
+    - images/
   fonts:
     # Flutter web downloads Roboto from Google unless a family with that name
     # exists. Pointing it at the brand font keeps start-up self-contained.

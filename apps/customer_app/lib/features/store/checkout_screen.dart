@@ -59,6 +59,10 @@ class _CheckoutFormState extends ConsumerState<_CheckoutForm> {
   );
   final _addressNotes = TextEditingController();
   final _note = TextEditingController();
+  final _code = TextEditingController();
+
+  /// Accepted by the server for this cart.
+  String? _coupon;
   FulfillmentMethod _method = FulfillmentMethod.pickup;
   String? _governorateId;
   GeoPoint? _location;
@@ -70,10 +74,26 @@ class _CheckoutFormState extends ConsumerState<_CheckoutForm> {
     _phone.dispose();
     _addressNotes.dispose();
     _note.dispose();
+    _code.dispose();
     super.dispose();
   }
 
   bool get _delivery => _method == FulfillmentMethod.delivery;
+
+  Future<void> _applyCoupon(QuoteKey key) async {
+    final code = _code.text.trim();
+    if (code.isEmpty) return;
+    // Says why when the code is of no use here.
+    await ref
+        .read(orderRepositoryProvider)
+        .quote(
+          ref.read(cartProvider),
+          key.method,
+          governorateId: key.governorateId,
+          coupon: code,
+        );
+    if (mounted) setState(() => _coupon = code);
+  }
 
   Future<void> _send(Quote quote) async {
     final valid = _form.currentState!.validate();
@@ -103,12 +123,14 @@ class _CheckoutFormState extends ConsumerState<_CheckoutForm> {
               quote.total,
               address?.toJson(),
               note,
+              _coupon,
             ]),
             lines: lines,
             method: _method,
             expectedTotal: quote.total,
             address: address,
             note: note,
+            coupon: _coupon,
           );
     } on RejectedFailure {
       // The new price, or the product that is gone, must show on the page.
@@ -137,6 +159,7 @@ class _CheckoutFormState extends ConsumerState<_CheckoutForm> {
     final quoteKey = (
       method: _method,
       governorateId: _delivery ? _governorateId : null,
+      coupon: _coupon,
     );
 
     return Form(
@@ -239,6 +262,36 @@ class _CheckoutFormState extends ConsumerState<_CheckoutForm> {
             maxLength: 300,
             maxLines: 3,
           ),
+          if (_coupon case final coupon?)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: InputChip(
+                avatar: const Icon(Icons.confirmation_number_outlined),
+                label: Text(coupon, textDirection: TextDirection.ltr),
+                deleteButtonTooltipMessage: l10n.couponRemove,
+                onDeleted: () => setState(() => _coupon = null),
+              ),
+            )
+          else
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: Spacing.sm,
+              children: [
+                Expanded(
+                  child: AppTextField(
+                    controller: _code,
+                    label: l10n.coupon,
+                    ltr: true,
+                    maxLength: 20,
+                  ),
+                ),
+                ActionButton(
+                  label: l10n.couponApply,
+                  style: ActionStyle.outlined,
+                  onPressed: () => _applyCoupon(quoteKey),
+                ),
+              ],
+            ),
           // The fee depends on the governorate.
           if (needsGovernorate)
             FilledButton(onPressed: null, child: Text(l10n.sendOrder))
@@ -256,6 +309,11 @@ class _CheckoutFormState extends ConsumerState<_CheckoutForm> {
                         label: shared.subtotal,
                         value: context.money(quote.subtotal),
                       ),
+                      if (quote.discount > 0)
+                        InfoRow(
+                          label: shared.discount,
+                          value: '−${context.money(quote.discount)}',
+                        ),
                       if (_delivery)
                         InfoRow(
                           label: shared.deliveryFee,
