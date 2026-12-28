@@ -665,9 +665,6 @@ class CustomerL10nEn extends CustomerL10n {
   String get includes => 'What is included';
 
   @override
-  String get expectedDuration => 'Expected duration';
-
-  @override
   String get chooseServiceFirst => 'Choose at least one service.';
 
   @override
@@ -1118,4 +1115,23 @@ class CustomerL10nEn extends CustomerL10n {
   @override
   String get privacyPublic =>
       'A comment you write is shown to everyone with your name and picture. You can delete it at any time. Likes are only counted, without your name.';
+
+  @override
+  String get book => 'Book';
+
+  @override
+  String get chooseService => 'Choose your service';
+
+  @override
+  String get levelHere => 'You are here';
+
+  @override
+  String get levelReached => 'Reached';
+
+  @override
+  String get sounds => 'Sounds';
+
+  @override
+  String get soundsHint =>
+      'When a booking or an order is sent, on likes, and as the loyalty gauge moves up';
 }

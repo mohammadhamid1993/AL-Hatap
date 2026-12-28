@@ -28,17 +28,12 @@ class AccountScreen extends ConsumerWidget {
         children: [
           for (final (icon, label, route) in items)
             ListTile(
-              leading: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: BrandColors.amber.withValues(alpha: 0.18),
-                  borderRadius: Radii.control,
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.all(Spacing.sm),
-                  child: Icon(
-                    icon,
-                    color: Theme.of(context).colorScheme.onSurface,
-                  ),
+              leading: Hexagon(
+                size: 38,
+                child: Icon(
+                  icon,
+                  size: 20,
+                  color: Theme.of(context).colorScheme.onSurface,
                 ),
               ),
               title: Text(label),

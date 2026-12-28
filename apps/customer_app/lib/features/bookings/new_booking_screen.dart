@@ -9,6 +9,7 @@ import 'package:shared/shared.dart';
 
 import '../../l10n/customer_l10n.dart';
 import '../../routes.dart';
+import '../../sound/sounds.dart';
 import '../../state.dart';
 import '../../widgets/common.dart';
 import 'time_picker.dart';
@@ -123,6 +124,7 @@ class _FormState extends ConsumerState<_Form> {
       rethrow;
     }
     if (!mounted) return;
+    ref.read(soundsProvider.notifier).play(AppSound.sent);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(CustomerL10n.of(context).bookingSent)),
     );
@@ -354,15 +356,14 @@ class _ServiceChoice extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Card(
-    shape: RoundedRectangleBorder(
-      borderRadius: Radii.card,
+    shape: BrandTheme.cardShape.copyWith(
       side: chosen
-          ? const BorderSide(color: BrandColors.amber, width: 2)
+          ? const BorderSide(color: BrandColors.gold, width: 2)
           : BorderSide.none,
     ),
     child: CheckboxListTile(
       value: chosen,
-      activeColor: BrandColors.amber,
+      activeColor: BrandColors.gold,
       checkColor: BrandColors.black,
       contentPadding: const EdgeInsetsDirectional.only(
         start: Spacing.sm,

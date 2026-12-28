@@ -1,14 +1,17 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'adaptive_shell.dart';
 import 'brand_colors.dart';
 import 'brand_logo.dart';
 import 'brand_theme.dart';
 import 'layout.dart';
+import 'motion.dart';
 import 'page_back.dart';
+import 'shapes.dart';
 
-/// Gives every [PageFrame] below it a navy band with the title, and the
-/// content on a sheet that rises over it.
+/// Gives every [PageFrame] below it a dark band with the title, and gold and
+/// red lines between it and the content.
 class BandedPages extends InheritedWidget {
   const BandedPages({required super.child, super.key});
 
@@ -61,21 +64,49 @@ class PageFrame extends StatelessWidget {
   );
 
   Widget _banded(BuildContext context) {
-    final dark = Theme.of(context).brightness == Brightness.dark;
     final sheet = Theme.of(context).colorScheme.surface;
-    final compact = WindowSize.of(context) == WindowSize.compact;
-    // On phones the picture takes the whole width right under the band.
-    final wideHero = hero != null && compact;
+    final hero = this.hero;
+    // On phones the picture takes the whole width, up to the top edge.
+    if (hero != null && WindowSize.of(context) == WindowSize.compact) {
+      return AnnotatedRegion(
+        value: SystemUiOverlayStyle.light,
+        child: Material(
+          color: sheet,
+          child: _UnderPicture(
+            band: (shown) => _Band(
+              title: title,
+              titleShown: showsEmblem ? 1 : shown,
+              showsEmblem: showsEmblem,
+              actions: actions,
+            ),
+            child: Column(
+              children: [
+                Expanded(
+                  child: _body(
+                    context,
+                    children,
+                    top: AspectRatio(
+                      aspectRatio: 1.12,
+                      child: _Picture(sheet: sheet, child: hero),
+                    ),
+                  ),
+                ),
+                if (bottom case final bottom?)
+                  _Bottom(maxWidth: maxWidth, child: bottom),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
     return AnnotatedRegion(
       value: SystemUiOverlayStyle.light,
       child: DecoratedBox(
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
           gradient: LinearGradient(
             begin: AlignmentDirectional.topStart,
             end: AlignmentDirectional.bottomEnd,
-            colors: dark
-                ? const [BrandColors.night, BrandColors.navy800]
-                : const [BrandColors.navy, BrandColors.navy600],
+            colors: [BrandColors.pitch, BrandColors.steel800],
           ),
         ),
         child: SafeArea(
@@ -83,33 +114,27 @@ class PageFrame extends StatelessWidget {
           child: Column(
             children: [
               _Band(title: title, showsEmblem: showsEmblem, actions: actions),
+              SlantedEdge(below: sheet),
               Expanded(
                 child: Material(
                   color: sheet,
-                  borderRadius: wideHero ? null : Radii.sheet,
-                  clipBehavior: Clip.antiAlias,
+                  clipBehavior: Clip.hardEdge,
                   child: Column(
                     children: [
                       Expanded(
-                        child: _body(
-                          context,
-                          [
-                            if (hero case final hero? when !wideHero)
-                              Padding(
-                                padding: const EdgeInsets.only(
-                                  bottom: Spacing.md,
-                                ),
-                                child: ClipRRect(
-                                  borderRadius: Radii.card,
-                                  child: SizedBox(height: 320, child: hero),
-                                ),
+                        child: _body(context, [
+                          if (hero != null)
+                            Padding(
+                              padding: const EdgeInsets.only(
+                                bottom: Spacing.md,
                               ),
-                            ...children,
-                          ],
-                          top: wideHero
-                              ? _Hero(sheet: sheet, hero: hero!)
-                              : null,
-                        ),
+                              child: SizedBox(
+                                height: 340,
+                                child: _Picture(sheet: sheet, child: hero),
+                              ),
+                            ),
+                          ...children,
+                        ]),
                       ),
                       if (bottom case final bottom?)
                         _Bottom(maxWidth: maxWidth, child: bottom),
@@ -127,18 +152,23 @@ class PageFrame extends StatelessWidget {
   /// [top] reaches both edges, unlike [items].
   Widget _body(BuildContext context, List<Widget> items, {Widget? top}) {
     final padding = WindowSize.of(context).pagePadding;
+    final banded = BandedPages.of(context);
     final list = ListView(
-      padding: EdgeInsets.only(top: top == null ? padding : 0, bottom: padding),
+      padding: EdgeInsets.only(
+        top: top == null ? padding : 0,
+        // Lets the end of the page pass the action of the bottom bar.
+        bottom: padding + (banded ? ShellBar.actionRise : 0),
+      ),
       children: [
         ?top,
-        for (final item in items)
+        for (final (index, item) in items.indexed)
           Padding(
             // Not the key itself: a global one may be used only once.
             key: item.key == null ? null : ValueKey(item.key),
             padding: EdgeInsets.symmetric(horizontal: padding),
-            child: item,
+            child: banded ? SlideIn(order: index, child: item) : item,
           ),
-        if (!BandedPages.of(context)) ?bottom,
+        if (!banded) ?bottom,
       ],
     );
     return Align(
@@ -193,9 +223,13 @@ class _Band extends StatelessWidget {
     required this.title,
     required this.showsEmblem,
     required this.actions,
+    this.titleShown = 1,
   });
 
   final String title;
+
+  /// From 0 to 1. Over a picture the title waits until the page has moved.
+  final double titleShown;
   final bool showsEmblem;
   final List<Widget> actions;
 
@@ -206,7 +240,18 @@ class _Band extends StatelessWidget {
     // A title alone sits in the middle, as far from both edges.
     final centred = size == WindowSize.compact && !showsEmblem;
     return Theme(
-      data: BrandTheme.dark,
+      data: BrandTheme.dark.copyWith(
+        iconButtonTheme: IconButtonThemeData(
+          style: IconButton.styleFrom(
+            backgroundColor: BrandColors.steel700.withValues(alpha: 0.9),
+            foregroundColor: BrandColors.gold,
+            shape: const HexagonBorder(),
+            fixedSize: const Size(44, 48),
+            minimumSize: const Size(44, 48),
+            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          ),
+        ),
+      ),
       // The band stays a band: its text grows less than the page's.
       child: MediaQuery.withClampedTextScaling(
         maxScaleFactor: 1.35,
@@ -242,13 +287,17 @@ class _Band extends StatelessWidget {
                         children: [
                           Semantics(
                             header: true,
-                            child: Text(
-                              title,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                              textAlign: centred ? TextAlign.center : null,
-                              style: text.titleLarge?.copyWith(
-                                color: Colors.white,
+                            child: Opacity(
+                              opacity: titleShown,
+                              alwaysIncludeSemantics: true,
+                              child: Text(
+                                title,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                textAlign: centred ? TextAlign.center : null,
+                                style: text.titleLarge?.copyWith(
+                                  color: Colors.white,
+                                ),
                               ),
                             ),
                           ),
@@ -258,7 +307,11 @@ class _Band extends StatelessWidget {
                     if (actions.isEmpty && showsArrow && centred)
                       const SizedBox(width: 48),
                     if (actions.isNotEmpty)
-                      Row(mainAxisSize: MainAxisSize.min, children: actions),
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        spacing: Spacing.sm,
+                        children: actions,
+                      ),
                   ],
                 ),
               ),
@@ -270,31 +323,102 @@ class _Band extends StatelessWidget {
   }
 }
 
-/// The picture, with the top of the sheet rising over its lower edge.
-class _Hero extends StatelessWidget {
-  const _Hero({required this.sheet, required this.hero});
+/// The picture, with the page rising over its lower edge.
+class _Picture extends StatelessWidget {
+  const _Picture({required this.sheet, required this.child});
 
   final Color sheet;
-  final Widget hero;
+  final Widget child;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: Spacing.xs),
-    child: Stack(
-      children: [
-        AspectRatio(aspectRatio: 1.35, child: hero),
-        Positioned(
-          left: 0,
-          right: 0,
-          // Covers the hairline between the two.
-          bottom: -1,
-          height: 25,
-          child: DecoratedBox(
-            decoration: BoxDecoration(color: sheet, borderRadius: Radii.sheet),
+  Widget build(BuildContext context) => Stack(
+    fit: StackFit.expand,
+    clipBehavior: Clip.none,
+    children: [
+      child,
+      // Keeps the status bar and the buttons readable.
+      const IgnorePointer(
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.center,
+              colors: [Color(0xB3141315), Color(0x00141315)],
+            ),
           ),
         ),
-      ],
-    ),
+      ),
+      Positioned(
+        left: 0,
+        right: 0,
+        // Covers the hairline between the two.
+        bottom: -1,
+        child: IgnorePointer(
+          child: SlantedEdge(below: sheet, drop: 44, thickness: 4),
+        ),
+      ),
+    ],
+  );
+}
+
+/// Lays the band over the picture and darkens it as the page moves up.
+class _UnderPicture extends StatefulWidget {
+  const _UnderPicture({required this.band, required this.child});
+
+  final Widget Function(double shown) band;
+  final Widget child;
+
+  @override
+  State<_UnderPicture> createState() => _UnderPictureState();
+}
+
+class _UnderPictureState extends State<_UnderPicture> {
+  final _shown = ValueNotifier<double>(0);
+
+  @override
+  void dispose() {
+    _shown.dispose();
+    super.dispose();
+  }
+
+  bool _moved(ScrollNotification notification) {
+    if (notification.depth == 0 && notification.metrics.axis == Axis.vertical) {
+      _shown.value = ((notification.metrics.pixels - 120) / 100).clamp(0, 1);
+    }
+    return false;
+  }
+
+  @override
+  Widget build(BuildContext context) => Stack(
+    children: [
+      Positioned.fill(
+        child: NotificationListener(
+          onNotification: _moved,
+          child: widget.child,
+        ),
+      ),
+      // Without a height of its own it would cover the page and take its taps.
+      Positioned(
+        top: 0,
+        left: 0,
+        right: 0,
+        child: ValueListenableBuilder(
+          valueListenable: _shown,
+          builder: (context, shown, _) => DecoratedBox(
+            decoration: BoxDecoration(
+              color: BrandColors.carbon.withValues(alpha: shown),
+              border: Border(
+                bottom: BorderSide(
+                  color: BrandColors.gold.withValues(alpha: shown),
+                  width: 2,
+                ),
+              ),
+            ),
+            child: SafeArea(bottom: false, child: widget.band(shown)),
+          ),
+        ),
+      ),
+    ],
   );
 }
 
@@ -313,7 +437,14 @@ class _Bottom extends StatelessWidget {
         border: Border(top: BorderSide(color: colors.outlineVariant)),
       ),
       child: Padding(
-        padding: const EdgeInsets.all(Spacing.md),
+        padding: EdgeInsets.fromLTRB(
+          Spacing.md,
+          Spacing.md,
+          Spacing.md,
+          WindowSize.of(context) == WindowSize.compact
+              ? ShellBar.actionRise + Spacing.xs
+              : Spacing.md,
+        ),
         child: Center(
           heightFactor: 1,
           child: ConstrainedBox(

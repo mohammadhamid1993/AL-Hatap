@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -6,10 +8,56 @@ import 'package:models/models.dart';
 import 'package:shared/shared.dart';
 
 import '../../l10n/customer_l10n.dart';
+import '../../sound/sounds.dart';
 import '../../state.dart';
 import '../../widgets/common.dart';
 import '../vehicles/vehicles_screen.dart';
 import 'level.dart';
+
+/// Lets the gauge be heard when it stands higher than the last time this
+/// device showed it.
+class _GrownCard extends ConsumerStatefulWidget {
+  const _GrownCard(this.status);
+
+  final LoyaltyStatus status;
+
+  @override
+  ConsumerState<_GrownCard> createState() => _GrownCardState();
+}
+
+class _GrownCardState extends ConsumerState<_GrownCard> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _compare());
+  }
+
+  @override
+  void didUpdateWidget(_GrownCard old) {
+    super.didUpdateWidget(old);
+    _compare();
+  }
+
+  void _compare() {
+    final user = ref.read(userIdProvider);
+    if (!mounted || user == null) return;
+    final store = ref.read(keyValueStoreProvider);
+    final key = 'loyalty.seen.$user';
+    final status = widget.status;
+    // Free changes count too, as reaching one starts the gauge again.
+    final now = status.rewards.length * status.target + status.punches;
+    final before = int.tryParse(store.getString(key) ?? '');
+    if (now == before) return;
+    unawaited(store.setString(key, '$now').catchError((Object _) {}));
+    if (before != null && now > before) {
+      ref.read(soundsProvider.notifier).play(AppSound.gauge);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      LoyaltyCard(status: widget.status, large: true);
+}
 
 class LoyaltyScreen extends ConsumerWidget {
   const LoyaltyScreen({super.key});
@@ -37,7 +85,7 @@ class LoyaltyScreen extends ConsumerWidget {
             builder: (status) => Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                LoyaltyCard(status: status!),
+                _GrownCard(status!),
                 const SizedBox(height: Spacing.md),
                 Text(l10n.loyaltyRule(status.target)),
                 const LevelCard(),

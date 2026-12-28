@@ -10,7 +10,7 @@ import '../../state.dart';
 
 Color _color(LevelId id) => switch (id) {
   LevelId.silver => BrandColors.silver,
-  LevelId.gold => BrandColors.amber,
+  LevelId.gold => BrandColors.gold,
   LevelId.diamond => const Color(0xFF8FD3F4),
 };
 
@@ -29,10 +29,10 @@ class LevelBadge extends ConsumerWidget {
     if (level == null) return const SizedBox.shrink();
     return Container(
       margin: const EdgeInsets.only(top: Spacing.xs),
-      padding: const EdgeInsets.symmetric(horizontal: Spacing.sm, vertical: 2),
-      decoration: BoxDecoration(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
+      decoration: ShapeDecoration(
         color: _color(level.id),
-        borderRadius: Radii.control,
+        shape: const SlantedBorder(),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -67,43 +67,35 @@ class LevelCard extends ConsumerWidget {
     if (levels.isEmpty || visits == null) return const SizedBox.shrink();
     final l10n = CustomerL10n.of(context);
     final (:now, :next) = levelAt(levels, visits);
-    final from = now?.minVisits ?? 0;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SectionTitle(l10n.levelTitle),
         PaddedCard(
           children: [
-            Wrap(
-              alignment: WrapAlignment.spaceBetween,
-              crossAxisAlignment: WrapCrossAlignment.center,
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                if (now == null)
-                  Text(l10n.level('none'))
-                else
-                  LevelBadge(visits: visits),
-                Text(l10n.visitsCount(visits)),
+                for (final level in levels)
+                  Expanded(
+                    child: _Step(
+                      level,
+                      reached: visits >= level.minVisits,
+                      here: level.id == now?.id,
+                    ),
+                  ),
               ],
             ),
-            if (next != null) ...[
-              const SizedBox(height: Spacing.sm),
-              LinearProgressIndicator(
-                value: (visits - from) / (next.minVisits - from),
-                minHeight: 10,
-                borderRadius: Radii.control,
-                color: _color(next.id),
-                backgroundColor: Theme.of(context)
-                    .colorScheme
-                    .surfaceContainerHighest,
-              ),
-              const SizedBox(height: Spacing.sm),
-              Text(
-                l10n.levelNext(
-                  next.minVisits - visits,
-                  l10n.level(next.id.name),
-                ),
-              ),
-            ],
+            const SizedBox(height: Spacing.sm),
+            Text(
+              next == null
+                  ? l10n.visitsCount(visits)
+                  : l10n.levelNext(
+                      next.minVisits - visits,
+                      l10n.level(next.id.name),
+                    ),
+              textAlign: TextAlign.center,
+            ),
             for (final level in levels)
               if (level.perksAr case final perks? when perks.isNotEmpty)
                 InfoRow(
@@ -112,6 +104,52 @@ class LevelCard extends ConsumerWidget {
                 ),
           ],
         ),
+      ],
+    );
+  }
+}
+
+/// One level, with the visits it takes.
+class _Step extends StatelessWidget {
+  const _Step(this.level, {required this.reached, required this.here});
+
+  final CustomerLevel level;
+  final bool reached;
+  final bool here;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = CustomerL10n.of(context);
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    return Column(
+      children: [
+        MediaQuery.withClampedTextScaling(
+          maxScaleFactor: 1.3,
+          child: Hexagon(
+            size: 60,
+            color: reached ? _color(level.id) : colors.surfaceContainerHighest,
+            child: Text(
+              '${level.minVisits}',
+              semanticsLabel: l10n.visitsCount(level.minVisits),
+              style: theme.textTheme.titleLarge?.copyWith(
+                color: reached ? BrandColors.black : colors.onSurfaceVariant,
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: Spacing.xs),
+        Text(
+          l10n.level(level.id.name),
+          textAlign: TextAlign.center,
+          style: theme.textTheme.titleSmall,
+        ),
+        if (reached)
+          Text(
+            here ? l10n.levelHere : l10n.levelReached,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.bodySmall,
+          ),
       ],
     );
   }

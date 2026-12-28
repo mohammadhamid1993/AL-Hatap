@@ -7,6 +7,7 @@ import 'package:shared/shared.dart';
 
 import '../../l10n/customer_l10n.dart';
 import '../../routes.dart';
+import '../../sound/sounds.dart';
 import '../../state.dart';
 import '../../widgets/comments.dart';
 import '../../widgets/common.dart';
@@ -27,6 +28,7 @@ class _ProductScreenState extends ConsumerState<ProductScreen> {
 
   void _add() {
     ref.read(cartProvider.notifier).add(widget.id, _quantity);
+    ref.read(soundsProvider.notifier).play(AppSound.added);
     final l10n = CustomerL10n.of(context);
     final router = GoRouter.of(context);
     ScaffoldMessenger.of(context)
@@ -53,20 +55,13 @@ class _ProductScreenState extends ConsumerState<ProductScreen> {
           ? l10n.store
           : context.pick(product.nameAr, product.nameEn),
       maxWidth: 720,
-      actions: const [CartButton()],
+      actions: [
+        if (product != null) LikeButton.product(product.id),
+        const CartButton(),
+      ],
       hero: product == null
           ? null
-          : Stack(
-              fit: StackFit.expand,
-              children: [
-                Gallery(images: product.images, icon: Icons.sell_outlined),
-                PositionedDirectional(
-                  top: Spacing.sm,
-                  start: Spacing.sm,
-                  child: LikeButton.product(product.id),
-                ),
-              ],
-            ),
+          : Gallery(images: product.images, icon: Icons.sell_outlined),
       bottom: product == null
           ? null
           : Wrap(

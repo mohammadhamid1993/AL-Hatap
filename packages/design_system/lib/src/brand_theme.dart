@@ -2,26 +2,28 @@ import 'package:material_ui/material_ui.dart';
 
 import 'brand_colors.dart';
 import 'layout.dart';
+import 'motion.dart';
+import 'shapes.dart';
 import 'status_colors.dart';
 
 abstract final class BrandTheme {
   static final ThemeData dark = _build(
     ColorScheme.fromSeed(
-      seedColor: BrandColors.navy,
+      seedColor: BrandColors.carbon,
       brightness: Brightness.dark,
-      primary: BrandColors.amber,
+      primary: BrandColors.gold,
       onPrimary: BrandColors.black,
-      secondary: BrandColors.amber,
+      secondary: BrandColors.gold,
       onSecondary: BrandColors.black,
-      surface: BrandColors.navy,
+      surface: BrandColors.carbon,
       onSurface: Colors.white,
       onSurfaceVariant: BrandColors.silver,
-      surfaceContainerLow: BrandColors.navy800,
-      surfaceContainer: BrandColors.navy800,
-      surfaceContainerHigh: BrandColors.navy700,
-      surfaceContainerHighest: BrandColors.navy600,
-      outline: BrandColors.navy400,
-      outlineVariant: BrandColors.navy600,
+      surfaceContainerLow: BrandColors.steel800,
+      surfaceContainer: BrandColors.steel800,
+      surfaceContainerHigh: BrandColors.steel700,
+      surfaceContainerHighest: BrandColors.steel600,
+      outline: BrandColors.steel400,
+      outlineVariant: BrandColors.steel600,
       inverseSurface: BrandColors.mist,
       onInverseSurface: BrandColors.black,
     ),
@@ -30,21 +32,21 @@ abstract final class BrandTheme {
 
   static final ThemeData light = _build(
     ColorScheme.fromSeed(
-      seedColor: BrandColors.navy,
-      primary: BrandColors.navy,
+      seedColor: BrandColors.carbon,
+      primary: BrandColors.carbon,
       onPrimary: Colors.white,
-      secondary: BrandColors.amber,
+      secondary: BrandColors.gold,
       onSecondary: BrandColors.black,
       surface: BrandColors.mist,
       onSurface: BrandColors.black,
-      onSurfaceVariant: BrandColors.slate,
+      onSurfaceVariant: BrandColors.ash,
       surfaceContainerLow: Colors.white,
       surfaceContainer: Colors.white,
       surfaceContainerHigh: Colors.white,
       surfaceContainerHighest: BrandColors.line,
-      outline: BrandColors.navy400,
+      outline: BrandColors.steel400,
       outlineVariant: BrandColors.line,
-      inverseSurface: BrandColors.navy,
+      inverseSurface: BrandColors.carbon,
       onInverseSurface: Colors.white,
     ),
     StatusColors.light,
@@ -52,6 +54,12 @@ abstract final class BrandTheme {
 
   static const _controlShape = RoundedRectangleBorder(
     borderRadius: Radii.control,
+  );
+  static const _slanted = SlantedBorder();
+
+  /// Straight, with the lower corner at the end cut off.
+  static const cardShape = BeveledRectangleBorder(
+    borderRadius: BorderRadiusDirectional.only(bottomEnd: Radius.circular(16)),
   );
   static const _controlSize = Size(48, 48);
 
@@ -90,36 +98,54 @@ abstract final class BrandTheme {
       ),
       cardTheme: CardThemeData(
         color: scheme.surfaceContainer,
-        // A soft shadow lifts white cards. Navy ones need an outline.
+        // A soft shadow lifts white cards. Dark ones need an outline.
         elevation: light ? 3 : 0,
-        shadowColor: BrandColors.navy.withValues(alpha: 0.18),
+        shadowColor: BrandColors.carbon.withValues(alpha: 0.18),
         surfaceTintColor: Colors.transparent,
         margin: EdgeInsets.zero,
         clipBehavior: Clip.antiAlias,
-        shape: RoundedRectangleBorder(
-          borderRadius: Radii.card,
-          side: light
-              ? BorderSide.none
-              : BorderSide(color: scheme.outlineVariant),
-        ),
+        shape: light
+            ? cardShape
+            : cardShape.copyWith(
+                side: BorderSide(color: scheme.outlineVariant),
+              ),
       ),
       dividerTheme: DividerThemeData(color: scheme.outlineVariant, space: 1),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          backgroundColor: scheme.secondary,
+          backgroundColor: Colors.transparent,
+          disabledBackgroundColor: Colors.transparent,
           foregroundColor: scheme.onSecondary,
           minimumSize: _controlSize,
-          shape: _controlShape,
+          shape: _slanted,
           textStyle: buttonText,
+          // Draws the button itself, so that all of it can move.
+          backgroundBuilder: (context, states, child) => sportyButton(
+            states,
+            child,
+            decoration: states.contains(WidgetState.disabled)
+                ? ShapeDecoration(
+                    shape: _slanted,
+                    color: scheme.onSurface.withValues(alpha: 0.12),
+                  )
+                : const ShapeDecoration(
+                    shape: _slanted,
+                    gradient: goldGradient,
+                  ),
+          ),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           minimumSize: _controlSize,
-          shape: _controlShape,
+          shape: _slanted,
           textStyle: buttonText,
           foregroundColor: scheme.onSurface,
           side: BorderSide(color: scheme.outline),
+          foregroundBuilder: (context, states, child) => Pressed(
+            isDown: states.contains(WidgetState.pressed),
+            child: child ?? const SizedBox.shrink(),
+          ),
         ),
       ),
       textButtonTheme: TextButtonThemeData(
@@ -145,7 +171,8 @@ abstract final class BrandTheme {
         selectedColor: scheme.secondary,
         checkmarkColor: scheme.onSecondary,
         showCheckmark: false,
-        shape: _controlShape,
+        shape: _slanted,
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         side: BorderSide(color: scheme.outlineVariant),
         labelStyle: text.labelLarge?.copyWith(
           color: WidgetStateColor.resolveWith(
@@ -167,28 +194,12 @@ abstract final class BrandTheme {
           borderSide: BorderSide(color: scheme.outline),
         ),
       ),
-      navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: scheme.surfaceContainer,
-        elevation: 0,
-        indicatorColor: BrandColors.amber,
-        indicatorShape: _controlShape,
-        iconTheme: WidgetStateProperty.resolveWith(
-          (states) => IconThemeData(
-            color: states.contains(WidgetState.selected)
-                ? BrandColors.black
-                : scheme.onSurfaceVariant,
-          ),
-        ),
-        labelTextStyle: WidgetStateProperty.resolveWith((states) {
-          final selected = states.contains(WidgetState.selected);
-          return text.labelMedium?.copyWith(
-            color: selected ? scheme.onSurface : scheme.onSurfaceVariant,
-            fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
-          );
-        }),
+      dialogTheme: const DialogThemeData(
+        shape: RoundedRectangleBorder(borderRadius: Radii.card),
       ),
-      snackBarTheme: const SnackBarThemeData(
+      snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
+        actionTextColor: light ? BrandColors.gold : BrandColors.maroon,
         shape: _controlShape,
       ),
     );

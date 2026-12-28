@@ -20,6 +20,7 @@
 | image_picker | 1.2.4 | اختيار الصور وتصغيرها وضغطها قبل الرفع |
 | flutter_map / latlong2 | 8.4.0 / 0.10.1 | تحديد موقع التوصيل على OpenStreetMap |
 | geolocator | راجع `pubspec.lock` | موقع الجهاز عند طلبه |
+| audioplayers | راجع `pubspec.lock` | أصوات تطبيق الزبائن القصيرة |
 | url_launcher / share_plus | راجع `pubspec.lock` | فتح واتساب والخرائط، ومشاركة الدعوات والتقارير |
 | pdf / printing / barcode | راجع `pubspec.lock` | الفاتورة، وسجل صيانة السيارة في تطبيق الزبائن، ورمز QR للتحقق الثنائي |
 | http / uuid / crypto | راجع `pubspec.lock` | طلبات الشبكة وأرقام منع التكرار |

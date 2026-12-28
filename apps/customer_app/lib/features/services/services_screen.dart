@@ -181,22 +181,10 @@ class ServiceScreen extends ConsumerWidget {
           ? l10n.services
           : context.pick(service.nameAr, service.nameEn),
       maxWidth: 720,
+      actions: [if (service != null) LikeButton.service(service.id)],
       hero: service == null || service.images.isEmpty
           ? null
-          : Stack(
-              fit: StackFit.expand,
-              children: [
-                Gallery(
-                  images: service.images,
-                  icon: Icons.car_repair_outlined,
-                ),
-                PositionedDirectional(
-                  top: Spacing.sm,
-                  start: Spacing.sm,
-                  child: LikeButton.service(service.id),
-                ),
-              ],
-            ),
+          : Gallery(images: service.images, icon: Icons.car_repair_outlined),
       bottom: service == null || !service.isBookable
           ? null
           : FilledButton.icon(
@@ -237,51 +225,38 @@ class ServiceScreen extends ConsumerWidget {
                 ),
                 if (service.discountEndsAt case final endsAt?)
                   Countdown(endsAt),
-                Reactions(
-                  likes: service.likesCount,
-                  comments: service.commentsCount,
-                ),
+                FactStrip([
+                  (
+                    Icons.schedule,
+                    SharedL10n.of(context).minutes(service.durationMinutes),
+                  ),
+                  (Icons.favorite, l10n.likes(service.likesCount)),
+                  (
+                    Icons.chat_bubble,
+                    l10n.commentsCount(service.commentsCount),
+                  ),
+                ]),
                 if (text.isNotEmpty) Text(text.join('\n')),
                 if (items.isNotEmpty) ...[
-                  Text(l10n.includes, style: theme.textTheme.titleLarge),
+                  SectionTitle(l10n.includes),
                   for (final line in items)
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       spacing: Spacing.sm,
                       children: [
-                        const Icon(
-                          Icons.check_circle,
-                          color: BrandColors.amber,
+                        const Hexagon(
+                          size: 24,
+                          color: BrandColors.gold,
+                          child: Icon(
+                            Icons.check,
+                            size: 16,
+                            color: BrandColors.black,
+                          ),
                         ),
                         Expanded(child: Text(line)),
                       ],
                     ),
                 ],
-                PaddedCard(
-                  children: [
-                    Row(
-                      spacing: Spacing.md,
-                      children: [
-                        const Icon(Icons.schedule, size: 32),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                l10n.expectedDuration,
-                                style: theme.textTheme.titleMedium,
-                              ),
-                              Text(
-                                SharedL10n.of(context)
-                                    .minutes(service.durationMinutes),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
                 if (!service.isBookable) ...[
                   Text(l10n.notBookable),
                   const WhatsAppButton(),

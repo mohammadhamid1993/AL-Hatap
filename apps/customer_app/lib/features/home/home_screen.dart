@@ -49,6 +49,11 @@ class HomeScreen extends ConsumerWidget {
       },
       actions: [
         IconButton(
+          onPressed: () => context.go(Routes.search),
+          tooltip: l10n.searchAll,
+          icon: const Icon(Icons.search),
+        ),
+        IconButton(
           onPressed: () => context.go(Routes.notifications),
           tooltip: unread == 0
               ? l10n.notifications
@@ -62,16 +67,15 @@ class HomeScreen extends ConsumerWidget {
       ],
       children: [
         const OpeningSuggestion(),
-        const _Search(),
         const NextVisit(),
         const _Categories(),
+        const _LoyaltyBoard(),
         const ReviewReminder(),
         if (offers.isNotEmpty) ...[
           SectionTitle(l10n.offers),
           OfferSlides(offers),
         ],
         const OilBoard(),
-        const _LoyaltyBoard(),
         SectionTitle(
           l10n.services,
           action: TextButton(
@@ -114,65 +118,25 @@ class HomeScreen extends ConsumerWidget {
   }
 }
 
-/// The picture that opens the app, with the first thing to do on it.
+/// The picture that opens the app.
 class _Welcome extends StatelessWidget {
   const _Welcome();
 
   @override
-  Widget build(BuildContext context) => Stack(
-    fit: StackFit.expand,
-    children: [
-      Image.asset(
-        'images/hero.webp',
-        matchTextDirection: true,
-        fit: BoxFit.cover,
-        excludeFromSemantics: true,
-      ),
-      Padding(
-        padding: const EdgeInsets.fromLTRB(
-          Spacing.lg,
-          Spacing.md,
-          Spacing.lg,
-          Spacing.xl,
-        ),
-        child: Align(
-          alignment: AlignmentDirectional.bottomStart,
-          child: FilledButton.icon(
-            onPressed: () => context.go(Routes.newBooking()),
-            icon: const Icon(Icons.event_available),
-            label: Text(CustomerL10n.of(context).bookNow),
-          ),
-        ),
-      ),
-    ],
+  Widget build(BuildContext context) => Image.asset(
+    'images/hero.webp',
+    fit: BoxFit.cover,
+    excludeFromSemantics: true,
   );
 }
 
-/// Looks like the field it opens.
-class _Search extends StatelessWidget {
-  const _Search();
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(top: Spacing.sm),
-    child: Card(
-      child: ListTile(
-        leading: const Icon(Icons.search),
-        title: Text(
-          CustomerL10n.of(context).searchAll,
-          style: TextStyle(
-            color: Theme.of(context).colorScheme.onSurfaceVariant,
-          ),
-        ),
-        onTap: () => context.go(Routes.search),
-      ),
-    ),
-  );
-}
-
-/// The kinds of service, each with a picture of its first one.
+/// The kinds of service, each with a picture of its first one, leaning
+/// against each other.
 class _Categories extends ConsumerWidget {
   const _Categories();
+
+  static const _height = 156.0;
+  static const _gap = 5.0;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -185,33 +149,64 @@ class _Categories extends ConsumerWidget {
           (category, first.images.firstOrNull?.storagePath),
     ];
     if (shown.isEmpty) return const SizedBox.shrink();
-    return Padding(
-      padding: const EdgeInsets.only(top: Spacing.md),
-      child: ResponsiveGrid(
-        minItemWidth: 130,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SectionTitle(CustomerL10n.of(context).chooseService),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            // Large text needs wider tiles.
+            final fits =
+                (constraints.maxWidth /
+                        MediaQuery.textScalerOf(context).scale(78))
+                    .floor()
+                    .clamp(1, 6);
+            final rows = (shown.length / fits).ceil();
+            final columns = (shown.length / rows).ceil();
+            return Column(
+              spacing: _gap,
+              children: [
+                for (var row = 0; row < shown.length; row += columns)
+                  _row(
+                    context,
+                    constraints.maxWidth,
+                    shown.skip(row).take(columns).toList(),
+                  ),
+              ],
+            );
+          },
+        ),
+      ],
+    );
+  }
+
+  Widget _row(
+    BuildContext context,
+    double width,
+    List<(ServiceCategory, String?)> items,
+  ) {
+    final lean = SlantedBorder.leanOf(_height);
+    final step = (width - lean + _gap) / items.length;
+    return SizedBox(
+      height: _height,
+      child: Stack(
         children: [
-          for (final (category, picture) in shown)
-            Card(
-              child: InkWell(
-                onTap: () => context.go(Routes.serviceCategory(category.id)),
-                child: Column(
-                  children: [
-                    AspectRatio(
-                      aspectRatio: 1.6,
-                      child: CatalogPicture(
-                        path: picture,
-                        icon: Icons.car_repair_outlined,
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.all(Spacing.sm),
-                      child: Text(
-                        context.pick(category.nameAr, category.nameEn),
-                        textAlign: TextAlign.center,
-                        style: Theme.of(context).textTheme.titleMedium,
-                      ),
-                    ),
-                  ],
+          for (final (index, (category, picture)) in items.indexed)
+            PositionedDirectional(
+              start: index * step,
+              top: 0,
+              bottom: 0,
+              width: step + lean - _gap,
+              child: SlideIn(
+                order: index + 1,
+                offset: const Offset(70, 0),
+                child: PressScale(
+                  child: _CategoryTile(
+                    category: category,
+                    picture: picture,
+                    lean: lean,
+                    first: index == 0,
+                  ),
                 ),
               ),
             ),
@@ -219,6 +214,71 @@ class _Categories extends ConsumerWidget {
       ),
     );
   }
+}
+
+class _CategoryTile extends StatelessWidget {
+  const _CategoryTile({
+    required this.category,
+    required this.picture,
+    required this.lean,
+    required this.first,
+  });
+
+  final ServiceCategory category;
+  final String? picture;
+  final double lean;
+  final bool first;
+
+  @override
+  Widget build(BuildContext context) => Material(
+    shape: const SlantedBorder(),
+    clipBehavior: Clip.antiAlias,
+    child: Stack(
+      fit: StackFit.expand,
+      children: [
+        CatalogPicture(path: picture, icon: Icons.car_repair_outlined),
+        const DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment(0, -0.2),
+              end: Alignment(0, 0.75),
+              colors: [Color(0x00141315), Color(0xF2141315)],
+            ),
+          ),
+        ),
+        Positioned(
+          left: 6,
+          // The lower edge ends earlier than the upper one.
+          right: lean + 2,
+          bottom: 12,
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              context.pick(category.nameAr, category.nameEn),
+              style: Theme.of(context).textTheme.titleSmall
+                  ?.copyWith(color: Colors.white),
+            ),
+          ),
+        ),
+        Align(
+          alignment: Alignment.bottomCenter,
+          child: SizedBox(
+            height: 4,
+            width: double.infinity,
+            child: ColoredBox(
+              color: first ? BrandColors.gold : BrandColors.red,
+            ),
+          ),
+        ),
+        Material(
+          type: MaterialType.transparency,
+          child: InkWell(
+            onTap: () => context.go(Routes.serviceCategory(category.id)),
+          ),
+        ),
+      ],
+    ),
+  );
 }
 
 /// The loyalty card, or what it is for whoever has nothing on it yet.

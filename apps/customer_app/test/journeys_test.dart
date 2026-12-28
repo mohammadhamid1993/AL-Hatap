@@ -8,6 +8,7 @@ import 'package:customer_app/install/install_service.dart';
 import 'package:customer_app/push/push_invitation.dart';
 import 'package:customer_app/push/push_service.dart';
 import 'package:customer_app/routes.dart';
+import 'package:customer_app/sound/sounds.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -219,6 +220,26 @@ void main() {
     );
   });
 
+  testWidgets('sounds mark an order and stop when turned off', (tester) async {
+    server.userId = 'user';
+    final sounds = FakeSounds();
+    await tester.pumpApp(
+      server,
+      location: '/store/product/filter',
+      sounds: sounds,
+    );
+    await tester.click(find.byIcon(Icons.add_shopping_cart));
+    expect(sounds.played, [AppSound.added]);
+
+    await tester.pumpApp(server, location: '/account/settings', sounds: sounds);
+    await tester.click(find.byType(Switch));
+    await tester.clickText('المتجر');
+    await tester.tap(find.text('فلتر هواء').first);
+    await tester.pumpAndSettle();
+    await tester.click(find.byIcon(Icons.add_shopping_cart));
+    expect(sounds.played, [AppSound.added]);
+  });
+
   testWidgets('a car added on the way is the one booked for', (tester) async {
     server
       ..userId = 'user'
@@ -335,7 +356,8 @@ void main() {
 
   testWidgets('search finds services and products together', (tester) async {
     await tester.pumpApp(server);
-    await tester.clickText('ابحث عن خدمة أو منتج');
+    await tester.tap(find.byTooltip('ابحث عن خدمة أو منتج'));
+    await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'فلتر');
     await tester.pump(const Duration(milliseconds: 500));
     await tester.pumpAndSettle();

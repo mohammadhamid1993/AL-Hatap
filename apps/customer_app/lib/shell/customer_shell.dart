@@ -5,6 +5,7 @@ import 'package:shared/shared.dart';
 
 import '../l10n/customer_l10n.dart';
 import '../push/push_invitation.dart';
+import '../routes.dart';
 
 class CustomerShell extends StatelessWidget {
   const CustomerShell({required this.shell, super.key});
@@ -24,6 +25,11 @@ class CustomerShell extends StatelessWidget {
         context.markTabChosen();
         shell.goBranch(index, initialLocation: true);
       },
+      action: ShellAction(
+        label: l10n.book,
+        icon: Icons.event_available,
+        onPressed: () => context.go(Routes.newBooking()),
+      ),
       destinations: [
         ShellDestination(
           label: l10n.home,
@@ -44,6 +50,8 @@ class CustomerShell extends StatelessWidget {
           label: l10n.bookings,
           icon: Icons.event_outlined,
           selectedIcon: Icons.event,
+          // Phones have the action instead, and a link in the account.
+          onBar: false,
         ),
         ShellDestination(
           label: l10n.account,

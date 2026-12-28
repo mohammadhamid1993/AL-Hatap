@@ -38,13 +38,8 @@ class _Drop extends StatelessWidget {
   const _Drop();
 
   @override
-  Widget build(BuildContext context) => Container(
-    width: 48,
-    height: 48,
-    decoration: BoxDecoration(
-      color: BrandColors.amber.withValues(alpha: 0.2),
-      borderRadius: Radii.control,
-    ),
+  Widget build(BuildContext context) => Hexagon(
+    size: 46,
     child: Icon(
       Icons.oil_barrel_outlined,
       color: Theme.of(context).colorScheme.onSurface,

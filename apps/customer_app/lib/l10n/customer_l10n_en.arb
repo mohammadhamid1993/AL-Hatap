@@ -191,7 +191,6 @@
   "oilEdit": "Change date",
   "oilDate": "Next change",
   "includes": "What is included",
-  "expectedDuration": "Expected duration",
   "chooseServiceFirst": "Choose at least one service.",
   "chooseVehicleFirst": "Add your car to continue.",
   "chooseTimeFirst": "Choose a time.",
@@ -304,5 +303,11 @@
   "fitsBadge": "Fits your car",
   "allProducts": "All products",
   "privacyPublicTitle": "What everyone sees",
-  "privacyPublic": "A comment you write is shown to everyone with your name and picture. You can delete it at any time. Likes are only counted, without your name."
+  "privacyPublic": "A comment you write is shown to everyone with your name and picture. You can delete it at any time. Likes are only counted, without your name.",
+  "book": "Book",
+  "chooseService": "Choose your service",
+  "levelHere": "You are here",
+  "levelReached": "Reached",
+  "sounds": "Sounds",
+  "soundsHint": "When a booking or an order is sent, on likes, and as the loyalty gauge moves up"
 }

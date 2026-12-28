@@ -9,11 +9,8 @@ abstract final class Spacing {
 }
 
 abstract final class Radii {
-  static const control = BorderRadius.all(Radius.circular(12));
-  static const card = BorderRadius.all(Radius.circular(18));
-
-  /// Where a page's content meets the band above it.
-  static const sheet = BorderRadius.vertical(top: Radius.circular(28));
+  static const control = BorderRadius.all(Radius.circular(4));
+  static const card = BorderRadius.all(Radius.circular(6));
 }
 
 /// Width classes both apps lay out for.

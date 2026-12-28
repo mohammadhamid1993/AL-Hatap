@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'brand_colors.dart';
 import 'layout.dart';
+import 'shapes.dart';
 
 /// Lays children out in as many equal columns as fit, all rows as tall as
 /// their content.
@@ -67,13 +68,22 @@ class SectionTitle extends StatelessWidget {
               spacing: Spacing.xs,
               children: [
                 Text(title, style: Theme.of(context).textTheme.titleLarge),
-                Container(
-                  width: 32,
-                  height: 3,
-                  decoration: const BoxDecoration(
-                    color: BrandColors.amber,
-                    borderRadius: Radii.control,
-                  ),
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  spacing: 2,
+                  children: [
+                    for (final (width, color) in const [
+                      (32.0, BrandColors.gold),
+                      (12.0, BrandColors.red),
+                    ])
+                      DecoratedBox(
+                        decoration: ShapeDecoration(
+                          color: color,
+                          shape: const SlantedBorder(),
+                        ),
+                        child: SizedBox(width: width, height: 4),
+                      ),
+                  ],
                 ),
               ],
             ),
@@ -97,11 +107,11 @@ class StatusChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(
-      horizontal: Spacing.sm,
+      horizontal: Spacing.sm + Spacing.xs,
       vertical: Spacing.xs / 2,
     ),
-    decoration: BoxDecoration(
-      borderRadius: Radii.control,
+    decoration: ShapeDecoration(
+      shape: const SlantedBorder(),
       color: color.withValues(alpha: tint),
     ),
     child: Text(
@@ -243,7 +253,7 @@ class Stars extends StatelessWidget {
               Icon(
                 i <= rating ? Icons.star_rounded : Icons.star_outline_rounded,
                 size: size,
-                color: i <= rating ? BrandColors.amber : colors.outline,
+                color: i <= rating ? BrandColors.gold : colors.outline,
               ),
           ],
         ),

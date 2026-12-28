@@ -20,23 +20,28 @@ void main() {
     await tester.pumpApp(server);
     expect(tester.heading, 'مركز الحطاب لخدمة السيارات');
 
-    for (final tab in tabs) {
-      await tester.tap(
-        find.descendant(
-          of: find.byType(NavigationBar),
-          matching: find.text(tab),
-        ),
-      );
+    final bar = find.byType(ShellBar);
+    for (final tab in tabs.where((tab) => tab != 'حجوزاتي')) {
+      await tester.tap(find.descendant(of: bar, matching: find.text(tab)));
       await tester.pumpAndSettle();
       expect(tester.heading, tab);
     }
+
+    await tester.tap(find.descendant(of: bar, matching: find.text('احجز')));
+    await tester.pumpAndSettle();
+    expect(tester.heading, 'حجز جديد');
+    // The part that stands out over the page works too.
+    await tester.clickText('الرئيسية');
+    await tester.tapAt(tester.getTopLeft(bar) + const Offset(180, 12));
+    await tester.pumpAndSettle();
+    expect(tester.heading, 'حجز جديد');
   });
 
   testWidgets('side navigation opens every tab on wide windows', (
     tester,
   ) async {
     await tester.pumpApp(server, size: desktop);
-    expect(find.byType(NavigationBar), findsNothing);
+    expect(find.byType(ShellBar), findsNothing);
 
     for (final tab in tabs) {
       await tester.tap(find.text(tab).first);

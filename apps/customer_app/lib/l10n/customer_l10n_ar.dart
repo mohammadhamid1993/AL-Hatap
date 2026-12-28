@@ -660,9 +660,6 @@ class CustomerL10nAr extends CustomerL10n {
   String get includes => 'تشمل الخدمة';
 
   @override
-  String get expectedDuration => 'المدة المتوقعة';
-
-  @override
   String get chooseServiceFirst => 'اختر خدمة واحدة على الأقل.';
 
   @override
@@ -1133,4 +1130,23 @@ class CustomerL10nAr extends CustomerL10n {
   @override
   String get privacyPublic =>
       'إذا كتبت تعليقًا فسيظهر للجميع مع اسمك وصورتك الشخصية. يمكنك حذف تعليقك متى شئت. أما الإعجاب فيظهر عدده فقط دون اسمك.';
+
+  @override
+  String get book => 'احجز';
+
+  @override
+  String get chooseService => 'اختر خدمتك';
+
+  @override
+  String get levelHere => 'أنت هنا';
+
+  @override
+  String get levelReached => 'وصلت إليه';
+
+  @override
+  String get sounds => 'الأصوات';
+
+  @override
+  String get soundsHint =>
+      'عند إرسال حجز أو طلب، والإعجاب، وتقدّم عدّاد الولاء';
 }

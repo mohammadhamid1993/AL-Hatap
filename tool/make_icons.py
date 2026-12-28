@@ -11,7 +11,7 @@ root = Path(__file__).resolve().parent.parent
 emblem = Image.open(root / 'design/logo/emblem.png')
 full = Image.open(root / 'design/logo/full.png')
 # The panel is red so that both apps can be told apart on one device.
-colours = {'customer': '#0B1A2D', 'admin': '#7A0A0A'}
+colours = {'customer': '#141315', 'admin': '#7A0A0A'}
 
 
 def scaled(image, height):

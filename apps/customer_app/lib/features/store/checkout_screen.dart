@@ -10,6 +10,7 @@ import 'package:validators/validators.dart';
 
 import '../../l10n/customer_l10n.dart';
 import '../../routes.dart';
+import '../../sound/sounds.dart';
 import '../../state.dart';
 import '../../widgets/common.dart';
 import '../auth/auth_screens.dart';
@@ -139,6 +140,7 @@ class _CheckoutFormState extends ConsumerState<_CheckoutForm> {
       rethrow;
     }
     if (!mounted) return;
+    ref.read(soundsProvider.notifier).play(AppSound.sent);
     final l10n = CustomerL10n.of(context);
     ScaffoldMessenger.of(context)
         .showSnackBar(SnackBar(content: Text(l10n.orderSent)));

@@ -28,7 +28,7 @@ class Avatar extends ConsumerWidget {
     return ExcludeSemantics(
       child: ClipOval(
         child: ColoredBox(
-          color: BrandColors.amber,
+          color: BrandColors.gold,
           child: SizedBox.square(
             dimension: radius * 2,
             child: path == null

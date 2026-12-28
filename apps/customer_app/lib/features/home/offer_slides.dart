@@ -248,7 +248,7 @@ class _Slide extends ConsumerWidget {
                   ? AlignmentDirectional.centerEnd
                   : Alignment.bottomCenter,
               end: Alignment.center,
-              colors: const [BrandColors.navy800, Color(0x00112439)],
+              colors: const [BrandColors.steel800, Color(0x001F1D21)],
             ),
           ),
         ),
@@ -283,7 +283,7 @@ class _Slide extends ConsumerWidget {
       ),
     );
     return Card(
-      color: BrandColors.navy800,
+      color: BrandColors.steel800,
       child: InkWell(
         onTap: target == null ? null : () => context.go(target),
         child: wide

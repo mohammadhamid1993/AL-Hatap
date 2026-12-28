@@ -7,6 +7,7 @@ import 'package:shared/shared.dart';
 
 import '../l10n/customer_l10n.dart';
 import '../routes.dart';
+import '../sound/sounds.dart';
 import '../state.dart';
 import 'countdown.dart';
 
@@ -113,7 +114,9 @@ class PriceText extends StatelessWidget {
     final percent = discountPercent(price, oldPrice);
     final now = Text(
       servicePrice(context, price, isStarting),
-      style: style ?? theme.textTheme.titleSmall,
+      style: (style ?? theme.textTheme.titleSmall)?.copyWith(
+        color: theme.colorScheme.primary,
+      ),
     );
     if (percent == null) return now;
     final before = context.money(oldPrice!);
@@ -146,12 +149,12 @@ class DiscountBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return DecoratedBox(
-      decoration: BoxDecoration(
+      decoration: ShapeDecoration(
         color: theme.colorScheme.secondary,
-        borderRadius: Radii.control,
+        shape: const SlantedBorder(),
       ),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: Spacing.sm),
+        padding: const EdgeInsets.symmetric(horizontal: Spacing.sm + 4),
         child: Text(
           CustomerL10n.of(context).discount(percent),
           style: theme.textTheme.labelMedium?.copyWith(
@@ -256,6 +259,52 @@ class _PictureCard extends ConsumerWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// A few facts side by side, on leaning tiles.
+class FactStrip extends StatelessWidget {
+  const FactStrip(this.facts, {super.key});
+
+  final List<(IconData, String)> facts;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (final (icon, label) in facts)
+            Expanded(
+              child: DecoratedBox(
+                decoration: ShapeDecoration(
+                  color: theme.colorScheme.surfaceContainerHighest,
+                  shape: const SlantedBorder(),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    vertical: Spacing.sm,
+                    horizontal: Spacing.md,
+                  ),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    spacing: Spacing.xs,
+                    children: [
+                      Icon(icon, color: theme.colorScheme.primary),
+                      Text(
+                        label,
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.labelLarge,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+        ],
       ),
     );
   }
@@ -411,7 +460,7 @@ class _GalleryState extends State<Gallery> {
                       end: Spacing.sm,
                       child: DecoratedBox(
                         decoration: BoxDecoration(
-                          color: BrandColors.navy.withValues(alpha: 0.75),
+                          color: BrandColors.carbon.withValues(alpha: 0.75),
                           borderRadius: Radii.control,
                         ),
                         child: Padding(
@@ -438,97 +487,98 @@ class _GalleryState extends State<Gallery> {
       setState(() => _index = (_index + by) % widget.images.length);
 }
 
-/// Card of nine places; every stamp is a paid oil change.
+/// A gauge that moves with every paid oil change, up to the free one.
 class LoyaltyCard extends StatelessWidget {
-  const LoyaltyCard({required this.status, this.onTap, this.footer, super.key});
+  const LoyaltyCard({
+    required this.status,
+    this.large = false,
+    this.onTap,
+    this.footer,
+    super.key,
+  });
 
   final LoyaltyStatus status;
+
+  /// Fills the card with the gauge instead of putting it beside the text.
+  final bool large;
   final VoidCallback? onTap;
 
-  /// Below the stamps.
+  /// Below the gauge.
   final Widget? footer;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => Theme(
+    data: BrandTheme.dark,
+    child: Builder(builder: _build),
+  );
+
+  Widget _build(BuildContext context) {
     final l10n = CustomerL10n.of(context);
-    final done = status.punches.clamp(0, status.target);
-    return Theme(
-      data: BrandTheme.dark,
-      child: Builder(
-        builder: (context) {
-          final text = Theme.of(context).textTheme;
-          return Material(
-            color: BrandColors.navy800,
-            shape: const RoundedRectangleBorder(
-              borderRadius: Radii.card,
-              side: BorderSide(color: BrandColors.navy600),
-            ),
-            clipBehavior: Clip.antiAlias,
-            child: InkWell(
-              onTap: onTap,
-              child: Padding(
-                padding: const EdgeInsets.all(Spacing.md),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
+    final text = Theme.of(context).textTheme;
+    final ready = status.availableRewards > 0;
+    final gauge = Gauge(
+      // A free change waits: the needle stays on it.
+      value: ready ? status.target : status.punches.clamp(0, status.target),
+      target: status.target,
+    );
+    final align = large ? TextAlign.center : TextAlign.start;
+    final words = Column(
+      crossAxisAlignment: large
+          ? CrossAxisAlignment.center
+          : CrossAxisAlignment.start,
+      children: [
+        if (!large) Text(l10n.loyalty, style: text.titleMedium),
+        Text(
+          l10n.loyaltyProgress(
+            status.punches.clamp(0, status.target),
+            status.target,
+          ),
+          textAlign: align,
+          style: (large ? text.headlineMedium : text.titleLarge)?.copyWith(
+            color: BrandColors.gold,
+          ),
+        ),
+        Text(
+          ready
+              ? l10n.rewardsReady(status.availableRewards)
+              : l10n.loyaltyRemaining(status.remaining),
+          textAlign: align,
+          style: text.bodyLarge?.copyWith(
+            color: ready ? BrandColors.gold : null,
+          ),
+        ),
+      ],
+    );
+    return Card(
+      color: BrandColors.steel800,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(Spacing.md),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: Spacing.md,
+            children: [
+              if (large) ...[
+                Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 320),
+                    child: gauge,
+                  ),
+                ),
+                words,
+              ] else
+                Row(
                   spacing: Spacing.md,
                   children: [
-                    Wrap(
-                      alignment: WrapAlignment.spaceBetween,
-                      spacing: Spacing.md,
-                      children: [
-                        Text(l10n.loyalty, style: text.titleLarge),
-                        Text(
-                          l10n.loyaltyProgress(done, status.target),
-                          style: text.titleMedium,
-                        ),
-                      ],
-                    ),
-                    ExcludeSemantics(
-                      child: Wrap(
-                        spacing: Spacing.sm,
-                        runSpacing: Spacing.sm,
-                        children: [
-                          for (var i = 0; i < status.target; i++)
-                            Container(
-                              width: 36,
-                              height: 36,
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: i < done ? BrandColors.amber : null,
-                                border: Border.all(
-                                  color: i < done
-                                      ? BrandColors.amber
-                                      : BrandColors.navy400,
-                                ),
-                              ),
-                              child: i < done
-                                  ? const Icon(
-                                      Icons.oil_barrel,
-                                      size: 20,
-                                      color: BrandColors.black,
-                                    )
-                                  : null,
-                            ),
-                        ],
-                      ),
-                    ),
-                    Text(
-                      status.availableRewards > 0
-                          ? l10n.rewardsReady(status.availableRewards)
-                          : l10n.loyaltyRemaining(status.remaining),
-                      style: text.bodyLarge?.copyWith(
-                        color: status.availableRewards > 0
-                            ? BrandColors.amber
-                            : null,
-                      ),
-                    ),
-                    ?footer,
+                    SizedBox(width: 124, child: gauge),
+                    Expanded(child: words),
                   ],
                 ),
-              ),
-            ),
-          );
-        },
+              ?footer,
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -601,6 +651,10 @@ class LikeButton extends ConsumerWidget {
       );
       return;
     }
+    final likes = _isProduct ? favoritesProvider : likedServicesProvider;
+    if (!(ref.read(likes).value?.contains(id) ?? false)) {
+      ref.read(soundsProvider.notifier).play(AppSound.like);
+    }
     runAction(context, () async {
       if (_isProduct) {
         await ref.read(favoritesProvider.notifier).toggle(id);
@@ -624,16 +678,21 @@ class LikeButton extends ConsumerWidget {
       tooltip: saved ? l10n.favoriteRemove : l10n.favoriteAdd,
       isSelected: saved,
       style: IconButton.styleFrom(
-        backgroundColor: BrandColors.navy.withValues(alpha: 0.7),
+        backgroundColor: BrandColors.carbon.withValues(alpha: 0.8),
+        shape: const HexagonBorder(),
+        fixedSize: const Size(44, 48),
+        minimumSize: const Size(44, 48),
       ),
       icon: AnimatedSwitcher(
-        duration: const Duration(milliseconds: 200),
+        duration: const Duration(milliseconds: 380),
+        switchInCurve: Curves.easeOutBack,
+        switchOutCurve: const Threshold(1),
         transitionBuilder: (child, animation) =>
             ScaleTransition(scale: animation, child: child),
         child: Icon(
           saved ? Icons.favorite : Icons.favorite_border,
           key: ValueKey(saved),
-          color: saved ? BrandColors.amber : Colors.white,
+          color: saved ? BrandColors.gold : Colors.white,
         ),
       ),
     );

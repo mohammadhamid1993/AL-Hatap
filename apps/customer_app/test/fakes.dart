@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:core/core.dart';
 import 'package:customer_app/install/install_service.dart';
 import 'package:customer_app/push/push_service.dart';
+import 'package:customer_app/sound/sounds.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:models/models.dart';
 import 'package:repositories/repositories.dart';
@@ -749,4 +750,11 @@ OilReminder reminder({required int dueIn}) {
     isEnabled: true,
     vehicle: car,
   );
+}
+
+class FakeSounds implements SoundPlayer {
+  final played = <AppSound>[];
+
+  @override
+  Future<void> play(AppSound sound) async => played.add(sound);
 }

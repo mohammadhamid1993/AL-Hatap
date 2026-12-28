@@ -14,10 +14,10 @@ double contrast(Color a, Color b) {
 void main() {
   test('uses the brand colours', () {
     expect(BrandTheme.dark.brightness, Brightness.dark);
-    expect(BrandTheme.dark.colorScheme.surface, const Color(0xFF0B1A2D));
-    expect(BrandTheme.dark.colorScheme.primary, const Color(0xFFFBBF24));
+    expect(BrandTheme.dark.colorScheme.surface, const Color(0xFF141315));
+    expect(BrandTheme.dark.colorScheme.primary, const Color(0xFFF7B916));
     expect(BrandTheme.light.brightness, Brightness.light);
-    expect(BrandTheme.light.colorScheme.primary, const Color(0xFF0B1A2D));
+    expect(BrandTheme.light.colorScheme.primary, const Color(0xFF141315));
   });
 
   test('text colours meet WCAG AA contrast in both themes', () {
@@ -32,6 +32,10 @@ void main() {
         (c.onSecondary, c.secondary),
         (c.onInverseSurface, c.inverseSurface),
         (c.error, c.surface),
+        (Colors.white, BrandColors.red),
+        (Colors.white, BrandColors.maroon),
+        (BrandColors.black, BrandColors.gold),
+        (theme.snackBarTheme.actionTextColor!, c.inverseSurface),
         for (final status in [theme.extension<StatusColors>()!]) ...[
           (status.success, c.surface),
           (status.success, c.surfaceContainer),

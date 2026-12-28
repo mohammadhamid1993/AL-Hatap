@@ -82,63 +82,132 @@ class _Next extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = CustomerL10n.of(context);
-    final text = Theme.of(context).textTheme;
     final settings = ref.watch(bookingSettingsProvider).value;
     final canMove = settings != null && canChange(booking, settings);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SectionTitle(l10n.nextVisit),
-        PaddedCard(
-          onTap: () => context.go(Routes.booking(booking.id)),
+        _Ticket(booking),
+        const SizedBox(height: Spacing.sm),
+        Wrap(
+          spacing: Spacing.sm,
+          runSpacing: Spacing.sm,
           children: [
-            Wrap(
-              alignment: WrapAlignment.spaceBetween,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              spacing: Spacing.sm,
-              runSpacing: Spacing.xs,
-              children: [
-                TimeLeft(booking.startsAt, style: text.titleLarge),
-                BookingStatusChip(booking.status),
-              ],
-            ),
-            Text(
-              context.formatDateTime(booking.startsAt),
-              style: text.titleSmall,
-            ),
-            Text(_names(context, booking)),
-            if (booking.vehicle case final vehicle?)
-              Text(vehicle.title(context), style: text.bodySmall),
-            if (booking.extras.any((e) => e.status == ExtraStatus.waiting))
-              Text(
-                l10n.extraWaiting,
-                style: text.titleSmall?.copyWith(
-                  color: StatusColors.of(context).warning,
-                ),
+            const DirectionsButton(),
+            if (canMove) ...[
+              OutlinedButton.icon(
+                onPressed: () => context.go(Routes.bookingTime(booking.id)),
+                icon: const Icon(Icons.edit_calendar_outlined),
+                label: Text(l10n.changeTime),
               ),
-            const SizedBox(height: Spacing.sm),
-            Wrap(
-              spacing: Spacing.sm,
-              runSpacing: Spacing.sm,
-              children: [
-                const DirectionsButton(),
-                if (canMove) ...[
-                  OutlinedButton.icon(
-                    onPressed: () => context.go(Routes.bookingTime(booking.id)),
-                    icon: const Icon(Icons.edit_calendar_outlined),
-                    label: Text(l10n.changeTime),
-                  ),
-                  ActionButton(
-                    label: l10n.cancelBooking,
-                    style: ActionStyle.text,
-                    onPressed: () => cancelBooking(context, ref, booking),
-                  ),
-                ],
-              ],
-            ),
+              ActionButton(
+                label: l10n.cancelBooking,
+                style: ActionStyle.text,
+                onPressed: () => cancelBooking(context, ref, booking),
+              ),
+            ],
           ],
         ),
       ],
+    );
+  }
+}
+
+/// The visit as a ticket: its day on gold, the rest on red.
+class _Ticket extends StatelessWidget {
+  const _Ticket(this.booking);
+
+  final Booking booking;
+
+  @override
+  Widget build(BuildContext context) => Theme(
+    data: BrandTheme.dark,
+    child: Builder(builder: _build),
+  );
+
+  Widget _build(BuildContext context) {
+    final l10n = CustomerL10n.of(context);
+    final text = Theme.of(context).textTheme;
+    final day = baghdadTime(booking.startsAt);
+    final waiting = booking.extras.any((e) => e.status == ExtraStatus.waiting);
+    return Material(
+      shape: BrandTheme.cardShape,
+      clipBehavior: Clip.antiAlias,
+      child: Ink(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: AlignmentDirectional.centerEnd,
+            end: AlignmentDirectional.centerStart,
+            colors: [BrandColors.maroon, Color(0xFFB5141D)],
+          ),
+        ),
+        child: InkWell(
+          onTap: () => context.go(Routes.booking(booking.id)),
+          child: IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                ExcludeSemantics(
+                  child: ColoredBox(
+                    color: BrandColors.gold,
+                    child: Padding(
+                      padding: const EdgeInsets.all(Spacing.md),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            '${day.day}',
+                            style: text.headlineMedium?.copyWith(
+                              color: BrandColors.black,
+                              height: 1.1,
+                            ),
+                          ),
+                          Text(
+                            context.formatMonthName(day),
+                            style: text.labelMedium?.copyWith(
+                              color: BrandColors.black,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.all(Spacing.md),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        TimeLeft(booking.startsAt, style: text.titleLarge),
+                        Text(
+                          context.formatDateTime(booking.startsAt),
+                          style: text.titleSmall,
+                        ),
+                        Text(
+                          [
+                            _names(context, booking),
+                            ?booking.vehicle?.title(context),
+                          ].where((part) => part.isNotEmpty).join(' · '),
+                          style: text.bodySmall,
+                        ),
+                        Text(
+                          waiting
+                              ? l10n.extraWaiting
+                              : SharedL10n.of(context)
+                                    .bookingStatus(booking.status.wireValue),
+                          style: text.titleSmall,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
@@ -153,7 +222,7 @@ class _Again extends StatelessWidget {
     padding: const EdgeInsets.only(top: Spacing.md),
     child: Card(
       child: ListTile(
-        leading: const Icon(Icons.bolt, color: BrandColors.amber),
+        leading: const Icon(Icons.bolt, color: BrandColors.gold),
         title: Text(CustomerL10n.of(context).quickBooking),
         subtitle: Text(
           [

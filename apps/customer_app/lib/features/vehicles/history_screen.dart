@@ -155,7 +155,7 @@ class _Paper extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   ColoredBox(
-                    color: BrandColors.navy,
+                    color: BrandColors.carbon,
                     child: Padding(
                       padding: const EdgeInsets.all(Spacing.lg),
                       child: Row(
@@ -169,7 +169,7 @@ class _Paper extends StatelessWidget {
                                 Text(
                                   l10n.historyDocument,
                                   style: text.headlineSmall?.copyWith(
-                                    color: BrandColors.amber,
+                                    color: BrandColors.gold,
                                   ),
                                 ),
                                 Text(

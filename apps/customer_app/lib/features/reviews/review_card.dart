@@ -97,7 +97,7 @@ class _ReviewCardState extends ConsumerState<ReviewCard> {
                       ? Icons.star_rounded
                       : Icons.star_outline_rounded,
                   color: i <= _rating
-                      ? BrandColors.amber
+                      ? BrandColors.gold
                       : Theme.of(context).colorScheme.outline,
                 ),
               ),
@@ -171,7 +171,7 @@ class ReviewReminder extends ConsumerWidget {
       padding: const EdgeInsets.only(top: Spacing.md),
       child: Card(
         child: ListTile(
-          leading: const Icon(Icons.star_rounded, color: BrandColors.amber),
+          leading: const Icon(Icons.star_rounded, color: BrandColors.gold),
           title: Text(isBooking ? l10n.rateBooking : l10n.rateOrder),
           subtitle: Text(l10n.rateNow),
           trailing: const Icon(Icons.chevron_right),

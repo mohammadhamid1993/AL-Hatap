@@ -2,6 +2,7 @@ import 'package:customer_app/app.dart';
 import 'package:customer_app/install/install_prompt.dart';
 import 'package:customer_app/push/push_controller.dart';
 import 'package:customer_app/push/push_invitation.dart';
+import 'package:customer_app/sound/sounds.dart';
 import 'package:customer_app/state.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -26,6 +27,7 @@ extension CustomerAppTester on WidgetTester {
     FakeDevice? device,
     FakePush? push,
     FakeInstall? install,
+    FakeSounds? sounds,
     bool suggestions = false,
   }) async {
     view.devicePixelRatio = 1;
@@ -50,6 +52,7 @@ extension CustomerAppTester on WidgetTester {
           configStatusProvider.overrideWithValue(ready),
           deviceServicesProvider.overrideWithValue(device ?? FakeDevice()),
           pushServiceProvider.overrideWithValue(push ?? FakePush()),
+          soundPlayerProvider.overrideWithValue(sounds ?? FakeSounds()),
           installServiceProvider.overrideWithValue(install ?? FakeInstall()),
           authRepositoryProvider.overrideWithValue(FakeAuth(server)),
           catalogRepositoryProvider.overrideWithValue(FakeCatalog(server)),
@@ -94,7 +97,8 @@ extension CustomerAppTester on WidgetTester {
             .first,
       );
     }
-    await ensureVisible(finder);
+    // In the middle, clear of the band and the bottom bar.
+    await Scrollable.ensureVisible(element(finder), alignment: 0.5);
     await pumpAndSettle();
   }
 

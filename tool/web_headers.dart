@@ -62,6 +62,8 @@ void main(List<String> arguments) {
       if (push) ...['https://onesignal.com', 'https://*.onesignal.com'],
     ],
     'font-src': ["'self'", 'data:', 'https://fonts.gstatic.com'],
+    // The sounds of the customer app.
+    if (isCustomer) 'media-src': ["'self'"],
     'worker-src': ["'self'", 'blob:'],
     'manifest-src': ["'self'"],
     // Printing an invoice uses a hidden frame.

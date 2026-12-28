@@ -1241,12 +1241,6 @@ abstract class CustomerL10n {
   /// **'تشمل الخدمة'**
   String get includes;
 
-  /// No description provided for @expectedDuration.
-  ///
-  /// In ar, this message translates to:
-  /// **'المدة المتوقعة'**
-  String get expectedDuration;
-
   /// No description provided for @chooseServiceFirst.
   ///
   /// In ar, this message translates to:
@@ -1924,6 +1918,42 @@ abstract class CustomerL10n {
   /// In ar, this message translates to:
   /// **'إذا كتبت تعليقًا فسيظهر للجميع مع اسمك وصورتك الشخصية. يمكنك حذف تعليقك متى شئت. أما الإعجاب فيظهر عدده فقط دون اسمك.'**
   String get privacyPublic;
+
+  /// No description provided for @book.
+  ///
+  /// In ar, this message translates to:
+  /// **'احجز'**
+  String get book;
+
+  /// No description provided for @chooseService.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر خدمتك'**
+  String get chooseService;
+
+  /// No description provided for @levelHere.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنت هنا'**
+  String get levelHere;
+
+  /// No description provided for @levelReached.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصلت إليه'**
+  String get levelReached;
+
+  /// No description provided for @sounds.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأصوات'**
+  String get sounds;
+
+  /// No description provided for @soundsHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'عند إرسال حجز أو طلب، والإعجاب، وتقدّم عدّاد الولاء'**
+  String get soundsHint;
 }
 
 class _CustomerL10nDelegate extends LocalizationsDelegate<CustomerL10n> {

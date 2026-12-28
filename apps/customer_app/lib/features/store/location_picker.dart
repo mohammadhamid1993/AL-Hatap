@@ -109,7 +109,7 @@ class _LocationPickerState extends ConsumerState<LocationPicker> {
                     child: Icon(
                       Icons.location_pin,
                       size: 48,
-                      color: BrandColors.navy,
+                      color: BrandColors.carbon,
                     ),
                   ),
                 ),
