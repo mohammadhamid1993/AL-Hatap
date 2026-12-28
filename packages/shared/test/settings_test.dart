@@ -99,7 +99,7 @@ void main() {
 
   testWidgets('the licence page opens', (tester) async {
     await pump(tester);
-    await tester.tap(find.text('تراخيص البرمجيات'));
+    await tester.tap(find.text('التراخيص ومصادر الصور'));
     await tester.pumpAndSettle();
 
     expect(find.byType(LicensePage), findsOneWidget);

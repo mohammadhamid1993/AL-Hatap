@@ -140,7 +140,7 @@ abstract class SharedL10n {
   /// No description provided for @openSourceLicenses.
   ///
   /// In ar, this message translates to:
-  /// **'تراخيص البرمجيات'**
+  /// **'التراخيص ومصادر الصور'**
   String get openSourceLicenses;
 
   /// No description provided for @notFoundTitle.

@@ -31,7 +31,7 @@ class SharedL10nAr extends SharedL10n {
   String get settingNotSaved => 'طُبّق التغيير، لكن تعذّر حفظه على هذا الجهاز.';
 
   @override
-  String get openSourceLicenses => 'تراخيص البرمجيات';
+  String get openSourceLicenses => 'التراخيص ومصادر الصور';
 
   @override
   String get notFoundTitle => 'هذه الصفحة غير موجودة';

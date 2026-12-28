@@ -32,7 +32,7 @@ class SharedL10nEn extends SharedL10n {
       'The change is applied, but it couldn\'t be saved on this device.';
 
   @override
-  String get openSourceLicenses => 'Software licenses';
+  String get openSourceLicenses => 'Licenses and photo credits';
 
   @override
   String get notFoundTitle => 'This page doesn\'t exist';
