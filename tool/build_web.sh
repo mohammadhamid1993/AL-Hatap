@@ -21,8 +21,14 @@ if [[ ! -f "$config" ]]; then
 fi
 
 # CanvasKit is bundled so the app does not depend on Google's CDN at runtime.
-flutter build web --release --no-web-resources-cdn \
+# WebAssembly starts faster; other browsers get the JavaScript in the same build.
+flutter build web --release --wasm --no-web-resources-cdn \
   --dart-define-from-file="$config"
+engine="engine-$(sha256sum build/web/canvaskit/*.wasm | sha256sum | cut -c1-12)"
+rm -f build/web/canvaskit/*.symbols build/web/canvaskit/*/*.symbols
+mv build/web/canvaskit "build/web/$engine"
+sed -i.bak "s/ENGINE_FOLDER/$engine/" build/web/flutter_bootstrap.js
+rm build/web/flutter_bootstrap.js.bak
 dart ../../tool/web_headers.dart "$app" "$config" build/web/_headers
 # Flutter's own worker only removes itself; sw.js took its place.
 rm -f build/web/flutter_service_worker.js

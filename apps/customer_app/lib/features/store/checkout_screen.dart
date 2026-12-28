@@ -15,7 +15,7 @@ import '../../state.dart';
 import '../../widgets/common.dart';
 import '../auth/auth_screens.dart';
 import 'cart_screen.dart';
-import 'location_picker.dart';
+import 'location_picker.dart' deferred as map;
 
 class CheckoutScreen extends ConsumerWidget {
   const CheckoutScreen({super.key});
@@ -234,15 +234,17 @@ class _CheckoutFormState extends ConsumerState<_CheckoutForm> {
                 ),
                 const SizedBox(height: Spacing.sm),
                 OutlinedButton.icon(
-                  onPressed: () async {
-                    final picked = await pickLocation(context, _location);
+                  onPressed: () => runAction(context, () async {
+                    await map.loadLibrary();
+                    if (!context.mounted) return;
+                    final picked = await map.pickLocation(context, _location);
                     if (picked != null && mounted) {
                       setState(() {
                         _location = picked;
                         _locationMissing = false;
                       });
                     }
-                  },
+                  }),
                   icon: const Icon(Icons.map_outlined),
                   label: Text(
                     _location == null ? l10n.chooseOnMap : l10n.changeLocation,

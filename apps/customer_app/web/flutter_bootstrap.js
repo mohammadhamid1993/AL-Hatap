@@ -9,7 +9,14 @@ window.addEventListener('beforeinstallprompt', (event) => {
 });
 window.addEventListener('appinstalled', () => { window.installEvent = null; });
 
-_flutter.loader.load();
+window.addEventListener('flutter-first-frame', () => {
+  const loading = document.getElementById('loading');
+  loading.addEventListener('transitionend', () => loading.remove());
+  loading.classList.add('done');
+});
+
+// tool/build_web.sh fills in the folder, named after the engine's version.
+_flutter.loader.load({ config: { canvasKitBaseUrl: 'ENGINE_FOLDER/' } });
 
 if ('serviceWorker' in navigator) {
   // Without it everything works, only not offline.

@@ -16,15 +16,26 @@
   <meta name="theme-color" content="#0B1A2D">
   <style>
     body { background: #0B1A2D; }
-    /* Shown until the app draws its first frame on top. */
-    #loading { position: fixed; inset: 0; margin: auto; width: 128px; }
+    /* Looks like the screen an installed app opens with, so that the two seem
+       one. Fades once the app has drawn its first frame below. */
+    #loading {
+      position: fixed; inset: 0; z-index: 1; pointer-events: none;
+      display: grid; place-items: center;
+      background: #0B1A2D; transition: opacity .3s;
+    }
+    #loading img { height: 108px; }
+    #loading.done { opacity: 0; }
   </style>
 
   <title>إدارة الحطاب</title>
+  <!-- What every start needs and the app would ask for only later. -->
+  <link rel="preload" as="fetch" crossorigin href="assets/packages/design_system/fonts/HatapSansArabic-Regular.ttf">
+  <link rel="preload" as="fetch" crossorigin href="assets/packages/design_system/fonts/HatapSansArabic-SemiBold.ttf">
+  <link rel="preload" as="fetch" crossorigin href="assets/packages/design_system/fonts/HatapSansArabic-Bold.ttf">
   <link rel="manifest" href="manifest.json">
 </head>
 <body>
-  <img id="loading" src="icons/emblem.png" alt="">
+  <div id="loading"><img src="icons/emblem.webp" alt=""></div>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

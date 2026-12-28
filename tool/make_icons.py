@@ -59,7 +59,8 @@ for app, colour in colours.items():
     base = root / f'apps/{app}_app'
     web = base / 'web'
     save(centred(48, 1), web / 'favicon.png')
-    save(centred(320, 1), web / 'icons/emblem.png')
+    # The start page: as large as in the icon that Android shows before it.
+    centred(320, 1).save(web / 'icons/emblem.webp', quality=82, method=6)
     for size in (192, 512):
         save(centred(size, .84, colour), web / f'icons/Icon-{size}.png', True)
         # Launchers may cut everything outside the middle 80 %.

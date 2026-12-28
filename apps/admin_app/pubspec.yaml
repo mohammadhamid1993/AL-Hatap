@@ -40,4 +40,4 @@ flutter:
     # exists. Pointing it at the brand font keeps start-up self-contained.
     - family: Roboto
       fonts:
-        - asset: packages/design_system/fonts/IBMPlexSansArabic-Regular.ttf
+        - asset: packages/design_system/fonts/HatapSansArabic-Regular.ttf

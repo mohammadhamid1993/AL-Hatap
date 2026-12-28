@@ -1,7 +1,10 @@
+# Files are checked for changes each time, which is what Pages does by itself.
+# The engine's folder has another name with each version.
+/engine-*
+  Cache-Control: public, max-age=31536000, immutable
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Strict-Transport-Security: max-age=31536000
   Permissions-Policy: camera=(), microphone=(), payment=(), geolocation=(self)
-  Cache-Control: no-cache

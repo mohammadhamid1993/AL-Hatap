@@ -58,7 +58,7 @@ abstract final class BrandTheme {
   static ThemeData _build(ColorScheme scheme, StatusColors status) {
     final base = ThemeData(
       colorScheme: scheme,
-      fontFamily: 'IBMPlexSansArabic',
+      fontFamily: 'HatapSansArabic',
       package: 'design_system',
     );
     // Flutter adds font sizes only when a theme is read from context. The
@@ -202,8 +202,8 @@ abstract final class BrandTheme {
       bodyMedium: tune(base.bodyMedium, FontWeight.w400, 1.65),
       bodySmall: tune(base.bodySmall, FontWeight.w400, 1.6),
       labelLarge: tune(base.labelLarge, FontWeight.w600, 1.4),
-      labelMedium: tune(base.labelMedium, FontWeight.w500, 1.4),
-      labelSmall: tune(base.labelSmall, FontWeight.w500, 1.4),
+      labelMedium: tune(base.labelMedium, FontWeight.w600, 1.4),
+      labelSmall: tune(base.labelSmall, FontWeight.w600, 1.4),
     );
   }
 }

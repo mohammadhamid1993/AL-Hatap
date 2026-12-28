@@ -41,7 +41,11 @@ void main(List<String> arguments) {
       'data:',
       'blob:',
       'https://fonts.gstatic.com',
-      if (supabase != null && supabase.hasAuthority) supabase.origin,
+      if (supabase != null && supabase.hasAuthority) ...[
+        supabase.origin,
+        // Live updates.
+        'wss://${supabase.authority}',
+      ],
       if (isCustomer && tiles != null) tiles.origin,
       if (push) ...['https://onesignal.com', 'https://*.onesignal.com'],
     ],

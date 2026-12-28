@@ -56,7 +56,7 @@ void main() {
         theme.textTheme.titleLarge,
         theme.appBarTheme.titleTextStyle,
       ]) {
-        expect(style?.fontFamily, 'packages/design_system/IBMPlexSansArabic');
+        expect(style?.fontFamily, 'packages/design_system/HatapSansArabic');
         expect(style?.fontSize, isNotNull);
       }
     }
