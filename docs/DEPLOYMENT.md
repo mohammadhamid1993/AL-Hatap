@@ -32,7 +32,7 @@ select private.grant_admin('07XXXXXXXXX');
 
 ## 2. الموقعان على Cloudflare Pages
 
-1. أنشئ مشروعي Pages بطريقة Direct Upload: ‏`al-hatap-customer` و`al-hatap-admin`، وفرع الإنتاج `main`.
+1. لا تنشئ شيئًا في Cloudflare: ينشئ **Deploy web** المشروعين `al-hatap-customer` و`al-hatap-admin` عند أول تشغيل.
 2. في GitHub: ‏Settings ← Secrets and variables ← Actions:
 
 | الاسم | النوع |

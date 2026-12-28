@@ -37,6 +37,25 @@ jobs:
           MAP_TILE_URL: ${{ vars.MAP_TILE_URL }}
         run: bash tool/write_config.sh ${{ matrix.app }}
       - run: bash tool/build_web.sh ${{ matrix.app }}
+      - name: Create the Cloudflare project the first time
+        env:
+          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PROJECT: al-hatap-${{ matrix.app }}
+        run: |
+          [[ -n "$TOKEN" && -n "$ACCOUNT" ]] || { echo "::error::Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID to the repository's secrets."; exit 1; }
+          projects="https://api.cloudflare.com/client/v4/accounts/$ACCOUNT/pages/projects"
+          call() { curl -sS -o answer.json -w '%{http_code}' -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' "$@"; }
+          status="$(call "$projects/$PROJECT")"
+          if [[ "$status" == 404 ]]; then
+            status="$(call -X POST "$projects" -d "{\"name\":\"$PROJECT\",\"production_branch\":\"main\"}")"
+          fi
+          if [[ "$status" != 200 ]]; then
+            echo "::error::Cloudflare answered $status: $(jq -c '.errors' answer.json)"
+            exit 1
+          fi
+          echo "https://$(jq -r '.result.subdomain' answer.json)" >> "$GITHUB_STEP_SUMMARY"
+          rm answer.json
       - name: Publish
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
