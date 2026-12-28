@@ -22,6 +22,11 @@ class OffersScreen extends ConsumerWidget {
       title: l10n.offers,
       onRefresh: () => ref.refresh(panelOffersProvider.future),
       actions: [
+        OutlinedButton.icon(
+          onPressed: () => context.go(Routes.coupons),
+          icon: const Icon(Icons.confirmation_number_outlined),
+          label: Text(l10n.coupons),
+        ),
         FilledButton.icon(
           onPressed: () => context.go(Routes.newOffer),
           icon: const Icon(Icons.add),
@@ -154,12 +159,10 @@ class _OfferFormState extends ConsumerState<_OfferForm> {
   late final _titleEn = TextEditingController(text: _before?.titleEn);
   late DateTime _starts = _before == null
       ? baghdadToday()
-      : _day(_before.startsAt);
+      : dayOf(_before.startsAt);
 
   /// The last day it shows.
-  late DateTime? _ends = _before?.endsAt == null
-      ? null
-      : _day(_before!.endsAt!.subtract(const Duration(seconds: 1)));
+  late DateTime? _ends = lastDayBefore(_before?.endsAt);
   late bool _active = _before?.isActive ?? true;
   late _Link _link = _before?.productId != null
       ? _Link.product
@@ -170,11 +173,6 @@ class _OfferFormState extends ConsumerState<_OfferForm> {
   late String? _serviceId = _before?.serviceId;
   Photo? _picture;
   bool _pictureMissing = false;
-
-  static DateTime _day(DateTime instant) {
-    final local = baghdadTime(instant);
-    return DateTime(local.year, local.month, local.day);
-  }
 
   @override
   void dispose() {
@@ -187,7 +185,6 @@ class _OfferFormState extends ConsumerState<_OfferForm> {
     final valid = _form.currentState!.validate();
     setState(() => _pictureMissing = _picture == null && _before == null);
     if (!valid || _pictureMissing) return;
-    final ends = _ends;
     await ref
         .read(panelCatalogRepositoryProvider)
         .saveOffer(
@@ -197,11 +194,7 @@ class _OfferFormState extends ConsumerState<_OfferForm> {
             titleEn: optionalText(_titleEn),
             imagePath: _before?.imagePath ?? '',
             startsAt: fromBaghdadTime(_starts),
-            endsAt: ends == null
-                ? null
-                : fromBaghdadTime(
-                    DateTime(ends.year, ends.month, ends.day + 1),
-                  ),
+            endsAt: endOf(_ends),
             productId: _link == _Link.product ? _productId : null,
             serviceId: _link == _Link.service ? _serviceId : null,
             isActive: _active,

@@ -4,6 +4,7 @@ import 'package:shared/shared.dart';
 
 import 'l10n/admin_l10n.dart';
 import 'router.dart';
+import 'state.dart';
 
 class AdminApp extends StatefulWidget {
   const AdminApp({this.initialLocation, super.key});
@@ -28,9 +29,12 @@ class _AdminAppState extends State<AdminApp> {
   }
 
   @override
-  Widget build(BuildContext context) => AlHatapApp(
-    title: (context) => AdminL10n.of(context).appTitle,
-    router: _router,
-    localizationsDelegate: AdminL10n.delegate,
+  Widget build(BuildContext context) => LiveUpdates(
+    affected: liveTables,
+    child: AlHatapApp(
+      title: (context) => AdminL10n.of(context).appTitle,
+      router: _router,
+      localizationsDelegate: AdminL10n.delegate,
+    ),
   );
 }

@@ -14,6 +14,8 @@ _CentreInfo _$CentreInfoFromJson(Map<String, dynamic> json) => _CentreInfo(
   longitude: (json['longitude'] as num?)?.toDouble(),
   loyaltyRequiredCount: (json['loyalty_required_count'] as num).toInt(),
   deliveryRetentionDays: (json['delivery_retention_days'] as num).toInt(),
+  oilChangeIntervalDays:
+      (json['oil_change_interval_days'] as num?)?.toInt() ?? 90,
 );
 
 Map<String, dynamic> _$CentreInfoToJson(_CentreInfo instance) =>
@@ -25,12 +27,17 @@ Map<String, dynamic> _$CentreInfoToJson(_CentreInfo instance) =>
       'longitude': instance.longitude,
       'loyalty_required_count': instance.loyaltyRequiredCount,
       'delivery_retention_days': instance.deliveryRetentionDays,
+      'oil_change_interval_days': instance.oilChangeIntervalDays,
     };
 
 _AppNotification _$AppNotificationFromJson(Map<String, dynamic> json) =>
     _AppNotification(
       id: json['id'] as String,
-      type: $enumDecode(_$NotificationTypeEnumMap, json['type']),
+      type: $enumDecode(
+        _$NotificationTypeEnumMap,
+        json['type'],
+        unknownValue: NotificationType.other,
+      ),
       titleAr: json['title_ar'] as String,
       titleEn: json['title_en'] as String,
       bodyAr: json['body_ar'] as String,
@@ -60,4 +67,8 @@ const _$NotificationTypeEnumMap = {
   NotificationType.order: 'order',
   NotificationType.loyalty: 'loyalty',
   NotificationType.offer: 'offer',
+  NotificationType.reminder: 'reminder',
+  NotificationType.product: 'product',
+  NotificationType.test: 'test',
+  NotificationType.other: 'other',
 };

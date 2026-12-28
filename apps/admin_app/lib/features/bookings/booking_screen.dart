@@ -123,6 +123,7 @@ class _Details extends ConsumerWidget {
               InfoRow(label: l10n.rewardRequested, value: shared.free),
           ],
         ),
+        ReviewOf(bookingId: booking.id),
         if (open)
           Wrap(
             spacing: Spacing.sm,

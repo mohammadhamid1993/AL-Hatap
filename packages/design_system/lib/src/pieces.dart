@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'brand_colors.dart';
 import 'layout.dart';
 
 /// Lays children out in as many equal columns as fit, all rows as tall as
@@ -203,4 +204,34 @@ class QuantityStepper extends StatelessWidget {
       ),
     ],
   );
+}
+
+/// A rating from 1 to 5. [label] says it in words.
+class Stars extends StatelessWidget {
+  const Stars(this.rating, {required this.label, this.size = 20, super.key});
+
+  final int rating;
+  final String label;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Semantics(
+      label: label,
+      child: ExcludeSemantics(
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (var i = 1; i <= 5; i++)
+              Icon(
+                i <= rating ? Icons.star_rounded : Icons.star_outline_rounded,
+                size: size,
+                color: i <= rating ? BrandColors.amber : colors.outline,
+              ),
+          ],
+        ),
+      ),
+    );
+  }
 }

@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart';
 import 'package:models/models.dart';
 import 'package:repositories/repositories.dart';
 import 'package:shared/shared.dart';
@@ -110,10 +111,15 @@ abstract class PagedController<T> extends AsyncNotifier<Paged<T>> {
   String id(T item);
   Future<List<T>> load(int page);
 
+  /// Loading again brings back as many pages as were open.
   @override
-  Future<Paged<T>> build() {
-    _page = 0;
-    return _next(const []);
+  Future<Paged<T>> build() async {
+    var loaded = Paged<T>(const [], hasMore: true);
+    final last = _page;
+    for (_page = 0; ; _page++) {
+      loaded = await _next(loaded.items);
+      if (_page == last || !loaded.hasMore) return loaded;
+    }
   }
 
   Future<Paged<T>> _next(List<T> before) async {
@@ -188,6 +194,33 @@ class SentNotificationsController extends PagedController<SentNotification> {
   Future<List<SentNotification>> load(int page) =>
       ref.read(operationsRepositoryProvider).sentNotifications(page: page);
 }
+
+final reviewsProvider =
+    AsyncNotifierProvider.autoDispose<ReviewsController, Paged<Review>>(
+      ReviewsController.new,
+    );
+
+class ReviewsController extends PagedController<Review> {
+  @override
+  int get pageSize => OperationsRepository.pageSize;
+  @override
+  String id(Review item) => item.id;
+  @override
+  Future<List<Review>> load(int page) =>
+      ref.read(operationsRepositoryProvider).reviews(page: page);
+}
+
+/// What was said about one booking or order.
+final reviewOfProvider = FutureProvider.autoDispose
+    .family<Review?, ({String? bookingId, String? orderId})>(
+      (ref, of) => ref
+          .watch(operationsRepositoryProvider)
+          .reviewOf(bookingId: of.bookingId, orderId: of.orderId),
+    );
+
+final couponsProvider = FutureProvider<List<Coupon>>(
+  (ref) => ref.watch(panelCatalogRepositoryProvider).coupons(),
+);
 
 typedef ProductSearch = ({String text, String? categoryId});
 
@@ -286,6 +319,37 @@ final panelGovernoratesProvider = FutureProvider.autoDispose<List<Governorate>>(
 final auditProvider = FutureProvider.autoDispose<List<AuditEntry>>(
   (ref) => ref.watch(centreRepositoryProvider).audit(),
 );
+
+/// What to load again when a table changes on the server.
+final liveTables = <String, List<ProviderOrFamily>>{
+  'bookings': [
+    bookingsProvider,
+    waitingBookingsProvider,
+    bookingProvider,
+    customerBookingsProvider,
+    dashboardProvider,
+  ],
+  'orders': [
+    ordersProvider,
+    orderProvider,
+    customerOrdersProvider,
+    dashboardProvider,
+    couponsProvider,
+  ],
+  'service_records': [customerRecordsProvider, dashboardProvider],
+  'loyalty_accounts': [customerLoyaltyProvider],
+  'loyalty_rewards': [customerLoyaltyProvider],
+  'reviews': [reviewsProvider, reviewOfProvider],
+  'products': [
+    panelProductsProvider,
+    panelProductProvider,
+    inventoryProvider,
+    dashboardProvider,
+  ],
+  'services': [panelServicesProvider],
+  'banners': [panelOffersProvider],
+  'password_reset_requests': [resetRequestsProvider, dashboardProvider],
+};
 
 /// Stock changes waiting for a connection or refused by the server.
 final outboxProvider =

@@ -71,6 +71,7 @@ class _ProductFormState extends ConsumerState<_ProductForm> {
   late final _oldPrice = TextEditingController(
     text: _before?.oldPrice?.toString(),
   );
+  late DateTime? _discountEnds = lastDayBefore(_before?.discountEndsAt);
   final _quantity = TextEditingController(text: '0');
   late String? _categoryId = _before?.categoryId;
   late bool _featured = _before?.isFeatured ?? false;
@@ -110,6 +111,7 @@ class _ProductFormState extends ConsumerState<_ProductForm> {
         descriptionEn: optionalText(_textEn),
         price: int.parse(_price.text),
         oldPrice: int.tryParse(_oldPrice.text),
+        discountEndsAt: _oldPrice.text.isEmpty ? null : endOf(_discountEnds),
         specs: _specs,
         fitsAllVehicles: _fitsAll,
         fits: _fits,
@@ -363,6 +365,11 @@ class _ProductFormState extends ConsumerState<_ProductForm> {
           ),
           NumberField(controller: _price, label: l10n.price),
           OldPriceField(controller: _oldPrice, price: _price),
+          DiscountEndField(
+            oldPrice: _oldPrice,
+            value: _discountEnds,
+            onChanged: (day) => setState(() => _discountEnds = day),
+          ),
           if (_before == null)
             NumberField(
               controller: _quantity,

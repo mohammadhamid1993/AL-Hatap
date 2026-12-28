@@ -80,6 +80,8 @@ class FakeServer {
   // Lives as long as the test.
   // ignore: close_sinks
   final users = StreamController<String?>.broadcast();
+  // ignore: close_sinks
+  final changes = StreamController<String?>.broadcast();
   AdminAccess access = AdminAccess.granted;
   Booking booking = bookingWith(BookingStatus.pending);
   Order order = orderWith(OrderStatus.pendingConfirmation);
@@ -96,6 +98,14 @@ class FakeServer {
     this.failure = null;
     if (failure != null) throw failure;
   }
+}
+
+class FakeChanges implements ChangesRepository {
+  FakeChanges(this.server);
+  final FakeServer server;
+
+  @override
+  Stream<String?> watch(Iterable<String> tables) => server.changes.stream;
 }
 
 /// Records every write that has no answer. Reads are written out below.
@@ -242,6 +252,17 @@ class FakePanelCatalog extends Recorder implements PanelCatalogRepository {
     ),
   ];
   @override
+  Future<List<Coupon>> coupons() async => [
+    Coupon(
+      id: 'coupon',
+      code: 'WINTER10',
+      percent: 10,
+      startsAt: DateTime.utc(2026),
+      maxUses: 50,
+      uses: 7,
+    ),
+  ];
+  @override
   Future<List<InventoryItem>> inventory() async => const [
     InventoryItem(
       productId: 'filter',
@@ -289,6 +310,21 @@ class FakePanelCatalog extends Recorder implements PanelCatalogRepository {
 
 class FakeOperations extends Recorder implements OperationsRepository {
   FakeOperations(super.server);
+
+  static final _review = Review(
+    id: 'review',
+    bookingId: 'booking',
+    rating: 4,
+    comment: 'خدمة سريعة',
+    createdAt: DateTime.utc(2026, 3),
+    customer: ali,
+  );
+
+  @override
+  Future<List<Review>> reviews({int page = 0}) async => [_review];
+  @override
+  Future<Review?> reviewOf({String? bookingId, String? orderId}) async =>
+      bookingId == null ? null : _review;
 
   @override
   Future<List<Booking>> bookings(DateTime from, DateTime to) async => [

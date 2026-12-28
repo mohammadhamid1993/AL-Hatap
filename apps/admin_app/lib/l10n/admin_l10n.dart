@@ -1725,6 +1725,198 @@ abstract class AdminL10n {
   /// In ar, this message translates to:
   /// **'اختياري. يظهر مشطوباً مع نسبة التخفيض. السعر الحالي هو ما يدفعه الزبون.'**
   String get oldPriceHelp;
+
+  /// No description provided for @coupons.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكوبونات'**
+  String get coupons;
+
+  /// No description provided for @newCoupon.
+  ///
+  /// In ar, this message translates to:
+  /// **'كوبون جديد'**
+  String get newCoupon;
+
+  /// No description provided for @editCoupon.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل الكوبون'**
+  String get editCoupon;
+
+  /// No description provided for @noCoupons.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد كوبونات'**
+  String get noCoupons;
+
+  /// No description provided for @noCouponsMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنشئ رمز خصم يكتبه الزبون عند إتمام طلبه من المتجر.'**
+  String get noCouponsMessage;
+
+  /// No description provided for @couponCode.
+  ///
+  /// In ar, this message translates to:
+  /// **'رمز الكوبون'**
+  String get couponCode;
+
+  /// No description provided for @couponCodeHelp.
+  ///
+  /// In ar, this message translates to:
+  /// **'من 3 إلى 20 حرفاً إنجليزياً أو رقماً، دون مسافات.'**
+  String get couponCodeHelp;
+
+  /// No description provided for @couponStoreOnly.
+  ///
+  /// In ar, this message translates to:
+  /// **'يخصم الكوبون من ثمن المنتجات في طلبات المتجر، ولا يشمل رسوم التوصيل ولا حجوزات الخدمات.'**
+  String get couponStoreOnly;
+
+  /// No description provided for @couponKind.
+  ///
+  /// In ar, this message translates to:
+  /// **'نوع الخصم'**
+  String get couponKind;
+
+  /// No description provided for @couponPercent.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسبة مئوية'**
+  String get couponPercent;
+
+  /// No description provided for @couponAmount.
+  ///
+  /// In ar, this message translates to:
+  /// **'مبلغ ثابت'**
+  String get couponAmount;
+
+  /// No description provided for @percentOff.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسبة الخصم (%)'**
+  String get percentOff;
+
+  /// No description provided for @amountOff.
+  ///
+  /// In ar, this message translates to:
+  /// **'مبلغ الخصم (د.ع)'**
+  String get amountOff;
+
+  /// No description provided for @maxDiscount.
+  ///
+  /// In ar, this message translates to:
+  /// **'أعلى خصم (د.ع، اختياري)'**
+  String get maxDiscount;
+
+  /// No description provided for @minSubtotal.
+  ///
+  /// In ar, this message translates to:
+  /// **'أقل مبلغ للطلب (د.ع)'**
+  String get minSubtotal;
+
+  /// No description provided for @maxUses.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدد الاستخدامات الكلي (اختياري)'**
+  String get maxUses;
+
+  /// No description provided for @maxUsesPerCustomer.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدد الاستخدامات لكل زبون'**
+  String get maxUsesPerCustomer;
+
+  /// No description provided for @activeCoupon.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكوبون مفعّل'**
+  String get activeCoupon;
+
+  /// No description provided for @usedUp.
+  ///
+  /// In ar, this message translates to:
+  /// **'نفد'**
+  String get usedUp;
+
+  /// No description provided for @oilDays.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدة تذكير تبديل الزيت (أيام)'**
+  String get oilDays;
+
+  /// No description provided for @oilDaysHelp.
+  ///
+  /// In ar, this message translates to:
+  /// **'يُنشأ التذكير تلقائياً بعد كل تبديل زيت، ويستطيع الزبون تغيير تاريخه.'**
+  String get oilDaysHelp;
+
+  /// No description provided for @discountEnds.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر يوم للتخفيض (اختياري)'**
+  String get discountEnds;
+
+  /// No description provided for @discountEndsHelp.
+  ///
+  /// In ar, this message translates to:
+  /// **'يرى الزبون عدّاً تنازلياً، ويعود السعر القديم وحده بعد نهاية هذا اليوم.'**
+  String get discountEndsHelp;
+
+  /// No description provided for @reviews.
+  ///
+  /// In ar, this message translates to:
+  /// **'التقييمات'**
+  String get reviews;
+
+  /// No description provided for @noReviews.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد تقييمات بعد'**
+  String get noReviews;
+
+  /// No description provided for @noReviewsMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'يقيّم الزبون بعد اكتمال الحجز أو الطلب، ويظهر رأيه هنا.'**
+  String get noReviewsMessage;
+
+  /// No description provided for @openBooking.
+  ///
+  /// In ar, this message translates to:
+  /// **'فتح الحجز'**
+  String get openBooking;
+
+  /// No description provided for @openOrder.
+  ///
+  /// In ar, this message translates to:
+  /// **'فتح الطلب'**
+  String get openOrder;
+
+  /// No description provided for @customerReview.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقييم الزبون'**
+  String get customerReview;
+
+  /// No description provided for @couponUses.
+  ///
+  /// In ar, this message translates to:
+  /// **'استُخدم {count} من {max}'**
+  String couponUses(Object count, Object max);
+
+  /// No description provided for @couponUsesOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'استُخدم {count}'**
+  String couponUsesOpen(Object count);
+
+  /// No description provided for @ratingOf.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} من 5'**
+  String ratingOf(Object count);
 }
 
 class _AdminL10nDelegate extends LocalizationsDelegate<AdminL10n> {

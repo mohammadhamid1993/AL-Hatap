@@ -111,6 +111,34 @@ class OperationsRepository {
     ),
   );
 
+  // Reviews -------------------------------------------------------------------
+
+  Future<List<Review>> reviews({int page = 0}) async => [
+    for (final row in await _cache.read(
+      'panel.reviews.$page',
+      () => _client
+          .from('reviews')
+          .select('*, profiles(*)')
+          .order('created_at')
+          .range(page * pageSize, (page + 1) * pageSize - 1),
+      personal: true,
+    ))
+      Review.fromJson(row),
+  ];
+
+  Future<Review?> reviewOf({String? bookingId, String? orderId}) =>
+      guard(() async {
+        final row = await _client
+            .from('reviews')
+            .select()
+            .eq(
+              bookingId == null ? 'order_id' : 'booking_id',
+              bookingId ?? orderId!,
+            )
+            .maybeSingle();
+        return row == null ? null : Review.fromJson(row);
+      });
+
   // Orders --------------------------------------------------------------------
 
   /// Newest first, in [statuses] only unless empty.

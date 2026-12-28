@@ -16,9 +16,13 @@ abstract final class Routes {
   static const customers = '/customers';
   static String customer(String id) => '$customers/view/$id';
   static const passwordRequests = '$customers/password-requests';
+  static const reviews = '$customers/reviews';
   static const offers = '/offers';
   static const newOffer = '$offers/new';
   static String offer(String id) => '$offers/view/$id';
+  static const coupons = '$offers/coupons';
+  static const newCoupon = '$coupons/new';
+  static String coupon(String id) => '$coupons/view/$id';
   static const reports = '/reports';
   static const settings = '/settings';
   static const centreSettings = '$settings/centre';

@@ -968,4 +968,111 @@ class AdminL10nEn extends AdminL10n {
   @override
   String get oldPriceHelp =>
       'Optional. Shown crossed out with the discount. Customers pay the current price.';
+
+  @override
+  String get coupons => 'Coupons';
+
+  @override
+  String get newCoupon => 'New coupon';
+
+  @override
+  String get editCoupon => 'Edit coupon';
+
+  @override
+  String get noCoupons => 'No coupons yet';
+
+  @override
+  String get noCouponsMessage =>
+      'Create a code that customers type when they order from the store.';
+
+  @override
+  String get couponCode => 'Coupon code';
+
+  @override
+  String get couponCodeHelp => '3 to 20 letters or digits, without spaces.';
+
+  @override
+  String get couponStoreOnly =>
+      'Coupons take money off products in store orders. They do not cover delivery fees or service bookings.';
+
+  @override
+  String get couponKind => 'Discount type';
+
+  @override
+  String get couponPercent => 'Percentage';
+
+  @override
+  String get couponAmount => 'Fixed amount';
+
+  @override
+  String get percentOff => 'Percent off';
+
+  @override
+  String get amountOff => 'Amount off (IQD)';
+
+  @override
+  String get maxDiscount => 'Largest discount (IQD, optional)';
+
+  @override
+  String get minSubtotal => 'Smallest order (IQD)';
+
+  @override
+  String get maxUses => 'Total uses (optional)';
+
+  @override
+  String get maxUsesPerCustomer => 'Uses per customer';
+
+  @override
+  String get activeCoupon => 'Coupon is on';
+
+  @override
+  String get usedUp => 'Used up';
+
+  @override
+  String get oilDays => 'Oil change reminder (days)';
+
+  @override
+  String get oilDaysHelp =>
+      'A reminder is made after every oil change. Customers can change its date.';
+
+  @override
+  String get discountEnds => 'Last day of the discount (optional)';
+
+  @override
+  String get discountEndsHelp =>
+      'Customers see a countdown. The old price returns by itself after this day.';
+
+  @override
+  String get reviews => 'Reviews';
+
+  @override
+  String get noReviews => 'No reviews yet';
+
+  @override
+  String get noReviewsMessage =>
+      'Customers can rate a finished booking or order. What they say appears here.';
+
+  @override
+  String get openBooking => 'Open booking';
+
+  @override
+  String get openOrder => 'Open order';
+
+  @override
+  String get customerReview => 'Customer review';
+
+  @override
+  String couponUses(Object count, Object max) {
+    return 'Used $count of $max';
+  }
+
+  @override
+  String couponUsesOpen(Object count) {
+    return 'Used $count';
+  }
+
+  @override
+  String ratingOf(Object count) {
+    return '$count out of 5';
+  }
 }

@@ -7,8 +7,10 @@ import 'features/bookings/booking_screen.dart';
 import 'features/bookings/bookings_screen.dart';
 import 'features/customers/customer_screen.dart';
 import 'features/customers/customers_screen.dart';
+import 'features/customers/reviews_screen.dart';
 import 'features/dashboard/dashboard_screen.dart';
 import 'features/inventory/inventory_screen.dart';
+import 'features/offers/coupons_screen.dart';
 import 'features/offers/offers_screen.dart';
 import 'features/orders/invoice_screen.dart';
 import 'features/orders/orders_screen.dart';
@@ -83,10 +85,15 @@ List<GoRoute> _pages(AdminSection section) => switch (section) {
   AdminSection.inventory => [_item((id) => StockScreen(productId: id))],
   AdminSection.customers => [
     _page('password-requests', const PasswordRequestsScreen()),
+    _page('reviews', const ReviewsScreen()),
     _item((id) => CustomerScreen(id: id)),
   ],
   AdminSection.offers => [
     _page('new', const OfferEditor()),
+    _page('coupons', const CouponsScreen(), [
+      _page('new', const CouponEditor()),
+      _item((id) => CouponEditor(key: ValueKey(id), id: id)),
+    ]),
     _item((id) => OfferEditor(key: ValueKey(id), id: id)),
   ],
   AdminSection.settings => [
@@ -99,8 +106,11 @@ List<GoRoute> _pages(AdminSection section) => switch (section) {
   ],
 };
 
-GoRoute _page(String path, Widget screen) =>
-    GoRoute(path: path, builder: (_, _) => screen);
+GoRoute _page(
+  String path,
+  Widget screen, [
+  List<RouteBase> children = const [],
+]) => GoRoute(path: path, builder: (_, _) => screen, routes: children);
 
 GoRoute _item(
   Widget Function(String id) build, [

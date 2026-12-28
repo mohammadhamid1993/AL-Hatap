@@ -295,6 +295,32 @@ class PanelCatalogRepository {
     await _client.storage.from('catalog').remove([offer.imagePath]);
   });
 
+  // Coupons -------------------------------------------------------------------
+
+  /// Newest first, each with how many orders use it. Cancelled and declined
+  /// orders give their use back.
+  Future<List<Coupon>> coupons() async => [
+    for (final row in await _cache.read(
+      'panel.coupons',
+      () => _client
+          .from('coupons')
+          .select('*, orders(count)')
+          .not('orders.status', 'in', '(cancelled,rejected)')
+          .order('created_at'),
+      personal: true,
+    ))
+      Coupon.fromJson({
+        ...row,
+        'uses': ((row['orders'] as List).firstOrNull as Json?)?['count'] ?? 0,
+      }),
+  ];
+
+  Future<void> saveCoupon(Coupon coupon, {required bool isNew}) =>
+      guard(() => _save('coupons', coupon.toJson(), isNew));
+
+  Future<void> deleteCoupon(String id) =>
+      guard(() => _client.from('coupons').delete().eq('id', id));
+
   // Stock ---------------------------------------------------------------------
 
   Future<List<InventoryItem>> inventory() async => [

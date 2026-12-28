@@ -3,6 +3,7 @@ export 'src/app_language.dart';
 export 'src/booking_status.dart';
 export 'src/bookings.dart';
 export 'src/catalog.dart';
+export 'src/engagement.dart';
 export 'src/fulfillment_method.dart';
 export 'src/loyalty.dart';
 export 'src/order_status.dart';

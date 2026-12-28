@@ -115,6 +115,9 @@ class _CentreFormState extends ConsumerState<_CentreForm> {
   late final _days = TextEditingController(
     text: '${widget.centre.deliveryRetentionDays}',
   );
+  late final _oilDays = TextEditingController(
+    text: '${widget.centre.oilChangeIntervalDays}',
+  );
 
   @override
   void dispose() {
@@ -125,6 +128,7 @@ class _CentreFormState extends ConsumerState<_CentreForm> {
       _location,
       _count,
       _days,
+      _oilDays,
     ]) {
       controller.dispose();
     }
@@ -156,6 +160,7 @@ class _CentreFormState extends ConsumerState<_CentreForm> {
             longitude: place?.$2,
             loyaltyRequiredCount: int.parse(_count.text),
             deliveryRetentionDays: int.parse(_days.text),
+            oilChangeIntervalDays: int.parse(_oilDays.text),
           ),
         );
     ref.invalidate(centreProvider);
@@ -210,6 +215,13 @@ class _CentreFormState extends ConsumerState<_CentreForm> {
             label: l10n.retentionDays,
             helper: l10n.retentionHelp,
             max: 365,
+          ),
+          NumberField(
+            controller: _oilDays,
+            label: l10n.oilDays,
+            helper: l10n.oilDaysHelp,
+            min: 7,
+            max: 730,
           ),
           ActionButton(
             label: shared.save,

@@ -170,6 +170,53 @@ class OldPriceField extends StatelessWidget {
   );
 }
 
+/// The last day of a discount, shown once there is an old price to return to.
+class DiscountEndField extends StatelessWidget {
+  const DiscountEndField({
+    required this.oldPrice,
+    required this.value,
+    required this.onChanged,
+    super.key,
+  });
+
+  final TextEditingController oldPrice;
+  final DateTime? value;
+  final ValueChanged<DateTime?> onChanged;
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: oldPrice,
+    builder: (context, _) => oldPrice.text.isEmpty
+        ? const SizedBox.shrink()
+        : DateField(
+            label: AdminL10n.of(context).discountEnds,
+            helper: AdminL10n.of(context).discountEndsHelp,
+            value: value,
+            first: baghdadToday(),
+            clearable: true,
+            onChanged: onChanged,
+          ),
+  );
+}
+
+/// The moment after [day] in Baghdad, for what lasts until its end.
+DateTime? endOf(DateTime? day) => day == null
+    ? null
+    : fromBaghdadTime(DateTime(day.year, day.month, day.day + 1));
+
+/// The day that [end], made by [endOf], is the end of.
+DateTime? lastDayBefore(DateTime? end) {
+  if (end == null) return null;
+  final local = baghdadTime(end.subtract(const Duration(seconds: 1)));
+  return DateTime(local.year, local.month, local.day);
+}
+
+/// The calendar day in Baghdad at [instant].
+DateTime dayOf(DateTime instant) {
+  final local = baghdadTime(instant);
+  return DateTime(local.year, local.month, local.day);
+}
+
 class DateField extends StatelessWidget {
   const DateField({
     required this.label,
@@ -177,6 +224,7 @@ class DateField extends StatelessWidget {
     required this.onChanged,
     this.first,
     this.clearable = false,
+    this.helper,
     super.key,
   });
 
@@ -185,6 +233,7 @@ class DateField extends StatelessWidget {
   final ValueChanged<DateTime?> onChanged;
   final DateTime? first;
   final bool clearable;
+  final String? helper;
 
   @override
   Widget build(BuildContext context) {
@@ -205,6 +254,8 @@ class DateField extends StatelessWidget {
         isEmpty: value == null,
         decoration: InputDecoration(
           labelText: label,
+          helperText: helper,
+          helperMaxLines: 3,
           suffixIcon: clearable && value != null
               ? IconButton(
                   onPressed: () => onChanged(null),
@@ -521,4 +572,38 @@ class Toggle extends StatelessWidget {
 String? optionalText(TextEditingController controller) {
   final text = controller.text.trim();
   return text.isEmpty ? null : text;
+}
+
+/// What the customer said about a booking or an order, once they did.
+class ReviewOf extends ConsumerWidget {
+  const ReviewOf({this.bookingId, this.orderId, super.key});
+
+  final String? bookingId;
+  final String? orderId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final review = ref
+        .watch(reviewOfProvider((bookingId: bookingId, orderId: orderId)))
+        .value;
+    if (review == null) return const SizedBox.shrink();
+    final l10n = AdminL10n.of(context);
+    return PaddedCard(
+      children: [
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: Spacing.md,
+          children: [
+            Text(
+              l10n.customerReview,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            Stars(review.rating, label: l10n.ratingOf('${review.rating}')),
+          ],
+        ),
+        if (review.comment case final comment?) Text(comment),
+      ],
+    );
+  }
 }

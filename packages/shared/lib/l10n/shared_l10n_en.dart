@@ -112,6 +112,13 @@ class SharedL10nEn extends SharedL10n {
           'The offer is not showing now. Turn it on and check its dates.',
       'already_announced': 'This offer was already announced.',
       'file_too_large': 'The picture is too large. The limit is 5 MB.',
+      'coupon_invalid': 'This coupon is not valid.',
+      'coupon_expired': 'This coupon has expired.',
+      'coupon_minimum': 'The amount is below the minimum for this coupon.',
+      'coupon_already_used': 'You have already used this coupon.',
+      'coupon_used_up': 'This coupon has been used up.',
+      'already_reviewed': 'We already have your review. Thank you.',
+      'invalid_date': 'Choose a date after today.',
       'other': 'The request could not be completed. ($code)',
     });
     return '$_temp0';
@@ -241,6 +248,14 @@ class SharedL10nEn extends SharedL10n {
 
   @override
   String get subtotal => 'Subtotal';
+
+  @override
+  String get discount => 'Discount';
+
+  @override
+  String discountWithCode(String code) {
+    return 'Discount ($code)';
+  }
 
   @override
   String get deliveryFee => 'Delivery fee';

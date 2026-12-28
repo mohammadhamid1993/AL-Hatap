@@ -21,6 +21,7 @@ abstract class CartLine with _$CartLine {
 abstract class Quote with _$Quote {
   const factory Quote({
     required int subtotal,
+    @Default(0) int discount,
     required int deliveryFee,
     required int total,
   }) = _Quote;
@@ -124,8 +125,10 @@ abstract class Order with _$Order {
     required FulfillmentMethod fulfillment,
     required OrderStatus status,
     required int subtotal,
+    @Default(0) int discount,
     required int deliveryFee,
     required int total,
+    String? couponCode,
     String? customerNote,
     String? statusReason,
     required DateTime createdAt,

@@ -47,6 +47,7 @@ extension AdminAppTester on WidgetTester {
           operationsRepositoryProvider.overrideWithValue(
             FakeOperations(server),
           ),
+          changesRepositoryProvider.overrideWithValue(FakeChanges(server)),
           centreRepositoryProvider.overrideWithValue(FakeCentre(server)),
         ],
         child: AdminApp(initialLocation: location),

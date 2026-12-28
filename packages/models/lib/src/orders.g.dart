@@ -18,12 +18,14 @@ Map<String, dynamic> _$CartLineToJson(_CartLine instance) => <String, dynamic>{
 
 _Quote _$QuoteFromJson(Map<String, dynamic> json) => _Quote(
   subtotal: (json['subtotal'] as num).toInt(),
+  discount: (json['discount'] as num?)?.toInt() ?? 0,
   deliveryFee: (json['delivery_fee'] as num).toInt(),
   total: (json['total'] as num).toInt(),
 );
 
 Map<String, dynamic> _$QuoteToJson(_Quote instance) => <String, dynamic>{
   'subtotal': instance.subtotal,
+  'discount': instance.discount,
   'delivery_fee': instance.deliveryFee,
   'total': instance.total,
 };
@@ -148,8 +150,10 @@ _Order _$OrderFromJson(Map<String, dynamic> json) => _Order(
   fulfillment: $enumDecode(_$FulfillmentMethodEnumMap, json['fulfillment']),
   status: $enumDecode(_$OrderStatusEnumMap, json['status']),
   subtotal: (json['subtotal'] as num).toInt(),
+  discount: (json['discount'] as num?)?.toInt() ?? 0,
   deliveryFee: (json['delivery_fee'] as num).toInt(),
   total: (json['total'] as num).toInt(),
+  couponCode: json['coupon_code'] as String?,
   customerNote: json['customer_note'] as String?,
   statusReason: json['status_reason'] as String?,
   createdAt: DateTime.parse(json['created_at'] as String),
@@ -179,8 +183,10 @@ Map<String, dynamic> _$OrderToJson(_Order instance) => <String, dynamic>{
   'fulfillment': _$FulfillmentMethodEnumMap[instance.fulfillment]!,
   'status': _$OrderStatusEnumMap[instance.status]!,
   'subtotal': instance.subtotal,
+  'discount': instance.discount,
   'delivery_fee': instance.deliveryFee,
   'total': instance.total,
+  'coupon_code': instance.couponCode,
   'customer_note': instance.customerNote,
   'status_reason': instance.statusReason,
   'created_at': instance.createdAt.toIso8601String(),

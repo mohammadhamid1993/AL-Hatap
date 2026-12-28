@@ -104,6 +104,11 @@ class _CustomersScreenState extends ConsumerState<CustomersScreen> {
       onRefresh: () => ref.refresh(customers.future),
       actions: [
         IconButton(
+          onPressed: () => context.go(Routes.reviews),
+          tooltip: l10n.reviews,
+          icon: const Icon(Icons.star_outline),
+        ),
+        IconButton(
           onPressed: () => context.go(Routes.passwordRequests),
           tooltip: l10n.passwordRequests,
           icon: const Icon(Icons.lock_reset),

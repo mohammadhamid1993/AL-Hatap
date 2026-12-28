@@ -132,6 +132,11 @@ class OrderSummary extends StatelessWidget {
           ),
         const Divider(height: Spacing.lg),
         InfoRow(label: l10n.subtotal, value: context.money(order.subtotal)),
+        if (order.discount > 0)
+          InfoRow(
+            label: l10n.discountWithCode(order.couponCode ?? ''),
+            value: '−${context.money(order.discount)}',
+          ),
         if (order.fulfillment == FulfillmentMethod.delivery)
           InfoRow(
             label: l10n.deliveryFee,

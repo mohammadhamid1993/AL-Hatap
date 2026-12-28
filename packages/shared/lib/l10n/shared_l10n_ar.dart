@@ -108,6 +108,13 @@ class SharedL10nAr extends SharedL10n {
       'offer_not_showing': 'العرض غير معروض الآن. فعّله وتأكد من تاريخه.',
       'already_announced': 'أُرسل إشعار بهذا العرض من قبل.',
       'file_too_large': 'الصورة كبيرة. الحد 5 ميغابايت.',
+      'coupon_invalid': 'هذا الكوبون غير صحيح.',
+      'coupon_expired': 'انتهت صلاحية هذا الكوبون.',
+      'coupon_minimum': 'المبلغ أقل من الحد الأدنى لهذا الكوبون.',
+      'coupon_already_used': 'استخدمت هذا الكوبون من قبل.',
+      'coupon_used_up': 'نفد عدد استخدامات هذا الكوبون.',
+      'already_reviewed': 'وصلنا تقييمك من قبل. شكرًا لك.',
+      'invalid_date': 'اختر تاريخًا بعد اليوم.',
       'other': 'تعذّر تنفيذ الطلب. ($code)',
     });
     return '$_temp0';
@@ -238,6 +245,14 @@ class SharedL10nAr extends SharedL10n {
 
   @override
   String get subtotal => 'المجموع';
+
+  @override
+  String get discount => 'الخصم';
+
+  @override
+  String discountWithCode(String code) {
+    return 'الخصم ($code)';
+  }
 
   @override
   String get deliveryFee => 'رسوم التوصيل';

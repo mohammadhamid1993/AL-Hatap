@@ -178,6 +178,7 @@ class _ServiceFormState extends ConsumerState<_ServiceForm> {
   late final _oldPrice = TextEditingController(
     text: _before?.oldPrice?.toString(),
   );
+  late DateTime? _discountEnds = lastDayBefore(_before?.discountEndsAt);
   late final _minutes = TextEditingController(
     text: _before?.durationMinutes.toString(),
   );
@@ -219,6 +220,7 @@ class _ServiceFormState extends ConsumerState<_ServiceForm> {
         descriptionEn: optionalText(_textEn),
         price: int.parse(_price.text),
         oldPrice: int.tryParse(_oldPrice.text),
+        discountEndsAt: _oldPrice.text.isEmpty ? null : endOf(_discountEnds),
         priceIsStarting: _starting,
         durationMinutes: int.parse(_minutes.text),
         countsForLoyalty: _loyalty,
@@ -300,6 +302,11 @@ class _ServiceFormState extends ConsumerState<_ServiceForm> {
           ),
           NumberField(controller: _price, label: l10n.price),
           OldPriceField(controller: _oldPrice, price: _price),
+          DiscountEndField(
+            oldPrice: _oldPrice,
+            value: _discountEnds,
+            onChanged: (day) => setState(() => _discountEnds = day),
+          ),
           Toggle(
             label: l10n.priceIsStarting,
             value: _starting,

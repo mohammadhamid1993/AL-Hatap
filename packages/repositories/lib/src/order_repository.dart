@@ -38,6 +38,7 @@ class OrderRepository {
     List<CartLine> lines,
     FulfillmentMethod method, {
     String? governorateId,
+    String? coupon,
   }) => guard(
     () async => Quote.fromJson(
       await _client.rpc<Json>(
@@ -46,6 +47,7 @@ class OrderRepository {
           'p_items': _items(lines),
           'p_fulfillment': method.wireValue,
           'p_governorate_id': governorateId,
+          'p_coupon': coupon,
         },
       ),
     ),
@@ -61,6 +63,7 @@ class OrderRepository {
     required int expectedTotal,
     DeliveryAddress? address,
     String? note,
+    String? coupon,
   }) => guard(() async {
     final result = await _client.rpc<Json>(
       'create_order',
@@ -71,6 +74,7 @@ class OrderRepository {
         'p_expected_total': expectedTotal,
         'p_delivery': address?.toJson(),
         'p_note': note,
+        'p_coupon': coupon,
       },
     );
     return result['id'] as String;

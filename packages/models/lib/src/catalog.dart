@@ -44,6 +44,9 @@ abstract class CarService with _$CarService {
 
     /// What it cost before the discount, if there is one.
     int? oldPrice,
+
+    /// When the old price returns by itself.
+    DateTime? discountEndsAt,
     @Default(false) bool priceIsStarting,
     required int durationMinutes,
     @Default(false) bool countsForLoyalty,
@@ -113,6 +116,9 @@ abstract class Product with _$Product {
 
     /// What it cost before the discount, if there is one.
     int? oldPrice,
+
+    /// When the old price returns by itself.
+    DateTime? discountEndsAt,
     @Default(<ProductSpec>[]) List<ProductSpec> specs,
     @Default(false) bool fitsAllVehicles,
     @Default(false) bool isFeatured,

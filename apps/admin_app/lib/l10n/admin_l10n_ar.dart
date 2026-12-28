@@ -961,4 +961,112 @@ class AdminL10nAr extends AdminL10n {
   @override
   String get oldPriceHelp =>
       'اختياري. يظهر مشطوباً مع نسبة التخفيض. السعر الحالي هو ما يدفعه الزبون.';
+
+  @override
+  String get coupons => 'الكوبونات';
+
+  @override
+  String get newCoupon => 'كوبون جديد';
+
+  @override
+  String get editCoupon => 'تعديل الكوبون';
+
+  @override
+  String get noCoupons => 'لا توجد كوبونات';
+
+  @override
+  String get noCouponsMessage =>
+      'أنشئ رمز خصم يكتبه الزبون عند إتمام طلبه من المتجر.';
+
+  @override
+  String get couponCode => 'رمز الكوبون';
+
+  @override
+  String get couponCodeHelp =>
+      'من 3 إلى 20 حرفاً إنجليزياً أو رقماً، دون مسافات.';
+
+  @override
+  String get couponStoreOnly =>
+      'يخصم الكوبون من ثمن المنتجات في طلبات المتجر، ولا يشمل رسوم التوصيل ولا حجوزات الخدمات.';
+
+  @override
+  String get couponKind => 'نوع الخصم';
+
+  @override
+  String get couponPercent => 'نسبة مئوية';
+
+  @override
+  String get couponAmount => 'مبلغ ثابت';
+
+  @override
+  String get percentOff => 'نسبة الخصم (%)';
+
+  @override
+  String get amountOff => 'مبلغ الخصم (د.ع)';
+
+  @override
+  String get maxDiscount => 'أعلى خصم (د.ع، اختياري)';
+
+  @override
+  String get minSubtotal => 'أقل مبلغ للطلب (د.ع)';
+
+  @override
+  String get maxUses => 'عدد الاستخدامات الكلي (اختياري)';
+
+  @override
+  String get maxUsesPerCustomer => 'عدد الاستخدامات لكل زبون';
+
+  @override
+  String get activeCoupon => 'الكوبون مفعّل';
+
+  @override
+  String get usedUp => 'نفد';
+
+  @override
+  String get oilDays => 'مدة تذكير تبديل الزيت (أيام)';
+
+  @override
+  String get oilDaysHelp =>
+      'يُنشأ التذكير تلقائياً بعد كل تبديل زيت، ويستطيع الزبون تغيير تاريخه.';
+
+  @override
+  String get discountEnds => 'آخر يوم للتخفيض (اختياري)';
+
+  @override
+  String get discountEndsHelp =>
+      'يرى الزبون عدّاً تنازلياً، ويعود السعر القديم وحده بعد نهاية هذا اليوم.';
+
+  @override
+  String get reviews => 'التقييمات';
+
+  @override
+  String get noReviews => 'لا توجد تقييمات بعد';
+
+  @override
+  String get noReviewsMessage =>
+      'يقيّم الزبون بعد اكتمال الحجز أو الطلب، ويظهر رأيه هنا.';
+
+  @override
+  String get openBooking => 'فتح الحجز';
+
+  @override
+  String get openOrder => 'فتح الطلب';
+
+  @override
+  String get customerReview => 'تقييم الزبون';
+
+  @override
+  String couponUses(Object count, Object max) {
+    return 'استُخدم $count من $max';
+  }
+
+  @override
+  String couponUsesOpen(Object count) {
+    return 'استُخدم $count';
+  }
+
+  @override
+  String ratingOf(Object count) {
+    return '$count من 5';
+  }
 }

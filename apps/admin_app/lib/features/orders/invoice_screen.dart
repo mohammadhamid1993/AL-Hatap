@@ -188,6 +188,11 @@ class _Paper extends StatelessWidget {
                   label: shared.subtotal,
                   value: context.money(order.subtotal),
                 ),
+                if (order.discount > 0)
+                  InfoRow(
+                    label: shared.discountWithCode(order.couponCode ?? ''),
+                    value: '−${context.money(order.discount)}',
+                  ),
                 if (order.fulfillment == FulfillmentMethod.delivery)
                   InfoRow(
                     label: shared.deliveryFee,

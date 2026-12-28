@@ -370,4 +370,48 @@ void main() {
   test('digits typed in Arabic are understood', () {
     expect(westernDigits('٧٠٠٠'), '7000');
   });
+
+  testWidgets('a change on the server shows without a refresh', (tester) async {
+    await tester.pumpApp(server, location: '/orders/view/order');
+    expect(find.text('قيد التجهيز'), findsNothing);
+    server
+      ..order = orderWith(OrderStatus.preparing)
+      ..changes.add('orders');
+    await tester.pump(const Duration(seconds: 1));
+    await tester.settle();
+    expect(find.text('قيد التجهيز'), findsWidgets);
+  });
+
+  testWidgets('a coupon is saved in the form the server reads', (tester) async {
+    await tester.pumpApp(server, location: '/offers/coupons/new');
+    await tester.fill('رمز الكوبون', ' eid ٢٠');
+    await tester.clickText('حفظ');
+    expect(server.calls, isEmpty, reason: 'the percentage is missing');
+    await tester.fill('نسبة الخصم (%)', '20');
+    await tester.fill('عدد الاستخدامات الكلي (اختياري)', '100');
+    await tester.clickText('حفظ');
+    final coupon = server.calls['saveCoupon']!.first! as Coupon;
+    expect(coupon.code, 'EID20');
+    expect(coupon.percent, 20);
+    expect(coupon.amount, isNull);
+    expect(coupon.maxUses, 100);
+    expect(coupon.toJson(), isNot(contains('uses')));
+  });
+
+  testWidgets('a discount keeps its last day', (tester) async {
+    await tester.pumpApp(server, location: '/products/view/filter');
+    expect(find.text('آخر يوم للتخفيض (اختياري)'), findsNothing);
+    await tester.fill('السعر قبل التخفيض (د.ع)', '20000');
+    await tester.pump();
+    await tester.clickText('آخر يوم للتخفيض (اختياري)');
+    await tester.tap(find.text('حسنًا'));
+    await tester.settle();
+    await tester.clickText('حفظ');
+    final product = server.calls['saveProduct']!.first! as Product;
+    final today = baghdadToday();
+    expect(
+      baghdadTime(product.discountEndsAt!),
+      DateTime(today.year, today.month, today.day + 1),
+    );
+  });
 }

@@ -58,6 +58,10 @@ final orderRepositoryProvider = Provider<OrderRepository>(
   ),
 );
 
+final changesRepositoryProvider = Provider<ChangesRepository>(
+  (ref) => ChangesRepository(ref.watch(supabaseClientProvider)),
+);
+
 /// The signed-in user's id, or null for a guest.
 final userIdProvider = NotifierProvider<UserIdController, String?>(
   UserIdController.new,

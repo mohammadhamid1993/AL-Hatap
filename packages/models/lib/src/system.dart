@@ -13,6 +13,7 @@ abstract class CentreInfo with _$CentreInfo {
     double? longitude,
     required int loyaltyRequiredCount,
     required int deliveryRetentionDays,
+    @Default(90) int oilChangeIntervalDays,
   }) = _CentreInfo;
 
   factory CentreInfo.fromJson(Map<String, dynamic> json) =>
@@ -20,12 +21,24 @@ abstract class CentreInfo with _$CentreInfo {
 }
 
 @JsonEnum()
-enum NotificationType { booking, order, loyalty, offer }
+enum NotificationType {
+  booking,
+  order,
+  loyalty,
+  offer,
+  reminder,
+  product,
+  test,
+
+  /// A kind added after this version of the app.
+  other,
+}
 
 @freezed
 abstract class AppNotification with _$AppNotification {
   const factory AppNotification({
     required String id,
+    @JsonKey(unknownEnumValue: NotificationType.other)
     required NotificationType type,
     required String titleAr,
     required String titleEn,

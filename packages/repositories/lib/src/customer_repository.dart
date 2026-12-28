@@ -118,6 +118,117 @@ class CustomerRepository {
     return result['ok'] == true ? null : result['error'] as String;
   });
 
+  /// The next due first.
+  Future<List<OilReminder>> oilReminders(String profileId) async => [
+    for (final row in await _cache.read(
+      'oil_reminders',
+      () => _client
+          .from('oil_reminders')
+          .select('*, vehicles($vehicleColumns)')
+          .eq('profile_id', profileId)
+          .order('due_on', ascending: true),
+      personal: true,
+    ))
+      OilReminder.fromJson(row),
+  ];
+
+  /// [dueOn] is a calendar day in Baghdad.
+  Future<void> setOilReminder(
+    String id, {
+    required DateTime dueOn,
+    required bool isEnabled,
+  }) => guard(
+    () => _client.rpc<void>(
+      'set_oil_reminder',
+      params: {
+        'p_id': id,
+        'p_due_on': dueOn.toIso8601String().substring(0, 10),
+        'p_is_enabled': isEnabled,
+      },
+    ),
+  );
+
+  Future<List<Review>> reviews(String profileId) async => [
+    for (final row in await _cache.read(
+      'reviews',
+      () => _client.from('reviews').select().eq('profile_id', profileId),
+      personal: true,
+    ))
+      Review.fromJson(row),
+  ];
+
+  /// Of a finished booking or order, one of the two.
+  Future<void> submitReview({
+    required int rating,
+    String? comment,
+    String? bookingId,
+    String? orderId,
+  }) => guard(
+    () => _client.rpc<void>(
+      'submit_review',
+      params: {
+        'p_rating': rating,
+        'p_comment': comment,
+        'p_booking_id': bookingId,
+        'p_order_id': orderId,
+      },
+    ),
+  );
+
+  /// Ids of the saved products, newest first.
+  Future<List<String>> favorites(String profileId) async => [
+    for (final row in await _cache.read(
+      'favorites',
+      () => _client
+          .from('favorites')
+          .select('product_id')
+          .eq('profile_id', profileId)
+          .order('created_at'),
+      personal: true,
+    ))
+      row['product_id'] as String,
+  ];
+
+  Future<void> setFavorite(
+    String profileId,
+    String productId, {
+    required bool saved,
+  }) => guard(() async {
+    if (saved) {
+      await _client
+          .from('favorites')
+          .upsert(
+            {'profile_id': profileId, 'product_id': productId},
+            ignoreDuplicates: true,
+            onConflict: 'profile_id,product_id',
+          );
+    } else {
+      await _client
+          .from('favorites')
+          .delete()
+          .eq('profile_id', profileId)
+          .eq('product_id', productId);
+    }
+  });
+
+  /// Sends this person a notification and returns its id.
+  Future<String> sendTestPush() =>
+      guard(() => _client.rpc<String>('send_test_push'));
+
+  /// What became of [sendTestPush]. Null while it is on its way.
+  Future<({bool sent, String? error})?> testPushResult(String id) =>
+      guard(() async {
+        final result = await _client.rpc<Json?>(
+          'test_push_result',
+          params: {'p_id': id},
+        );
+        return switch (result?['status']) {
+          'accepted' || 'delivered' => (sent: true, error: null),
+          'failed' => (sent: false, error: result!['error'] as String?),
+          _ => null,
+        };
+      });
+
   Future<List<AppNotification>> notifications(String profileId) async => [
     for (final row in await _cache.read(
       'notifications',

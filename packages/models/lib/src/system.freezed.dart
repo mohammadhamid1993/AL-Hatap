@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$CentreInfo {
 
- String? get whatsappPhone; String? get addressAr; String? get addressEn; double? get latitude; double? get longitude; int get loyaltyRequiredCount; int get deliveryRetentionDays;
+ String? get whatsappPhone; String? get addressAr; String? get addressEn; double? get latitude; double? get longitude; int get loyaltyRequiredCount; int get deliveryRetentionDays; int get oilChangeIntervalDays;
 /// Create a copy of CentreInfo
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $CentreInfoCopyWith<CentreInfo> get copyWith => _$CentreInfoCopyWithImpl<CentreI
 @override
 bool operator ==(Object other) {
   final _this = this as CentreInfo;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CentreInfo&&(identical(other.whatsappPhone, _this.whatsappPhone) || other.whatsappPhone == _this.whatsappPhone)&&(identical(other.addressAr, _this.addressAr) || other.addressAr == _this.addressAr)&&(identical(other.addressEn, _this.addressEn) || other.addressEn == _this.addressEn)&&(identical(other.latitude, _this.latitude) || other.latitude == _this.latitude)&&(identical(other.longitude, _this.longitude) || other.longitude == _this.longitude)&&(identical(other.loyaltyRequiredCount, _this.loyaltyRequiredCount) || other.loyaltyRequiredCount == _this.loyaltyRequiredCount)&&(identical(other.deliveryRetentionDays, _this.deliveryRetentionDays) || other.deliveryRetentionDays == _this.deliveryRetentionDays));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CentreInfo&&(identical(other.whatsappPhone, _this.whatsappPhone) || other.whatsappPhone == _this.whatsappPhone)&&(identical(other.addressAr, _this.addressAr) || other.addressAr == _this.addressAr)&&(identical(other.addressEn, _this.addressEn) || other.addressEn == _this.addressEn)&&(identical(other.latitude, _this.latitude) || other.latitude == _this.latitude)&&(identical(other.longitude, _this.longitude) || other.longitude == _this.longitude)&&(identical(other.loyaltyRequiredCount, _this.loyaltyRequiredCount) || other.loyaltyRequiredCount == _this.loyaltyRequiredCount)&&(identical(other.deliveryRetentionDays, _this.deliveryRetentionDays) || other.deliveryRetentionDays == _this.deliveryRetentionDays)&&(identical(other.oilChangeIntervalDays, _this.oilChangeIntervalDays) || other.oilChangeIntervalDays == _this.oilChangeIntervalDays));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as CentreInfo;
-  return Object.hash(runtimeType,_this.whatsappPhone,_this.addressAr,_this.addressEn,_this.latitude,_this.longitude,_this.loyaltyRequiredCount,_this.deliveryRetentionDays);
+  return Object.hash(runtimeType,_this.whatsappPhone,_this.addressAr,_this.addressEn,_this.latitude,_this.longitude,_this.loyaltyRequiredCount,_this.deliveryRetentionDays,_this.oilChangeIntervalDays);
 }
 
 @override
 String toString() {
   final _this = this as CentreInfo;
-  return 'CentreInfo(whatsappPhone: ${_this.whatsappPhone}, addressAr: ${_this.addressAr}, addressEn: ${_this.addressEn}, latitude: ${_this.latitude}, longitude: ${_this.longitude}, loyaltyRequiredCount: ${_this.loyaltyRequiredCount}, deliveryRetentionDays: ${_this.deliveryRetentionDays})';
+  return 'CentreInfo(whatsappPhone: ${_this.whatsappPhone}, addressAr: ${_this.addressAr}, addressEn: ${_this.addressEn}, latitude: ${_this.latitude}, longitude: ${_this.longitude}, loyaltyRequiredCount: ${_this.loyaltyRequiredCount}, deliveryRetentionDays: ${_this.deliveryRetentionDays}, oilChangeIntervalDays: ${_this.oilChangeIntervalDays})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $CentreInfoCopyWith<$Res>  {
   factory $CentreInfoCopyWith(CentreInfo value, $Res Function(CentreInfo) _then) = _$CentreInfoCopyWithImpl;
 @useResult
 $Res call({
- String? whatsappPhone, String? addressAr, String? addressEn, double? latitude, double? longitude, int loyaltyRequiredCount, int deliveryRetentionDays
+ String? whatsappPhone, String? addressAr, String? addressEn, double? latitude, double? longitude, int loyaltyRequiredCount, int deliveryRetentionDays, int oilChangeIntervalDays
 });
 
 
@@ -71,7 +71,7 @@ class _$CentreInfoCopyWithImpl<$Res>
 
 /// Create a copy of CentreInfo
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? whatsappPhone = freezed,Object? addressAr = freezed,Object? addressEn = freezed,Object? latitude = freezed,Object? longitude = freezed,Object? loyaltyRequiredCount = null,Object? deliveryRetentionDays = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? whatsappPhone = freezed,Object? addressAr = freezed,Object? addressEn = freezed,Object? latitude = freezed,Object? longitude = freezed,Object? loyaltyRequiredCount = null,Object? deliveryRetentionDays = null,Object? oilChangeIntervalDays = null,}) {
   return _then(CentreInfo(
 whatsappPhone: freezed == whatsappPhone ? _self.whatsappPhone : whatsappPhone // ignore: cast_nullable_to_non_nullable
 as String?,addressAr: freezed == addressAr ? _self.addressAr : addressAr // ignore: cast_nullable_to_non_nullable
@@ -80,6 +80,7 @@ as String?,latitude: freezed == latitude ? _self.latitude : latitude // ignore: 
 as double?,longitude: freezed == longitude ? _self.longitude : longitude // ignore: cast_nullable_to_non_nullable
 as double?,loyaltyRequiredCount: null == loyaltyRequiredCount ? _self.loyaltyRequiredCount : loyaltyRequiredCount // ignore: cast_nullable_to_non_nullable
 as int,deliveryRetentionDays: null == deliveryRetentionDays ? _self.deliveryRetentionDays : deliveryRetentionDays // ignore: cast_nullable_to_non_nullable
+as int,oilChangeIntervalDays: null == oilChangeIntervalDays ? _self.oilChangeIntervalDays : oilChangeIntervalDays // ignore: cast_nullable_to_non_nullable
 as int,
   ));
 }
@@ -165,10 +166,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? whatsappPhone,  String? addressAr,  String? addressEn,  double? latitude,  double? longitude,  int loyaltyRequiredCount,  int deliveryRetentionDays)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? whatsappPhone,  String? addressAr,  String? addressEn,  double? latitude,  double? longitude,  int loyaltyRequiredCount,  int deliveryRetentionDays,  int oilChangeIntervalDays)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CentreInfo() when $default != null:
-return $default(_that.whatsappPhone,_that.addressAr,_that.addressEn,_that.latitude,_that.longitude,_that.loyaltyRequiredCount,_that.deliveryRetentionDays);case _:
+return $default(_that.whatsappPhone,_that.addressAr,_that.addressEn,_that.latitude,_that.longitude,_that.loyaltyRequiredCount,_that.deliveryRetentionDays,_that.oilChangeIntervalDays);case _:
   return orElse();
 
 }
@@ -186,10 +187,10 @@ return $default(_that.whatsappPhone,_that.addressAr,_that.addressEn,_that.latitu
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? whatsappPhone,  String? addressAr,  String? addressEn,  double? latitude,  double? longitude,  int loyaltyRequiredCount,  int deliveryRetentionDays)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? whatsappPhone,  String? addressAr,  String? addressEn,  double? latitude,  double? longitude,  int loyaltyRequiredCount,  int deliveryRetentionDays,  int oilChangeIntervalDays)  $default,) {final _that = this;
 switch (_that) {
 case _CentreInfo():
-return $default(_that.whatsappPhone,_that.addressAr,_that.addressEn,_that.latitude,_that.longitude,_that.loyaltyRequiredCount,_that.deliveryRetentionDays);case _:
+return $default(_that.whatsappPhone,_that.addressAr,_that.addressEn,_that.latitude,_that.longitude,_that.loyaltyRequiredCount,_that.deliveryRetentionDays,_that.oilChangeIntervalDays);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -206,10 +207,10 @@ return $default(_that.whatsappPhone,_that.addressAr,_that.addressEn,_that.latitu
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? whatsappPhone,  String? addressAr,  String? addressEn,  double? latitude,  double? longitude,  int loyaltyRequiredCount,  int deliveryRetentionDays)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? whatsappPhone,  String? addressAr,  String? addressEn,  double? latitude,  double? longitude,  int loyaltyRequiredCount,  int deliveryRetentionDays,  int oilChangeIntervalDays)?  $default,) {final _that = this;
 switch (_that) {
 case _CentreInfo() when $default != null:
-return $default(_that.whatsappPhone,_that.addressAr,_that.addressEn,_that.latitude,_that.longitude,_that.loyaltyRequiredCount,_that.deliveryRetentionDays);case _:
+return $default(_that.whatsappPhone,_that.addressAr,_that.addressEn,_that.latitude,_that.longitude,_that.loyaltyRequiredCount,_that.deliveryRetentionDays,_that.oilChangeIntervalDays);case _:
   return null;
 
 }
@@ -221,7 +222,7 @@ return $default(_that.whatsappPhone,_that.addressAr,_that.addressEn,_that.latitu
 @JsonSerializable()
 
 class _CentreInfo implements CentreInfo {
-  const _CentreInfo({this.whatsappPhone, this.addressAr, this.addressEn, this.latitude, this.longitude, required this.loyaltyRequiredCount, required this.deliveryRetentionDays});
+  const _CentreInfo({this.whatsappPhone, this.addressAr, this.addressEn, this.latitude, this.longitude, required this.loyaltyRequiredCount, required this.deliveryRetentionDays, this.oilChangeIntervalDays = 90});
   factory _CentreInfo.fromJson(Map<String, dynamic> json) => _$CentreInfoFromJson(json);
 
 @override final  String? whatsappPhone;
@@ -231,6 +232,7 @@ class _CentreInfo implements CentreInfo {
 @override final  double? longitude;
 @override final  int loyaltyRequiredCount;
 @override final  int deliveryRetentionDays;
+@override@JsonKey() final  int oilChangeIntervalDays;
 
 /// Create a copy of CentreInfo
 /// with the given fields replaced by the non-null parameter values.
@@ -245,18 +247,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CentreInfo&&(identical(other.whatsappPhone, whatsappPhone) || other.whatsappPhone == whatsappPhone)&&(identical(other.addressAr, addressAr) || other.addressAr == addressAr)&&(identical(other.addressEn, addressEn) || other.addressEn == addressEn)&&(identical(other.latitude, latitude) || other.latitude == latitude)&&(identical(other.longitude, longitude) || other.longitude == longitude)&&(identical(other.loyaltyRequiredCount, loyaltyRequiredCount) || other.loyaltyRequiredCount == loyaltyRequiredCount)&&(identical(other.deliveryRetentionDays, deliveryRetentionDays) || other.deliveryRetentionDays == deliveryRetentionDays));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CentreInfo&&(identical(other.whatsappPhone, whatsappPhone) || other.whatsappPhone == whatsappPhone)&&(identical(other.addressAr, addressAr) || other.addressAr == addressAr)&&(identical(other.addressEn, addressEn) || other.addressEn == addressEn)&&(identical(other.latitude, latitude) || other.latitude == latitude)&&(identical(other.longitude, longitude) || other.longitude == longitude)&&(identical(other.loyaltyRequiredCount, loyaltyRequiredCount) || other.loyaltyRequiredCount == loyaltyRequiredCount)&&(identical(other.deliveryRetentionDays, deliveryRetentionDays) || other.deliveryRetentionDays == deliveryRetentionDays)&&(identical(other.oilChangeIntervalDays, oilChangeIntervalDays) || other.oilChangeIntervalDays == oilChangeIntervalDays));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,whatsappPhone,addressAr,addressEn,latitude,longitude,loyaltyRequiredCount,deliveryRetentionDays);
+    return Object.hash(runtimeType,whatsappPhone,addressAr,addressEn,latitude,longitude,loyaltyRequiredCount,deliveryRetentionDays,oilChangeIntervalDays);
 }
 
 @override
 String toString() {
-    return 'CentreInfo(whatsappPhone: $whatsappPhone, addressAr: $addressAr, addressEn: $addressEn, latitude: $latitude, longitude: $longitude, loyaltyRequiredCount: $loyaltyRequiredCount, deliveryRetentionDays: $deliveryRetentionDays)';
+    return 'CentreInfo(whatsappPhone: $whatsappPhone, addressAr: $addressAr, addressEn: $addressEn, latitude: $latitude, longitude: $longitude, loyaltyRequiredCount: $loyaltyRequiredCount, deliveryRetentionDays: $deliveryRetentionDays, oilChangeIntervalDays: $oilChangeIntervalDays)';
 }
 
 
@@ -267,7 +269,7 @@ abstract mixin class _$CentreInfoCopyWith<$Res> implements $CentreInfoCopyWith<$
   factory _$CentreInfoCopyWith(_CentreInfo value, $Res Function(_CentreInfo) _then) = __$CentreInfoCopyWithImpl;
 @override @useResult
 $Res call({
- String? whatsappPhone, String? addressAr, String? addressEn, double? latitude, double? longitude, int loyaltyRequiredCount, int deliveryRetentionDays
+ String? whatsappPhone, String? addressAr, String? addressEn, double? latitude, double? longitude, int loyaltyRequiredCount, int deliveryRetentionDays, int oilChangeIntervalDays
 });
 
 
@@ -284,7 +286,7 @@ class __$CentreInfoCopyWithImpl<$Res>
 
 /// Create a copy of CentreInfo
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? whatsappPhone = freezed,Object? addressAr = freezed,Object? addressEn = freezed,Object? latitude = freezed,Object? longitude = freezed,Object? loyaltyRequiredCount = null,Object? deliveryRetentionDays = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? whatsappPhone = freezed,Object? addressAr = freezed,Object? addressEn = freezed,Object? latitude = freezed,Object? longitude = freezed,Object? loyaltyRequiredCount = null,Object? deliveryRetentionDays = null,Object? oilChangeIntervalDays = null,}) {
   return _then(_CentreInfo(
 whatsappPhone: freezed == whatsappPhone ? _self.whatsappPhone : whatsappPhone // ignore: cast_nullable_to_non_nullable
 as String?,addressAr: freezed == addressAr ? _self.addressAr : addressAr // ignore: cast_nullable_to_non_nullable
@@ -293,6 +295,7 @@ as String?,latitude: freezed == latitude ? _self.latitude : latitude // ignore: 
 as double?,longitude: freezed == longitude ? _self.longitude : longitude // ignore: cast_nullable_to_non_nullable
 as double?,loyaltyRequiredCount: null == loyaltyRequiredCount ? _self.loyaltyRequiredCount : loyaltyRequiredCount // ignore: cast_nullable_to_non_nullable
 as int,deliveryRetentionDays: null == deliveryRetentionDays ? _self.deliveryRetentionDays : deliveryRetentionDays // ignore: cast_nullable_to_non_nullable
+as int,oilChangeIntervalDays: null == oilChangeIntervalDays ? _self.oilChangeIntervalDays : oilChangeIntervalDays // ignore: cast_nullable_to_non_nullable
 as int,
   ));
 }
@@ -304,7 +307,7 @@ as int,
 /// @nodoc
 mixin _$AppNotification {
 
- String get id; NotificationType get type; String get titleAr; String get titleEn; String get bodyAr; String get bodyEn; String? get entityId; DateTime? get readAt; DateTime get createdAt;
+ String get id;@JsonKey(unknownEnumValue: NotificationType.other) NotificationType get type; String get titleAr; String get titleEn; String get bodyAr; String get bodyEn; String? get entityId; DateTime? get readAt; DateTime get createdAt;
 /// Create a copy of AppNotification
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -342,7 +345,7 @@ abstract mixin class $AppNotificationCopyWith<$Res>  {
   factory $AppNotificationCopyWith(AppNotification value, $Res Function(AppNotification) _then) = _$AppNotificationCopyWithImpl;
 @useResult
 $Res call({
- String id, NotificationType type, String titleAr, String titleEn, String bodyAr, String bodyEn, String? entityId, DateTime? readAt, DateTime createdAt
+ String id,@JsonKey(unknownEnumValue: NotificationType.other) NotificationType type, String titleAr, String titleEn, String bodyAr, String bodyEn, String? entityId, DateTime? readAt, DateTime createdAt
 });
 
 
@@ -455,7 +458,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  NotificationType type,  String titleAr,  String titleEn,  String bodyAr,  String bodyEn,  String? entityId,  DateTime? readAt,  DateTime createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id, @JsonKey(unknownEnumValue: NotificationType.other)  NotificationType type,  String titleAr,  String titleEn,  String bodyAr,  String bodyEn,  String? entityId,  DateTime? readAt,  DateTime createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AppNotification() when $default != null:
 return $default(_that.id,_that.type,_that.titleAr,_that.titleEn,_that.bodyAr,_that.bodyEn,_that.entityId,_that.readAt,_that.createdAt);case _:
@@ -476,7 +479,7 @@ return $default(_that.id,_that.type,_that.titleAr,_that.titleEn,_that.bodyAr,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  NotificationType type,  String titleAr,  String titleEn,  String bodyAr,  String bodyEn,  String? entityId,  DateTime? readAt,  DateTime createdAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id, @JsonKey(unknownEnumValue: NotificationType.other)  NotificationType type,  String titleAr,  String titleEn,  String bodyAr,  String bodyEn,  String? entityId,  DateTime? readAt,  DateTime createdAt)  $default,) {final _that = this;
 switch (_that) {
 case _AppNotification():
 return $default(_that.id,_that.type,_that.titleAr,_that.titleEn,_that.bodyAr,_that.bodyEn,_that.entityId,_that.readAt,_that.createdAt);case _:
@@ -496,7 +499,7 @@ return $default(_that.id,_that.type,_that.titleAr,_that.titleEn,_that.bodyAr,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  NotificationType type,  String titleAr,  String titleEn,  String bodyAr,  String bodyEn,  String? entityId,  DateTime? readAt,  DateTime createdAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id, @JsonKey(unknownEnumValue: NotificationType.other)  NotificationType type,  String titleAr,  String titleEn,  String bodyAr,  String bodyEn,  String? entityId,  DateTime? readAt,  DateTime createdAt)?  $default,) {final _that = this;
 switch (_that) {
 case _AppNotification() when $default != null:
 return $default(_that.id,_that.type,_that.titleAr,_that.titleEn,_that.bodyAr,_that.bodyEn,_that.entityId,_that.readAt,_that.createdAt);case _:
@@ -511,11 +514,11 @@ return $default(_that.id,_that.type,_that.titleAr,_that.titleEn,_that.bodyAr,_th
 @JsonSerializable()
 
 class _AppNotification implements AppNotification {
-  const _AppNotification({required this.id, required this.type, required this.titleAr, required this.titleEn, required this.bodyAr, required this.bodyEn, this.entityId, this.readAt, required this.createdAt});
+  const _AppNotification({required this.id, @JsonKey(unknownEnumValue: NotificationType.other) required this.type, required this.titleAr, required this.titleEn, required this.bodyAr, required this.bodyEn, this.entityId, this.readAt, required this.createdAt});
   factory _AppNotification.fromJson(Map<String, dynamic> json) => _$AppNotificationFromJson(json);
 
 @override final  String id;
-@override final  NotificationType type;
+@override@JsonKey(unknownEnumValue: NotificationType.other) final  NotificationType type;
 @override final  String titleAr;
 @override final  String titleEn;
 @override final  String bodyAr;
@@ -559,7 +562,7 @@ abstract mixin class _$AppNotificationCopyWith<$Res> implements $AppNotification
   factory _$AppNotificationCopyWith(_AppNotification value, $Res Function(_AppNotification) _then) = __$AppNotificationCopyWithImpl;
 @override @useResult
 $Res call({
- String id, NotificationType type, String titleAr, String titleEn, String bodyAr, String bodyEn, String? entityId, DateTime? readAt, DateTime createdAt
+ String id,@JsonKey(unknownEnumValue: NotificationType.other) NotificationType type, String titleAr, String titleEn, String bodyAr, String bodyEn, String? entityId, DateTime? readAt, DateTime createdAt
 });
 
 

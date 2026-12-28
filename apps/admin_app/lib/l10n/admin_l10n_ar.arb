@@ -394,5 +394,53 @@
     }
   },
   "oldPrice": "السعر قبل التخفيض (د.ع)",
-  "oldPriceHelp": "اختياري. يظهر مشطوباً مع نسبة التخفيض. السعر الحالي هو ما يدفعه الزبون."
+  "oldPriceHelp": "اختياري. يظهر مشطوباً مع نسبة التخفيض. السعر الحالي هو ما يدفعه الزبون.",
+  "coupons": "الكوبونات",
+  "newCoupon": "كوبون جديد",
+  "editCoupon": "تعديل الكوبون",
+  "noCoupons": "لا توجد كوبونات",
+  "noCouponsMessage": "أنشئ رمز خصم يكتبه الزبون عند إتمام طلبه من المتجر.",
+  "couponCode": "رمز الكوبون",
+  "couponCodeHelp": "من 3 إلى 20 حرفاً إنجليزياً أو رقماً، دون مسافات.",
+  "couponStoreOnly": "يخصم الكوبون من ثمن المنتجات في طلبات المتجر، ولا يشمل رسوم التوصيل ولا حجوزات الخدمات.",
+  "couponKind": "نوع الخصم",
+  "couponPercent": "نسبة مئوية",
+  "couponAmount": "مبلغ ثابت",
+  "percentOff": "نسبة الخصم (%)",
+  "amountOff": "مبلغ الخصم (د.ع)",
+  "maxDiscount": "أعلى خصم (د.ع، اختياري)",
+  "minSubtotal": "أقل مبلغ للطلب (د.ع)",
+  "maxUses": "عدد الاستخدامات الكلي (اختياري)",
+  "maxUsesPerCustomer": "عدد الاستخدامات لكل زبون",
+  "activeCoupon": "الكوبون مفعّل",
+  "usedUp": "نفد",
+  "oilDays": "مدة تذكير تبديل الزيت (أيام)",
+  "oilDaysHelp": "يُنشأ التذكير تلقائياً بعد كل تبديل زيت، ويستطيع الزبون تغيير تاريخه.",
+  "discountEnds": "آخر يوم للتخفيض (اختياري)",
+  "discountEndsHelp": "يرى الزبون عدّاً تنازلياً، ويعود السعر القديم وحده بعد نهاية هذا اليوم.",
+  "reviews": "التقييمات",
+  "noReviews": "لا توجد تقييمات بعد",
+  "noReviewsMessage": "يقيّم الزبون بعد اكتمال الحجز أو الطلب، ويظهر رأيه هنا.",
+  "openBooking": "فتح الحجز",
+  "openOrder": "فتح الطلب",
+  "customerReview": "تقييم الزبون",
+  "couponUses": "استُخدم {count} من {max}",
+  "@couponUses": {
+    "placeholders": {
+      "count": {},
+      "max": {}
+    }
+  },
+  "couponUsesOpen": "استُخدم {count}",
+  "@couponUsesOpen": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "ratingOf": "{count} من 5",
+  "@ratingOf": {
+    "placeholders": {
+      "count": {}
+    }
+  }
 }

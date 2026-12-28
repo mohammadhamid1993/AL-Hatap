@@ -255,6 +255,7 @@ class _Details extends ConsumerWidget {
         ),
         if (order.fulfillment == FulfillmentMethod.delivery)
           _DeliveryCard(order.delivery),
+        ReviewOf(orderId: order.id),
         OrderSummary(order: order),
         if (next != null)
           Wrap(
