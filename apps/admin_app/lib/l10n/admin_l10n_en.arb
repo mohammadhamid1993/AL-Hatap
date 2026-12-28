@@ -12,7 +12,7 @@
   "reports": "Reports",
   "reason": "Reason",
   "numberBetween": "Enter a number from {min} to {max}",
-  "codeSendOnly": "Send the code to this number only: {phone}",
+  "codeSendOnly": "Send it to this number only: {phone}",
   "validUntil": "Valid until {time}",
   "sendWhatsApp": "Send on WhatsApp",
   "makeMainPicture": "Make this the main picture",

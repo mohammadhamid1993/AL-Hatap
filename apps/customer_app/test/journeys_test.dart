@@ -251,6 +251,7 @@ void main() {
       ..bookings = [
         booking(startsAt: DateTime.now().add(const Duration(days: 3))),
       ]
+      ..todayIsFull = true
       ..slots = [slot];
     await tester.pumpApp(server);
     expect(find.text('بعد 3 أيام'), findsOneWidget);

@@ -49,7 +49,7 @@ class AdminL10nAr extends AdminL10n {
 
   @override
   String codeSendOnly(Object phone) {
-    return 'أرسل الرمز إلى هذا الرقم فقط: $phone';
+    return 'أرسله إلى هذا الرقم فقط: $phone';
   }
 
   @override

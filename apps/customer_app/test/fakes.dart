@@ -92,6 +92,7 @@ class FakeServer {
   List<Product> products = [filter, wiper];
   LoyaltyStatus loyalty = const LoyaltyStatus(punches: 4, target: 9);
   List<DateTime> slots = [];
+  bool todayIsFull = false;
   List<DateTime> nextSlots = [];
   List<OilReminder> reminders = [];
   List<Review> reviews = [];
@@ -480,7 +481,7 @@ class FakeBookings extends Fake implements BookingRepository {
 
   @override
   Future<List<DateTime>> rescheduleSlots(String id, DateTime day) async =>
-      server.slots;
+      server.todayIsFull && day.day == baghdadToday().day ? [] : server.slots;
 
   @override
   Future<void> reschedule(String id, DateTime startsAt) async {

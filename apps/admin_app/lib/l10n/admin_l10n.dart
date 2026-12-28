@@ -169,7 +169,7 @@ abstract class AdminL10n {
   /// No description provided for @codeSendOnly.
   ///
   /// In ar, this message translates to:
-  /// **'أرسل الرمز إلى هذا الرقم فقط: {phone}'**
+  /// **'أرسله إلى هذا الرقم فقط: {phone}'**
   String codeSendOnly(Object phone);
 
   /// No description provided for @validUntil.

@@ -49,6 +49,15 @@ class DayAndTime extends ConsumerStatefulWidget {
 class _DayAndTimeState extends ConsumerState<DayAndTime> {
   DateTime? _day;
 
+  /// Nobody should start on a day that is over or full. Looks a week ahead.
+  DateTime _firstWithTimes(List<DateTime> days) {
+    for (final day in days.take(7)) {
+      final times = ref.watch(widget.slotsOf(day));
+      if (times.value?.isEmpty != true) return day;
+    }
+    return days.first;
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = CustomerL10n.of(context);
@@ -59,7 +68,7 @@ class _DayAndTimeState extends ConsumerState<DayAndTime> {
         DateTime(today.year, today.month, today.day + i),
     ].where((day) => openDays.contains(day.weekday % 7)).toList();
     if (days.isEmpty) return Text(l10n.noOpenDays);
-    final day = _day ?? days.first;
+    final day = _day ?? _firstWithTimes(days);
     final slots = widget.slotsOf(day);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
