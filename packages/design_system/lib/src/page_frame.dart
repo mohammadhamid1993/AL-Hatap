@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -22,6 +24,11 @@ class BandedPages extends InheritedWidget {
   bool updateShouldNotify(BandedPages oldWidget) => false;
 }
 
+/// Takes a page back to its start and loads it again, like opening it anew.
+class ReturnToTop extends ChangeNotifier {
+  void call() => notifyListeners();
+}
+
 /// Scrollable page body with a heading, consistent padding and a readable
 /// maximum width. Shows a back button when there is somewhere to go back to.
 class PageFrame extends StatelessWidget {
@@ -31,6 +38,7 @@ class PageFrame extends StatelessWidget {
     this.maxWidth = 1120,
     this.actions = const [],
     this.onRefresh,
+    this.returnToTop,
     this.showsEmblem = false,
     this.hero,
     this.bottom,
@@ -46,6 +54,10 @@ class PageFrame extends StatelessWidget {
 
   /// Adds pull-to-refresh.
   final Future<void> Function()? onRefresh;
+
+  /// Sent by whoever wants the page at its start, such as its tab. Needs
+  /// [onRefresh].
+  final ReturnToTop? returnToTop;
 
   /// Puts the emblem next to the title, for the page that opens the app.
   final bool showsEmblem;
@@ -77,6 +89,7 @@ class PageFrame extends StatelessWidget {
               title: title,
               titleShown: showsEmblem ? 1 : shown,
               showsEmblem: showsEmblem,
+              onEmblem: returnToTop?.call,
               actions: actions,
             ),
             child: Column(
@@ -113,7 +126,12 @@ class PageFrame extends StatelessWidget {
           bottom: false,
           child: Column(
             children: [
-              _Band(title: title, showsEmblem: showsEmblem, actions: actions),
+              _Band(
+                title: title,
+                showsEmblem: showsEmblem,
+                onEmblem: returnToTop?.call,
+                actions: actions,
+              ),
               SlantedEdge(below: sheet),
               Expanded(
                 child: Material(
@@ -153,7 +171,8 @@ class PageFrame extends StatelessWidget {
   Widget _body(BuildContext context, List<Widget> items, {Widget? top}) {
     final padding = WindowSize.of(context).pagePadding;
     final banded = BandedPages.of(context);
-    final list = ListView(
+    ListView list([ScrollController? controller]) => ListView(
+      controller: controller,
       padding: EdgeInsets.only(
         top: top == null ? padding : 0,
         // Lets the end of the page pass the action of the bottom bar.
@@ -175,9 +194,22 @@ class PageFrame extends StatelessWidget {
       alignment: Alignment.topCenter,
       child: ConstrainedBox(
         constraints: BoxConstraints(maxWidth: maxWidth + padding * 2),
-        child: onRefresh == null
-            ? list
-            : RefreshIndicator(onRefresh: onRefresh!, child: list),
+        child: switch ((onRefresh, returnToTop)) {
+          (null, _) => list(),
+          (final refresh?, null) => RefreshIndicator(
+            onRefresh: refresh,
+            child: list(),
+          ),
+          (final refresh?, final signal?) => _Returning(
+            signal: signal,
+            onRefresh: refresh,
+            // Below the band that lies over the picture.
+            edgeOffset: top == null
+                ? 0
+                : MediaQuery.paddingOf(context).top + 72,
+            list: list,
+          ),
+        },
       ),
     );
   }
@@ -218,10 +250,85 @@ class PageFrame extends StatelessWidget {
   );
 }
 
+/// Glides up when [signal] says so, and then loads the page again.
+class _Returning extends StatefulWidget {
+  const _Returning({
+    required this.signal,
+    required this.onRefresh,
+    required this.edgeOffset,
+    required this.list,
+  });
+
+  final ReturnToTop signal;
+  final Future<void> Function() onRefresh;
+  final double edgeOffset;
+  final Widget Function(ScrollController controller) list;
+
+  @override
+  State<_Returning> createState() => _ReturningState();
+}
+
+class _ReturningState extends State<_Returning> {
+  final _controller = ScrollController();
+  final _refresh = GlobalKey<RefreshIndicatorState>();
+
+  @override
+  void initState() {
+    super.initState();
+    widget.signal.addListener(_schedule);
+  }
+
+  @override
+  void didUpdateWidget(_Returning old) {
+    super.didUpdateWidget(old);
+    if (old.signal == widget.signal) return;
+    old.signal.removeListener(_schedule);
+    widget.signal.addListener(_schedule);
+  }
+
+  @override
+  void dispose() {
+    widget.signal.removeListener(_schedule);
+    _controller.dispose();
+    super.dispose();
+  }
+
+  /// A page behind another tab stands still until it is shown.
+  void _schedule() => WidgetsBinding.instance
+    ..addPostFrameCallback((_) => unawaited(_return()))
+    ..ensureVisualUpdate();
+
+  Future<void> _return() async {
+    if (!mounted || !_controller.hasClients) return;
+    if (_controller.offset > 0) {
+      if (MediaQuery.disableAnimationsOf(context)) {
+        _controller.jumpTo(0);
+      } else {
+        await _controller.animateTo(
+          0,
+          duration: const Duration(milliseconds: 650),
+          curve: Curves.easeInOutCubic,
+        );
+      }
+    }
+    // Not when the person has caught the page on its way.
+    if (mounted && _controller.offset <= 0) await _refresh.currentState?.show();
+  }
+
+  @override
+  Widget build(BuildContext context) => RefreshIndicator(
+    key: _refresh,
+    onRefresh: widget.onRefresh,
+    edgeOffset: widget.edgeOffset,
+    child: widget.list(_controller),
+  );
+}
+
 class _Band extends StatelessWidget {
   const _Band({
     required this.title,
     required this.showsEmblem,
+    required this.onEmblem,
     required this.actions,
     this.titleShown = 1,
   });
@@ -231,6 +338,7 @@ class _Band extends StatelessWidget {
   /// From 0 to 1. Over a picture the title waits until the page has moved.
   final double titleShown;
   final bool showsEmblem;
+  final VoidCallback? onEmblem;
   final List<Widget> actions;
 
   @override
@@ -273,9 +381,22 @@ class _Band extends StatelessWidget {
                     if (showsArrow)
                       BackButton(onPressed: back)
                     else if (showsEmblem)
-                      const Padding(
-                        padding: EdgeInsetsDirectional.only(start: Spacing.sm),
-                        child: BrandLogo.emblem(width: 44),
+                      Padding(
+                        padding: const EdgeInsetsDirectional.only(
+                          start: Spacing.sm,
+                        ),
+                        child: PressScale(
+                          child: GestureDetector(
+                            onTap: onEmblem,
+                            // The home button does the same for readers.
+                            excludeFromSemantics: true,
+                            behavior: HitTestBehavior.opaque,
+                            child: const SizedBox.square(
+                              dimension: 48,
+                              child: Center(child: BrandLogo.emblem(width: 44)),
+                            ),
+                          ),
+                        ),
                       )
                     else if (centred)
                       SizedBox(width: 48.0 * actions.length.clamp(0, 1)),

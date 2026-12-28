@@ -368,9 +368,17 @@ class _SideNavigation extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(bottom: Spacing.lg),
                 child: Center(
-                  child: extended
-                      ? BrandLogo(width: 184, label: shell.brandName)
-                      : BrandLogo.emblem(label: shell.brandName),
+                  child: MouseRegion(
+                    cursor: SystemMouseCursors.click,
+                    child: GestureDetector(
+                      // The first destination, which readers find below.
+                      onTap: () => onSelected(0),
+                      excludeFromSemantics: true,
+                      child: extended
+                          ? BrandLogo(width: 184, label: shell.brandName)
+                          : BrandLogo.emblem(label: shell.brandName),
+                    ),
+                  ),
                 ),
               ),
               if (shell.action case final action?)

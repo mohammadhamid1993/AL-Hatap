@@ -85,6 +85,7 @@ final profile = Profile(
 
 /// The server's side of the tests: what it holds and what it was asked to do.
 class FakeServer {
+  int serviceLoads = 0;
   String? userId;
   final users = StreamController<String?>.broadcast();
   List<Vehicle> vehicles = [car];
@@ -219,7 +220,10 @@ class FakeCatalog extends Fake implements CatalogRepository {
   ];
 
   @override
-  Future<List<CarService>> services() async => const [oilChange, inspection];
+  Future<List<CarService>> services() async {
+    server.serviceLoads++;
+    return const [oilChange, inspection];
+  }
 
   @override
   Future<List<ProductCategory>> productCategories() async => const [
@@ -722,8 +726,6 @@ class FakePush implements PushService {
   Future<PushStatus> status() async => now;
   @override
   Future<void> enable() async => now = PushStatus.on;
-  @override
-  Future<void> disable() async => now = PushStatus.off;
 }
 
 class FakeInstall implements InstallService {

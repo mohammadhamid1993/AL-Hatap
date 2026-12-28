@@ -499,12 +499,6 @@ class CustomerL10nEn extends CustomerL10n {
       'Notifications are off in your device or browser settings. Turn them on there to get updates.';
 
   @override
-  String get pushOn => 'Notifications are on for this device.';
-
-  @override
-  String get pushDisable => 'Turn off';
-
-  @override
   String get privacy => 'Privacy policy';
 
   @override

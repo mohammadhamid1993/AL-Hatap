@@ -1,4 +1,5 @@
 import 'package:design_system/design_system.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
@@ -7,13 +8,20 @@ import '../l10n/customer_l10n.dart';
 import '../push/push_invitation.dart';
 import '../routes.dart';
 
-class CustomerShell extends StatelessWidget {
+/// Takes the home page back to its start.
+final homeTopProvider = Provider<ReturnToTop>((ref) {
+  final signal = ReturnToTop();
+  ref.onDispose(signal.dispose);
+  return signal;
+});
+
+class CustomerShell extends ConsumerWidget {
   const CustomerShell({required this.shell, super.key});
 
   final StatefulNavigationShell shell;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = CustomerL10n.of(context);
     return AdaptiveShell(
       brandName: l10n.appTitle,
@@ -24,6 +32,7 @@ class CustomerShell extends StatelessWidget {
       onSelected: (index) {
         context.markTabChosen();
         shell.goBranch(index, initialLocation: true);
+        if (index == 0) ref.read(homeTopProvider)();
       },
       action: ShellAction(
         label: l10n.book,

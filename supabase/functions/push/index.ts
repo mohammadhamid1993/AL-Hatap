@@ -122,8 +122,8 @@ async function send(push: Push) {
         headings: { ar: push.title_ar, en: push.title_en },
         contents: { ar: push.body_ar, en: push.body_en },
         data: { type: push.type, entity_id: push.entity_id },
-        // Wakes a sleeping phone. Offers can wait until it is next used.
-        priority: push.type === "offer" || push.type === "message" ? 5 : 10,
+        // Wakes a sleeping phone.
+        priority: 10,
         ...(siteUrl
           ? {
             web_url: address(push),

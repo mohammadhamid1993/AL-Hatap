@@ -9,6 +9,7 @@ import 'package:customer_app/push/push_invitation.dart';
 import 'package:customer_app/push/push_service.dart';
 import 'package:customer_app/routes.dart';
 import 'package:customer_app/sound/sounds.dart';
+import 'package:design_system/design_system.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -38,6 +39,68 @@ void main() {
     expect(server.calls['signIn']!['password'], 'password1');
     expect(tester.heading, 'حجوزاتي');
     expect(find.text('لا توجد حجوزات'), findsOneWidget);
+  });
+
+  testWidgets('home glides back to its start and loads again', (tester) async {
+    await tester.pumpApp(server);
+    final bar = find.byType(ShellBar);
+    double offset() => tester
+        .state<ScrollableState>(
+          find
+              .descendant(
+                of: find.byType(PageFrame).last,
+                matching: find.byType(Scrollable),
+              )
+              .first,
+        )
+        .position
+        .pixels;
+    Future<void> goDown() async {
+      await tester.drag(find.byType(ListView).first, const Offset(0, -500));
+      await tester.pumpAndSettle();
+      expect(offset(), greaterThan(300));
+    }
+
+    final home = find.descendant(of: bar, matching: find.text('الرئيسية'));
+    await goDown();
+    var loads = server.serviceLoads;
+    await tester.tap(home);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(offset(), greaterThan(0), reason: 'moves instead of jumping');
+    await tester.pumpAndSettle();
+    expect(offset(), 0);
+    expect(server.serviceLoads, loads + 1);
+
+    await goDown();
+    loads = server.serviceLoads;
+    await tester.tap(
+      find.descendant(
+        of: find.byType(PageFrame),
+        matching: find.byType(BrandLogo),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(offset(), 0);
+    expect(server.serviceLoads, loads + 1);
+
+    await goDown();
+    await tester.tap(find.descendant(of: bar, matching: find.text('المتجر')));
+    await tester.pumpAndSettle();
+    await tester.tap(home);
+    await tester.pumpAndSettle();
+    expect(offset(), 0);
+  });
+
+  testWidgets('notifications that are on need no words', (tester) async {
+    server.userId = 'user';
+    await tester.pumpApp(
+      server,
+      location: '/account/notifications',
+      push: FakePush()..now = PushStatus.on,
+    );
+    expect(find.byType(ActionButton), findsNothing);
+    expect(find.textContaining('مفعّلة'), findsNothing);
   });
 
   testWidgets('offers move on by themselves until paused', (tester) async {
@@ -716,7 +779,6 @@ void main() {
 
     await tester.clickText('تفعيل الإشعارات');
     expect(push.now, PushStatus.on);
-    expect(find.text('الإشعارات مفعّلة على هذا الجهاز.'), findsOneWidget);
 
     push.tap('order', 'order');
     await tester.pumpAndSettle();

@@ -8,6 +8,7 @@ import 'package:shared/shared.dart';
 import '../../install/install_prompt.dart';
 import '../../l10n/customer_l10n.dart';
 import '../../routes.dart';
+import '../../shell/customer_shell.dart';
 import '../../state.dart';
 import '../../widgets/common.dart';
 import '../account/about_screen.dart';
@@ -35,6 +36,7 @@ class HomeScreen extends ConsumerWidget {
     return PageFrame(
       title: SharedL10n.of(context).centerName,
       showsEmblem: true,
+      returnToTop: ref.watch(homeTopProvider),
       hero: const _Welcome(),
       onRefresh: () async {
         ref

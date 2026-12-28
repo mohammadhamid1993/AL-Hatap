@@ -42,7 +42,4 @@ class OneSignalPushService implements PushService {
     await OneSignal.Notifications.requestPermission(false);
     await OneSignal.User.pushSubscription.optIn();
   }
-
-  @override
-  Future<void> disable() => OneSignal.User.pushSubscription.optOut();
 }

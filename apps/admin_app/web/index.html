@@ -25,6 +25,13 @@
       background: #141315; transition: opacity .3s;
     }
     #loading img { height: 108px; }
+    /* An installed app on Android opens with the system's own screen, which
+       has the icon. A second one would follow it. iPhones have none. */
+    @media (display-mode: standalone) and (pointer: coarse) {
+      @supports not (-webkit-touch-callout: none) {
+        #loading img { display: none; }
+      }
+    }
     #loading.done { opacity: 0; }
   </style>
 

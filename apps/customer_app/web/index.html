@@ -16,14 +16,20 @@
   <meta name="theme-color" content="#141315">
   <style>
     body { background: #141315; }
-    /* Looks like the screen an installed app opens with, so that the two seem
-       one. Fades once the app has drawn its first frame below. */
+    /* Fades once the app has drawn its first frame below. */
     #loading {
       position: fixed; inset: 0; z-index: 1; pointer-events: none;
       display: grid; place-items: center;
       background: #141315; transition: opacity .3s;
     }
     #loading img { height: 108px; }
+    /* An installed app on Android opens with the system's own screen, which
+       has the icon. A second one would follow it. iPhones have none. */
+    @media (display-mode: standalone) and (pointer: coarse) {
+      @supports not (-webkit-touch-callout: none) {
+        #loading img { display: none; }
+      }
+    }
     #loading.done { opacity: 0; }
   </style>
 

@@ -495,12 +495,6 @@ class CustomerL10nAr extends CustomerL10n {
       'الإشعارات موقوفة من إعدادات جهازك أو متصفحك. فعّلها من هناك لتصلك التحديثات.';
 
   @override
-  String get pushOn => 'الإشعارات مفعّلة على هذا الجهاز.';
-
-  @override
-  String get pushDisable => 'إيقافها';
-
-  @override
   String get privacy => 'سياسة الخصوصية';
 
   @override

@@ -142,8 +142,6 @@
   "pushOffer": "So you hear at once when bookings and orders are confirmed.",
   "pushEnable": "Turn on notifications",
   "pushBlocked": "Notifications are off in your device or browser settings. Turn them on there to get updates.",
-  "pushOn": "Notifications are on for this device.",
-  "pushDisable": "Turn off",
   "privacy": "Privacy policy",
   "privacyIntro": "This explains what the Al-Hatap Center app keeps about you, why, and how to delete it.",
   "privacyDataTitle": "What we keep",

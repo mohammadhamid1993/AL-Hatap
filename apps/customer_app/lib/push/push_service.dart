@@ -45,6 +45,4 @@ abstract interface class PushService {
 
   /// Asks for permission when it was not given yet.
   Future<void> enable();
-
-  Future<void> disable();
 }

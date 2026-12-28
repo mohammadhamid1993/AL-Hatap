@@ -74,21 +74,13 @@ class PushController extends AsyncNotifier<PushStatus> {
         ),
       );
 
-  /// Set while the person wants no notifications on this device.
+  /// Set by earlier versions, which could turn notifications off in the app.
+  /// Now the system's settings do that.
   static const _refusedKey = 'push.refused';
 
-  Future<void> enable() => _change(_service.enable, refused: false);
-
-  Future<void> disable() => _change(_service.disable, refused: true);
-
-  Future<void> _change(
-    Future<void> Function() action, {
-    required bool refused,
-  }) async {
-    await ref
-        .read(keyValueStoreProvider)
-        .setString(_refusedKey, refused ? 'yes' : '');
-    await action();
+  Future<void> enable() async {
+    await ref.read(keyValueStoreProvider).setString(_refusedKey, '');
+    await _service.enable();
     state = AsyncData(await _service.status());
   }
 
@@ -115,7 +107,7 @@ class PushController extends AsyncNotifier<PushStatus> {
 }
 
 /// Offers push notifications next to what they would be about. Hidden once they
-/// are on, unless [always].
+/// are on. With [always] it also says why there are none.
 class PushCard extends ConsumerWidget {
   const PushCard({this.always = false, super.key});
 
@@ -131,11 +123,6 @@ class PushCard extends ConsumerWidget {
       PushStatus.blocked => (l10n.pushBlocked, null, null),
       PushStatus.failed when always => (l10n.pushFailed, null, null),
       PushStatus.unsupported when always => (l10n.pushUnsupported, null, null),
-      PushStatus.on when always => (
-        l10n.pushOn,
-        l10n.pushDisable,
-        push.disable,
-      ),
       _ => (null, null, null),
     };
     if (text == null) return const SizedBox.shrink();
@@ -157,13 +144,7 @@ class PushCard extends ConsumerWidget {
           if (label != null)
             Align(
               alignment: AlignmentDirectional.centerEnd,
-              child: ActionButton(
-                label: label,
-                style: status == PushStatus.off
-                    ? ActionStyle.filled
-                    : ActionStyle.text,
-                onPressed: action!,
-              ),
+              child: ActionButton(label: label, onPressed: action!),
             ),
         ],
       ),

@@ -947,18 +947,6 @@ abstract class CustomerL10n {
   /// **'الإشعارات موقوفة من إعدادات جهازك أو متصفحك. فعّلها من هناك لتصلك التحديثات.'**
   String get pushBlocked;
 
-  /// No description provided for @pushOn.
-  ///
-  /// In ar, this message translates to:
-  /// **'الإشعارات مفعّلة على هذا الجهاز.'**
-  String get pushOn;
-
-  /// No description provided for @pushDisable.
-  ///
-  /// In ar, this message translates to:
-  /// **'إيقافها'**
-  String get pushDisable;
-
   /// No description provided for @privacy.
   ///
   /// In ar, this message translates to:

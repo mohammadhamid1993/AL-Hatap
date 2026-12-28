@@ -25,7 +25,6 @@ extension type _User._(JSObject _) implements JSObject {
 extension type _Subscription._(JSObject _) implements JSObject {
   external bool? get optedIn;
   external JSPromise<JSAny?> optIn();
-  external JSPromise<JSAny?> optOut();
 }
 
 extension type _Notifications._(JSObject _) implements JSObject {
@@ -100,7 +99,4 @@ class OneSignalPushService implements PushService {
 
   @override
   Future<void> enable() async => _sdk?.user.subscription.optIn().toDart;
-
-  @override
-  Future<void> disable() async => _sdk?.user.subscription.optOut().toDart;
 }
