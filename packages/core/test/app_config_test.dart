@@ -38,10 +38,10 @@ void main() {
   });
 
   test('the robot check is off without a key', () {
-    String? key(Map<String, String> values) =>
-        (parseConfig({...valid, ...values}) as ConfigReady)
-            .config
-            .turnstileSiteKey;
+    String? key(Map<String, String> values) => (parseConfig({
+      ...valid,
+      ...values,
+    }) as ConfigReady).config.turnstileSiteKey;
     expect(key(const {}), isNull);
     expect(key({ConfigKeys.turnstileSiteKey: '0x4AAA'}), '0x4AAA');
   });
