@@ -89,6 +89,8 @@ class SectionTitle extends StatelessWidget {
 class StatusChip extends StatelessWidget {
   const StatusChip({required this.label, required this.color, super.key});
 
+  static const tint = 0.12;
+
   final String label;
   final Color color;
 
@@ -100,7 +102,7 @@ class StatusChip extends StatelessWidget {
     ),
     decoration: BoxDecoration(
       borderRadius: Radii.control,
-      color: color.withValues(alpha: 0.12),
+      color: color.withValues(alpha: tint),
     ),
     child: Text(
       label,

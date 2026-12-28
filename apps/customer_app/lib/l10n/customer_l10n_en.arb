@@ -150,7 +150,7 @@
   "privacy": "Privacy policy",
   "privacyIntro": "This explains what the Al-Hatap Center app keeps about you, why, and how to delete it.",
   "privacyDataTitle": "What we keep",
-  "privacyData": "Your name and phone number, your cars and their photos if you add them, your bookings, orders, the work done on your cars and your loyalty status. Your password is stored encrypted, and nobody at the center can read it.",
+  "privacyData": "Your name and phone number, your cars and their photos if you add them, your bookings, orders, the work done on your cars and your loyalty status and reminder dates, the products you saved, and your reviews, which the center can read. Your password is stored encrypted, and nobody at the center can read it.",
   "privacyDeliveryTitle": "Delivery address and location",
   "privacyDelivery": "We ask for your device's location only when you press the locate button for a delivery order. The address and location are kept with the order and deleted automatically some time after it ends. We never track you.",
   "privacyUseTitle": "How we use it",

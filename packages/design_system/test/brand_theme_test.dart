@@ -39,6 +39,20 @@ void main() {
           (status.warning, c.surfaceContainer),
           (status.info, c.surface),
           (status.info, c.surfaceContainer),
+          // Chips are tinted with their own colour.
+          for (final color in [
+            status.success,
+            status.warning,
+            status.info,
+            c.error,
+          ])
+            (
+              color,
+              Color.alphaBlend(
+                color.withValues(alpha: StatusChip.tint),
+                c.surfaceContainer,
+              ),
+            ),
         ],
       ]) {
         expect(

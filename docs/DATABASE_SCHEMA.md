@@ -209,6 +209,20 @@ erDiagram
 
 **`notification_logs`** — صف لكل محاولة إرسال: `notification_id`، و`attempt`، و`onesignal_id`، و`status` ‏(`queued`, `accepted`, `delivered`, `failed`)، و`error_code`، و`tries`، و`due_at` موعد المحاولة أو المتابعة التالية.
 
+### التذكير والتقييم والمفضلة والكوبونات
+
+**`oil_reminders`** — تذكير واحد لكل سيارة، ينشئه أو يجدّده تسجيل تبديل زيت المحرك: `changed_on`، و`due_on`، و`is_enabled`، و`last_stage` آخر إشعار أُرسل. المدة من `app_settings.oil_change_interval_days` (90 يومًا)، ويغيّر الزبون موعده عبر `set_oil_reminder`. ترسل المهمة `oil-reminders` الإشعارات كل صباح: قبل 7 أيام، وقبل يوم، وفي اليوم نفسه.
+
+**`reviews`** — `rating` من 1 إلى 5 وتعليق، لحجز أو طلب مكتمل، مرة واحدة لكل منهما عبر `submit_review`.
+
+**`favorites`** — `profile_id` و`product_id`. يصل إشعار عندما يتوفر المنتج أو ينخفض سعره.
+
+**`coupons`** — رمز بنسبة أو مبلغ، ومدته وحدوده. لطلبات المتجر فقط، ويحسبه الخادم في `quote_order` و`create_order`.
+
+**`discount_ends_at`** في `services` و`products`: تعيد المهمة `end-discounts` السعر السابق خلال دقيقة من انتهاء العرض.
+
+**`send_test_push` و`test_push_result`** — إشعار تجريبي للزبون نفسه ونتيجته.
+
 ### النظام
 
 **`app_settings`** — صف واحد: رقم WhatsApp، والعنوان، وموقع المركز، وعدد عمليات الولاء (9)، ومدة الاحتفاظ بموقع التوصيل.

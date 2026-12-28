@@ -526,7 +526,7 @@ class CustomerL10nEn extends CustomerL10n {
 
   @override
   String get privacyData =>
-      'Your name and phone number, your cars and their photos if you add them, your bookings, orders, the work done on your cars and your loyalty status. Your password is stored encrypted, and nobody at the center can read it.';
+      'Your name and phone number, your cars and their photos if you add them, your bookings, orders, the work done on your cars and your loyalty status and reminder dates, the products you saved, and your reviews, which the center can read. Your password is stored encrypted, and nobody at the center can read it.';
 
   @override
   String get privacyDeliveryTitle => 'Delivery address and location';
