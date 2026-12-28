@@ -29,6 +29,8 @@ class AccessGate extends ConsumerWidget {
         title: AdminL10n.of(context).appTitle,
         maxWidth: 440,
         children: [
+          const Center(child: BrandLogo()),
+          const SizedBox(height: Spacing.lg),
           if (ref.watch(userIdProvider) == null)
             const _SignIn()
           else ...[

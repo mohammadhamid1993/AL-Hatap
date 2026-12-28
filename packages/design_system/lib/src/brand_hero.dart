@@ -1,10 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'brand_colors.dart';
+import 'brand_logo.dart';
 import 'brand_theme.dart';
 import 'layout.dart';
 
-/// Navy panel that opens a page. It looks the same in both themes, and carries
+/// Navy panel with the logo that opens a page. It looks the same in both themes, and carries
 /// a tyre-tread band on its trailing edge.
 class BrandHero extends StatelessWidget {
   const BrandHero({
@@ -55,6 +56,8 @@ class BrandHero extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      BrandLogo(width: compact ? 200 : 280),
+                      const SizedBox(height: Spacing.md),
                       Text(
                         title,
                         style: compact ? text.headlineSmall : text.displaySmall,

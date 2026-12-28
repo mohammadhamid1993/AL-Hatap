@@ -2,4 +2,5 @@
 <resources>
     <!-- The brand navy, as in the design system. -->
     <color name="splash">#0B1A2D</color>
+    <color name="icon_background">#7A0A0A</color>
 </resources>

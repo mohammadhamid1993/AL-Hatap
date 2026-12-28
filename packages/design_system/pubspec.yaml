@@ -19,6 +19,8 @@ dev_dependencies:
 
 flutter:
   assets:
+    - packages/design_system/images/logo.webp
+    - packages/design_system/images/emblem.webp
     - packages/design_system/fonts/OFL.txt
   fonts:
     - family: IBMPlexSansArabic

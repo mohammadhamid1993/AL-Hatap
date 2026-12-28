@@ -243,6 +243,8 @@ class AuthPage extends StatelessWidget {
     title: title,
     maxWidth: 440,
     children: [
+      const Center(child: BrandLogo()),
+      const SizedBox(height: Spacing.lg),
       Form(
         key: formKey,
         child: AutofillGroup(

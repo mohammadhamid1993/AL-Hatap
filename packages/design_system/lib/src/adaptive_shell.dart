@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'brand_colors.dart';
+import 'brand_logo.dart';
 import 'brand_theme.dart';
 import 'layout.dart';
 
@@ -172,17 +173,14 @@ class _SideNavigation extends StatelessWidget {
               horizontal: Spacing.sm,
             ),
             children: [
-              if (extended)
-                Padding(
-                  padding: const EdgeInsetsDirectional.only(
-                    start: Spacing.md,
-                    bottom: Spacing.lg,
-                  ),
-                  child: Text(
-                    shell.brandName,
-                    style: BrandTheme.dark.textTheme.titleLarge,
-                  ),
+              Padding(
+                padding: const EdgeInsets.only(bottom: Spacing.lg),
+                child: Center(
+                  child: extended
+                      ? BrandLogo(width: 184, label: shell.brandName)
+                      : BrandLogo.emblem(label: shell.brandName),
                 ),
+              ),
               for (final (index, item) in shell.destinations.indexed)
                 _SideItem(
                   item: item,

@@ -149,6 +149,8 @@ class _Paper extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                const Center(child: BrandLogo(width: 200)),
+                const SizedBox(height: Spacing.md),
                 Text(shared.centerName, style: text.titleLarge),
                 if (centre?.addressAr case final address?)
                   Text(context.pick(address, centre?.addressEn)),

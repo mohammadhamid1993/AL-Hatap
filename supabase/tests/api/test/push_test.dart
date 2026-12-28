@@ -110,6 +110,7 @@ void main() {
       push['web_url'],
       startsWith('https://app.example.com/account/orders/'),
     );
+    expect(push['priority'], 10);
     expect(oneSignal.keys.last, 'Key test-key');
     expect(entry['status'], 'accepted');
 

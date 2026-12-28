@@ -2,6 +2,7 @@ export 'src/adaptive_shell.dart';
 export 'src/brand_colors.dart';
 export 'src/brand_hero.dart';
 export 'src/brand_image.dart';
+export 'src/brand_logo.dart';
 export 'src/brand_theme.dart';
 export 'src/empty_state.dart';
 export 'src/font_license.dart';

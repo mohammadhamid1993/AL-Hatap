@@ -95,8 +95,14 @@ async function send(push: Push) {
         headings: { ar: push.title_ar, en: push.title_en },
         contents: { ar: push.body_ar, en: push.body_en },
         data: { type: push.type, entity_id: push.entity_id },
+        // Wakes a sleeping phone. Offers can wait until it is next used.
+        priority: push.type === "offer" ? 5 : 10,
         ...(siteUrl
-          ? { web_url: siteUrl + pages[push.type](push.entity_id) }
+          ? {
+            web_url: siteUrl + pages[push.type](push.entity_id),
+            chrome_web_icon: `${siteUrl}/icons/Icon-192.png`,
+            chrome_web_badge: `${siteUrl}/icons/badge.png`,
+          }
           : {}),
       }),
     });

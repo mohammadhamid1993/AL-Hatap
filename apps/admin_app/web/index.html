@@ -14,12 +14,17 @@
 
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#0B1A2D">
-  <style>body { background: #0B1A2D; }</style>
+  <style>
+    body { background: #0B1A2D; }
+    /* Shown until the app draws its first frame on top. */
+    #loading { position: fixed; inset: 0; margin: auto; width: 128px; }
+  </style>
 
   <title>إدارة الحطاب</title>
   <link rel="manifest" href="manifest.json">
 </head>
 <body>
+  <img id="loading" src="icons/emblem.png" alt="">
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
