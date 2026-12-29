@@ -517,12 +517,6 @@ class FakeOperations extends Recorder implements OperationsRepository {
     ),
   ];
   @override
-  Future<int> announceOffer(String id) async {
-    server.write('announceOffer', [id]);
-    return 7;
-  }
-
-  @override
   Future<IssuedCode> invite(String profileId) async => _code('INVITE12');
   @override
   Future<List<ResetRequest>> resetRequests() async => [
@@ -537,14 +531,51 @@ class FakeOperations extends Recorder implements OperationsRepository {
   Future<IssuedCode> issueReset(String requestId) async => _code('RESET123');
 
   @override
-  Future<int> sendMessage({
+  Future<List<Broadcast>> broadcasts() async => [
+    for (final (kind, audience) in [
+      (BroadcastKind.greeting, const Audience(to: AudienceGroup.all)),
+      (
+        BroadcastKind.product,
+        const Audience(to: AudienceGroup.make, makeId: 'toyota'),
+      ),
+      (
+        BroadcastKind.service,
+        const Audience(to: AudienceGroup.level, level: LevelId.gold),
+      ),
+      (BroadcastKind.offer, const Audience(to: AudienceGroup.away, days: 90)),
+      (
+        BroadcastKind.greeting,
+        const Audience(to: AudienceGroup.people, ids: ['ali']),
+      ),
+    ])
+      Broadcast(
+        id: '${kind.name}-${audience.to.name}',
+        kind: kind,
+        title: 'جمعة مباركة',
+        body: 'مركز الحطاب يتمنى لكم جمعة طيبة.',
+        audience: audience,
+        recipients: 12,
+        readCount: 5,
+        createdAt: DateTime.utc(2026, 3),
+      ),
+  ];
+  @override
+  Future<BroadcastPreview> previewBroadcast(
+    BroadcastKind kind,
+    Audience audience,
+  ) async => kind == BroadcastKind.greeting
+      ? const BroadcastPreview(count: 12, notAgreed: 0)
+      : const BroadcastPreview(count: 8, notAgreed: 4);
+  @override
+  Future<int> sendBroadcast({
     required String requestId,
+    required BroadcastKind kind,
     required String title,
     required String body,
-    String? profileId,
-    bool offersOnly = false,
+    required Audience audience,
+    String? entityId,
   }) async {
-    server.write('sendMessage', [title, body, profileId, offersOnly]);
+    server.write('sendBroadcast', [kind, title, body, audience, entityId]);
     return 12;
   }
 

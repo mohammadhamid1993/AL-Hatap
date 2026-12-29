@@ -127,6 +127,7 @@ class SharedL10nEn extends SharedL10n {
       'no_account': 'This customer has no account in the app.',
       'no_account_with_phone': 'No account has this number. The person must first sign up in the customer app.',
       'is_owner': 'An owner’s rights cannot be changed.',
+      'no_recipients': 'Nobody can receive this at present.',
       'invalid_levels': 'Each level needs more visits than the one before.',
       'other': 'That did not work. Try again.',
     });

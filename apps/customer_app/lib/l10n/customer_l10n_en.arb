@@ -32,6 +32,8 @@
   "changePassword": "Change password",
   "profile": "Profile",
   "marketing": "Receive offers",
+  "marketingOffer": "Would you like to hear about offers and new products and services? You can stop this in your profile at any time.",
+  "marketingAgree": "Yes, tell me",
   "deleteAccount": "Delete account",
   "deleteAccountMessage": "Your account, cars, loyalty and rewards are deleted for good, and unconfirmed bookings and orders are cancelled. This cannot be undone.",
   "vehicles": "My cars",

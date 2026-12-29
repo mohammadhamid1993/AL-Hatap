@@ -345,7 +345,7 @@
   "addModel": "إضافة موديل",
   "deleteMake": "حذف الشركة",
   "deleteMakeMessage": "ستُحذف الشركة وكل موديلاتها نهائياً.",
-  "auditAction": "{action, select, insert{إضافة} update{تعديل} delete{حذف} set_booking_status{تغيير حالة} complete_booking{إنهاء} record_visit{تسجيل زيارة} void_service_record{إبطال} set_order_status{تغيير حالة} set_order_delivery_fee{تعديل أجرة التوصيل} create_walk_in_customer{إنشاء} set_customer_blocked{إيقاف أو تفعيل} create_invitation{إنشاء دعوة} redeem_invitation{ربط السجل} issue_password_reset{إصدار رمز} reject_password_reset{رفض} delete_customer{حذف} resend_notification{إعادة إرسال} announce_offer{إشعار بعرض} propose_extra{اقتراح عمل إضافي} reschedule_booking{تغيير موعد} send_message{إرسال إشعار} delete_comment{حذف تعليق} other{{action}}}",
+  "auditAction": "{action, select, insert{إضافة} update{تعديل} delete{حذف} set_booking_status{تغيير حالة} complete_booking{إنهاء} record_visit{تسجيل زيارة} void_service_record{إبطال} set_order_status{تغيير حالة} set_order_delivery_fee{تعديل أجرة التوصيل} create_walk_in_customer{إنشاء} set_customer_blocked{إيقاف أو تفعيل} create_invitation{إنشاء دعوة} redeem_invitation{ربط السجل} issue_password_reset{إصدار رمز} reject_password_reset{رفض} delete_customer{حذف} resend_notification{إعادة إرسال} announce_offer{إشعار بعرض} propose_extra{اقتراح عمل إضافي} reschedule_booking{تغيير موعد} send_message{إرسال إشعار} send_broadcast{إرسال إشعار} delete_comment{حذف تعليق} other{{action}}}",
   "auditEntity": "{entity, select, app_settings{معلومات المركز} admin_users{المديرون} vehicle_makes{شركات السيارات} vehicle_models{موديلات السيارات} service_categories{تصنيفات الخدمات} services{الخدمات} service_images{صور الخدمات} product_categories{تصنيفات المنتجات} products{المنتجات} product_images{صور المنتجات} product_vehicle_compatibility{توافق المنتجات} banners{العروض} inventory{المخزون} booking_settings{إعدادات الحجز} business_hours{أوقات العمل} holidays{العطل} delivery_settings{إعدادات التوصيل} governorates{المحافظات} bookings{الحجوزات} orders{الطلبات} service_records{سجل الخدمات} profiles{العملاء} password_reset_requests{طلبات كلمة المرور} notifications{الإشعارات} comments{التعليقات} customer_levels{مستويات الزبائن} coupons{الكوبونات} other{{entity}}}",
   "sentNotifications": "سجل الإشعارات",
   "noNotifications": "لم تُرسل إشعارات بعد.",
@@ -364,14 +364,6 @@
       "code": {
         "type": "String"
       }
-    }
-  },
-  "announce": "إرسال إشعار بالعرض",
-  "announceMessage": "يصل الإشعار مرة واحدة إلى العملاء الذين وافقوا على استلام العروض.",
-  "announced": "أُرسل العرض إلى {count} من العملاء.",
-  "@announced": {
-    "placeholders": {
-      "count": {}
     }
   },
   "oldPrice": "السعر قبل التخفيض (د.ع)",
@@ -552,14 +544,116 @@
   "perksAr": "المزايا بالعربية (اختياري)",
   "perksEn": "المزايا بالإنجليزية (اختياري)",
   "sendMessage": "إرسال إشعار",
-  "messageTo": "إلى",
-  "toEveryone": "كل الزبائن",
-  "toOfferReaders": "من وافق على العروض فقط",
+  "broadcasts": "إشعارات الزبائن",
+  "noBroadcasts": "لم تُرسل إشعارات بعد",
+  "noBroadcastsMessage": "أرسل تحية أو عرضًا أو منتجًا أو خدمة إلى كل زبائنك أو إلى فئة منهم.",
+  "notifyAbout": "إرسال إشعار للزبائن",
+  "broadcastKind": "{kind, select, greeting{تحية أو إعلان} offer{عرض} product{منتج} service{خدمة} other{{kind}}}",
+  "@broadcastKind": {
+    "placeholders": {
+      "kind": {}
+    }
+  },
+  "offer": "العرض",
+  "offerNotShowing": "لا يظهر الآن",
+  "kindTitle": "عن ماذا؟",
+  "audienceTitle": "إلى من؟",
+  "audienceGroup": "{group, select, all{كل الزبائن} make{أصحاب نوع سيارة} level{حسب المستوى} away{لم يزرنا منذ مدة} newcomers{لم يزرنا بعد} people{زبائن أختارهم} other{{group}}}",
+  "@audienceGroup": {
+    "placeholders": {
+      "group": {}
+    }
+  },
+  "audienceMake": "أصحاب سيارات {make}",
+  "@audienceMake": {
+    "placeholders": {
+      "make": {}
+    }
+  },
+  "audienceLevel": "المستوى {level}",
+  "@audienceLevel": {
+    "placeholders": {
+      "level": {}
+    }
+  },
+  "customerLevel": "المستوى",
+  "audienceAway": "لم يزرنا منذ {days} يومًا",
+  "@audienceAway": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "awayFor": "آخر زيارة قبل أكثر من",
+  "daysCount": "{days} يومًا",
+  "@daysCount": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "audiencePeople": "{count, plural, =1{زبون واحد} =2{زبونان} few{{count} زبائن} other{{count} زبونًا}}",
+  "@audiencePeople": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "choosePeople": "اختيار الزبائن",
+  "peopleHelp": "حتى 20 زبونًا ممن لديهم حساب في التطبيق.",
+  "previewCount": "{count, plural, =0{لا يصل إلى أحد حاليًا.} =1{يصل إلى زبون واحد.} =2{يصل إلى زبونين.} few{يصل إلى {count} زبائن.} other{يصل إلى {count} زبونًا.}}",
+  "@previewCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "previewNotAgreed": "{count, plural, =1{زبون واحد لم يوافق على إشعارات العروض، فلا يصله.} =2{زبونان لم يوافقا على إشعارات العروض، فلا يصلهما.} few{{count} زبائن لم يوافقوا على إشعارات العروض، فلا يصلهم.} other{{count} زبونًا لم يوافقوا على إشعارات العروض، فلا يصلهم.}}",
+  "@previewNotAgreed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "readBy": "قرأه {read} من {all}",
+  "@readBy": {
+    "placeholders": {
+      "read": {
+        "type": "int"
+      },
+      "all": {
+        "type": "int"
+      }
+    }
+  },
+  "ideas": "أفكار جاهزة",
+  "ideaFridayTitle": "جمعة مباركة",
+  "ideaFridayBody": "مركز الحطاب يتمنى لكم جمعة طيبة مباركة.",
+  "ideaEidTitle": "عيد مبارك",
+  "ideaEidBody": "كل عام وأنتم بخير من أسرة مركز الحطاب.",
+  "ideaThanksTitle": "شكرًا لثقتكم",
+  "ideaThanksBody": "سعداء بخدمتكم في مركز الحطاب، وننتظر زيارتكم القادمة.",
+  "productPitch": "السعر {price}. اضغط لمشاهدة المنتج وطلبه.",
+  "@productPitch": {
+    "placeholders": {
+      "price": {}
+    }
+  },
+  "servicePitch": "السعر {price}. اضغط لمشاهدة الخدمة وحجز موعدك.",
+  "@servicePitch": {
+    "placeholders": {
+      "price": {}
+    }
+  },
+  "newOfferTitle": "عرض جديد",
   "messageTitle": "العنوان",
   "messageBody": "النص",
   "messageHelp": "يظهر داخل تطبيق الزبون دائمًا، ويصل إلى هاتفه إن كان قد فعّل الإشعارات.",
-  "sendAllConfirm": "سيصل هذا الإشعار إلى كل الزبائن المسجلين.",
-  "sendOffersConfirm": "سيصل هذا الإشعار إلى الزبائن الذين وافقوا على استلام العروض.",
   "messageSent": "{count, plural, =0{لا يوجد زبائن يستلمونه.} =1{أُرسل إلى زبون واحد.} =2{أُرسل إلى زبونين.} few{أُرسل إلى {count} زبائن.} other{أُرسل إلى {count} زبونًا.}}",
   "@messageSent": {
     "placeholders": {

@@ -83,6 +83,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               const PushCard(always: true),
+              const _OffersCard(),
               AsyncView(
                 value: ref.watch(notificationsProvider),
                 onRetry: () => ref.invalidate(notificationsProvider),
@@ -109,6 +110,45 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
   }
 }
 
+/// Asks those who did not agree yet. Offers go to nobody else.
+class _OffersCard extends ConsumerWidget {
+  const _OffersCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (ref.watch(profileProvider).value?.marketingOptIn ?? true) {
+      return const SizedBox.shrink();
+    }
+    final l10n = CustomerL10n.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: Spacing.md),
+      child: PaddedCard(
+        children: [
+          Row(
+            spacing: Spacing.md,
+            children: [
+              const Icon(Icons.campaign_outlined),
+              Expanded(child: Text(l10n.marketingOffer)),
+            ],
+          ),
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: ActionButton(
+              label: l10n.marketingAgree,
+              onPressed: () async {
+                await ref
+                    .read(customerRepositoryProvider)
+                    .updateProfile(marketingOptIn: true);
+                ref.invalidate(profileProvider);
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _Tile extends StatelessWidget {
   const _Tile(this.item, {required this.isNew});
 
@@ -128,7 +168,8 @@ class _Tile extends StatelessWidget {
             NotificationType.loyalty => Icons.redeem_outlined,
             NotificationType.offer => Icons.campaign_outlined,
             NotificationType.reminder => Icons.oil_barrel_outlined,
-            NotificationType.product => Icons.favorite_border,
+            NotificationType.product => Icons.sell_outlined,
+            NotificationType.service => Icons.car_repair_outlined,
             NotificationType.extra => Icons.build_outlined,
             NotificationType.message => Icons.mail_outline,
             NotificationType.productComment ||

@@ -281,3 +281,73 @@ abstract class SentNotification with _$SentNotification {
   factory SentNotification.fromJson(Map<String, dynamic> json) =>
       _$SentNotificationFromJson(json);
 }
+
+/// What a notification the centre writes is about.
+@JsonEnum()
+enum BroadcastKind { greeting, offer, product, service }
+
+@JsonEnum(valueField: 'wireValue')
+enum AudienceGroup {
+  all('all'),
+
+  /// Owners of one make of car.
+  make('make'),
+  level('level'),
+
+  /// Been here, but not for a while.
+  away('away'),
+
+  /// Never been here.
+  newcomers('new'),
+
+  /// Chosen by name.
+  people('people');
+
+  const AudienceGroup(this.wireValue);
+
+  final String wireValue;
+}
+
+/// Whom a notification goes to. Each group uses one of the fields at most.
+@freezed
+abstract class Audience with _$Audience {
+  const factory Audience({
+    required AudienceGroup to,
+    String? makeId,
+    LevelId? level,
+    int? days,
+    List<String>? ids,
+  }) = _Audience;
+
+  factory Audience.fromJson(Map<String, dynamic> json) =>
+      _$AudienceFromJson(json);
+}
+
+/// How many would be told, and how many of them did not agree to hear about
+/// offers and so would not.
+@freezed
+abstract class BroadcastPreview with _$BroadcastPreview {
+  const factory BroadcastPreview({required int count, required int notAgreed}) =
+      _BroadcastPreview;
+
+  factory BroadcastPreview.fromJson(Map<String, dynamic> json) =>
+      _$BroadcastPreviewFromJson(json);
+}
+
+/// A notification the centre wrote and sent.
+@freezed
+abstract class Broadcast with _$Broadcast {
+  const factory Broadcast({
+    required String id,
+    required BroadcastKind kind,
+    required String title,
+    required String body,
+    required Audience audience,
+    required int recipients,
+    required int readCount,
+    required DateTime createdAt,
+  }) = _Broadcast;
+
+  factory Broadcast.fromJson(Map<String, dynamic> json) =>
+      _$BroadcastFromJson(json);
+}

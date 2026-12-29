@@ -22,7 +22,7 @@ class SentNotificationsScreen extends ConsumerWidget {
       onRefresh: () => ref.refresh(sentNotificationsProvider.future),
       actions: [
         FilledButton.icon(
-          onPressed: () => context.go(Routes.message),
+          onPressed: () => context.go(Routes.newBroadcast()),
           icon: const Icon(Icons.send_outlined),
           label: Text(l10n.sendMessage),
         ),

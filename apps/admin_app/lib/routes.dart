@@ -26,8 +26,26 @@ abstract final class Routes {
   static const offers = '/offers';
   static const newOffer = '$offers/new';
   static String offer(String id) => '$offers/view/$id';
-  static const message = '$offers/message';
-  static String messageTo(String customerId) => '$message?to=$customerId';
+  static const broadcasts = '/messages';
+
+  /// Writes a notification, begun for one customer or about one thing.
+  static String newBroadcast({
+    String? customer,
+    String? offer,
+    String? product,
+    String? service,
+  }) => Uri(
+    path: '$broadcasts/new',
+    queryParameters: switch ({
+      'to': ?customer,
+      'offer': ?offer,
+      'product': ?product,
+      'service': ?service,
+    }) {
+      final begun when begun.isNotEmpty => begun,
+      _ => null,
+    },
+  ).toString();
   static const coupons = '$offers/coupons';
   static const newCoupon = '$coupons/new';
   static String coupon(String id) => '$coupons/view/$id';

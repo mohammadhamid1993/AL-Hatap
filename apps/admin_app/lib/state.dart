@@ -215,6 +215,16 @@ class CustomersController extends PagedController<Profile> {
       ref.read(operationsRepositoryProvider).customers(text: text, page: page);
 }
 
+final broadcastsProvider = FutureProvider.autoDispose<List<Broadcast>>(
+  (ref) => ref.watch(operationsRepositoryProvider).broadcasts(),
+);
+final broadcastPreviewProvider = FutureProvider.autoDispose
+    .family<BroadcastPreview, ({BroadcastKind kind, Audience audience})>(
+      (ref, about) => ref
+          .watch(operationsRepositoryProvider)
+          .previewBroadcast(about.kind, about.audience),
+    );
+
 final sentNotificationsProvider =
     AsyncNotifierProvider.autoDispose<
       SentNotificationsController,

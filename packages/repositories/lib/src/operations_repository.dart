@@ -427,27 +427,45 @@ class OperationsRepository {
         return rows.map(SentNotification.fromJson).toList();
       });
 
-  /// Returns how many customers were told. [profileId] is for one of them;
-  /// otherwise everyone, or only those who agreed to hear of offers.
-  Future<int> sendMessage({
+  /// What the centre wrote and sent, newest first.
+  Future<List<Broadcast>> broadcasts() => guard(() async {
+    final rows = await _client.rpc<List<dynamic>>('list_broadcasts');
+    return [
+      for (final row in rows) Broadcast.fromJson(row as Map<String, dynamic>),
+    ];
+  });
+
+  Future<BroadcastPreview> previewBroadcast(
+    BroadcastKind kind,
+    Audience audience,
+  ) => guard(
+    () async => BroadcastPreview.fromJson(
+      await _client.rpc<Map<String, dynamic>>(
+        'preview_broadcast',
+        params: {'p_kind': kind.name, 'p_audience': audience.toJson()},
+      ),
+    ),
+  );
+
+  /// Returns how many customers were told. [entityId] is the offer, product or
+  /// service it opens; a greeting has none.
+  Future<int> sendBroadcast({
     required String requestId,
+    required BroadcastKind kind,
     required String title,
     required String body,
-    String? profileId,
-    bool offersOnly = false,
+    required Audience audience,
+    String? entityId,
   }) => guard(
     () => _client.rpc<int>(
-      'send_message',
+      'send_broadcast',
       params: {
         'p_request_id': requestId,
+        'p_kind': kind.name,
         'p_title': title,
         'p_body': body,
-        'p_audience': profileId != null
-            ? 'one'
-            : offersOnly
-            ? 'offers'
-            : 'all',
-        'p_profile_id': profileId,
+        'p_audience': audience.toJson(),
+        'p_entity_id': entityId,
       },
     ),
   );
@@ -457,10 +475,5 @@ class OperationsRepository {
       'resend_notification',
       params: {'p_notification_id': id},
     ),
-  );
-
-  /// Returns how many customers were told: those who agreed to hear of offers.
-  Future<int> announceOffer(String id) => guard(
-    () => _client.rpc<int>('announce_offer', params: {'p_banner_id': id}),
   );
 }

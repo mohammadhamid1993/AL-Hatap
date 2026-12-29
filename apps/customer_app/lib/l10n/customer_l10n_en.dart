@@ -110,6 +110,13 @@ class CustomerL10nEn extends CustomerL10n {
   String get marketing => 'Receive offers';
 
   @override
+  String get marketingOffer =>
+      'Would you like to hear about offers and new products and services? You can stop this in your profile at any time.';
+
+  @override
+  String get marketingAgree => 'Yes, tell me';
+
+  @override
   String get deleteAccount => 'Delete account';
 
   @override

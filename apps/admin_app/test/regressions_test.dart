@@ -46,9 +46,12 @@ void main() {
   testWidgets('a message begun for one customer is not for the next', (
     tester,
   ) async {
-    await tester.pumpApp(server, location: Routes.messageTo('one'));
+    await tester.pumpApp(
+      server,
+      location: Routes.newBroadcast(customer: 'one'),
+    );
     await tester.fill('العنوان', 'خاص');
-    await open(tester, Routes.messageTo('two'));
+    await open(tester, Routes.newBroadcast(customer: 'two'));
     expect(find.text('خاص'), findsNothing);
   });
 

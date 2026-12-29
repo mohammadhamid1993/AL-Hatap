@@ -94,7 +94,9 @@ void main() {
   });
 
   testWidgets('notifications that are on need no words', (tester) async {
-    server.userId = 'user';
+    server
+      ..userId = 'user'
+      ..wantsOffers = true;
     await tester.pumpApp(
       server,
       location: '/account/notifications',
@@ -102,6 +104,34 @@ void main() {
     );
     expect(find.byType(ActionButton), findsNothing);
     expect(find.textContaining('مفعّلة'), findsNothing);
+  });
+
+  testWidgets('offers are agreed to next to the notifications', (tester) async {
+    server.userId = 'user';
+    await tester.pumpApp(
+      server,
+      location: '/account/notifications',
+      push: FakePush()..now = PushStatus.on,
+    );
+    await tester.clickText('نعم، أخبروني');
+    expect(server.calls['updateProfile'], {'offers': true});
+    expect(find.text('نعم، أخبروني'), findsNothing);
+  });
+
+  testWidgets('a new customer hears of offers only when asked to', (
+    tester,
+  ) async {
+    for (final wanted in [false, true]) {
+      server = FakeServer();
+      await tester.pumpApp(server, location: '/account/sign-up');
+      await tester.fill('الاسم الكامل', 'زيد');
+      await tester.fill('رقم الهاتف', '07701234567');
+      await tester.fill('كلمة المرور', 'password1');
+      if (wanted) await tester.click(find.byType(Checkbox));
+      await tester.click(find.byType(ActionButton));
+      expect(tester.heading, 'حسابي');
+      expect(server.calls['updateProfile'], wanted ? {'offers': true} : isNull);
+    }
   });
 
   testWidgets('offers move on by themselves until paused', (tester) async {

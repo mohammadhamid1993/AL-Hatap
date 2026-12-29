@@ -67,6 +67,7 @@ enum NotificationType {
   offer('offer'),
   reminder('reminder'),
   product('product'),
+  service('service'),
   test('test'),
   message('message'),
   extra('extra'),

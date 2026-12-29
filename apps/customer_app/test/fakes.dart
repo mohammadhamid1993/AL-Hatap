@@ -85,6 +85,8 @@ final profile = Profile(
 
 /// The server's side of the tests: what it holds and what it was asked to do.
 class FakeServer {
+  bool wantsOffers = false;
+
   int serviceLoads = 0;
   List<CarService> services = [oilChange, inspection];
   String? userId;
@@ -308,7 +310,15 @@ class FakeCustomer extends Fake implements CustomerRepository {
   final FakeServer server;
 
   @override
-  Future<Profile> profile() async => _profile;
+  Future<Profile> profile() async =>
+      _profile.copyWith(marketingOptIn: server.wantsOffers);
+
+  @override
+  Future<void> updateProfile({String? fullName, bool? marketingOptIn}) async {
+    server
+      ..write('updateProfile', {'offers': marketingOptIn})
+      ..wantsOffers = marketingOptIn ?? server.wantsOffers;
+  }
 
   @override
   Future<List<Vehicle>> vehicles(String profileId) async => server.vehicles;

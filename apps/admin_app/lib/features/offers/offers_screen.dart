@@ -23,11 +23,6 @@ class OffersScreen extends ConsumerWidget {
       onRefresh: () => ref.refresh(panelOffersProvider.future),
       actions: [
         OutlinedButton.icon(
-          onPressed: () => context.go(Routes.message),
-          icon: const Icon(Icons.send_outlined),
-          label: Text(l10n.sendMessage),
-        ),
-        OutlinedButton.icon(
           onPressed: () => context.go(Routes.coupons),
           icon: const Icon(Icons.confirmation_number_outlined),
           label: Text(l10n.coupons),
@@ -211,24 +206,6 @@ class _OfferFormState extends ConsumerState<_OfferForm> {
     _done();
   }
 
-  /// Sends what is saved, not what is typed.
-  Future<void> _announce() async {
-    final l10n = AdminL10n.of(context);
-    final messenger = ScaffoldMessenger.of(context);
-    if (!await confirm(
-      context,
-      title: l10n.announce,
-      message: l10n.announceMessage,
-      action: l10n.announce,
-    )) {
-      return;
-    }
-    final count = await ref
-        .read(operationsRepositoryProvider)
-        .announceOffer(_id);
-    messenger.showSnackBar(SnackBar(content: Text(l10n.announced('$count'))));
-  }
-
   void _done() {
     ref.invalidate(panelOffersProvider);
     if (mounted) context.goInstead(Routes.offers);
@@ -356,12 +333,7 @@ class _OfferFormState extends ConsumerState<_OfferForm> {
           ),
           ActionButton(label: shared.save, onPressed: _save),
           if (_before != null) ...[
-            ActionButton(
-              label: l10n.announce,
-              icon: Icons.campaign_outlined,
-              style: ActionStyle.outlined,
-              onPressed: _announce,
-            ),
+            NotifyButton(Routes.newBroadcast(offer: _id)),
             ActionButton(
               label: shared.delete,
               style: ActionStyle.destructive,

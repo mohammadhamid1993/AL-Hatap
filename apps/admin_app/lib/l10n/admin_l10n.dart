@@ -1657,7 +1657,7 @@ abstract class AdminL10n {
   /// No description provided for @auditAction.
   ///
   /// In ar, this message translates to:
-  /// **'{action, select, insert{إضافة} update{تعديل} delete{حذف} set_booking_status{تغيير حالة} complete_booking{إنهاء} record_visit{تسجيل زيارة} void_service_record{إبطال} set_order_status{تغيير حالة} set_order_delivery_fee{تعديل أجرة التوصيل} create_walk_in_customer{إنشاء} set_customer_blocked{إيقاف أو تفعيل} create_invitation{إنشاء دعوة} redeem_invitation{ربط السجل} issue_password_reset{إصدار رمز} reject_password_reset{رفض} delete_customer{حذف} resend_notification{إعادة إرسال} announce_offer{إشعار بعرض} propose_extra{اقتراح عمل إضافي} reschedule_booking{تغيير موعد} send_message{إرسال إشعار} delete_comment{حذف تعليق} other{{action}}}'**
+  /// **'{action, select, insert{إضافة} update{تعديل} delete{حذف} set_booking_status{تغيير حالة} complete_booking{إنهاء} record_visit{تسجيل زيارة} void_service_record{إبطال} set_order_status{تغيير حالة} set_order_delivery_fee{تعديل أجرة التوصيل} create_walk_in_customer{إنشاء} set_customer_blocked{إيقاف أو تفعيل} create_invitation{إنشاء دعوة} redeem_invitation{ربط السجل} issue_password_reset{إصدار رمز} reject_password_reset{رفض} delete_customer{حذف} resend_notification{إعادة إرسال} announce_offer{إشعار بعرض} propose_extra{اقتراح عمل إضافي} reschedule_booking{تغيير موعد} send_message{إرسال إشعار} send_broadcast{إرسال إشعار} delete_comment{حذف تعليق} other{{action}}}'**
   String auditAction(String action);
 
   /// No description provided for @auditEntity.
@@ -1695,24 +1695,6 @@ abstract class AdminL10n {
   /// In ar, this message translates to:
   /// **'{code, select, not_subscribed{العميل لم يفعّل الإشعارات. يراها داخل التطبيق فقط.} expired{انتهى وقت الإشعار قبل إرساله.} no_account{لم يعد للعميل حساب.} unreachable{تعذر الوصول إلى خدمة الإشعارات.} other{رفضته خدمة الإشعارات. ({code})}}'**
   String pushError(String code);
-
-  /// No description provided for @announce.
-  ///
-  /// In ar, this message translates to:
-  /// **'إرسال إشعار بالعرض'**
-  String get announce;
-
-  /// No description provided for @announceMessage.
-  ///
-  /// In ar, this message translates to:
-  /// **'يصل الإشعار مرة واحدة إلى العملاء الذين وافقوا على استلام العروض.'**
-  String get announceMessage;
-
-  /// No description provided for @announced.
-  ///
-  /// In ar, this message translates to:
-  /// **'أُرسل العرض إلى {count} من العملاء.'**
-  String announced(Object count);
 
   /// No description provided for @oldPrice.
   ///
@@ -2332,23 +2314,197 @@ abstract class AdminL10n {
   /// **'إرسال إشعار'**
   String get sendMessage;
 
-  /// No description provided for @messageTo.
+  /// No description provided for @broadcasts.
   ///
   /// In ar, this message translates to:
-  /// **'إلى'**
-  String get messageTo;
+  /// **'إشعارات الزبائن'**
+  String get broadcasts;
 
-  /// No description provided for @toEveryone.
+  /// No description provided for @noBroadcasts.
   ///
   /// In ar, this message translates to:
-  /// **'كل الزبائن'**
-  String get toEveryone;
+  /// **'لم تُرسل إشعارات بعد'**
+  String get noBroadcasts;
 
-  /// No description provided for @toOfferReaders.
+  /// No description provided for @noBroadcastsMessage.
   ///
   /// In ar, this message translates to:
-  /// **'من وافق على العروض فقط'**
-  String get toOfferReaders;
+  /// **'أرسل تحية أو عرضًا أو منتجًا أو خدمة إلى كل زبائنك أو إلى فئة منهم.'**
+  String get noBroadcastsMessage;
+
+  /// No description provided for @notifyAbout.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال إشعار للزبائن'**
+  String get notifyAbout;
+
+  /// No description provided for @broadcastKind.
+  ///
+  /// In ar, this message translates to:
+  /// **'{kind, select, greeting{تحية أو إعلان} offer{عرض} product{منتج} service{خدمة} other{{kind}}}'**
+  String broadcastKind(String kind);
+
+  /// No description provided for @offer.
+  ///
+  /// In ar, this message translates to:
+  /// **'العرض'**
+  String get offer;
+
+  /// No description provided for @offerNotShowing.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يظهر الآن'**
+  String get offerNotShowing;
+
+  /// No description provided for @kindTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'عن ماذا؟'**
+  String get kindTitle;
+
+  /// No description provided for @audienceTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلى من؟'**
+  String get audienceTitle;
+
+  /// No description provided for @audienceGroup.
+  ///
+  /// In ar, this message translates to:
+  /// **'{group, select, all{كل الزبائن} make{أصحاب نوع سيارة} level{حسب المستوى} away{لم يزرنا منذ مدة} newcomers{لم يزرنا بعد} people{زبائن أختارهم} other{{group}}}'**
+  String audienceGroup(String group);
+
+  /// No description provided for @audienceMake.
+  ///
+  /// In ar, this message translates to:
+  /// **'أصحاب سيارات {make}'**
+  String audienceMake(Object make);
+
+  /// No description provided for @audienceLevel.
+  ///
+  /// In ar, this message translates to:
+  /// **'المستوى {level}'**
+  String audienceLevel(Object level);
+
+  /// No description provided for @customerLevel.
+  ///
+  /// In ar, this message translates to:
+  /// **'المستوى'**
+  String get customerLevel;
+
+  /// No description provided for @audienceAway.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يزرنا منذ {days} يومًا'**
+  String audienceAway(int days);
+
+  /// No description provided for @awayFor.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر زيارة قبل أكثر من'**
+  String get awayFor;
+
+  /// No description provided for @daysCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{days} يومًا'**
+  String daysCount(int days);
+
+  /// No description provided for @audiencePeople.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{زبون واحد} =2{زبونان} few{{count} زبائن} other{{count} زبونًا}}'**
+  String audiencePeople(int count);
+
+  /// No description provided for @choosePeople.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختيار الزبائن'**
+  String get choosePeople;
+
+  /// No description provided for @peopleHelp.
+  ///
+  /// In ar, this message translates to:
+  /// **'حتى 20 زبونًا ممن لديهم حساب في التطبيق.'**
+  String get peopleHelp;
+
+  /// No description provided for @previewCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{لا يصل إلى أحد حاليًا.} =1{يصل إلى زبون واحد.} =2{يصل إلى زبونين.} few{يصل إلى {count} زبائن.} other{يصل إلى {count} زبونًا.}}'**
+  String previewCount(int count);
+
+  /// No description provided for @previewNotAgreed.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{زبون واحد لم يوافق على إشعارات العروض، فلا يصله.} =2{زبونان لم يوافقا على إشعارات العروض، فلا يصلهما.} few{{count} زبائن لم يوافقوا على إشعارات العروض، فلا يصلهم.} other{{count} زبونًا لم يوافقوا على إشعارات العروض، فلا يصلهم.}}'**
+  String previewNotAgreed(int count);
+
+  /// No description provided for @readBy.
+  ///
+  /// In ar, this message translates to:
+  /// **'قرأه {read} من {all}'**
+  String readBy(int read, int all);
+
+  /// No description provided for @ideas.
+  ///
+  /// In ar, this message translates to:
+  /// **'أفكار جاهزة'**
+  String get ideas;
+
+  /// No description provided for @ideaFridayTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'جمعة مباركة'**
+  String get ideaFridayTitle;
+
+  /// No description provided for @ideaFridayBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'مركز الحطاب يتمنى لكم جمعة طيبة مباركة.'**
+  String get ideaFridayBody;
+
+  /// No description provided for @ideaEidTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'عيد مبارك'**
+  String get ideaEidTitle;
+
+  /// No description provided for @ideaEidBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل عام وأنتم بخير من أسرة مركز الحطاب.'**
+  String get ideaEidBody;
+
+  /// No description provided for @ideaThanksTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'شكرًا لثقتكم'**
+  String get ideaThanksTitle;
+
+  /// No description provided for @ideaThanksBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'سعداء بخدمتكم في مركز الحطاب، وننتظر زيارتكم القادمة.'**
+  String get ideaThanksBody;
+
+  /// No description provided for @productPitch.
+  ///
+  /// In ar, this message translates to:
+  /// **'السعر {price}. اضغط لمشاهدة المنتج وطلبه.'**
+  String productPitch(Object price);
+
+  /// No description provided for @servicePitch.
+  ///
+  /// In ar, this message translates to:
+  /// **'السعر {price}. اضغط لمشاهدة الخدمة وحجز موعدك.'**
+  String servicePitch(Object price);
+
+  /// No description provided for @newOfferTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض جديد'**
+  String get newOfferTitle;
 
   /// No description provided for @messageTitle.
   ///
@@ -2367,18 +2523,6 @@ abstract class AdminL10n {
   /// In ar, this message translates to:
   /// **'يظهر داخل تطبيق الزبون دائمًا، ويصل إلى هاتفه إن كان قد فعّل الإشعارات.'**
   String get messageHelp;
-
-  /// No description provided for @sendAllConfirm.
-  ///
-  /// In ar, this message translates to:
-  /// **'سيصل هذا الإشعار إلى كل الزبائن المسجلين.'**
-  String get sendAllConfirm;
-
-  /// No description provided for @sendOffersConfirm.
-  ///
-  /// In ar, this message translates to:
-  /// **'سيصل هذا الإشعار إلى الزبائن الذين وافقوا على استلام العروض.'**
-  String get sendOffersConfirm;
 
   /// No description provided for @messageSent.
   ///

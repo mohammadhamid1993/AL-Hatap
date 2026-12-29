@@ -256,7 +256,7 @@ class _Details extends ConsumerWidget {
               )
             else if (ref.may(StaffArea.offers))
               OutlinedButton.icon(
-                onPressed: () => context.go(Routes.messageTo(_id)),
+                onPressed: () => context.go(Routes.newBroadcast(customer: _id)),
                 icon: const Icon(Icons.notifications_outlined),
                 label: Text(l10n.sendMessage),
               ),

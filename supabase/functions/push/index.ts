@@ -82,6 +82,7 @@ const pages = {
   offer: () => "/",
   reminder: () => "/",
   product: (id: string | null) => `/store/product/${id}`,
+  service: (id: string | null) => `/services/item/${id}`,
   test: () => "/account/notifications",
   message: () => "/account/notifications",
   extra: (id: string | null) => `/bookings/view/${id}`,

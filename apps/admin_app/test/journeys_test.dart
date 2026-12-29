@@ -429,14 +429,14 @@ void main() {
     expect(server.calls['resendNotification'], ['sent']);
   });
 
-  testWidgets('announces an offer once confirmed', (tester) async {
+  testWidgets('an offer that is over cannot be sent', (tester) async {
     await tester.pumpApp(server, location: '/offers/view/offer');
-    await tester.clickText('إرسال إشعار بالعرض');
-    expect(server.calls, isEmpty);
-    await tester.tap(inDialog('إرسال إشعار بالعرض').last);
-    await tester.settle();
-    expect(find.textContaining('7'), findsWidgets);
-    expect(server.calls['announceOffer'], ['offer']);
+    await tester.clickText('إرسال إشعار للزبائن');
+    expect(find.text('خصم الشتاء'), findsWidgets);
+    await tester.click(
+      find.widgetWithText(DropdownButtonFormField<String>, 'العرض'),
+    );
+    expect(find.text('خصم الشتاء · لا يظهر الآن'), findsWidgets);
   });
 
   testWidgets('exports the report', (tester) async {
@@ -504,21 +504,75 @@ void main() {
     expect(server.calls['delete'], ['first']);
   });
 
-  testWidgets('a message goes to everyone once confirmed', (tester) async {
-    await tester.pumpApp(server, location: '/offers/message');
-    await tester.fill('العنوان', 'دوام العيد');
+  testWidgets('a greeting goes to everyone once confirmed', (tester) async {
+    await tester.pumpApp(server, location: '/messages');
+    await tester.clickText('إرسال إشعار');
+    await tester.clickText('جمعة مباركة');
     await tester.fill('النص', 'نفتح من الثالثة عصرًا.');
     await tester.clickText('إرسال');
     expect(server.calls, isEmpty);
+    expect(find.textContaining('يصل إلى 12 زبونًا.'), findsWidgets);
     await tester.tap(inDialog('إرسال'));
     await tester.settle();
-    expect(server.calls['sendMessage'], [
-      'دوام العيد',
+    expect(server.calls['sendBroadcast'], [
+      BroadcastKind.greeting,
+      'جمعة مباركة',
       'نفتح من الثالثة عصرًا.',
+      const Audience(to: AudienceGroup.all),
       null,
-      false,
     ]);
-    expect(find.textContaining('12'), findsWidgets);
+    expect(tester.heading, 'إشعارات الزبائن');
+  });
+
+  testWidgets('a product is told to owners of one make', (tester) async {
+    await tester.pumpApp(server, location: '/products/view/filter');
+    await tester.clickText('إرسال إشعار للزبائن');
+    // Begun with the product's own name and price.
+    expect(find.textContaining('12,000'), findsOneWidget);
+    await tester.clickText('أصحاب نوع سيارة');
+    expect(find.text('يصل إلى 8 زبائن.'), findsNothing);
+    await tester.clickText('إرسال');
+    expect(server.calls, isEmpty, reason: 'no make chosen');
+    await tester.click(
+      find.widgetWithText(DropdownButtonFormField<String>, 'الشركة'),
+    );
+    await tester.clickText('تويوتا');
+    await tester.scrollTo(find.textContaining('لم يوافقوا'));
+    await tester.clickText('إرسال');
+    await tester.tap(inDialog('إرسال'));
+    await tester.settle();
+    final [kind, title, _, audience, entity] = server.calls['sendBroadcast']!;
+    expect(
+      [kind, title, audience, entity],
+      [
+        BroadcastKind.product,
+        filter.nameAr,
+        const Audience(to: AudienceGroup.make, makeId: 'toyota'),
+        'filter',
+      ],
+    );
+  });
+
+  testWidgets('customers are chosen by name', (tester) async {
+    await tester.pumpApp(server, location: '/messages/new');
+    await tester.clickText('عيد مبارك');
+    await tester.clickText('زبائن أختارهم');
+    await tester.clickText('إرسال');
+    expect(server.calls, isEmpty, reason: 'nobody chosen');
+    await tester.clickText('اختيار الزبائن');
+    expect(find.byType(CheckboxListTile), findsOneWidget);
+    await tester.tap(find.byType(CheckboxListTile));
+    await tester.pump();
+    await tester.tap(inDialog('حفظ'));
+    await tester.settle();
+    expect(find.widgetWithText(InputChip, 'علي حسن'), findsOneWidget);
+    await tester.clickText('إرسال');
+    await tester.tap(inDialog('إرسال'));
+    await tester.settle();
+    expect(
+      server.calls['sendBroadcast']![3],
+      const Audience(to: AudienceGroup.people, ids: ['ali']),
+    );
   });
 
   testWidgets('staff are given parts of the panel', (tester) async {

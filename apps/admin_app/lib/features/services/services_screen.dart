@@ -351,6 +351,8 @@ class _ServiceFormState extends ConsumerState<_ServiceForm> {
             onChanged: (pictures) => setState(() => _pictures = pictures),
           ),
           ActionButton(label: shared.save, onPressed: _save),
+          if (_before != null && ref.may(StaffArea.offers))
+            NotifyButton(Routes.newBroadcast(service: _id)),
           if (_before != null)
             ActionButton(
               label: shared.delete,

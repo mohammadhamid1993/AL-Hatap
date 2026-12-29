@@ -110,6 +110,13 @@ class CustomerL10nAr extends CustomerL10n {
   String get marketing => 'استلام إشعارات العروض';
 
   @override
+  String get marketingOffer =>
+      'هل تريد أن نخبرك بالعروض والمنتجات والخدمات الجديدة؟ توقفها متى شئت من ملفك الشخصي.';
+
+  @override
+  String get marketingAgree => 'نعم، أخبروني';
+
+  @override
   String get deleteAccount => 'حذف الحساب';
 
   @override

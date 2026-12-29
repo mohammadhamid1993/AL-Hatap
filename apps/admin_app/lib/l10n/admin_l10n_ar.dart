@@ -876,6 +876,7 @@ class AdminL10nAr extends AdminL10n {
       'propose_extra': 'اقتراح عمل إضافي',
       'reschedule_booking': 'تغيير موعد',
       'send_message': 'إرسال إشعار',
+      'send_broadcast': 'إرسال إشعار',
       'delete_comment': 'حذف تعليق',
       'other': '$action',
     });
@@ -948,18 +949,6 @@ class AdminL10nAr extends AdminL10n {
       'other': 'رفضته خدمة الإشعارات. ($code)',
     });
     return '$_temp0';
-  }
-
-  @override
-  String get announce => 'إرسال إشعار بالعرض';
-
-  @override
-  String get announceMessage =>
-      'يصل الإشعار مرة واحدة إلى العملاء الذين وافقوا على استلام العروض.';
-
-  @override
-  String announced(Object count) {
-    return 'أُرسل العرض إلى $count من العملاء.';
   }
 
   @override
@@ -1327,13 +1316,167 @@ class AdminL10nAr extends AdminL10n {
   String get sendMessage => 'إرسال إشعار';
 
   @override
-  String get messageTo => 'إلى';
+  String get broadcasts => 'إشعارات الزبائن';
 
   @override
-  String get toEveryone => 'كل الزبائن';
+  String get noBroadcasts => 'لم تُرسل إشعارات بعد';
 
   @override
-  String get toOfferReaders => 'من وافق على العروض فقط';
+  String get noBroadcastsMessage =>
+      'أرسل تحية أو عرضًا أو منتجًا أو خدمة إلى كل زبائنك أو إلى فئة منهم.';
+
+  @override
+  String get notifyAbout => 'إرسال إشعار للزبائن';
+
+  @override
+  String broadcastKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'greeting': 'تحية أو إعلان',
+      'offer': 'عرض',
+      'product': 'منتج',
+      'service': 'خدمة',
+      'other': '$kind',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get offer => 'العرض';
+
+  @override
+  String get offerNotShowing => 'لا يظهر الآن';
+
+  @override
+  String get kindTitle => 'عن ماذا؟';
+
+  @override
+  String get audienceTitle => 'إلى من؟';
+
+  @override
+  String audienceGroup(String group) {
+    String _temp0 = intl.Intl.selectLogic(group, {
+      'all': 'كل الزبائن',
+      'make': 'أصحاب نوع سيارة',
+      'level': 'حسب المستوى',
+      'away': 'لم يزرنا منذ مدة',
+      'newcomers': 'لم يزرنا بعد',
+      'people': 'زبائن أختارهم',
+      'other': '$group',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String audienceMake(Object make) {
+    return 'أصحاب سيارات $make';
+  }
+
+  @override
+  String audienceLevel(Object level) {
+    return 'المستوى $level';
+  }
+
+  @override
+  String get customerLevel => 'المستوى';
+
+  @override
+  String audienceAway(int days) {
+    return 'لم يزرنا منذ $days يومًا';
+  }
+
+  @override
+  String get awayFor => 'آخر زيارة قبل أكثر من';
+
+  @override
+  String daysCount(int days) {
+    return '$days يومًا';
+  }
+
+  @override
+  String audiencePeople(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count زبونًا',
+      few: '$count زبائن',
+      two: 'زبونان',
+      one: 'زبون واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get choosePeople => 'اختيار الزبائن';
+
+  @override
+  String get peopleHelp => 'حتى 20 زبونًا ممن لديهم حساب في التطبيق.';
+
+  @override
+  String previewCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'يصل إلى $count زبونًا.',
+      few: 'يصل إلى $count زبائن.',
+      two: 'يصل إلى زبونين.',
+      one: 'يصل إلى زبون واحد.',
+      zero: 'لا يصل إلى أحد حاليًا.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String previewNotAgreed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count زبونًا لم يوافقوا على إشعارات العروض، فلا يصلهم.',
+      few: '$count زبائن لم يوافقوا على إشعارات العروض، فلا يصلهم.',
+      two: 'زبونان لم يوافقا على إشعارات العروض، فلا يصلهما.',
+      one: 'زبون واحد لم يوافق على إشعارات العروض، فلا يصله.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String readBy(int read, int all) {
+    return 'قرأه $read من $all';
+  }
+
+  @override
+  String get ideas => 'أفكار جاهزة';
+
+  @override
+  String get ideaFridayTitle => 'جمعة مباركة';
+
+  @override
+  String get ideaFridayBody => 'مركز الحطاب يتمنى لكم جمعة طيبة مباركة.';
+
+  @override
+  String get ideaEidTitle => 'عيد مبارك';
+
+  @override
+  String get ideaEidBody => 'كل عام وأنتم بخير من أسرة مركز الحطاب.';
+
+  @override
+  String get ideaThanksTitle => 'شكرًا لثقتكم';
+
+  @override
+  String get ideaThanksBody =>
+      'سعداء بخدمتكم في مركز الحطاب، وننتظر زيارتكم القادمة.';
+
+  @override
+  String productPitch(Object price) {
+    return 'السعر $price. اضغط لمشاهدة المنتج وطلبه.';
+  }
+
+  @override
+  String servicePitch(Object price) {
+    return 'السعر $price. اضغط لمشاهدة الخدمة وحجز موعدك.';
+  }
+
+  @override
+  String get newOfferTitle => 'عرض جديد';
 
   @override
   String get messageTitle => 'العنوان';
@@ -1344,13 +1487,6 @@ class AdminL10nAr extends AdminL10n {
   @override
   String get messageHelp =>
       'يظهر داخل تطبيق الزبون دائمًا، ويصل إلى هاتفه إن كان قد فعّل الإشعارات.';
-
-  @override
-  String get sendAllConfirm => 'سيصل هذا الإشعار إلى كل الزبائن المسجلين.';
-
-  @override
-  String get sendOffersConfirm =>
-      'سيصل هذا الإشعار إلى الزبائن الذين وافقوا على استلام العروض.';
 
   @override
   String messageSent(int count) {

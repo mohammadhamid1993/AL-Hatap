@@ -214,6 +214,10 @@ erDiagram
 
 ### التذكير والتقييم والمفضلة والكوبونات
 
+**`broadcasts`** — ما يكتبه المركز لزبائنه: `kind` ‏(`greeting`, `offer`, `product`, `service`)، و`title`، و`body`، و`entity_id` ما يفتحه الإشعار، و`audience`، و`recipients`. يصل كل زبون صف في `notifications` يحمل `broadcast_id`.
+
+يرسل `send_broadcast` ويعدّ `preview_broadcast` قبل الإرسال، ويعرض `list_broadcasts` المرسل وعدد من قرأه. الفئات في `audience`: ‏`all`، و`make` أصحاب شركة سيارات، و`level`، و`away` لم يزوروا منذ `days`، و`new` بلا زيارة، و`people` حتى 20 بالاسم. العرض والمنتج والخدمة تصل إلى من فعّل `marketing_opt_in` فقط، إلا من اختير بالاسم. بقي `send_message` و`announce_offer` للنسخ الأقدم من 1.4.0.
+
 **`oil_reminders`** — تذكير واحد لكل سيارة، ينشئه أو يجدّده تسجيل تبديل زيت المحرك: `changed_on`، و`due_on`، و`is_enabled`، و`last_stage` آخر إشعار أُرسل. المدة من `app_settings.oil_change_interval_days` (90 يومًا)، ويغيّر الزبون موعده عبر `set_oil_reminder`. ترسل المهمة `oil-reminders` الإشعارات كل صباح: قبل 7 أيام، وقبل يوم، وفي اليوم نفسه.
 
 **`reviews`** — `rating` من 1 إلى 5 وتعليق، لحجز أو طلب مكتمل، مرة واحدة لكل منهما عبر `submit_review`.

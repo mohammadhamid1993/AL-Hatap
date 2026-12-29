@@ -335,6 +335,7 @@ const _$NotificationTypeEnumMap = {
   NotificationType.offer: 'offer',
   NotificationType.reminder: 'reminder',
   NotificationType.product: 'product',
+  NotificationType.service: 'service',
   NotificationType.test: 'test',
   NotificationType.message: 'message',
   NotificationType.extra: 'extra',
@@ -348,4 +349,77 @@ const _$NotificationTypeEnumMap = {
   NotificationType.staffRequest: 'staff_request',
   NotificationType.staffSecurity: 'staff_security',
   NotificationType.other: 'other',
+};
+
+_Audience _$AudienceFromJson(Map<String, dynamic> json) => _Audience(
+  to: $enumDecode(_$AudienceGroupEnumMap, json['to']),
+  makeId: json['make_id'] as String?,
+  level: $enumDecodeNullable(_$LevelIdEnumMap, json['level']),
+  days: (json['days'] as num?)?.toInt(),
+  ids: (json['ids'] as List<dynamic>?)?.map((e) => e as String).toList(),
+);
+
+Map<String, dynamic> _$AudienceToJson(_Audience instance) => <String, dynamic>{
+  'to': _$AudienceGroupEnumMap[instance.to]!,
+  'make_id': instance.makeId,
+  'level': _$LevelIdEnumMap[instance.level],
+  'days': instance.days,
+  'ids': instance.ids,
+};
+
+const _$AudienceGroupEnumMap = {
+  AudienceGroup.all: 'all',
+  AudienceGroup.make: 'make',
+  AudienceGroup.level: 'level',
+  AudienceGroup.away: 'away',
+  AudienceGroup.newcomers: 'new',
+  AudienceGroup.people: 'people',
+};
+
+const _$LevelIdEnumMap = {
+  LevelId.silver: 'silver',
+  LevelId.gold: 'gold',
+  LevelId.diamond: 'diamond',
+};
+
+_BroadcastPreview _$BroadcastPreviewFromJson(Map<String, dynamic> json) =>
+    _BroadcastPreview(
+      count: (json['count'] as num).toInt(),
+      notAgreed: (json['not_agreed'] as num).toInt(),
+    );
+
+Map<String, dynamic> _$BroadcastPreviewToJson(_BroadcastPreview instance) =>
+    <String, dynamic>{
+      'count': instance.count,
+      'not_agreed': instance.notAgreed,
+    };
+
+_Broadcast _$BroadcastFromJson(Map<String, dynamic> json) => _Broadcast(
+  id: json['id'] as String,
+  kind: $enumDecode(_$BroadcastKindEnumMap, json['kind']),
+  title: json['title'] as String,
+  body: json['body'] as String,
+  audience: Audience.fromJson(json['audience'] as Map<String, dynamic>),
+  recipients: (json['recipients'] as num).toInt(),
+  readCount: (json['read_count'] as num).toInt(),
+  createdAt: DateTime.parse(json['created_at'] as String),
+);
+
+Map<String, dynamic> _$BroadcastToJson(_Broadcast instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'kind': _$BroadcastKindEnumMap[instance.kind]!,
+      'title': instance.title,
+      'body': instance.body,
+      'audience': instance.audience.toJson(),
+      'recipients': instance.recipients,
+      'read_count': instance.readCount,
+      'created_at': instance.createdAt.toIso8601String(),
+    };
+
+const _$BroadcastKindEnumMap = {
+  BroadcastKind.greeting: 'greeting',
+  BroadcastKind.offer: 'offer',
+  BroadcastKind.product: 'product',
+  BroadcastKind.service: 'service',
 };

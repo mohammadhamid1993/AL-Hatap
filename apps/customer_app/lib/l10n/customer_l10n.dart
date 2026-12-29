@@ -287,6 +287,18 @@ abstract class CustomerL10n {
   /// **'استلام إشعارات العروض'**
   String get marketing;
 
+  /// No description provided for @marketingOffer.
+  ///
+  /// In ar, this message translates to:
+  /// **'هل تريد أن نخبرك بالعروض والمنتجات والخدمات الجديدة؟ توقفها متى شئت من ملفك الشخصي.'**
+  String get marketingOffer;
+
+  /// No description provided for @marketingAgree.
+  ///
+  /// In ar, this message translates to:
+  /// **'نعم، أخبروني'**
+  String get marketingAgree;
+
   /// No description provided for @deleteAccount.
   ///
   /// In ar, this message translates to:

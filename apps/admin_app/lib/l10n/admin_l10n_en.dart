@@ -882,6 +882,7 @@ class AdminL10nEn extends AdminL10n {
       'propose_extra': 'Extra work proposed',
       'reschedule_booking': 'Time changed',
       'send_message': 'Notification sent',
+      'send_broadcast': 'Notification sent',
       'delete_comment': 'Comment deleted',
       'other': '$action',
     });
@@ -955,18 +956,6 @@ class AdminL10nEn extends AdminL10n {
       'other': 'The push service refused it. ($code)',
     });
     return '$_temp0';
-  }
-
-  @override
-  String get announce => 'Announce the offer';
-
-  @override
-  String get announceMessage =>
-      'Customers who agreed to hear about offers are told once.';
-
-  @override
-  String announced(Object count) {
-    return 'The offer was sent. Customers told: $count.';
   }
 
   @override
@@ -1334,13 +1323,161 @@ class AdminL10nEn extends AdminL10n {
   String get sendMessage => 'Send a notification';
 
   @override
-  String get messageTo => 'To';
+  String get broadcasts => 'Notify customers';
 
   @override
-  String get toEveryone => 'All customers';
+  String get noBroadcasts => 'Nothing sent yet';
 
   @override
-  String get toOfferReaders => 'Only those who agreed to offers';
+  String get noBroadcastsMessage =>
+      'Send a greeting, an offer, a product or a service to all your customers or to some of them.';
+
+  @override
+  String get notifyAbout => 'Notify customers';
+
+  @override
+  String broadcastKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'greeting': 'Greeting or news',
+      'offer': 'Offer',
+      'product': 'Product',
+      'service': 'Service',
+      'other': '$kind',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get offer => 'Offer';
+
+  @override
+  String get offerNotShowing => 'not showing now';
+
+  @override
+  String get kindTitle => 'What about?';
+
+  @override
+  String get audienceTitle => 'Who to?';
+
+  @override
+  String audienceGroup(String group) {
+    String _temp0 = intl.Intl.selectLogic(group, {
+      'all': 'All customers',
+      'make': 'By make of car',
+      'level': 'By level',
+      'away': 'Not here for a while',
+      'newcomers': 'Never been here',
+      'people': 'Customers I choose',
+      'other': '$group',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String audienceMake(Object make) {
+    return 'Owners of $make';
+  }
+
+  @override
+  String audienceLevel(Object level) {
+    return '$level level';
+  }
+
+  @override
+  String get customerLevel => 'Level';
+
+  @override
+  String audienceAway(int days) {
+    return 'Not here for $days days';
+  }
+
+  @override
+  String get awayFor => 'Last visit more than';
+
+  @override
+  String daysCount(int days) {
+    return '$days days ago';
+  }
+
+  @override
+  String audiencePeople(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count customers',
+      one: 'One customer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get choosePeople => 'Choose customers';
+
+  @override
+  String get peopleHelp => 'Up to 20 customers with an account in the app.';
+
+  @override
+  String previewCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Reaches $count customers.',
+      one: 'Reaches one customer.',
+      zero: 'Reaches nobody at present.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String previewNotAgreed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count customers did not agree to offers and are left out.',
+      one: 'One customer did not agree to offers and is left out.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String readBy(int read, int all) {
+    return 'Read by $read of $all';
+  }
+
+  @override
+  String get ideas => 'Ready ideas';
+
+  @override
+  String get ideaFridayTitle => 'Blessed Friday';
+
+  @override
+  String get ideaFridayBody => 'Al-Hatap wishes you a blessed Friday.';
+
+  @override
+  String get ideaEidTitle => 'Eid Mubarak';
+
+  @override
+  String get ideaEidBody => 'Best wishes from everyone at Al-Hatap.';
+
+  @override
+  String get ideaThanksTitle => 'Thank you';
+
+  @override
+  String get ideaThanksBody =>
+      'It is a pleasure to look after your car. See you soon at Al-Hatap.';
+
+  @override
+  String productPitch(Object price) {
+    return 'Price $price. Tap to see it and order.';
+  }
+
+  @override
+  String servicePitch(Object price) {
+    return 'Price $price. Tap to see it and book.';
+  }
+
+  @override
+  String get newOfferTitle => 'New offer';
 
   @override
   String get messageTitle => 'Title';
@@ -1351,13 +1488,6 @@ class AdminL10nEn extends AdminL10n {
   @override
   String get messageHelp =>
       'It always shows inside the customer’s app, and reaches their phone if they allowed notifications.';
-
-  @override
-  String get sendAllConfirm => 'This goes to every registered customer.';
-
-  @override
-  String get sendOffersConfirm =>
-      'This goes to customers who agreed to receive offers.';
 
   @override
   String messageSent(int count) {

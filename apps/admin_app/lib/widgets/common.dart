@@ -1,6 +1,7 @@
 import 'package:design_system/design_system.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:models/models.dart';
 import 'package:services/services.dart';
@@ -629,4 +630,18 @@ class ReviewOf extends ConsumerWidget {
       ],
     );
   }
+}
+
+/// Opens the page that writes to customers, begun about what is on this one.
+class NotifyButton extends StatelessWidget {
+  const NotifyButton(this.location, {super.key});
+
+  final String location;
+
+  @override
+  Widget build(BuildContext context) => OutlinedButton.icon(
+    onPressed: () => context.go(location),
+    icon: const Icon(Icons.send_outlined),
+    label: Text(AdminL10n.of(context).notifyAbout),
+  );
 }

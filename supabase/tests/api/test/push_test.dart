@@ -118,6 +118,16 @@ void main() {
     expect((await log(id))['status'], 'delivered');
   });
 
+  test('a service the centre tells about opens', () async {
+    oneSignal.sent.clear();
+    await notify('service');
+    await wake(secret);
+    expect(
+      oneSignal.sent.single['web_url'],
+      startsWith('https://app.example.com/services/item/'),
+    );
+  });
+
   test('what staff are told opens the panel', () async {
     oneSignal.sent.clear();
     await notify('staff_order');

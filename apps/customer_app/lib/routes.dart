@@ -72,6 +72,7 @@ String? notificationRoute(
   NotificationType.referral => Routes.loyalty,
   NotificationType.offer || NotificationType.reminder => Routes.home,
   NotificationType.product when entityId != null => Routes.product(entityId),
+  NotificationType.service when entityId != null => Routes.service(entityId),
   NotificationType.productComment when entityId != null => Routes.product(
     entityId,
   ),

@@ -4108,4 +4108,876 @@ $ProfileCopyWith<$Res>? get customer {
 }
 }
 
+
+/// @nodoc
+mixin _$Audience {
+
+ AudienceGroup get to; String? get makeId; LevelId? get level; int? get days; List<String>? get ids;
+/// Create a copy of Audience
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$AudienceCopyWith<Audience> get copyWith => _$AudienceCopyWithImpl<Audience>(this as Audience, _$identity);
+
+  /// Serializes this Audience to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as Audience;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Audience&&(identical(other.to, _this.to) || other.to == _this.to)&&(identical(other.makeId, _this.makeId) || other.makeId == _this.makeId)&&(identical(other.level, _this.level) || other.level == _this.level)&&(identical(other.days, _this.days) || other.days == _this.days)&&const DeepCollectionEquality().equals(other.ids, _this.ids));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as Audience;
+  return Object.hash(runtimeType,_this.to,_this.makeId,_this.level,_this.days,const DeepCollectionEquality().hash(_this.ids));
+}
+
+@override
+String toString() {
+  final _this = this as Audience;
+  return 'Audience(to: ${_this.to}, makeId: ${_this.makeId}, level: ${_this.level}, days: ${_this.days}, ids: ${_this.ids})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $AudienceCopyWith<$Res>  {
+  factory $AudienceCopyWith(Audience value, $Res Function(Audience) _then) = _$AudienceCopyWithImpl;
+@useResult
+$Res call({
+ AudienceGroup to, String? makeId, LevelId? level, int? days, List<String>? ids
+});
+
+
+
+
+}
+/// @nodoc
+class _$AudienceCopyWithImpl<$Res>
+    implements $AudienceCopyWith<$Res> {
+  _$AudienceCopyWithImpl(this._self, this._then);
+
+  final Audience _self;
+  final $Res Function(Audience) _then;
+
+/// Create a copy of Audience
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? to = null,Object? makeId = freezed,Object? level = freezed,Object? days = freezed,Object? ids = freezed,}) {
+  return _then(Audience(
+to: null == to ? _self.to : to // ignore: cast_nullable_to_non_nullable
+as AudienceGroup,makeId: freezed == makeId ? _self.makeId : makeId // ignore: cast_nullable_to_non_nullable
+as String?,level: freezed == level ? _self.level : level // ignore: cast_nullable_to_non_nullable
+as LevelId?,days: freezed == days ? _self.days : days // ignore: cast_nullable_to_non_nullable
+as int?,ids: freezed == ids ? _self.ids : ids // ignore: cast_nullable_to_non_nullable
+as List<String>?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [Audience].
+extension AudiencePatterns on Audience {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _Audience value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _Audience() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _Audience value)  $default,){
+final _that = this;
+switch (_that) {
+case _Audience():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _Audience value)?  $default,){
+final _that = this;
+switch (_that) {
+case _Audience() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( AudienceGroup to,  String? makeId,  LevelId? level,  int? days,  List<String>? ids)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _Audience() when $default != null:
+return $default(_that.to,_that.makeId,_that.level,_that.days,_that.ids);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( AudienceGroup to,  String? makeId,  LevelId? level,  int? days,  List<String>? ids)  $default,) {final _that = this;
+switch (_that) {
+case _Audience():
+return $default(_that.to,_that.makeId,_that.level,_that.days,_that.ids);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( AudienceGroup to,  String? makeId,  LevelId? level,  int? days,  List<String>? ids)?  $default,) {final _that = this;
+switch (_that) {
+case _Audience() when $default != null:
+return $default(_that.to,_that.makeId,_that.level,_that.days,_that.ids);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _Audience implements Audience {
+  const _Audience({required this.to, this.makeId, this.level, this.days,  List<String>? ids}): _ids = ids;
+  factory _Audience.fromJson(Map<String, dynamic> json) => _$AudienceFromJson(json);
+
+@override final  AudienceGroup to;
+@override final  String? makeId;
+@override final  LevelId? level;
+@override final  int? days;
+ final  List<String>? _ids;
+@override List<String>? get ids {
+  final value = _ids;
+  if (value == null) return null;
+  if (_ids is EqualUnmodifiableListView) return _ids;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(value);
+}
+
+
+/// Create a copy of Audience
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$AudienceCopyWith<_Audience> get copyWith => __$AudienceCopyWithImpl<_Audience>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$AudienceToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Audience&&(identical(other.to, to) || other.to == to)&&(identical(other.makeId, makeId) || other.makeId == makeId)&&(identical(other.level, level) || other.level == level)&&(identical(other.days, days) || other.days == days)&&const DeepCollectionEquality().equals(other.ids, _ids));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,to,makeId,level,days,const DeepCollectionEquality().hash(_ids));
+}
+
+@override
+String toString() {
+    return 'Audience(to: $to, makeId: $makeId, level: $level, days: $days, ids: $ids)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$AudienceCopyWith<$Res> implements $AudienceCopyWith<$Res> {
+  factory _$AudienceCopyWith(_Audience value, $Res Function(_Audience) _then) = __$AudienceCopyWithImpl;
+@override @useResult
+$Res call({
+ AudienceGroup to, String? makeId, LevelId? level, int? days, List<String>? ids
+});
+
+
+
+
+}
+/// @nodoc
+class __$AudienceCopyWithImpl<$Res>
+    implements _$AudienceCopyWith<$Res> {
+  __$AudienceCopyWithImpl(this._self, this._then);
+
+  final _Audience _self;
+  final $Res Function(_Audience) _then;
+
+/// Create a copy of Audience
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? to = null,Object? makeId = freezed,Object? level = freezed,Object? days = freezed,Object? ids = freezed,}) {
+  return _then(_Audience(
+to: null == to ? _self.to : to // ignore: cast_nullable_to_non_nullable
+as AudienceGroup,makeId: freezed == makeId ? _self.makeId : makeId // ignore: cast_nullable_to_non_nullable
+as String?,level: freezed == level ? _self.level : level // ignore: cast_nullable_to_non_nullable
+as LevelId?,days: freezed == days ? _self.days : days // ignore: cast_nullable_to_non_nullable
+as int?,ids: freezed == ids ? _self._ids : ids // ignore: cast_nullable_to_non_nullable
+as List<String>?,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$BroadcastPreview {
+
+ int get count; int get notAgreed;
+/// Create a copy of BroadcastPreview
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$BroadcastPreviewCopyWith<BroadcastPreview> get copyWith => _$BroadcastPreviewCopyWithImpl<BroadcastPreview>(this as BroadcastPreview, _$identity);
+
+  /// Serializes this BroadcastPreview to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as BroadcastPreview;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BroadcastPreview&&(identical(other.count, _this.count) || other.count == _this.count)&&(identical(other.notAgreed, _this.notAgreed) || other.notAgreed == _this.notAgreed));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as BroadcastPreview;
+  return Object.hash(runtimeType,_this.count,_this.notAgreed);
+}
+
+@override
+String toString() {
+  final _this = this as BroadcastPreview;
+  return 'BroadcastPreview(count: ${_this.count}, notAgreed: ${_this.notAgreed})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $BroadcastPreviewCopyWith<$Res>  {
+  factory $BroadcastPreviewCopyWith(BroadcastPreview value, $Res Function(BroadcastPreview) _then) = _$BroadcastPreviewCopyWithImpl;
+@useResult
+$Res call({
+ int count, int notAgreed
+});
+
+
+
+
+}
+/// @nodoc
+class _$BroadcastPreviewCopyWithImpl<$Res>
+    implements $BroadcastPreviewCopyWith<$Res> {
+  _$BroadcastPreviewCopyWithImpl(this._self, this._then);
+
+  final BroadcastPreview _self;
+  final $Res Function(BroadcastPreview) _then;
+
+/// Create a copy of BroadcastPreview
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? count = null,Object? notAgreed = null,}) {
+  return _then(BroadcastPreview(
+count: null == count ? _self.count : count // ignore: cast_nullable_to_non_nullable
+as int,notAgreed: null == notAgreed ? _self.notAgreed : notAgreed // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [BroadcastPreview].
+extension BroadcastPreviewPatterns on BroadcastPreview {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _BroadcastPreview value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _BroadcastPreview() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _BroadcastPreview value)  $default,){
+final _that = this;
+switch (_that) {
+case _BroadcastPreview():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _BroadcastPreview value)?  $default,){
+final _that = this;
+switch (_that) {
+case _BroadcastPreview() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int count,  int notAgreed)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _BroadcastPreview() when $default != null:
+return $default(_that.count,_that.notAgreed);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int count,  int notAgreed)  $default,) {final _that = this;
+switch (_that) {
+case _BroadcastPreview():
+return $default(_that.count,_that.notAgreed);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int count,  int notAgreed)?  $default,) {final _that = this;
+switch (_that) {
+case _BroadcastPreview() when $default != null:
+return $default(_that.count,_that.notAgreed);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _BroadcastPreview implements BroadcastPreview {
+  const _BroadcastPreview({required this.count, required this.notAgreed});
+  factory _BroadcastPreview.fromJson(Map<String, dynamic> json) => _$BroadcastPreviewFromJson(json);
+
+@override final  int count;
+@override final  int notAgreed;
+
+/// Create a copy of BroadcastPreview
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$BroadcastPreviewCopyWith<_BroadcastPreview> get copyWith => __$BroadcastPreviewCopyWithImpl<_BroadcastPreview>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$BroadcastPreviewToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BroadcastPreview&&(identical(other.count, count) || other.count == count)&&(identical(other.notAgreed, notAgreed) || other.notAgreed == notAgreed));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,count,notAgreed);
+}
+
+@override
+String toString() {
+    return 'BroadcastPreview(count: $count, notAgreed: $notAgreed)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$BroadcastPreviewCopyWith<$Res> implements $BroadcastPreviewCopyWith<$Res> {
+  factory _$BroadcastPreviewCopyWith(_BroadcastPreview value, $Res Function(_BroadcastPreview) _then) = __$BroadcastPreviewCopyWithImpl;
+@override @useResult
+$Res call({
+ int count, int notAgreed
+});
+
+
+
+
+}
+/// @nodoc
+class __$BroadcastPreviewCopyWithImpl<$Res>
+    implements _$BroadcastPreviewCopyWith<$Res> {
+  __$BroadcastPreviewCopyWithImpl(this._self, this._then);
+
+  final _BroadcastPreview _self;
+  final $Res Function(_BroadcastPreview) _then;
+
+/// Create a copy of BroadcastPreview
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? count = null,Object? notAgreed = null,}) {
+  return _then(_BroadcastPreview(
+count: null == count ? _self.count : count // ignore: cast_nullable_to_non_nullable
+as int,notAgreed: null == notAgreed ? _self.notAgreed : notAgreed // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$Broadcast {
+
+ String get id; BroadcastKind get kind; String get title; String get body; Audience get audience; int get recipients; int get readCount; DateTime get createdAt;
+/// Create a copy of Broadcast
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$BroadcastCopyWith<Broadcast> get copyWith => _$BroadcastCopyWithImpl<Broadcast>(this as Broadcast, _$identity);
+
+  /// Serializes this Broadcast to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as Broadcast;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Broadcast&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.kind, _this.kind) || other.kind == _this.kind)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.body, _this.body) || other.body == _this.body)&&(identical(other.audience, _this.audience) || other.audience == _this.audience)&&(identical(other.recipients, _this.recipients) || other.recipients == _this.recipients)&&(identical(other.readCount, _this.readCount) || other.readCount == _this.readCount)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as Broadcast;
+  return Object.hash(runtimeType,_this.id,_this.kind,_this.title,_this.body,_this.audience,_this.recipients,_this.readCount,_this.createdAt);
+}
+
+@override
+String toString() {
+  final _this = this as Broadcast;
+  return 'Broadcast(id: ${_this.id}, kind: ${_this.kind}, title: ${_this.title}, body: ${_this.body}, audience: ${_this.audience}, recipients: ${_this.recipients}, readCount: ${_this.readCount}, createdAt: ${_this.createdAt})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $BroadcastCopyWith<$Res>  {
+  factory $BroadcastCopyWith(Broadcast value, $Res Function(Broadcast) _then) = _$BroadcastCopyWithImpl;
+@useResult
+$Res call({
+ String id, BroadcastKind kind, String title, String body, Audience audience, int recipients, int readCount, DateTime createdAt
+});
+
+
+$AudienceCopyWith<$Res> get audience;
+
+}
+/// @nodoc
+class _$BroadcastCopyWithImpl<$Res>
+    implements $BroadcastCopyWith<$Res> {
+  _$BroadcastCopyWithImpl(this._self, this._then);
+
+  final Broadcast _self;
+  final $Res Function(Broadcast) _then;
+
+/// Create a copy of Broadcast
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? kind = null,Object? title = null,Object? body = null,Object? audience = null,Object? recipients = null,Object? readCount = null,Object? createdAt = null,}) {
+  return _then(Broadcast(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
+as BroadcastKind,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,body: null == body ? _self.body : body // ignore: cast_nullable_to_non_nullable
+as String,audience: null == audience ? _self.audience : audience // ignore: cast_nullable_to_non_nullable
+as Audience,recipients: null == recipients ? _self.recipients : recipients // ignore: cast_nullable_to_non_nullable
+as int,readCount: null == readCount ? _self.readCount : readCount // ignore: cast_nullable_to_non_nullable
+as int,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as DateTime,
+  ));
+}
+/// Create a copy of Broadcast
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AudienceCopyWith<$Res> get audience {
+  
+  return $AudienceCopyWith<$Res>(_self.audience, (value) {
+    return _then(_self.copyWith(audience: value));
+  });
+}
+}
+
+
+/// Adds pattern-matching-related methods to [Broadcast].
+extension BroadcastPatterns on Broadcast {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _Broadcast value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _Broadcast() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _Broadcast value)  $default,){
+final _that = this;
+switch (_that) {
+case _Broadcast():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _Broadcast value)?  $default,){
+final _that = this;
+switch (_that) {
+case _Broadcast() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  BroadcastKind kind,  String title,  String body,  Audience audience,  int recipients,  int readCount,  DateTime createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _Broadcast() when $default != null:
+return $default(_that.id,_that.kind,_that.title,_that.body,_that.audience,_that.recipients,_that.readCount,_that.createdAt);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  BroadcastKind kind,  String title,  String body,  Audience audience,  int recipients,  int readCount,  DateTime createdAt)  $default,) {final _that = this;
+switch (_that) {
+case _Broadcast():
+return $default(_that.id,_that.kind,_that.title,_that.body,_that.audience,_that.recipients,_that.readCount,_that.createdAt);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  BroadcastKind kind,  String title,  String body,  Audience audience,  int recipients,  int readCount,  DateTime createdAt)?  $default,) {final _that = this;
+switch (_that) {
+case _Broadcast() when $default != null:
+return $default(_that.id,_that.kind,_that.title,_that.body,_that.audience,_that.recipients,_that.readCount,_that.createdAt);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _Broadcast implements Broadcast {
+  const _Broadcast({required this.id, required this.kind, required this.title, required this.body, required this.audience, required this.recipients, required this.readCount, required this.createdAt});
+  factory _Broadcast.fromJson(Map<String, dynamic> json) => _$BroadcastFromJson(json);
+
+@override final  String id;
+@override final  BroadcastKind kind;
+@override final  String title;
+@override final  String body;
+@override final  Audience audience;
+@override final  int recipients;
+@override final  int readCount;
+@override final  DateTime createdAt;
+
+/// Create a copy of Broadcast
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$BroadcastCopyWith<_Broadcast> get copyWith => __$BroadcastCopyWithImpl<_Broadcast>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$BroadcastToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Broadcast&&(identical(other.id, id) || other.id == id)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.title, title) || other.title == title)&&(identical(other.body, body) || other.body == body)&&(identical(other.audience, audience) || other.audience == audience)&&(identical(other.recipients, recipients) || other.recipients == recipients)&&(identical(other.readCount, readCount) || other.readCount == readCount)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,id,kind,title,body,audience,recipients,readCount,createdAt);
+}
+
+@override
+String toString() {
+    return 'Broadcast(id: $id, kind: $kind, title: $title, body: $body, audience: $audience, recipients: $recipients, readCount: $readCount, createdAt: $createdAt)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$BroadcastCopyWith<$Res> implements $BroadcastCopyWith<$Res> {
+  factory _$BroadcastCopyWith(_Broadcast value, $Res Function(_Broadcast) _then) = __$BroadcastCopyWithImpl;
+@override @useResult
+$Res call({
+ String id, BroadcastKind kind, String title, String body, Audience audience, int recipients, int readCount, DateTime createdAt
+});
+
+
+@override $AudienceCopyWith<$Res> get audience;
+
+}
+/// @nodoc
+class __$BroadcastCopyWithImpl<$Res>
+    implements _$BroadcastCopyWith<$Res> {
+  __$BroadcastCopyWithImpl(this._self, this._then);
+
+  final _Broadcast _self;
+  final $Res Function(_Broadcast) _then;
+
+/// Create a copy of Broadcast
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? kind = null,Object? title = null,Object? body = null,Object? audience = null,Object? recipients = null,Object? readCount = null,Object? createdAt = null,}) {
+  return _then(_Broadcast(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
+as BroadcastKind,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,body: null == body ? _self.body : body // ignore: cast_nullable_to_non_nullable
+as String,audience: null == audience ? _self.audience : audience // ignore: cast_nullable_to_non_nullable
+as Audience,recipients: null == recipients ? _self.recipients : recipients // ignore: cast_nullable_to_non_nullable
+as int,readCount: null == readCount ? _self.readCount : readCount // ignore: cast_nullable_to_non_nullable
+as int,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as DateTime,
+  ));
+}
+
+/// Create a copy of Broadcast
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AudienceCopyWith<$Res> get audience {
+  
+  return $AudienceCopyWith<$Res>(_self.audience, (value) {
+    return _then(_self.copyWith(audience: value));
+  });
+}
+}
+
 // dart format on

@@ -456,6 +456,8 @@ class _ProductFormState extends ConsumerState<_ProductForm> {
             onChanged: (pictures) => setState(() => _pictures = pictures),
           ),
           ActionButton(label: shared.save, onPressed: _save),
+          if (_before != null && ref.may(StaffArea.offers))
+            NotifyButton(Routes.newBroadcast(product: _id)),
           if (_before != null)
             ActionButton(
               label: shared.delete,

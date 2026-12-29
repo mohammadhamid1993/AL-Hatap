@@ -100,6 +100,7 @@ const _$NotificationTypeEnumMap = {
   NotificationType.offer: 'offer',
   NotificationType.reminder: 'reminder',
   NotificationType.product: 'product',
+  NotificationType.service: 'service',
   NotificationType.test: 'test',
   NotificationType.message: 'message',
   NotificationType.extra: 'extra',

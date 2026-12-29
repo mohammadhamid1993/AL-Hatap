@@ -249,6 +249,9 @@ insert into admin_calls values
   ('withdraw_extra(gen_random_uuid())'),
   ('set_comments_open(false)'),
   ('send_message(gen_random_uuid(), ''xx'', ''xx'', ''all'')'),
+  ('preview_broadcast(''greeting'', ''{"to": "all"}'')'),
+  ('send_broadcast(gen_random_uuid(), ''greeting'', ''xx'', ''xx'', ''{"to": "all"}'')'),
+  ('list_broadcasts()'),
   ('save_customer_levels(''[]'')');
 select throws_ok('select ' || call, 'P0001', 'forbidden', 'customer denied: ' || call)
 from admin_calls;

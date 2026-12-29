@@ -16,6 +16,7 @@ enum AdminSection {
   customers('/customers', Icons.group_outlined, Icons.group),
   comments('/comments', Icons.forum_outlined, Icons.forum),
   offers('/offers', Icons.campaign_outlined, Icons.campaign),
+  broadcasts('/messages', Icons.send_outlined, Icons.send),
   reports('/reports', Icons.insert_chart_outlined, Icons.insert_chart),
   settings('/settings', Icons.settings_outlined, Icons.settings);
 
@@ -33,7 +34,7 @@ enum AdminSection {
     services || products || inventory => StaffArea.catalog,
     customers => StaffArea.customers,
     comments => StaffArea.comments,
-    offers => StaffArea.offers,
+    offers || broadcasts => StaffArea.offers,
     reports => StaffArea.reports,
   };
 
@@ -54,6 +55,7 @@ enum AdminSection {
       customers => l10n.customers,
       comments => l10n.comments,
       offers => l10n.offers,
+      broadcasts => l10n.broadcasts,
       reports => l10n.reports,
       settings => SharedL10n.of(context).settings,
     };

@@ -87,6 +87,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
   final _phone = TextEditingController();
   final _password = TextEditingController();
   late final _friend = TextEditingController(text: widget.friendCode);
+  bool _marketing = false;
 
   @override
   void dispose() {
@@ -110,7 +111,15 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
         );
     TextInput.finishAutofillContext();
     final friend = _friend.text.trim();
-    // The account exists by now, whatever becomes of the code.
+    // The account exists by now, whatever becomes of the rest.
+    if (_marketing && mounted) {
+      await runAction(
+        context,
+        () => ref
+            .read(customerRepositoryProvider)
+            .updateProfile(marketingOptIn: true),
+      );
+    }
     if (friend.isNotEmpty && mounted) {
       await runAction(context, () async {
         final problem = await ref
@@ -139,6 +148,13 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
             ltr: true,
             maxLength: 20,
           ),
+        CheckboxListTile(
+          contentPadding: EdgeInsets.zero,
+          controlAffinity: ListTileControlAffinity.leading,
+          title: Text(l10n.marketing),
+          value: _marketing,
+          onChanged: (value) => setState(() => _marketing = value!),
+        ),
         ActionButton(label: l10n.signUp, onPressed: _submit),
         TextButton(
           onPressed: () => context.go(Routes.privacy),

@@ -6,6 +6,8 @@ import 'features/access/access_gate.dart';
 import 'features/access/security_screen.dart';
 import 'features/bookings/booking_screen.dart';
 import 'features/bookings/bookings_screen.dart';
+import 'features/broadcasts/broadcast_editor.dart';
+import 'features/broadcasts/broadcasts_screen.dart';
 import 'features/comments/comments_screen.dart';
 import 'features/comments/reviews_screen.dart';
 import 'features/customers/customer_screen.dart';
@@ -15,7 +17,6 @@ import 'features/dashboard/alerts_screen.dart';
 import 'features/dashboard/dashboard_screen.dart';
 import 'features/inventory/inventory_screen.dart';
 import 'features/offers/coupons_screen.dart';
-import 'features/offers/message_screen.dart';
 import 'features/offers/offers_screen.dart';
 import 'features/orders/invoice_screen.dart';
 import 'features/orders/orders_screen.dart';
@@ -68,6 +69,7 @@ Widget _root(AdminSection section) => switch (section) {
   AdminSection.customers => const CustomersScreen(),
   AdminSection.comments => const CommentsScreen(),
   AdminSection.offers => const OffersScreen(),
+  AdminSection.broadcasts => const BroadcastsScreen(),
   AdminSection.reports => const ReportsScreen(),
   AdminSection.settings => const SettingsScreen(),
 };
@@ -102,20 +104,28 @@ List<GoRoute> _pages(AdminSection section) => switch (section) {
   ],
   AdminSection.comments => [_page('reviews', const ReviewsScreen())],
   AdminSection.offers => [
-    GoRoute(
-      path: 'message',
-      builder: (_, state) => MessageScreen(
-        // What was written to one person is not for the next.
-        key: ValueKey(state.uri.toString()),
-        customerId: state.uri.queryParameters['to'],
-      ),
-    ),
     _page('new', const OfferEditor()),
     _page('coupons', const CouponsScreen(), [
       _page('new', const CouponEditor()),
       _item((id) => CouponEditor(key: ValueKey(id), id: id)),
     ]),
     _item((id) => OfferEditor(key: ValueKey(id), id: id)),
+  ],
+  AdminSection.broadcasts => [
+    GoRoute(
+      path: 'new',
+      builder: (_, state) {
+        final begun = state.uri.queryParameters;
+        return BroadcastEditor(
+          // What was written to one person is not for the next.
+          key: ValueKey(state.uri.toString()),
+          customerId: begun['to'],
+          offerId: begun['offer'],
+          productId: begun['product'],
+          serviceId: begun['service'],
+        );
+      },
+    ),
   ],
   AdminSection.settings => [
     _page('centre', const CentreSettingsScreen()),
