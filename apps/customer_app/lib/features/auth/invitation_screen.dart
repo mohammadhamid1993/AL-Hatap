@@ -92,7 +92,7 @@ class _FormState extends ConsumerState<_Form> {
       if (!_form.currentState!.validate()) return;
       final auth = ref.read(authRepositoryProvider);
       final phone = widget.invitation.phone;
-      final captcha = await ref.read(captchaProvider)();
+      final captcha = await ref.read(captchaProvider)(context);
       if (widget.invitation.hasAccount) {
         await auth.signIn(phone, _password.text, captcha: captcha);
       } else {

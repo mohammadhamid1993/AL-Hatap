@@ -9,7 +9,7 @@ export 'src/connection_notice.dart';
 export 'src/csv.dart';
 export 'src/fields.dart';
 export 'src/formatting.dart';
-export 'src/links.dart';
+export 'src/links.dart' hide customerSite;
 export 'src/live_updates.dart';
 export 'src/not_found_screen.dart';
 export 'src/providers.dart';

@@ -18,6 +18,7 @@
   "errorUnexpected": "Something went wrong. Try again.",
   "retry": "Try again",
   "offlineNotice": "No connection. Showing the last data saved on this device.",
+  "captchaTitle": "One moment, checking you are not a robot",
   "cancel": "Cancel",
   "save": "Save",
   "delete": "Delete",

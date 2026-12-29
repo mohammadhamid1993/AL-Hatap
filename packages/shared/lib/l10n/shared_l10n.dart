@@ -203,6 +203,12 @@ abstract class SharedL10n {
   /// **'لا يوجد اتصال. تظهر آخر بيانات محفوظة على هذا الجهاز.'**
   String get offlineNotice;
 
+  /// No description provided for @captchaTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لحظة، نتأكد أنك لست روبوتًا'**
+  String get captchaTitle;
+
   /// No description provided for @cancel.
   ///
   /// In ar, this message translates to:

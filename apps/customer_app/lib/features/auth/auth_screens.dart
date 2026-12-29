@@ -34,7 +34,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
 
   Future<void> _submit() async {
     if (!_form.currentState!.validate()) return;
-    final captcha = await ref.read(captchaProvider)();
+    final captcha = await ref.read(captchaProvider)(context);
     await ref
         .read(authRepositoryProvider)
         .signIn(_phone.text, _password.text, captcha: captcha);
@@ -99,7 +99,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
 
   Future<void> _submit() async {
     if (!_form.currentState!.validate()) return;
-    final captcha = await ref.read(captchaProvider)();
+    final captcha = await ref.read(captchaProvider)(context);
     await ref
         .read(authRepositoryProvider)
         .signUp(
@@ -195,10 +195,11 @@ class _ResetPasswordScreenState extends ConsumerState<ResetPasswordScreen> {
       code: _code.text,
       password: _password.text,
     );
+    if (!mounted) return;
     await auth.signIn(
       _phone.text,
       _password.text,
-      captcha: await ref.read(captchaProvider)(),
+      captcha: await ref.read(captchaProvider)(context),
     );
     if (mounted) context.goInstead(Routes.account);
   }
@@ -323,7 +324,7 @@ class _ChangePasswordFormState extends ConsumerState<ChangePasswordForm> {
     if (!_form.currentState!.validate()) return;
     final messenger = ScaffoldMessenger.of(context);
     final l10n = CustomerL10n.of(context);
-    final captcha = await ref.read(captchaProvider)();
+    final captcha = await ref.read(captchaProvider)(context);
     await ref
         .read(authRepositoryProvider)
         .changePassword(

@@ -146,6 +146,9 @@ class SharedL10nAr extends SharedL10n {
       'لا يوجد اتصال. تظهر آخر بيانات محفوظة على هذا الجهاز.';
 
   @override
+  String get captchaTitle => 'لحظة، نتأكد أنك لست روبوتًا';
+
+  @override
   String get cancel => 'إلغاء';
 
   @override

@@ -150,6 +150,9 @@ class SharedL10nEn extends SharedL10n {
       'No connection. Showing the last data saved on this device.';
 
   @override
+  String get captchaTitle => 'One moment, checking you are not a robot';
+
+  @override
   String get cancel => 'Cancel';
 
   @override

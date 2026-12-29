@@ -1,2 +1,2 @@
 /// Shown to people. A test keeps it the same as in pubspec.yaml.
-const appVersion = '1.3.0';
+const appVersion = '1.3.1';

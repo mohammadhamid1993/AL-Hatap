@@ -85,7 +85,7 @@ class _SignInState extends ConsumerState<_SignIn> {
 
   Future<void> _submit() async {
     if (!_form.currentState!.validate()) return;
-    final captcha = await ref.read(captchaProvider)();
+    final captcha = await ref.read(captchaProvider)(context);
     await ref
         .read(authRepositoryProvider)
         .signIn(_phone.text, _password.text, captcha: captcha);

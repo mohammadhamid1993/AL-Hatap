@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:js_interop';
 import 'dart:js_interop_unsafe';
 
+import 'package:flutter/widgets.dart';
 import 'package:web/web.dart' as web;
 
 extension type _Turnstile._(JSObject _) implements JSObject {
@@ -28,7 +29,11 @@ Future<_Turnstile> _load() async {
 
 /// Cloudflare's proof that a person is asking. Shows something only when it
 /// has a question. Null when it cannot be reached; the server then refuses.
-Future<String?> askTurnstile(String siteKey, {required String language}) async {
+Future<String?> askTurnstile(
+  BuildContext context,
+  String siteKey, {
+  required String language,
+}) async {
   final container = web.HTMLDivElement();
   container.style
     ..position = 'fixed'

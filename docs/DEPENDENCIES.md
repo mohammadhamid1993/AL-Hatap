@@ -24,6 +24,7 @@
 | url_launcher / share_plus | راجع `pubspec.lock` | فتح واتساب والخرائط، ومشاركة الدعوات والتقارير |
 | pdf / printing / barcode | راجع `pubspec.lock` | الفاتورة، وسجل صيانة السيارة في تطبيق الزبائن، ورمز QR للتحقق الثنائي |
 | http / uuid / crypto | راجع `pubspec.lock` | طلبات الشبكة وأرقام منع التكرار |
+| webview_flutter | 4.14.1 | نافذة تحقق Turnstile على Android وiOS فقط، إذ لا توجد له مكتبة أصلية |
 | onesignal_flutter | 5.9.1 | الإشعارات على Android وiOS. الويب يستخدم سكربت OneSignal عبر `package:web` |
 
 لم تُستخدم `flutter_image_compress` لأن `image_picker` يضغط الصور، ولا `drift` لأن طابور المخزون قائمة صغيرة تكفيها `shared_preferences`، ومنع التكرار يتم في الخادم.

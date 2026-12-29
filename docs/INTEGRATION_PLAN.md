@@ -113,7 +113,7 @@ select vault.create_secret('<PUSH_SECRET>', 'push_secret');
 2. ضع **Site Key** في GitHub كمتغير باسم `TURNSTILE_SITE_KEY`، ثم شغّل Deploy web.
 3. في Supabase ← Authentication ← Attack Protection، فعّل Captcha واختر Turnstile، وضع **Secret Key** هناك فقط.
 
-يعمل على الويب وحده. يرفض Supabase حينها الدخول من تطبيقي Android وiOS لأنهما لا يرسلان الرمز، فعطّله أو أضف التحقق إليهما قبل نشرهما في المتاجر.
+يعرض تطبيقا Android وiOS التحقق في نافذة صغيرة عند الدخول، بعنوان موقع الزبائن، لأن Turnstile لا يوفّر مكتبة أصلية. ابنِهما بالمفتاح `TURNSTILE_SITE_KEY` نفسه، وإلا يرفض Supabase الدخول منهما.
 
 ## 5. متاجر التطبيقات — المرحلة 9
 
