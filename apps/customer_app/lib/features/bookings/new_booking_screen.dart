@@ -164,18 +164,13 @@ class _FormState extends ConsumerState<_Form> {
     final settings = ref.watch(bookingSettingsProvider).requireValue;
     final hours = ref.watch(businessHoursProvider).requireValue;
     final rewards = ref.watch(loyaltyProvider).value?.availableRewards ?? 0;
-    final lastVehicle = ref
-        .watch(bookingsProvider)
-        .value
-        ?.map((b) => b.vehicle?.id)
-        .nonNulls
-        .firstOrNull;
+    final shownCar = ref.watch(shownCarProvider)?.id;
 
     final chosen = services.where((s) => _services.contains(s.id)).toList();
     final choosing = _choosing || chosen.isEmpty;
     final vehicleId = [
       _vehicleId,
-      lastVehicle,
+      shownCar,
       vehicles.firstOrNull?.id,
     ].where((id) => vehicles.any((v) => v.id == id)).firstOrNull;
     // One the centre stopped offering is not among them.

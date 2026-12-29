@@ -1132,4 +1132,81 @@ class CustomerL10nEn extends CustomerL10n {
   @override
   String get couponCheckTotal =>
       'Coupon applied. Check the total, then send the order.';
+
+  @override
+  String get carHello => 'Welcome';
+
+  @override
+  String get carNoneTitle => 'Add your car';
+
+  @override
+  String get carNoneMessage => 'See what fits it and when its oil is due';
+
+  @override
+  String get carAddMine => 'Add my car';
+
+  @override
+  String get carAddOther => 'Add another car';
+
+  @override
+  String get carAddPhoto => 'Add a photo';
+
+  @override
+  String get carSwitch => 'Switch';
+
+  @override
+  String get carPlateCountry => 'IRAQ';
+
+  @override
+  String get carLastVisit => 'Last visit';
+
+  @override
+  String get carNoVisit => 'No visit yet';
+
+  @override
+  String get carNextOil => 'Next oil change';
+
+  @override
+  String get carNoOil => 'After the first change';
+
+  @override
+  String get carHistory => 'History';
+
+  @override
+  String carServices(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count services',
+      one: '1 service',
+      zero: 'Nothing yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get carFits => 'Right for your car';
+
+  @override
+  String get carOilSoon => 'Due soon';
+
+  @override
+  String get carOilLate => 'Overdue';
+
+  @override
+  String carMine(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'My cars: $count',
+      one: 'My car',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get carBookThis => 'Book for this car';
+
+  @override
+  String get carNoPhoto => 'No photo yet';
 }

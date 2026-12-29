@@ -41,6 +41,7 @@ class PageFrame extends StatelessWidget {
     this.returnToTop,
     this.showsEmblem = false,
     this.hero,
+    this.heroAspectRatio = 1.12,
     this.bottom,
     super.key,
   });
@@ -65,6 +66,9 @@ class PageFrame extends StatelessWidget {
   /// A picture between the heading and the content.
   final Widget? hero;
 
+  /// Of [hero] where it takes the whole width.
+  final double heroAspectRatio;
+
   /// What the page is for, always in reach below the content.
   final Widget? bottom;
 
@@ -87,7 +91,7 @@ class PageFrame extends StatelessWidget {
           child: _UnderPicture(
             band: (shown) => _Band(
               title: title,
-              titleShown: showsEmblem ? 1 : shown,
+              titleShown: shown,
               showsEmblem: showsEmblem,
               onEmblem: returnToTop?.call,
               actions: actions,
@@ -99,7 +103,7 @@ class PageFrame extends StatelessWidget {
                     context,
                     children,
                     top: AspectRatio(
-                      aspectRatio: 1.12,
+                      aspectRatio: heroAspectRatio,
                       child: _Picture(sheet: sheet, child: hero),
                     ),
                   ),

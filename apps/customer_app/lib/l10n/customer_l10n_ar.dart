@@ -1146,4 +1146,85 @@ class CustomerL10nAr extends CustomerL10n {
 
   @override
   String get couponCheckTotal => 'طُبّق الكوبون. راجع المجموع ثم أرسل الطلب.';
+
+  @override
+  String get carHello => 'أهلًا بك';
+
+  @override
+  String get carNoneTitle => 'أضف سيارتك';
+
+  @override
+  String get carNoneMessage => 'لنعرض لك ما يناسبها ونذكّرك بموعد الزيت';
+
+  @override
+  String get carAddMine => 'إضافة سيارتي';
+
+  @override
+  String get carAddOther => 'إضافة سيارة أخرى';
+
+  @override
+  String get carAddPhoto => 'إضافة صورة';
+
+  @override
+  String get carSwitch => 'تبديل';
+
+  @override
+  String get carPlateCountry => 'العراق';
+
+  @override
+  String get carLastVisit => 'آخر زيارة';
+
+  @override
+  String get carNoVisit => 'لا توجد زيارة بعد';
+
+  @override
+  String get carNextOil => 'الزيت القادم';
+
+  @override
+  String get carNoOil => 'بعد أول تبديل';
+
+  @override
+  String get carHistory => 'السجل';
+
+  @override
+  String carServices(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count خدمة',
+      few: '$count خدمات',
+      two: 'خدمتان',
+      one: 'خدمة واحدة',
+      zero: 'لا خدمات بعد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get carFits => 'مناسب لسيارتك';
+
+  @override
+  String get carOilSoon => 'حان موعده قريبًا';
+
+  @override
+  String get carOilLate => 'فات موعده';
+
+  @override
+  String carMine(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'سياراتي: $count سيارة',
+      few: 'سياراتي: $count سيارات',
+      two: 'سياراتي: سيارتان',
+      one: 'سيارتي',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get carBookThis => 'احجز لهذه السيارة';
+
+  @override
+  String get carNoPhoto => 'لم تُضف صورة بعد';
 }

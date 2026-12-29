@@ -39,6 +39,56 @@ FutureProvider<List<T>> _mine<T>(
 final vehiclesProvider = _mine(
   (ref, id) => ref.watch(customerRepositoryProvider).vehicles(id),
 );
+
+/// The car someone picked to look at, kept on this device.
+final chosenCarProvider = NotifierProvider<ChosenCarController, String?>(
+  ChosenCarController.new,
+);
+
+class ChosenCarController extends Notifier<String?> {
+  static const _key = 'home.car';
+
+  @override
+  String? build() {
+    // One just added is the one they want to see.
+    ref.listen(vehiclesProvider, (before, now) {
+      final known = before?.value?.map((car) => car.id).toSet();
+      final added = [
+        if (known != null)
+          for (final car in now.value ?? const <Vehicle>[])
+            if (!known.contains(car.id)) car.id,
+      ];
+      if (added.length == 1) choose(added.single);
+    });
+    return ref.watch(keyValueStoreProvider).getString(_key);
+  }
+
+  void choose(String id) {
+    if (id == state) return;
+    state = id;
+    // Lasts until the app is closed when it cannot be saved.
+    ref.read(keyValueStoreProvider).setString(_key, id).ignore();
+  }
+}
+
+/// The car the app is about: the one picked, or else the one that came to the
+/// centre last. Null without cars, and until that is known.
+final shownCarProvider = Provider<Vehicle?>((ref) {
+  final cars = ref.watch(vehiclesProvider).value ?? const [];
+  Vehicle? find(String? id) => cars.where((car) => car.id == id).firstOrNull;
+  // Watched even with one car, to notice the second.
+  final chosen = find(ref.watch(chosenCarProvider));
+  if (cars.length < 2) return cars.firstOrNull;
+  if (chosen != null) return chosen;
+  final bookings = ref.watch(bookingsProvider);
+  if (bookings.isLoading && !bookings.hasValue) return null;
+  return bookings.value
+          ?.map((booking) => find(booking.vehicle?.id))
+          .nonNulls
+          .firstOrNull ??
+      cars.first;
+});
+
 final bookingsProvider = _mine(
   (ref, id) => ref.watch(bookingRepositoryProvider).mine(id),
 );

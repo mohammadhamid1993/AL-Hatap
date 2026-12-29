@@ -1948,6 +1948,126 @@ abstract class CustomerL10n {
   /// In ar, this message translates to:
   /// **'طُبّق الكوبون. راجع المجموع ثم أرسل الطلب.'**
   String get couponCheckTotal;
+
+  /// No description provided for @carHello.
+  ///
+  /// In ar, this message translates to:
+  /// **'أهلًا بك'**
+  String get carHello;
+
+  /// No description provided for @carNoneTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف سيارتك'**
+  String get carNoneTitle;
+
+  /// No description provided for @carNoneMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'لنعرض لك ما يناسبها ونذكّرك بموعد الزيت'**
+  String get carNoneMessage;
+
+  /// No description provided for @carAddMine.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة سيارتي'**
+  String get carAddMine;
+
+  /// No description provided for @carAddOther.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة سيارة أخرى'**
+  String get carAddOther;
+
+  /// No description provided for @carAddPhoto.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة صورة'**
+  String get carAddPhoto;
+
+  /// No description provided for @carSwitch.
+  ///
+  /// In ar, this message translates to:
+  /// **'تبديل'**
+  String get carSwitch;
+
+  /// No description provided for @carPlateCountry.
+  ///
+  /// In ar, this message translates to:
+  /// **'العراق'**
+  String get carPlateCountry;
+
+  /// No description provided for @carLastVisit.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر زيارة'**
+  String get carLastVisit;
+
+  /// No description provided for @carNoVisit.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد زيارة بعد'**
+  String get carNoVisit;
+
+  /// No description provided for @carNextOil.
+  ///
+  /// In ar, this message translates to:
+  /// **'الزيت القادم'**
+  String get carNextOil;
+
+  /// No description provided for @carNoOil.
+  ///
+  /// In ar, this message translates to:
+  /// **'بعد أول تبديل'**
+  String get carNoOil;
+
+  /// No description provided for @carHistory.
+  ///
+  /// In ar, this message translates to:
+  /// **'السجل'**
+  String get carHistory;
+
+  /// No description provided for @carServices.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{لا خدمات بعد} =1{خدمة واحدة} =2{خدمتان} few{{count} خدمات} other{{count} خدمة}}'**
+  String carServices(int count);
+
+  /// No description provided for @carFits.
+  ///
+  /// In ar, this message translates to:
+  /// **'مناسب لسيارتك'**
+  String get carFits;
+
+  /// No description provided for @carOilSoon.
+  ///
+  /// In ar, this message translates to:
+  /// **'حان موعده قريبًا'**
+  String get carOilSoon;
+
+  /// No description provided for @carOilLate.
+  ///
+  /// In ar, this message translates to:
+  /// **'فات موعده'**
+  String get carOilLate;
+
+  /// No description provided for @carMine.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{سيارتي} =2{سياراتي: سيارتان} few{سياراتي: {count} سيارات} other{سياراتي: {count} سيارة}}'**
+  String carMine(int count);
+
+  /// No description provided for @carBookThis.
+  ///
+  /// In ar, this message translates to:
+  /// **'احجز لهذه السيارة'**
+  String get carBookThis;
+
+  /// No description provided for @carNoPhoto.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تُضف صورة بعد'**
+  String get carNoPhoto;
 }
 
 class _CustomerL10nDelegate extends LocalizationsDelegate<CustomerL10n> {

@@ -23,13 +23,6 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
   String? _categoryId;
   String? _vehicleId;
 
-  /// The one that came to the centre last, or else the first one added.
-  Vehicle? _carToFit(List<Vehicle> vehicles) {
-    final last = ref.watch(bookingsProvider).value?.firstOrNull?.vehicle?.id;
-    return vehicles.where((v) => v.id == last).firstOrNull ??
-        vehicles.firstOrNull;
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = CustomerL10n.of(context);
@@ -41,8 +34,13 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
     ];
     // Whoever has not asked for anything in particular first sees what was
     // made for their car.
-    final mine = _text.isEmpty && _categoryId == null && _vehicleId == null
-        ? _carToFit(vehicles)
+    final shown = ref.watch(shownCarProvider);
+    final mine =
+        _text.isEmpty &&
+            _categoryId == null &&
+            _vehicleId == null &&
+            shown?.makeId != null
+        ? shown
         : null;
     final fitting = mine == null
         ? const <Product>[]

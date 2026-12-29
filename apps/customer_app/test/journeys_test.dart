@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:core/core.dart';
 import 'package:customer_app/features/home/offer_slides.dart';
+import 'package:customer_app/features/home/oil_card.dart';
 import 'package:customer_app/features/store/cart_screen.dart';
 import 'package:customer_app/install/install_prompt.dart';
 import 'package:customer_app/install/install_service.dart';
@@ -506,7 +507,8 @@ void main() {
       ..userId = 'user'
       ..reminders = [reminder(dueIn: 5)];
     await tester.pumpApp(server);
-    await tester.scrollTo(find.text('بقيت 5 أيام'));
+    await tester.scrollTo(find.byType(OilCard));
+    expect(find.text('بقيت 5 أيام'), findsWidgets);
     final bar = tester.widget<LinearProgressIndicator>(
       find.byType(LinearProgressIndicator),
     );

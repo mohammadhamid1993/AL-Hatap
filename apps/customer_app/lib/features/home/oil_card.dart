@@ -149,7 +149,7 @@ class OilCard extends StatelessWidget {
               child: Text(l10n.bookNow),
             ),
             OutlinedButton.icon(
-              onPressed: () => _edit(context),
+              onPressed: () => editOilReminder(context, reminder),
               icon: const Icon(Icons.edit_calendar_outlined),
               label: Text(l10n.oilEdit),
             ),
@@ -158,16 +158,17 @@ class OilCard extends StatelessWidget {
       ],
     );
   }
-
-  Future<void> _edit(BuildContext context) => showModalBottomSheet<void>(
-    context: context,
-    useRootNavigator: true,
-    useSafeArea: true,
-    isScrollControlled: true,
-    showDragHandle: true,
-    builder: (_) => _OilEditor(reminder),
-  );
 }
+
+Future<void> editOilReminder(BuildContext context, OilReminder reminder) =>
+    showModalBottomSheet<void>(
+      context: context,
+      useRootNavigator: true,
+      useSafeArea: true,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (_) => _OilEditor(reminder),
+    );
 
 class _OilEditor extends ConsumerStatefulWidget {
   const _OilEditor(this.reminder);

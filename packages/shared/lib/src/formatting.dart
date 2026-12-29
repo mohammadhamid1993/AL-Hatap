@@ -50,6 +50,14 @@ extension Formatting on BuildContext {
   /// A calendar day with its year.
   String formatShortDay(DateTime local) => _dates('d MMMM y', local);
 
+  /// A day of this year without the year, any other with it.
+  String formatPastDay(DateTime instant) {
+    final day = baghdadTime(instant);
+    return day.year == baghdadToday().year
+        ? _dates('d MMMM', day)
+        : formatShortDay(day);
+  }
+
   /// Only the month's name.
   String formatMonthName(DateTime local) => _dates('MMMM', local);
 

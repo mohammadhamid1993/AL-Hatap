@@ -57,9 +57,12 @@ class NothingHere extends StatelessWidget {
 }
 
 class ServiceCard extends ConsumerWidget {
-  const ServiceCard(this.service, {super.key});
+  const ServiceCard(this.service, {this.note, super.key});
 
   final CarService service;
+
+  /// Instead of how long it takes.
+  final String? note;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => _PictureCard(
@@ -73,7 +76,7 @@ class ServiceCard extends ConsumerWidget {
       isStarting: service.priceIsStarting,
     ),
     endsAt: service.discountEndsAt,
-    note: SharedL10n.of(context).minutes(service.durationMinutes),
+    note: note ?? SharedL10n.of(context).minutes(service.durationMinutes),
     corner: LikeButton.service(service.id),
     likes: service.likesCount,
     comments: service.commentsCount,

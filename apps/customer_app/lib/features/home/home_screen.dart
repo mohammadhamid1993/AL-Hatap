@@ -14,6 +14,7 @@ import '../../widgets/common.dart';
 import '../account/about_screen.dart';
 import '../bookings/booking_actions.dart';
 import '../reviews/review_card.dart';
+import 'my_car.dart';
 import 'offer_slides.dart';
 import 'oil_card.dart';
 
@@ -37,7 +38,9 @@ class HomeScreen extends ConsumerWidget {
       title: SharedL10n.of(context).centerName,
       showsEmblem: true,
       returnToTop: ref.watch(homeTopProvider),
-      hero: const _Welcome(),
+      hero: const CarStage(),
+      // Room for the name and the plate under the car.
+      heroAspectRatio: 1,
       onRefresh: () async {
         ref
           ..invalidate(offersProvider)
@@ -46,6 +49,9 @@ class HomeScreen extends ConsumerWidget {
           ..invalidate(loyaltyProvider)
           ..invalidate(oilRemindersProvider)
           ..invalidate(bookingsProvider)
+          ..invalidate(vehiclesProvider)
+          ..invalidate(serviceRecordsProvider)
+          ..invalidate(productListProvider)
           ..invalidate(notificationsProvider);
         await ref.read(servicesProvider.future);
       },
@@ -68,8 +74,10 @@ class HomeScreen extends ConsumerWidget {
         ),
       ],
       children: [
+        const CarFacts(),
         const OpeningSuggestion(),
         const NextVisit(),
+        const CarFits(),
         const _Categories(),
         const _LoyaltyBoard(),
         const ReviewReminder(),
@@ -118,18 +126,6 @@ class HomeScreen extends ConsumerWidget {
       ],
     );
   }
-}
-
-/// The picture that opens the app.
-class _Welcome extends StatelessWidget {
-  const _Welcome();
-
-  @override
-  Widget build(BuildContext context) => Image.asset(
-    'images/hero.webp',
-    fit: BoxFit.cover,
-    excludeFromSemantics: true,
-  );
 }
 
 /// The kinds of service, each with a picture of its first one, leaning

@@ -623,5 +623,39 @@
   "levelReached": "وصلت إليه",
   "sounds": "الأصوات",
   "soundsHint": "عند إرسال حجز أو طلب، والإعجاب، وتقدّم عدّاد الولاء",
-  "couponCheckTotal": "طُبّق الكوبون. راجع المجموع ثم أرسل الطلب."
+  "couponCheckTotal": "طُبّق الكوبون. راجع المجموع ثم أرسل الطلب.",
+  "carHello": "أهلًا بك",
+  "carNoneTitle": "أضف سيارتك",
+  "carNoneMessage": "لنعرض لك ما يناسبها ونذكّرك بموعد الزيت",
+  "carAddMine": "إضافة سيارتي",
+  "carAddOther": "إضافة سيارة أخرى",
+  "carAddPhoto": "إضافة صورة",
+  "carSwitch": "تبديل",
+  "carPlateCountry": "العراق",
+  "carLastVisit": "آخر زيارة",
+  "carNoVisit": "لا توجد زيارة بعد",
+  "carNextOil": "الزيت القادم",
+  "carNoOil": "بعد أول تبديل",
+  "carHistory": "السجل",
+  "carServices": "{count, plural, =0{لا خدمات بعد} =1{خدمة واحدة} =2{خدمتان} few{{count} خدمات} other{{count} خدمة}}",
+  "@carServices": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "carFits": "مناسب لسيارتك",
+  "carOilSoon": "حان موعده قريبًا",
+  "carOilLate": "فات موعده",
+  "carMine": "{count, plural, =1{سيارتي} =2{سياراتي: سيارتان} few{سياراتي: {count} سيارات} other{سياراتي: {count} سيارة}}",
+  "@carMine": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "carBookThis": "احجز لهذه السيارة",
+  "carNoPhoto": "لم تُضف صورة بعد"
 }
