@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:design_system/design_system.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -20,21 +18,7 @@ class SearchScreen extends ConsumerStatefulWidget {
 }
 
 class _SearchScreenState extends ConsumerState<SearchScreen> {
-  Timer? _typing;
   String _text = '';
-
-  @override
-  void dispose() {
-    _typing?.cancel();
-    super.dispose();
-  }
-
-  void _onChanged(String text) {
-    _typing?.cancel();
-    _typing = Timer(const Duration(milliseconds: 400), () {
-      if (mounted) setState(() => _text = text.trim());
-    });
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -42,14 +26,10 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     return PageFrame(
       title: SharedL10n.of(context).search,
       children: [
-        TextField(
+        SearchField(
+          label: l10n.searchAll,
           autofocus: true,
-          onChanged: _onChanged,
-          textInputAction: TextInputAction.search,
-          decoration: InputDecoration(
-            hintText: l10n.searchAll,
-            prefixIcon: const Icon(Icons.search),
-          ),
+          onChanged: (text) => setState(() => _text = text),
         ),
         if (_text.isNotEmpty) _Results(_text),
       ],
@@ -65,10 +45,10 @@ class _Results extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = CustomerL10n.of(context);
-    final wanted = _plain(text);
+    final wanted = plainText(text);
     final services = [
       for (final service in ref.watch(servicesProvider).value ?? <CarService>[])
-        if (_plain('${service.nameAr} ${service.nameEn ?? ''}')
+        if (plainText('${service.nameAr} ${service.nameEn ?? ''}')
             .contains(wanted))
           service,
     ];
@@ -122,11 +102,3 @@ class _Results extends ConsumerWidget {
     );
   }
 }
-
-/// Without the differences people do not type.
-String _plain(String text) => text
-    .toLowerCase()
-    .replaceAll(RegExp('[أإآ]'), 'ا')
-    .replaceAll('ة', 'ه')
-    .replaceAll('ى', 'ي')
-    .replaceAll(RegExp('[\u064B-\u0652]'), '');

@@ -430,6 +430,24 @@ abstract class SharedL10n {
   /// In ar, this message translates to:
   /// **'بحث'**
   String get search;
+
+  /// No description provided for @unsavedTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تُحفظ التعديلات'**
+  String get unsavedTitle;
+
+  /// No description provided for @unsavedMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'إذا خرجت الآن فستفقد ما كتبته في هذه الصفحة.'**
+  String get unsavedMessage;
+
+  /// No description provided for @unsavedLeave.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخروج دون حفظ'**
+  String get unsavedLeave;
 }
 
 class _SharedL10nDelegate extends LocalizationsDelegate<SharedL10n> {

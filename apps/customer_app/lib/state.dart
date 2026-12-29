@@ -24,11 +24,16 @@ final profileProvider = FutureProvider<Profile?>((ref) async {
   return ref.watch(customerRepositoryProvider).profile();
 });
 
+/// Only whose profile it is, so that a new name or picture loads nothing else
+/// again.
+Future<String?> _myId(Ref ref) =>
+    ref.watch(profileProvider.selectAsync((profile) => profile?.id));
+
 FutureProvider<List<T>> _mine<T>(
   Future<List<T>> Function(Ref ref, String profileId) load,
 ) => FutureProvider<List<T>>((ref) async {
-  final profile = await ref.watch(profileProvider.future);
-  return profile == null ? const [] : load(ref, profile.id);
+  final id = await _myId(ref);
+  return id == null ? const [] : load(ref, id);
 });
 
 final vehiclesProvider = _mine(
@@ -75,8 +80,8 @@ abstract class _LikesController extends AsyncNotifier<List<String>> {
 
   @override
   Future<List<String>> build() async {
-    final profile = await ref.watch(profileProvider.future);
-    return profile == null ? const [] : load(profile.id);
+    final id = await _myId(ref);
+    return id == null ? const [] : load(id);
   }
 
   /// Shows at once and goes back if the server refuses.
@@ -123,21 +128,19 @@ final favoriteProductsProvider = FutureProvider<List<Product>>((ref) async {
 });
 
 final loyaltyProvider = FutureProvider<LoyaltyStatus?>((ref) async {
-  final profile = await ref.watch(profileProvider.future);
-  return profile == null
-      ? null
-      : ref.watch(customerRepositoryProvider).loyalty(profile.id);
+  final id = await _myId(ref);
+  return id == null ? null : ref.watch(customerRepositoryProvider).loyalty(id);
 });
 
 /// Finished work, of one car or of all when the id is null.
 final serviceRecordsProvider = FutureProvider.autoDispose
     .family<List<ServiceRecord>, String?>((ref, vehicleId) async {
-      final profile = await ref.watch(profileProvider.future);
-      return profile == null
+      final id = await _myId(ref);
+      return id == null
           ? const []
           : ref
                 .watch(customerRepositoryProvider)
-                .serviceRecords(profile.id, vehicleId: vehicleId);
+                .serviceRecords(id, vehicleId: vehicleId);
     });
 
 final vehiclePhotoProvider = FutureProvider.autoDispose.family<String, String>(
@@ -248,8 +251,8 @@ final rescheduleSlotsProvider = FutureProvider.autoDispose
     );
 
 final couponsProvider = FutureProvider<List<PersonalCoupon>>((ref) async {
-  final profile = await ref.watch(profileProvider.future);
-  return profile == null
+  final id = await _myId(ref);
+  return id == null
       ? const []
       : ref.watch(customerRepositoryProvider).coupons();
 });
@@ -390,6 +393,17 @@ final quoteProvider = FutureProvider.autoDispose.family<Quote, QuoteKey>((
       );
 });
 
+/// What an invitation adds from earlier visits to the centre.
+final linkedHistory = <ProviderOrFamily>[
+  profileProvider,
+  loyaltyProvider,
+  vehiclesProvider,
+  serviceRecordsProvider,
+  bookingsProvider,
+  oilRemindersProvider,
+  couponsProvider,
+];
+
 /// What to load again when a table changes on the server.
 final liveTables = <String, List<ProviderOrFamily>>{
   'bookings': [
@@ -402,7 +416,8 @@ final liveTables = <String, List<ProviderOrFamily>>{
   'comments': [commentsProvider],
   'orders': [ordersProvider],
   'notifications': [notificationsProvider],
-  'service_records': [serviceRecordsProvider],
+  // The profile counts the visits, which decide the level.
+  'service_records': [serviceRecordsProvider, profileProvider],
   'loyalty_accounts': [loyaltyProvider],
   'loyalty_rewards': [loyaltyProvider],
   'oil_reminders': [oilRemindersProvider],

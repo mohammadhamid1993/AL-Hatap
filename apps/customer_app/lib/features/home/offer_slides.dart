@@ -67,7 +67,9 @@ class _OfferSlidesState extends State<OfferSlides> {
           TickerMode.valuesOf(context).enabled &&
           _pages.hasClients &&
           !_pages.position.isScrollingNotifier.value;
-      idle ? _go(_index + 1) : _restart();
+      if (idle) _go(_index + 1);
+      // Also after a turn that somebody pulled back.
+      _restart();
     });
   }
 

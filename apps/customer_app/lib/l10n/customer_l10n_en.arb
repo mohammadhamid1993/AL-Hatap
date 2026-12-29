@@ -307,5 +307,6 @@
   "levelHere": "You are here",
   "levelReached": "Reached",
   "sounds": "Sounds",
-  "soundsHint": "When a booking or an order is sent, on likes, and as the loyalty gauge moves up"
+  "soundsHint": "When a booking or an order is sent, on likes, and as the loyalty gauge moves up",
+  "couponCheckTotal": "Coupon applied. Check the total, then send the order."
 }

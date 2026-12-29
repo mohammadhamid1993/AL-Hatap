@@ -1143,4 +1143,7 @@ class CustomerL10nAr extends CustomerL10n {
   @override
   String get soundsHint =>
       'عند إرسال حجز أو طلب، والإعجاب، وتقدّم عدّاد الولاء';
+
+  @override
+  String get couponCheckTotal => 'طُبّق الكوبون. راجع المجموع ثم أرسل الطلب.';
 }

@@ -93,8 +93,12 @@ class _FormState extends ConsumerState<_Form> {
     super.dispose();
   }
 
-  Future<void> _send(String vehicleId, DateTime slot, bool useReward) async {
-    final services = _services.toList()..sort();
+  Future<void> _send(
+    List<String> services,
+    String vehicleId,
+    DateTime slot,
+    bool useReward,
+  ) async {
     final note = _note.text.trim();
     final String id;
     try {
@@ -168,12 +172,15 @@ class _FormState extends ConsumerState<_Form> {
         .firstOrNull;
 
     final chosen = services.where((s) => _services.contains(s.id)).toList();
+    final choosing = _choosing || chosen.isEmpty;
     final vehicleId = [
       _vehicleId,
       lastVehicle,
       vehicles.firstOrNull?.id,
     ].where((id) => vehicles.any((v) => v.id == id)).firstOrNull;
-    final key = (chosen.map((s) => s.id).toList()..sort()).join(',');
+    // One the centre stopped offering is not among them.
+    final ids = chosen.map((s) => s.id).toList()..sort();
+    final key = ids.join(',');
     final nearest = nextSlotsProvider(key);
     final slot =
         _slot ??
@@ -213,7 +220,7 @@ class _FormState extends ConsumerState<_Form> {
             label: l10n.sendBooking,
             icon: Icons.event_available,
             onPressed: missing == null
-                ? () => _send(vehicleId!, slot!, useReward)
+                ? () => _send(ids, vehicleId!, slot!, useReward)
                 : null,
           ),
         ],
@@ -221,7 +228,7 @@ class _FormState extends ConsumerState<_Form> {
       children: [
         SectionTitle(l10n.chooseServices),
         if (services.isEmpty) Text(l10n.servicesEmptyMessage),
-        for (final service in _choosing ? services : chosen)
+        for (final service in choosing ? services : chosen)
           Padding(
             padding: const EdgeInsets.only(bottom: Spacing.sm),
             child: _ServiceChoice(
@@ -230,7 +237,7 @@ class _FormState extends ConsumerState<_Form> {
               onChanged: (selected) => _choose(service.id, selected: selected),
             ),
           ),
-        if (!_choosing)
+        if (!choosing)
           Align(
             alignment: AlignmentDirectional.centerStart,
             child: TextButton.icon(
@@ -259,15 +266,27 @@ class _FormState extends ConsumerState<_Form> {
           ],
         ),
         if (chosen.isNotEmpty) ...[
-          if (_otherTime)
+          if (_otherTime) ...[
             DayAndTime(
               settings: settings,
               hours: hours,
               slotsOf: (day) => slotsProvider((day: day, services: key)),
               selected: slot,
               onSelected: (slot) => setState(() => _slot = slot),
-            )
-          else ...[
+            ),
+            const SizedBox(height: Spacing.sm),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                onPressed: () => setState(() {
+                  _otherTime = false;
+                  _slot = null;
+                }),
+                icon: const Icon(Icons.bolt),
+                label: Text(l10n.nearestTimes),
+              ),
+            ),
+          ] else ...[
             SectionTitle(l10n.nearestTimes),
             AsyncView(
               value: ref.watch(nearest),

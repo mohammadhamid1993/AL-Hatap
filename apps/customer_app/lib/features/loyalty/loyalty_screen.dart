@@ -154,10 +154,7 @@ class _InvitationCardState extends ConsumerState<_InvitationCard> {
         .redeemInvitation(_code.text);
     if (problem != null) throw RejectedFailure(problem);
     _code.clear();
-    ref
-      ..invalidate(loyaltyProvider)
-      ..invalidate(vehiclesProvider)
-      ..invalidate(serviceRecordsProvider);
+    linkedHistory.forEach(ref.invalidate);
     messenger.showSnackBar(SnackBar(content: Text(linked)));
   }
 

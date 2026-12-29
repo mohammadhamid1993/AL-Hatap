@@ -23,6 +23,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
   final _form = GlobalKey<FormState>();
   final _phone = TextEditingController();
   final _password = TextEditingController();
+  final _button = GlobalKey<ActionButtonState>();
 
   @override
   void dispose() {
@@ -52,9 +53,9 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
         PhoneField(controller: _phone),
         PasswordField(
           controller: _password,
-          onSubmitted: () => runAction(context, _submit),
+          onSubmitted: () => _button.currentState?.run(),
         ),
-        ActionButton(label: shared.signIn, onPressed: _submit),
+        ActionButton(key: _button, label: shared.signIn, onPressed: _submit),
         TextButton(
           onPressed: () => context.goInstead(Routes.signUp(widget.from)),
           child: Text(l10n.noAccount),

@@ -651,18 +651,22 @@ class LikeButton extends ConsumerWidget {
       );
       return;
     }
+    // This button is gone once the list of liked products leaves it out.
+    final container = ProviderScope.containerOf(context, listen: false);
     final likes = _isProduct ? favoritesProvider : likedServicesProvider;
     if (!(ref.read(likes).value?.contains(id) ?? false)) {
       ref.read(soundsProvider.notifier).play(AppSound.like);
     }
     runAction(context, () async {
       if (_isProduct) {
-        await ref.read(favoritesProvider.notifier).toggle(id);
+        await container.read(favoritesProvider.notifier).toggle(id);
       } else {
-        await ref.read(likedServicesProvider.notifier).toggle(id);
+        await container.read(likedServicesProvider.notifier).toggle(id);
       }
       // The number of likes comes from the server.
-      liveTables[_isProduct ? 'products' : 'services']!.forEach(ref.invalidate);
+      liveTables[_isProduct ? 'products' : 'services']!.forEach(
+        container.invalidate,
+      );
     });
   }
 

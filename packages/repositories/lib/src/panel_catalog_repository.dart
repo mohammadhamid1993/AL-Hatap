@@ -107,7 +107,7 @@ class PanelCatalogRepository {
   /// Fails with `in_use` once it was booked; it can still be hidden.
   Future<void> deleteService(CarService service) => guard(() async {
     await _client.from('services').delete().eq('id', service.id);
-    await _removeFiles(service.images);
+    await _removeFiles([for (final image in service.images) image.storagePath]);
   });
 
   // Products ------------------------------------------------------------------
@@ -189,7 +189,7 @@ class PanelCatalogRepository {
   /// Fails with `in_use` once it was ordered; it can still be hidden.
   Future<void> deleteProduct(Product product) => guard(() async {
     await _client.from('products').delete().eq('id', product.id);
-    await _removeFiles(product.images);
+    await _removeFiles([for (final image in product.images) image.storagePath]);
   });
 
   // The id is chosen here, so a retry after a lost answer cannot add it twice.
@@ -207,16 +207,25 @@ class PanelCatalogRepository {
   // Pictures ------------------------------------------------------------------
 
   /// Makes [pictures] the ones of a service or product, in this order. Each is
-  /// a [CatalogImage] to keep or a [Photo] to upload.
+  /// a [CatalogImage] to keep or a [Photo] to upload. Starts from what the
+  /// server has, so trying again after half of it leaves nothing twice.
   Future<void> saveImages({
     required bool ofProduct,
     required String ownerId,
-    required List<CatalogImage> before,
     required List<Object> pictures,
   }) => guard(() async {
     final (table, column) = ofProduct
         ? ('product_images', 'product_id')
         : ('service_images', 'service_id');
+    final kept = {
+      for (final picture in pictures)
+        if (picture is CatalogImage) picture.id,
+    };
+    final rows = await _client.from(table).select().eq(column, ownerId);
+    final removed = [
+      for (final row in rows)
+        if (!kept.contains(row['id'])) row,
+    ];
     for (final (index, picture) in pictures.indexed) {
       if (picture is Photo) {
         final path = await upload(picture);
@@ -232,15 +241,13 @@ class PanelCatalogRepository {
             .eq('id', picture.id);
       }
     }
-    final removed = [
-      for (final image in before)
-        if (!pictures.contains(image)) image,
-    ];
     if (removed.isEmpty) return;
     await _client.from(table).delete().inFilter('id', [
-      for (final image in removed) image.id,
+      for (final row in removed) row['id'] as Object,
     ]);
-    await _removeFiles(removed);
+    await _removeFiles([
+      for (final row in removed) row['storage_path'] as String,
+    ]);
   });
 
   Future<String> upload(Photo photo) => guard(() async {
@@ -259,11 +266,9 @@ class PanelCatalogRepository {
     return path;
   });
 
-  Future<void> _removeFiles(List<CatalogImage> images) async {
-    if (images.isEmpty) return;
-    await _client.storage.from('catalog').remove([
-      for (final image in images) image.storagePath,
-    ]);
+  Future<void> _removeFiles(List<String> paths) async {
+    if (paths.isEmpty) return;
+    await cleanUp(() => _client.storage.from('catalog').remove(paths));
   }
 
   // Offers --------------------------------------------------------------------
@@ -286,13 +291,13 @@ class PanelCatalogRepository {
         final path = picture == null ? offer.imagePath : await upload(picture);
         await _save('banners', offer.copyWith(imagePath: path).toJson(), isNew);
         if (picture != null && offer.imagePath.isNotEmpty) {
-          await _client.storage.from('catalog').remove([offer.imagePath]);
+          await _removeFiles([offer.imagePath]);
         }
       });
 
   Future<void> deleteOffer(Offer offer) => guard(() async {
     await _client.from('banners').delete().eq('id', offer.id);
-    await _client.storage.from('catalog').remove([offer.imagePath]);
+    await _removeFiles([offer.imagePath]);
   });
 
   // Coupons -------------------------------------------------------------------

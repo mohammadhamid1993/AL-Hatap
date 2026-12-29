@@ -86,6 +86,7 @@ final profile = Profile(
 /// The server's side of the tests: what it holds and what it was asked to do.
 class FakeServer {
   int serviceLoads = 0;
+  List<CarService> services = [oilChange, inspection];
   String? userId;
   final users = StreamController<String?>.broadcast();
   List<Vehicle> vehicles = [car];
@@ -133,6 +134,12 @@ class FakeServer {
   // Lives as long as the test.
   // ignore: close_sinks
   final changes = StreamController<String?>.broadcast();
+
+  /// Whether some reads find no server.
+  bool isDown = false;
+
+  /// How long the server takes to change a like.
+  Duration delay = Duration.zero;
 
   /// Thrown by the next write.
   AppFailure? failure;
@@ -222,7 +229,7 @@ class FakeCatalog extends Fake implements CatalogRepository {
   @override
   Future<List<CarService>> services() async {
     server.serviceLoads++;
-    return const [oilChange, inspection];
+    return server.services;
   }
 
   @override
@@ -388,6 +395,7 @@ class FakeCustomer extends Fake implements CustomerRepository {
     String productId, {
     required bool saved,
   }) async {
+    if (server.delay > Duration.zero) await Future<void>.delayed(server.delay);
     server
       ..write('favorite', {'productId': productId, 'saved': saved})
       ..favorites = [if (saved) productId];
@@ -452,14 +460,16 @@ class FakeBookings extends Fake implements BookingRepository {
   final FakeServer server;
 
   @override
-  Future<BookingSettings> settings() async => const BookingSettings(
-    capacity: 2,
-    maxActivePerCustomer: 3,
-    slotIntervalMinutes: 30,
-    minNoticeMinutes: 60,
-    maxDaysAhead: 14,
-    cancelCutoffMinutes: 120,
-  );
+  Future<BookingSettings> settings() async => server.isDown
+      ? throw const NetworkFailure()
+      : const BookingSettings(
+          capacity: 2,
+          maxActivePerCustomer: 3,
+          slotIntervalMinutes: 30,
+          minNoticeMinutes: 60,
+          maxDaysAhead: 14,
+          cancelCutoffMinutes: 120,
+        );
 
   @override
   Future<List<BusinessHours>> businessHours() async => [
@@ -531,9 +541,12 @@ class FakeOrders extends Fake implements OrderRepository {
   final FakeServer server;
 
   @override
-  Future<List<Governorate>> governorates() async => const [
-    Governorate(id: 'baghdad', nameAr: 'بغداد', nameEn: 'Baghdad'),
-  ];
+  Future<List<Governorate>> governorates() async {
+    if (server.isDown) throw const NetworkFailure();
+    return const [
+      Governorate(id: 'baghdad', nameAr: 'بغداد', nameEn: 'Baghdad'),
+    ];
+  }
 
   @override
   Future<bool> deliveryEnabled() async => true;

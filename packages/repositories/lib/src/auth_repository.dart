@@ -132,7 +132,7 @@ class AuthRepository {
         .from('profiles')
         .update({'avatar_path': path})
         .eq('user_id', userId!);
-    if (previous != null) await files.remove([previous]);
+    if (previous != null) await cleanUp(() => files.remove([previous]));
   });
 
   /// Returns the stored path.
@@ -152,8 +152,9 @@ class AuthRepository {
   Future<String> vehiclePhotoUrl(String path) =>
       guard(() => _client.storage.from('vehicles').createSignedUrl(path, 3600));
 
+  /// For a photo no vehicle shows any more.
   Future<void> removeVehiclePhoto(String path) =>
-      guard(() => _client.storage.from('vehicles').remove([path]));
+      cleanUp(() => _client.storage.from('vehicles').remove([path]));
 
   static String _address(String phone) =>
       loginAddress(phone) ?? (throw const RejectedFailure('invalid_phone'));

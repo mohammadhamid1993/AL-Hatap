@@ -30,7 +30,7 @@ class _NewCustomerScreenState extends ConsumerState<NewCustomerScreen> {
   final _requestId = RequestId();
   bool _withCar = true;
   bool _withService = false;
-  CarService? _service;
+  String? _serviceId;
 
   // What is done already, so that trying again goes on from there.
   String? _customerId;
@@ -64,9 +64,9 @@ class _NewCustomerScreenState extends ConsumerState<NewCustomerScreen> {
           : null;
       final paid = int.parse(_amount.text);
       await operations.recordVisit(
-        requestId: _requestId.forContent([_service!.id, vehicleId, paid]),
+        requestId: _requestId.forContent([_serviceId, vehicleId, paid]),
         profileId: id,
-        serviceId: _service!.id,
+        serviceId: _serviceId!,
         amountPaid: paid,
         vehicleId: vehicleId,
         useReward: false,
@@ -147,8 +147,8 @@ class _NewCustomerScreenState extends ConsumerState<NewCustomerScreen> {
       title: l10n.newCustomer,
       maxWidth: 640,
       children: [
-        Form(
-          key: _form,
+        UnsavedForm(
+          formKey: _form,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: Spacing.md,
@@ -179,23 +179,26 @@ class _NewCustomerScreenState extends ConsumerState<NewCustomerScreen> {
                 onChanged: (value) => setState(() => _withService = value),
               ),
               if (_withService) ...[
-                DropdownButtonFormField<CarService>(
-                  key: ValueKey(services.length),
+                DropdownButtonFormField<String>(
+                  key: ValueKey(services.map((s) => s.id).join()),
                   isExpanded: true,
-                  initialValue: _service,
+                  initialValue: services.any((s) => s.id == _serviceId)
+                      ? _serviceId
+                      : null,
                   decoration: InputDecoration(labelText: l10n.service),
                   items: [
                     for (final service in services)
                       DropdownMenuItem(
-                        value: service,
+                        value: service.id,
                         child: Text(
                           context.pick(service.nameAr, service.nameEn),
                         ),
                       ),
                   ],
                   onChanged: (value) => setState(() {
-                    _service = value;
-                    _amount.text = '${value!.price}';
+                    _serviceId = value;
+                    final chosen = services.firstWhere((s) => s.id == value);
+                    _amount.text = '${chosen.price}';
                   }),
                   validator: (value) =>
                       value == null ? shared.fieldRequired : null,

@@ -10,7 +10,6 @@ import '../../l10n/admin_l10n.dart';
 import '../../routes.dart';
 import '../../state.dart';
 import '../../widgets/common.dart';
-import '../../widgets/search_field.dart';
 
 class CustomersScreen extends ConsumerStatefulWidget {
   const CustomersScreen({super.key});

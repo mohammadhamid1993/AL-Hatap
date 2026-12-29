@@ -6,8 +6,9 @@ import 'package:flutter_riverpod/misc.dart';
 
 import 'providers.dart';
 
-/// Keeps what is on the screen up to date without a refresh, for as long as
-/// someone is signed in.
+/// Keeps what is on the screen up to date without a refresh. The server reports
+/// changes only to those who are signed in; the others see them when they come
+/// back to the app.
 class LiveUpdates extends ConsumerStatefulWidget {
   const LiveUpdates({required this.affected, required this.child, super.key});
 
@@ -26,10 +27,15 @@ class _LiveUpdatesState extends ConsumerState<LiveUpdates> {
   /// Shorter absences, such as a system dialog, miss nothing.
   static const _absence = Duration(seconds: 20);
 
+  /// How often to look for the server while it is out of reach.
+  static const _again = Duration(seconds: 20);
+
   late final AppLifecycleListener _lifecycle;
   StreamSubscription<String?>? _changes;
   final _waiting = <String>{};
   Timer? _timer;
+  Timer? _retry;
+  late final _offline = ref.read(offlineCacheProvider).offline;
   DateTime? _hiddenAt;
 
   @override
@@ -40,13 +46,14 @@ class _LiveUpdatesState extends ConsumerState<LiveUpdates> {
       // Phones drop the connection of an app in the background.
       onShow: () {
         final hiddenAt = _hiddenAt;
-        if (_changes != null &&
-            hiddenAt != null &&
+        if (hiddenAt != null &&
             DateTime.now().difference(hiddenAt) > _absence) {
           _changed(null);
         }
       },
     );
+    _offline.addListener(_reachChanged);
+    _reachChanged();
     ref.listenManual(
       userIdProvider,
       (_, id) => _follow(signedIn: id != null),
@@ -57,9 +64,19 @@ class _LiveUpdatesState extends ConsumerState<LiveUpdates> {
   @override
   void dispose() {
     _timer?.cancel();
+    _retry?.cancel();
+    _offline.removeListener(_reachChanged);
     unawaited(_changes?.cancel());
     _lifecycle.dispose();
     super.dispose();
+  }
+
+  /// The notice about saved data goes by itself once the server answers.
+  void _reachChanged() {
+    _retry?.cancel();
+    _retry = _offline.value
+        ? Timer.periodic(_again, (_) => _changed(null))
+        : null;
   }
 
   void _follow({required bool signedIn}) {

@@ -23,6 +23,16 @@ Future<T> guard<T>(Future<T> Function() call) async {
   }
 }
 
+/// Removes files nothing refers to any more. One that stays behind does no
+/// harm, so the change it belonged to is not reported as failed.
+Future<void> cleanUp(Future<void> Function() remove) async {
+  try {
+    await remove();
+  } on Object catch (error) {
+    debugPrint('Files left behind: ${failureFrom(error).runtimeType}');
+  }
+}
+
 AppFailure failureFrom(Object error) => switch (error) {
   // Raised by private.fail in the database.
   PostgrestException(code: 'P0001', :final message, :final details) =>

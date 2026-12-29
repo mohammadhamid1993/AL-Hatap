@@ -15,6 +15,7 @@ class FavoritesScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = CustomerL10n.of(context);
+    final liked = ref.watch(favoritesProvider).value ?? const [];
     return PageFrame(
       title: l10n.favorites,
       onRefresh: () async {
@@ -24,7 +25,16 @@ class FavoritesScreen extends ConsumerWidget {
       children: [
         AccountOnly(
           child: AsyncView(
-            value: ref.watch(favoriteProductsProvider),
+            // One taken off the list goes at once; the others stay.
+            keepsData: true,
+            value: ref
+                .watch(favoriteProductsProvider)
+                .whenData(
+                  (products) => [
+                    for (final product in products)
+                      if (liked.contains(product.id)) product,
+                  ],
+                ),
             onRetry: () => ref.invalidate(favoritesProvider),
             builder: (products) => products.isEmpty
                 ? EmptyState(

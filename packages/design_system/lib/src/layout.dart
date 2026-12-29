@@ -1,3 +1,5 @@
+import 'dart:ui' show PointerDeviceKind;
+
 import 'package:flutter/widgets.dart';
 
 abstract final class Spacing {
@@ -38,4 +40,18 @@ enum WindowSize {
     medium => Spacing.lg,
     expanded => Spacing.xl,
   };
+}
+
+/// Lets a mouse drag [child] sideways too, as a finger does.
+class SideScroll extends StatelessWidget {
+  const SideScroll({required this.child, super.key});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => ScrollConfiguration(
+    behavior: ScrollConfiguration.of(context)
+        .copyWith(dragDevices: PointerDeviceKind.values.toSet()),
+    child: child,
+  );
 }

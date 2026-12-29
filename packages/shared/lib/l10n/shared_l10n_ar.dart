@@ -301,4 +301,13 @@ class SharedL10nAr extends SharedL10n {
 
   @override
   String get search => 'بحث';
+
+  @override
+  String get unsavedTitle => 'لم تُحفظ التعديلات';
+
+  @override
+  String get unsavedMessage => 'إذا خرجت الآن فستفقد ما كتبته في هذه الصفحة.';
+
+  @override
+  String get unsavedLeave => 'الخروج دون حفظ';
 }

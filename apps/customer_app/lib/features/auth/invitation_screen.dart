@@ -77,6 +77,7 @@ class _FormState extends ConsumerState<_Form> {
   final _form = GlobalKey<FormState>();
   late final _name = TextEditingController(text: widget.invitation.name);
   final _password = TextEditingController();
+  final _button = GlobalKey<ActionButtonState>();
 
   @override
   void dispose() {
@@ -108,9 +109,7 @@ class _FormState extends ConsumerState<_Form> {
         .read(customerRepositoryProvider)
         .redeemInvitation(widget.code);
     if (problem != null) throw RejectedFailure(problem);
-    ref
-      ..invalidate(profileProvider)
-      ..invalidate(serviceRecordsProvider);
+    linkedHistory.forEach(ref.invalidate);
     if (mounted) context.goInstead(Routes.account);
   }
 
@@ -145,10 +144,10 @@ class _FormState extends ConsumerState<_Form> {
           PasswordField(
             controller: _password,
             isNew: !hasAccount,
-            onSubmitted: () => runAction(context, _open),
+            onSubmitted: () => _button.currentState?.run(),
           ),
         ],
-        ActionButton(label: l10n.invitedOpen, onPressed: _open),
+        ActionButton(key: _button, label: l10n.invitedOpen, onPressed: _open),
         if (!signedIn && hasAccount)
           TextButton(
             onPressed: () => context.go(Routes.resetPassword),

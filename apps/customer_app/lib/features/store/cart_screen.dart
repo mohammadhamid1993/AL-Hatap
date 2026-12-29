@@ -17,12 +17,17 @@ class CartScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = CustomerL10n.of(context);
     final lines = ref.watch(cartProvider);
+    final products = ref.watch(cartProductsProvider);
     return PageFrame(
       title: l10n.cart,
       maxWidth: 720,
       children: [
         AsyncView(
-          value: ref.watch(cartProductsProvider),
+          value: products,
+          // Taking one out leaves the others where they are.
+          keepsData: lines.every(
+            (line) => products.value?.containsKey(line.productId) ?? false,
+          ),
           onRetry: () => ref.invalidate(cartProductsProvider),
           builder: (products) {
             if (lines.isEmpty) {

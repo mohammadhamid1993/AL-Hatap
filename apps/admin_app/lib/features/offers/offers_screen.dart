@@ -240,8 +240,8 @@ class _OfferFormState extends ConsumerState<_OfferForm> {
     final shared = SharedL10n.of(context);
     final products = ref.watch(inventoryProvider).value ?? const [];
     final services = ref.watch(panelServicesProvider).value ?? const [];
-    return Form(
-      key: _form,
+    return UnsavedForm(
+      formKey: _form,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: Spacing.md,
@@ -266,7 +266,9 @@ class _OfferFormState extends ConsumerState<_OfferForm> {
             style: ActionStyle.outlined,
             onPressed: () async {
               final photo = await ref.read(deviceServicesProvider).pickPhoto();
-              if (photo != null && mounted) setState(() => _picture = photo);
+              if (photo == null || !mounted) return;
+              setState(() => _picture = photo);
+              UnsavedForm.changed(_form.currentContext!);
             },
           ),
           AppTextField(

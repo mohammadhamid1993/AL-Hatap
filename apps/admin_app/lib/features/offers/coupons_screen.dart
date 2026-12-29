@@ -211,8 +211,8 @@ class _CouponFormState extends ConsumerState<_CouponForm> {
   Widget build(BuildContext context) {
     final l10n = AdminL10n.of(context);
     final shared = SharedL10n.of(context);
-    return Form(
-      key: _form,
+    return UnsavedForm(
+      formKey: _form,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: Spacing.md,

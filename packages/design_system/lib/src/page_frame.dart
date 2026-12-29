@@ -167,6 +167,15 @@ class PageFrame extends StatelessWidget {
     );
   }
 
+  /// The page itself shows what could not be loaded; the spinner only ends.
+  static Future<void> _settled(Future<void> Function() refresh) async {
+    try {
+      await refresh();
+    } on Object catch (error) {
+      debugPrint('Refresh: ${error.runtimeType}');
+    }
+  }
+
   /// [top] reaches both edges, unlike [items].
   Widget _body(BuildContext context, List<Widget> items, {Widget? top}) {
     final padding = WindowSize.of(context).pagePadding;
@@ -197,12 +206,12 @@ class PageFrame extends StatelessWidget {
         child: switch ((onRefresh, returnToTop)) {
           (null, _) => list(),
           (final refresh?, null) => RefreshIndicator(
-            onRefresh: refresh,
+            onRefresh: () => _settled(refresh),
             child: list(),
           ),
           (final refresh?, final signal?) => _Returning(
             signal: signal,
-            onRefresh: refresh,
+            onRefresh: () => _settled(refresh),
             // Below the band that lies over the picture.
             edgeOffset: top == null
                 ? 0

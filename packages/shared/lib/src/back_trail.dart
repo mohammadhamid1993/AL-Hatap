@@ -3,6 +3,8 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
+import '../l10n/shared_l10n.dart';
+import 'async_widgets.dart';
 import 'back_native.dart' if (dart.library.js_interop) 'back_web.dart';
 
 /// Remembers the pages the person went through, so that going back returns to
@@ -27,6 +29,9 @@ class BackTrailState extends State<BackTrail> {
   static const _longest = 50;
 
   final _visits = <_Visit>[];
+
+  /// Pages with something typed and not saved.
+  final unsaved = <ModalRoute<void>>{};
   bool _byTab = false;
   bool _instead = false;
 
@@ -71,6 +76,23 @@ class BackTrailState extends State<BackTrail> {
     }
   }
 
+  /// The arrow, or the phone's own way back.
+  Future<void> _leave(BuildContext page) async {
+    if (unsaved.contains(ModalRoute.of(page))) {
+      final l10n = SharedL10n.of(page);
+      if (!await confirm(
+            page,
+            title: l10n.unsavedTitle,
+            message: l10n.unsavedMessage,
+            action: l10n.unsavedLeave,
+          ) ||
+          !page.mounted) {
+        return;
+      }
+    }
+    _back(page);
+  }
+
   void _back(BuildContext page) {
     if (_before() case final previous?) {
       if (!browserBack()) widget.router.go(previous);
@@ -95,7 +117,7 @@ class BackTrailState extends State<BackTrail> {
   Widget build(BuildContext context) => PageBack(
     hasPrevious: _visits.length > 1,
     openedByTab: _visits.lastOrNull?.byTab ?? true,
-    onBack: _back,
+    onBack: _leave,
     child: widget.child,
   );
 }

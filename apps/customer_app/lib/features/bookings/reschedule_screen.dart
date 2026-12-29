@@ -46,6 +46,10 @@ class _RescheduleScreenState extends ConsumerState<RescheduleScreen> {
     final bookings = ref.watch(bookingsProvider);
     final settings = ref.watch(bookingSettingsProvider).value;
     final hours = ref.watch(businessHoursProvider).value;
+    // Both are needed to offer any time.
+    final rules = settings == null
+        ? bookingSettingsProvider
+        : businessHoursProvider;
     final booking = bookings.value?.where((b) => b.id == widget.id).firstOrNull;
     final movable =
         booking != null && settings != null && canChange(booking, settings);
@@ -67,12 +71,18 @@ class _RescheduleScreenState extends ConsumerState<RescheduleScreen> {
             onRetry: () => ref.invalidate(bookingsProvider),
             builder: (_) => booking == null
                 ? const NothingHere()
-                : !movable || hours == null
+                : settings == null || hours == null
+                ? AsyncView<Object>(
+                    value: ref.watch(rules),
+                    onRetry: () => ref
+                      ..invalidate(bookingSettingsProvider)
+                      ..invalidate(businessHoursProvider),
+                    skeleton: SkeletonShape.lines,
+                    builder: (_) => const SizedBox.shrink(),
+                  )
+                : !movable
                 ? Text(
-                    settings == null || hours == null
-                        ? ''
-                        : SharedL10n.of(context)
-                              .serverError('booking_not_movable'),
+                    SharedL10n.of(context).serverError('booking_not_movable'),
                   )
                 : Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,

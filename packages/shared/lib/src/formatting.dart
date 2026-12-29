@@ -76,6 +76,16 @@ String westernDigits(String text) => text.replaceAllMapped(
   (match) => '${match[0]!.codeUnitAt(0) - 0x0660}',
 );
 
+/// [text] without the differences people do not type when they search.
+String plainText(String text) =>
+    westernDigits(text)
+        .toLowerCase()
+        .replaceAll(RegExp('[أإآ]'), 'ا')
+        .replaceAll('ة', 'ه')
+        .replaceAll('ى', 'ي')
+        .replaceAll(RegExp('[\u064B-\u0652]'), '')
+        .trim();
+
 extension VehicleNames on Vehicle {
   String title(BuildContext context) => [
     make == null ? otherMake : context.pick(make!.nameAr, make!.nameEn),

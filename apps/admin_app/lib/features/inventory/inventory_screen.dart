@@ -10,7 +10,6 @@ import '../../l10n/admin_l10n.dart';
 import '../../routes.dart';
 import '../../state.dart';
 import '../../widgets/common.dart';
-import '../../widgets/search_field.dart';
 
 class InventoryScreen extends ConsumerStatefulWidget {
   const InventoryScreen({super.key});
@@ -26,7 +25,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AdminL10n.of(context);
-    final wanted = _text.trim().toLowerCase();
+    final wanted = plainText(_text);
     return PageFrame(
       title: l10n.inventory,
       onRefresh: () => ref.refresh(inventoryProvider.future),
@@ -50,9 +49,9 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen> {
             final items = [
               for (final item in all)
                 if ((!_lowOnly || item.isLow) &&
-                    '${item.product.nameAr} ${item.product.nameEn ?? ''}'
-                        .toLowerCase()
-                        .contains(wanted))
+                    plainText(
+                      '${item.product.nameAr} ${item.product.nameEn ?? ''}',
+                    ).contains(wanted))
                   item,
             ];
             return items.isEmpty

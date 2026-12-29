@@ -1128,4 +1128,8 @@ class CustomerL10nEn extends CustomerL10n {
   @override
   String get soundsHint =>
       'When a booking or an order is sent, on likes, and as the loyalty gauge moves up';
+
+  @override
+  String get couponCheckTotal =>
+      'Coupon applied. Check the total, then send the order.';
 }

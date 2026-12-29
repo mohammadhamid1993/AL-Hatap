@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:design_system/design_system.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -21,25 +19,9 @@ class StoreScreen extends ConsumerStatefulWidget {
 }
 
 class _StoreScreenState extends ConsumerState<StoreScreen> {
-  final _search = TextEditingController();
-  Timer? _typing;
   String _text = '';
   String? _categoryId;
   String? _vehicleId;
-
-  @override
-  void dispose() {
-    _typing?.cancel();
-    _search.dispose();
-    super.dispose();
-  }
-
-  void _onSearch(String text) {
-    _typing?.cancel();
-    _typing = Timer(const Duration(milliseconds: 400), () {
-      if (mounted) setState(() => _text = text);
-    });
-  }
 
   /// The one that came to the centre last, or else the first one added.
   Vehicle? _carToFit(List<Vehicle> vehicles) {
@@ -90,14 +72,9 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
       },
       actions: const [CartButton()],
       children: [
-        TextField(
-          controller: _search,
-          onChanged: _onSearch,
-          textInputAction: TextInputAction.search,
-          decoration: InputDecoration(
-            hintText: l10n.search,
-            prefixIcon: const Icon(Icons.search),
-          ),
+        SearchField(
+          label: l10n.search,
+          onChanged: (text) => setState(() => _text = text),
         ),
         const SizedBox(height: Spacing.md),
         if (categories.isNotEmpty)

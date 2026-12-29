@@ -55,5 +55,8 @@
   "add": "Add",
   "edit": "Edit",
   "close": "Close",
-  "search": "Search"
+  "search": "Search",
+  "unsavedTitle": "Changes not saved",
+  "unsavedMessage": "If you leave now, what you typed on this page is lost.",
+  "unsavedLeave": "Leave without saving"
 }

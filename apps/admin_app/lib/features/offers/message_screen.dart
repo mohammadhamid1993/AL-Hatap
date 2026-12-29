@@ -78,8 +78,8 @@ class _MessageScreenState extends ConsumerState<MessageScreen> {
       title: l10n.sendMessage,
       maxWidth: 640,
       children: [
-        Form(
-          key: _form,
+        UnsavedForm(
+          formKey: _form,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: Spacing.md,

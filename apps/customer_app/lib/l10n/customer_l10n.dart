@@ -1942,6 +1942,12 @@ abstract class CustomerL10n {
   /// In ar, this message translates to:
   /// **'عند إرسال حجز أو طلب، والإعجاب، وتقدّم عدّاد الولاء'**
   String get soundsHint;
+
+  /// No description provided for @couponCheckTotal.
+  ///
+  /// In ar, this message translates to:
+  /// **'طُبّق الكوبون. راجع المجموع ثم أرسل الطلب.'**
+  String get couponCheckTotal;
 }
 
 class _CustomerL10nDelegate extends LocalizationsDelegate<CustomerL10n> {

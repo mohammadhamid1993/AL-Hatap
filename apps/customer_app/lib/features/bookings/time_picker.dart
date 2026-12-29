@@ -76,17 +76,19 @@ class _DayAndTimeState extends ConsumerState<DayAndTime> {
         SectionTitle(l10n.chooseDay),
         SizedBox(
           height: MediaQuery.textScalerOf(context).scale(40) + Spacing.md,
-          child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            itemCount: days.length,
-            separatorBuilder: (_, _) => const SizedBox(width: Spacing.sm),
-            itemBuilder: (context, index) => ChoiceChip(
-              label: Text(context.formatDay(days[index])),
-              selected: day == days[index],
-              onSelected: (_) {
-                setState(() => _day = days[index]);
-                widget.onSelected(null);
-              },
+          child: SideScroll(
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              itemCount: days.length,
+              separatorBuilder: (_, _) => const SizedBox(width: Spacing.sm),
+              itemBuilder: (context, index) => ChoiceChip(
+                label: Text(context.formatDay(days[index])),
+                selected: day == days[index],
+                onSelected: (_) {
+                  setState(() => _day = days[index]);
+                  widget.onSelected(null);
+                },
+              ),
             ),
           ),
         ),

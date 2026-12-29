@@ -23,6 +23,8 @@ Future<bool> showFormDialog(
   final form = GlobalKey<FormState>();
   return await showDialog<bool>(
         context: context,
+        // A tap beside it must not lose what was typed.
+        barrierDismissible: false,
         builder: (context) => StatefulBuilder(
           builder: (context, setState) => AlertDialog(
             title: Text(title),
@@ -371,6 +373,11 @@ class PicturesEditor extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AdminL10n.of(context);
+    void change(List<Object> pictures) {
+      if (context.mounted) UnsavedForm.changed(context);
+      onChanged(pictures);
+    }
+
     return Wrap(
       spacing: Spacing.sm,
       runSpacing: Spacing.sm,
@@ -400,7 +407,7 @@ class PicturesEditor extends ConsumerWidget {
                   IconButton(
                     onPressed: picture == pictures.first
                         ? null
-                        : () => onChanged([
+                        : () => change([
                             picture,
                             ...pictures.where((p) => p != picture),
                           ]),
@@ -413,7 +420,7 @@ class PicturesEditor extends ConsumerWidget {
                   ),
                   IconButton(
                     onPressed: () =>
-                        onChanged(pictures.where((p) => p != picture).toList()),
+                        change(pictures.where((p) => p != picture).toList()),
                     tooltip: SharedL10n.of(context).delete,
                     icon: const Icon(Icons.delete_outline),
                   ),
@@ -428,7 +435,7 @@ class PicturesEditor extends ConsumerWidget {
             style: ActionStyle.outlined,
             onPressed: () async {
               final photo = await ref.read(deviceServicesProvider).pickPhoto();
-              if (photo != null) onChanged([...pictures, photo]);
+              if (photo != null) change([...pictures, photo]);
             },
           ),
       ],

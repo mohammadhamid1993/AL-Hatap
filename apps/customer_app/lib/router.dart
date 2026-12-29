@@ -53,8 +53,9 @@ GoRouter createRouter({String? initialLocation}) => GoRouter(
           _page(
             'new',
             (state) => NewBookingScreen(
-              // A new page for each starting service.
-              key: state.pageKey,
+              // A new page for each starting service: the page's own key
+              // leaves out what follows the question mark.
+              key: ValueKey(state.uri.toString()),
               serviceIds: [
                 ...?state.uri.queryParameters['service']?.split(','),
               ],

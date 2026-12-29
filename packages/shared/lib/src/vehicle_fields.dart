@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:models/models.dart';
 
 import '../l10n/shared_l10n.dart';
+import 'async_widgets.dart';
 import 'fields.dart';
 import 'formatting.dart';
 import 'providers.dart';
@@ -79,6 +80,18 @@ class VehicleFieldsState extends ConsumerState<VehicleFields> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: Spacing.md,
       children: [
+        // Without the lists everything would have to be typed by hand.
+        if ([
+              ref.watch(vehicleMakesProvider),
+              ref.watch(vehicleModelsProvider),
+            ].where((list) => list.hasError && !list.hasValue).firstOrNull
+            case AsyncValue(:final error?))
+          ErrorNotice(
+            error: error,
+            onRetry: () => ref
+              ..invalidate(vehicleMakesProvider)
+              ..invalidate(vehicleModelsProvider),
+          ),
         DropdownButtonFormField<String>(
           // Rebuilt when the list arrives, or the saved value has no item.
           key: ValueKey(('make', makes.length)),

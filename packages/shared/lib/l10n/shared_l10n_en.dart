@@ -303,4 +303,14 @@ class SharedL10nEn extends SharedL10n {
 
   @override
   String get search => 'Search';
+
+  @override
+  String get unsavedTitle => 'Changes not saved';
+
+  @override
+  String get unsavedMessage =>
+      'If you leave now, what you typed on this page is lost.';
+
+  @override
+  String get unsavedLeave => 'Leave without saving';
 }

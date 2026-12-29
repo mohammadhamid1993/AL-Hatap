@@ -45,6 +45,7 @@ class _VehicleFormState extends ConsumerState<VehicleForm> {
         _newPhoto = photo;
         _removePhoto = false;
       });
+      UnsavedForm.changed(_form.currentContext!);
     }
   }
 
@@ -80,8 +81,8 @@ class _VehicleFormState extends ConsumerState<VehicleForm> {
   }
 
   @override
-  Widget build(BuildContext context) => Form(
-    key: _form,
+  Widget build(BuildContext context) => UnsavedForm(
+    formKey: _form,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: Spacing.md,
@@ -125,10 +126,13 @@ class _VehicleFormState extends ConsumerState<VehicleForm> {
             ),
             if (hasPhoto)
               TextButton(
-                onPressed: () => setState(() {
-                  _newPhoto = null;
-                  _removePhoto = true;
-                }),
+                onPressed: () {
+                  setState(() {
+                    _newPhoto = null;
+                    _removePhoto = true;
+                  });
+                  UnsavedForm.changed(_form.currentContext!);
+                },
                 child: Text(l10n.removePhoto),
               ),
           ],

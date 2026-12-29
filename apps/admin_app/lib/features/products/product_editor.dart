@@ -124,7 +124,6 @@ class _ProductFormState extends ConsumerState<_ProductForm> {
     await catalog.saveImages(
       ofProduct: true,
       ownerId: _id,
-      before: _before?.images ?? const [],
       pictures: _pictures,
     );
     final quantity = int.parse(_quantity.text);
@@ -334,8 +333,8 @@ class _ProductFormState extends ConsumerState<_ProductForm> {
       ),
     );
 
-    return Form(
-      key: _form,
+    return UnsavedForm(
+      formKey: _form,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: Spacing.md,

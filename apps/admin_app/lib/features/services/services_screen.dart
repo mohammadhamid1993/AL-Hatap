@@ -234,7 +234,6 @@ class _ServiceFormState extends ConsumerState<_ServiceForm> {
     await catalog.saveImages(
       ofProduct: false,
       ownerId: _id,
-      before: _before?.images ?? const [],
       pictures: _pictures,
     );
     _done();
@@ -265,8 +264,8 @@ class _ServiceFormState extends ConsumerState<_ServiceForm> {
     final shared = SharedL10n.of(context);
     final categories =
         ref.watch(panelServiceCategoriesProvider).value ?? const [];
-    return Form(
-      key: _form,
+    return UnsavedForm(
+      formKey: _form,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: Spacing.md,

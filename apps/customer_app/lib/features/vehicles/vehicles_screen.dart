@@ -107,10 +107,10 @@ class VehicleScreen extends ConsumerWidget {
       return;
     }
     await ref.read(customerRepositoryProvider).deleteVehicle(id);
+    ref.invalidate(vehiclesProvider);
     if (vehicle.imagePath case final path?) {
       await ref.read(authRepositoryProvider).removeVehiclePhoto(path);
     }
-    ref.invalidate(vehiclesProvider);
     if (context.mounted) context.goBack();
   }
 

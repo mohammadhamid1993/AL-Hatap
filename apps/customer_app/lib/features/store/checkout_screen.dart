@@ -52,17 +52,20 @@ class _CheckoutForm extends ConsumerStatefulWidget {
 
 class _CheckoutFormState extends ConsumerState<_CheckoutForm> {
   final _form = GlobalKey<FormState>();
+  final _apply = GlobalKey<ActionButtonState>();
   final _requestId = RequestId();
   late final _name = TextEditingController(text: widget.profile.fullName);
   late final _phone = TextEditingController(
     text: localIraqiPhone(widget.profile.phone ?? ''),
   );
-  final _addressNotes = TextEditingController();
   final _note = TextEditingController();
   final _code = TextEditingController();
 
   /// Accepted by the server for this cart.
   String? _coupon;
+
+  /// The code was applied on sending, so the total is not the one they saw.
+  bool _totalChanged = false;
   FulfillmentMethod _method = FulfillmentMethod.pickup;
   String? _governorateId;
   GeoPoint? _location;
@@ -72,7 +75,6 @@ class _CheckoutFormState extends ConsumerState<_CheckoutForm> {
   void dispose() {
     _name.dispose();
     _phone.dispose();
-    _addressNotes.dispose();
     _note.dispose();
     _code.dispose();
     super.dispose();
@@ -95,11 +97,19 @@ class _CheckoutFormState extends ConsumerState<_CheckoutForm> {
     if (mounted) setState(() => _coupon = code);
   }
 
-  Future<void> _send(Quote quote) async {
+  Future<void> _send(Quote quote, QuoteKey key) async {
     final valid = _form.currentState!.validate();
     setState(() => _locationMissing = _delivery && _location == null);
     if (!valid || _locationMissing) return;
+    // Typed but not applied: they expect the discount, so the new total shows
+    // before anything is sent.
+    if (_coupon == null && _code.text.trim().isNotEmpty) {
+      await _applyCoupon(key);
+      if (mounted) setState(() => _totalChanged = true);
+      return;
+    }
 
+    final note = _note.text.trim();
     final address = _delivery
         ? DeliveryAddress(
             name: _name.text.trim(),
@@ -107,11 +117,10 @@ class _CheckoutFormState extends ConsumerState<_CheckoutForm> {
             governorateId: _governorateId!,
             latitude: _location!.latitude,
             longitude: _location!.longitude,
-            notes: _addressNotes.text.trim(),
+            notes: note,
           )
         : null;
     final lines = ref.read(cartProvider);
-    final note = _note.text.trim();
     final String id;
     try {
       id = await ref
@@ -129,7 +138,7 @@ class _CheckoutFormState extends ConsumerState<_CheckoutForm> {
             method: _method,
             expectedTotal: quote.total,
             address: address,
-            note: note,
+            note: _delivery ? null : note,
             coupon: _coupon,
           );
     } on RejectedFailure {
@@ -189,23 +198,41 @@ class _CheckoutFormState extends ConsumerState<_CheckoutForm> {
             onSelectionChanged: (values) =>
                 setState(() => _method = values.single),
           ),
+          // Otherwise they would think the centre does not deliver.
+          if (ref.watch(deliveryEnabledProvider) case AsyncValue(
+            :final error?,
+            hasValue: false,
+          ))
+            ErrorNotice(
+              error: error,
+              onRetry: () => ref.invalidate(deliveryEnabledProvider),
+            ),
           if (_delivery) ...[
             NameField(controller: _name),
             PhoneField(controller: _phone),
-            DropdownButtonFormField<String>(
-              initialValue: _governorateId,
-              isExpanded: true,
-              decoration: InputDecoration(labelText: l10n.governorate),
-              items: [
-                for (final g in governorates)
-                  DropdownMenuItem(
-                    value: g.id,
-                    child: Text(context.pick(g.nameAr, g.nameEn)),
-                  ),
-              ],
-              onChanged: (id) => setState(() => _governorateId = id),
-              validator: (id) => id == null ? shared.fieldRequired : null,
-            ),
+            if (ref.watch(governoratesProvider) case AsyncValue(
+              :final error?,
+              hasValue: false,
+            ))
+              ErrorNotice(
+                error: error,
+                onRetry: () => ref.invalidate(governoratesProvider),
+              )
+            else
+              DropdownButtonFormField<String>(
+                initialValue: _governorateId,
+                isExpanded: true,
+                decoration: InputDecoration(labelText: l10n.governorate),
+                items: [
+                  for (final g in governorates)
+                    DropdownMenuItem(
+                      value: g.id,
+                      child: Text(context.pick(g.nameAr, g.nameEn)),
+                    ),
+                ],
+                onChanged: (id) => setState(() => _governorateId = id),
+                validator: (id) => id == null ? shared.fieldRequired : null,
+              ),
             PaddedCard(
               children: [
                 Row(
@@ -260,7 +287,7 @@ class _CheckoutFormState extends ConsumerState<_CheckoutForm> {
             ),
           ],
           AppTextField(
-            controller: _delivery ? _addressNotes : _note,
+            controller: _note,
             label: l10n.noteOptional,
             maxLength: 300,
             maxLines: 3,
@@ -286,9 +313,11 @@ class _CheckoutFormState extends ConsumerState<_CheckoutForm> {
                     label: l10n.coupon,
                     ltr: true,
                     maxLength: 20,
+                    onSubmitted: () => _apply.currentState?.run(),
                   ),
                 ),
                 ActionButton(
+                  key: _apply,
                   label: l10n.couponApply,
                   style: ActionStyle.outlined,
                   onPressed: () => _applyCoupon(quoteKey),
@@ -330,9 +359,15 @@ class _CheckoutFormState extends ConsumerState<_CheckoutForm> {
                       Text(shared.payInCash),
                     ],
                   ),
+                  if (_totalChanged && _coupon != null)
+                    Text(
+                      l10n.couponCheckTotal,
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.titleSmall,
+                    ),
                   ActionButton(
                     label: l10n.sendOrder,
-                    onPressed: () => _send(quote),
+                    onPressed: () => _send(quote, quoteKey),
                   ),
                 ],
               ),

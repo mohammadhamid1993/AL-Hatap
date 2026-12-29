@@ -100,6 +100,7 @@ class AppTextField extends StatelessWidget {
     this.ltr = false,
     this.keyboardType,
     this.validator,
+    this.onSubmitted,
     super.key,
   });
 
@@ -113,9 +114,13 @@ class AppTextField extends StatelessWidget {
   final TextInputType? keyboardType;
   final String? Function(String value)? validator;
 
+  /// What the keyboard's enter key does.
+  final VoidCallback? onSubmitted;
+
   @override
   Widget build(BuildContext context) => TextFormField(
     controller: controller,
+    onFieldSubmitted: onSubmitted == null ? null : (_) => onSubmitted!(),
     maxLines: maxLines,
     keyboardType: keyboardType,
     textDirection: ltr ? TextDirection.ltr : null,

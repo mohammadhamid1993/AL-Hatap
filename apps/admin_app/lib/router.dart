@@ -104,8 +104,11 @@ List<GoRoute> _pages(AdminSection section) => switch (section) {
   AdminSection.offers => [
     GoRoute(
       path: 'message',
-      builder: (_, state) =>
-          MessageScreen(customerId: state.uri.queryParameters['to']),
+      builder: (_, state) => MessageScreen(
+        // What was written to one person is not for the next.
+        key: ValueKey(state.uri.toString()),
+        customerId: state.uri.queryParameters['to'],
+      ),
     ),
     _page('new', const OfferEditor()),
     _page('coupons', const CouponsScreen(), [

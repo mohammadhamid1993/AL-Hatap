@@ -375,10 +375,7 @@ void main() {
       );
       await tester.fill('رقم اللوحة', '999');
       await tester.clickText('تسجيل خدمة تمت له');
-      await choose(
-        find.byType(DropdownButtonFormField<CarService>),
-        'تبديل الدهن',
-      );
+      await choose(lists.last, 'تبديل الدهن');
 
       await tester.clickText('إنشاء الحساب وإرسال الرابط');
       expect(

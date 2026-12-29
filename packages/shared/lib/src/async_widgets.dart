@@ -20,6 +20,7 @@ class AsyncView<T> extends StatelessWidget {
     required this.onRetry,
     required this.builder,
     this.skeleton = SkeletonShape.rows,
+    this.keepsData = false,
     super.key,
   });
 
@@ -30,9 +31,15 @@ class AsyncView<T> extends StatelessWidget {
   /// What the page looks like while it loads.
   final SkeletonShape skeleton;
 
+  /// Leaves earlier data on the screen even when the question changes, for lists
+  /// that only got shorter.
+  final bool keepsData;
+
   @override
   Widget build(BuildContext context) => switch (value) {
-    AsyncValue(isReloading: true) => _waiting,
+    AsyncValue(isReloading: true, :final hasValue)
+        when !(keepsData && hasValue) =>
+      _waiting,
     AsyncValue(:final value?, :final error?) => Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: Spacing.md,
@@ -133,15 +140,17 @@ class ActionButton extends StatefulWidget {
   final String? success;
 
   @override
-  State<ActionButton> createState() => _ActionButtonState();
+  State<ActionButton> createState() => ActionButtonState();
 }
 
 enum ActionStyle { filled, outlined, text, destructive }
 
-class _ActionButtonState extends State<ActionButton> {
+class ActionButtonState extends State<ActionButton> {
   bool _busy = false;
 
-  Future<void> _run() async {
+  /// Does what a tap does, such as for the keyboard's enter key.
+  Future<void> run() async {
+    if (_busy || widget.onPressed == null) return;
     setState(() => _busy = true);
     await runAction(context, widget.onPressed!, success: widget.success);
     if (mounted) setState(() => _busy = false);
@@ -151,7 +160,7 @@ class _ActionButtonState extends State<ActionButton> {
   Widget build(BuildContext context) {
     final onPressed = widget.onPressed == null || _busy
         ? null
-        : () => unawaited(_run());
+        : () => unawaited(run());
     final icon = _busy
         ? const SizedBox.square(
             dimension: 18,
